@@ -6,65 +6,134 @@
 <title>أصولنا — شجرة العائلة</title>
 <link rel="icon" href="logo.svg">
 <style>
-:root{--bg:#e9f5f1;--bg2:#f4faf8;--card:#ffffff;--teal:#0d9488;--teal2:#0f766e;--text:#122a2e;--muted:#5b7a7d;--border:#d5e8e3;--shadow:0 8px 24px rgba(13,148,136,.12);--danger:#c2410c}
-html[data-theme="dark"]{--bg:#101a1c;--bg2:#162425;--card:#1d2f31;--text:#e8f2f0;--muted:#9db8b6;--border:#2c4446;--shadow:0 8px 24px rgba(0,0,0,.4)}
+:root{--bg:#e9ebf0;--bg-grad:radial-gradient(circle at 50% 50%,#fff 0,#f1f3f7 55%,#e9ebf0 100%);--bg2:#eef0f4;--card:rgba(242,244,248,.86);--card2:rgba(242,244,248,.9);--input:#eef0f4;--teal:#0d9488;--teal2:#0f766e;--accent:#4c8dff;--gold:#b45309;--goldsoft:#e8a33d;--statnum:#0f766e;--text:#454851;--muted:#9296a0;--border:rgba(255,255,255,.85);--shadow:20px 20px 45px rgba(183,187,195,.55),-20px -20px 45px rgba(255,255,255,.95),inset 1px 1px 2px rgba(255,255,255,.9);--btnshadow:9px 9px 18px #d3d6dc,-9px -9px 18px #fff;--btnpress:inset 6px 6px 12px #d3d6dc,inset -6px -6px 12px #fff;--inputshadow:inset 6px 6px 12px #d8dbe1,inset -6px -6px 12px #fff;--danger:#c2410c;--deadbg:#fef3c7;--deadtext:#b45309;--errbg:#fef2f2;--errtext:#991b1b;--errborder:#fecaca}
+html[data-theme="dark"]{--bg:#050912;--bg-grad:radial-gradient(circle at center,#202a38 0%,#111827 45%,#050912 100%);--bg2:#0d1524;--card:radial-gradient(circle at 50% 30%,#1d2839,#0e1622 70%);--card2:#131e2c;--input:rgba(5,15,25,.8);--teal:#00d5ff;--teal2:#00ffff;--accent:#00ffff;--gold:#e8a33d;--goldsoft:#e8a33d;--statnum:#eafcff;--text:#e6f4f1;--muted:#8fa8b3;--border:rgba(255,255,255,.08);--shadow:inset 10px 10px 30px rgba(255,255,255,.04),inset -15px -15px 35px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.5);--btnshadow:0 0 12px rgba(0,255,255,.35);--btnpress:inset 0 0 12px rgba(0,255,255,.25);--inputshadow:inset 6px 6px 14px rgba(0,0,0,.55),inset -6px -6px 14px rgba(255,255,255,.03);--deadbg:#2a2118;--deadtext:#e8a33d;--errbg:#3a1414;--errtext:#fca5a5;--errborder:#7f1d1d}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
-header{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--card);box-shadow:var(--shadow);position:sticky;top:0;z-index:20;flex-wrap:wrap}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg-grad,var(--bg));background-attachment:fixed;color:var(--text)}
+.halo{position:fixed;top:6%;left:50%;transform:translateX(-50%);width:72vw;height:52vh;border-radius:50%;background:rgba(0,255,255,.15);filter:blur(30px);pointer-events:none;z-index:0;display:none;animation:haloPulse 6s ease-in-out infinite}
+html[data-theme="dark"] .halo{display:block}
+@keyframes haloPulse{0%,100%{opacity:.55;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.06)}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes sweep{0%,55%{left:-90px}90%,100%{left:105%}}
+header{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--card);border-bottom:1px solid var(--border);box-shadow:var(--shadow);position:sticky;top:0;z-index:20;flex-wrap:wrap}
 .logo{width:52px;height:52px;border-radius:14px;background:transparent;overflow:hidden;flex:none}
 .logo img{width:100%;height:100%;object-fit:contain;display:block}
 h1{margin:0;font-size:24px;color:var(--teal2)}
+html[data-theme="dark"] h1,html[data-theme="dark"] #welcome h2,html[data-theme="dark"] .stat b{text-shadow:0 0 5px rgba(0,255,255,.8),0 0 15px rgba(0,255,255,.45)}
 header .sub{color:var(--muted);font-size:13px}
-header input[type=search]{flex:1;min-width:160px;padding:10px 14px;border:1px solid var(--border);border-radius:999px;background:var(--bg2);color:var(--text)}
-button{cursor:pointer;border:0;border-radius:999px;padding:10px 16px;background:var(--teal);color:#fff;font-weight:700}
-button.ghost{background:var(--bg2);color:var(--text);border:1px solid var(--border)}
+header input[type=search]{flex:1;min-width:160px;padding:10px 14px;border:1px solid var(--border);border-radius:999px;background:var(--input);color:var(--text);box-shadow:var(--inputshadow)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[data-theme="dark"] textarea:focus{box-shadow:0 0 10px rgba(0,255,255,.35)}
+button{cursor:pointer;border:0;border-radius:999px;padding:10px 16px;background:var(--teal);color:#fff;font-weight:700;box-shadow:var(--btnshadow);transition:transform .15s ease,box-shadow .2s ease}
+button:hover{transform:translateY(-1px)}
+button:active{box-shadow:var(--btnpress);transform:translateY(0)}
+button.ghost{background:var(--card2);color:var(--text);border:1px solid var(--border)}
+html[data-theme="dark"] button{background:linear-gradient(135deg,rgba(0,255,255,.08),#008cff26);border:1px solid #00ffff;color:#eafcff;box-shadow:0 0 12px rgba(0,255,255,.35)}
+html[data-theme="dark"] button:hover{box-shadow:0 0 22px rgba(0,255,255,.55)}
+html[data-theme="dark"] button.ghost{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);color:var(--text);box-shadow:none}
+html[data-theme="dark"] button.ghost:hover{border-color:rgba(0,255,255,.5);box-shadow:0 0 12px rgba(0,255,255,.25)}
 button.danger{background:var(--danger)}
 button:disabled{opacity:.5;cursor:not-allowed}
-main{max-width:1200px;margin:0 auto;padding:18px}
-.card{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
-#errorBox{display:none;background:#fef2f2;color:#991b1b;border:1px solid #fecaca;border-radius:14px;padding:12px;margin-bottom:14px}
+main{max-width:1200px;margin:0 auto;padding:18px;position:relative;z-index:1}
+.card{background:var(--card);border:1px solid var(--border);border-radius:32px;box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+#welcome{position:relative;overflow:hidden;animation:floatY 6s ease-in-out infinite}
+#welcome::after{content:"";position:absolute;top:0;bottom:0;left:-90px;width:70px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-15deg);animation:sweep 7s ease-in-out infinite;pointer-events:none}
+html[data-theme="dark"] #welcome::after{background:linear-gradient(90deg,transparent,rgba(0,255,255,.18),transparent)}
+.statusline{display:flex;align-items:center;gap:8px;font-size:14px}
+.statusline .dot{width:10px;height:10px;border-radius:50%;background:#42c978;box-shadow:0 0 8px #42c978;flex:none}
+#errorBox{display:none;background:var(--errbg);color:var(--errtext);border:1px solid var(--errborder);border-radius:14px;padding:12px;margin-bottom:14px}
 #suggest{position:absolute;top:58px;right:220px;left:220px;z-index:30;background:var(--card);border-radius:14px;box-shadow:var(--shadow);display:none;max-height:240px;overflow:auto}
 #suggest div{padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--border)}
-#suggest div:hover{background:var(--bg2)}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.stat{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:10px 16px;min-width:110px;text-align:center}
-.stat b{display:block;font-size:22px;color:var(--teal2)}
+#suggest div:hover{background:var(--card2)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:12px 8px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--statnum);line-height:1.2}
 .stat span{color:var(--muted);font-size:13px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
-#viewport{position:relative;height:62vh;overflow:hidden;background:var(--bg2);border:1px solid var(--border);border-radius:24px;touch-action:none}
+.viewtabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.viewtabs button{background:var(--card2);color:var(--text);border:1px solid var(--border);padding:8px 16px;font-size:14px}
+.viewtabs button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+html[data-theme="dark"] .viewtabs button.active{background:linear-gradient(135deg,rgba(0,255,255,.12),#008cff33);border-color:#00ffff;color:#eafcff;box-shadow:0 0 14px rgba(0,255,255,.4)}
+html[data-theme="dark"] .viewtabs button:not(.active){background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);color:var(--text);box-shadow:none}
+#viewport{position:relative;height:62vh;overflow:hidden;background:var(--bg2);background-image:radial-gradient(circle,rgba(76,141,255,.14) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--border);border-radius:32px;touch-action:none;box-shadow:var(--shadow)}
+html[data-theme="dark"] #viewport{background-image:radial-gradient(circle,rgba(0,255,255,.08) 1px,transparent 1px)}
 #world{position:absolute;top:0;left:0;transform-origin:0 0;width:4000px;height:2600px}
 #world svg{position:absolute;top:0;left:0;width:4000px;height:2600px;pointer-events:none}
-.person{position:absolute;width:168px;background:var(--card);border:2px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:10px;text-align:center;cursor:grab;user-select:none}
-.person.selected{border-color:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.35)}
-.person .init{width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;margin:0 auto 6px}
+.person{position:absolute;width:168px;background:var(--card);border:1.5px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:12px 10px 10px;text-align:center;cursor:grab;user-select:none}
+.person.selected{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,163,61,.35)}
+html[data-theme="dark"] .person.selected{box-shadow:0 0 0 3px rgba(232,163,61,.35),0 0 18px rgba(0,255,255,.25)}
+.person .init{width:46px;height:46px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;margin:0 auto 6px}
+.person.dead .init{background:var(--deadbg);color:var(--deadtext);border:1px solid var(--goldsoft)}
 .person .nm{font-weight:800;font-size:15px}
 .person .dt{font-size:13px;color:var(--muted)}
-.person .dead{font-size:12px;color:#b45309}
-.person .acts{display:flex;gap:6px;justify-content:center;margin-top:6px}
-.person .acts button{width:30px;height:30px;padding:0;font-size:14px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.person .dead{font-size:12px;color:var(--gold)}
+.person .acts{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.person .acts button{width:30px;height:30px;padding:0;font-size:14px;display:inline-flex;align-items:center;justify-content:center;line-height:1;background:var(--card2);color:var(--text);border:1px solid var(--border);box-shadow:none}
 .icon-btn{width:38px;height:38px;padding:0 !important;font-size:18px;display:inline-flex;align-items:center;justify-content:center;line-height:1;flex:none}
 .toolbar button{padding:8px 14px;font-size:14px}
 header button{padding:8px 14px;font-size:14px}
+/* branches view */
+#branchesView .bcontrols{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;color:var(--muted);font-size:14px}
+#branchesView select{background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:8px}
+.brow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.brow:hover{border-color:var(--teal)}
+.brow .barrow{background:none;color:var(--muted);padding:0 4px;font-size:14px;width:22px;flex:none;box-shadow:none}
+.brow .binit{width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;flex:none}
+.brow.dead .binit{background:var(--deadbg);color:var(--deadtext);border:1px solid var(--goldsoft)}
+.brow .bname{font-weight:800;font-size:15px}
+.brow .bbadge{margin-inline-start:auto;background:var(--card2);border:1px solid var(--border);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--muted);white-space:nowrap}
+.brow .byears{font-size:12px;color:var(--muted);white-space:nowrap}
+/* generations view */
+.gsec{margin-bottom:18px}
+.gsec h3{margin:0 0 10px;color:var(--teal2);font-size:17px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 10px;text-align:center;cursor:pointer}
+.gcard:hover{border-color:var(--teal)}
+.gcard .ginit{width:42px;height:42px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin:0 auto 6px}
+.gcard.dead .ginit{background:var(--deadbg);color:var(--deadtext);border:1px solid var(--goldsoft)}
+.gcard .gnm{font-weight:800;font-size:14px}
+.gcard .gdt{font-size:12px;color:var(--muted)}
+.gcard .gdead{font-size:11px;color:var(--gold)}
 #panel{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:84vw;background:var(--card);box-shadow:var(--shadow);z-index:40;padding:18px;overflow:auto;display:none}
-#panelBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.28);z-index:35;display:none}
+#panelBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:35;display:none}
 #panel.open{display:block}
 #panel h2{margin:0 0 4px}
 #panel .row{margin:8px 0;font-size:14px}
 #panel .row b{color:var(--teal2)}
-.rel{cursor:pointer;color:var(--teal2);text-decoration:underline}
-#modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
+.rel{cursor:pointer;color:var(--accent);text-decoration:underline}
+/* person panel (Juzurna style) */
+.pclose{float:inline-start}
+.phead{text-align:center;padding:8px 0 4px}
+.pavatar{width:76px;height:76px;border-radius:50%;background:var(--card2);border:2px solid var(--border);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;margin:6px auto 10px}
+.pavatar.living{color:var(--teal2);border-color:var(--teal)}
+.phead h2{margin:0;font-size:22px}
+.phead .pdead{color:var(--gold);font-size:14px;margin-top:2px}
+.ptiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.ptile{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:10px 12px}
+.ptile .tl{color:var(--muted);font-size:12px;display:flex;justify-content:space-between;align-items:center}
+.ptile .tv{font-weight:800;font-size:14px;margin-top:2px}
+#panel h3{margin:16px 0 8px;font-size:15px;color:var(--teal2)}
+#panel .story{color:var(--muted);font-size:14px;line-height:1.7}
+.relrow{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.relrow:hover{border-color:var(--teal)}
+.relrow .rinit{width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:none}
+.relrow .rname{font-weight:800;font-size:14px}
+.relrow .rrel{margin-inline-start:auto;color:var(--muted);font-size:12px}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
 #modal.open{display:flex}
-#modal .box{background:var(--card);border-radius:24px;padding:22px;width:520px;max-width:96vw;max-height:92vh;overflow:auto}
+#modal .box{background:var(--card);border:1px solid var(--border);border-radius:32px;box-shadow:var(--shadow);padding:22px;width:520px;max-width:96vw;max-height:92vh;overflow:auto}
 #modal label{display:block;margin:10px 0 4px;font-weight:700}
-#modal input,#modal select,#modal textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--bg2);color:var(--text)}
+#modal input,#modal select,#modal textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--input);color:var(--text);box-shadow:var(--inputshadow)}
+#newTreeName{box-shadow:var(--inputshadow)}
 #modal textarea{min-height:90px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
 .tree-item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid var(--border)}
-@media print{#viewport{height:auto;overflow:visible}header,.toolbar,#panel,footer{display:none}}
+@media print{#viewport{height:auto;overflow:visible}header,.toolbar,.viewtabs,#panel,#branchesView,#generationsView,footer{display:none}}
 </style>
 </head>
 <body>
+<div class="halo" aria-hidden="true"></div>
 <header>
   <div class="logo"><img src="logo.svg" alt="شعار أصولنا"></div>
   <div><h1 data-i18n="title">أصولنا</h1><div class="sub" data-i18n="subtitle">منصة مفتوحة لشجرة العائلة</div></div>
@@ -80,7 +149,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
   <section id="treesView" class="card" style="display:none">
     <h2 data-i18n="myTrees">أشجاري</h2>
     <p style="color:var(--muted)">كل مستخدم ليه أشجاره الخاصة المعزولة عن غيره. اختر شجرة لفتحها، أو أنشئ شجرة جديدة.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="newTreeName" placeholder="اسم الشجرة، مثال: القاضي" style="flex:1;min-width:200px;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--bg2);color:var(--text)"><button id="createTreeBtn">+ إنشاء شجرة جديدة</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="newTreeName" placeholder="اسم الشجرة، مثال: القاضي" style="flex:1;min-width:200px;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--input);color:var(--text)"><button id="createTreeBtn">+ إنشاء شجرة جديدة</button></div>
     <div id="treeList" style="margin-top:12px"></div>
   </section>
 
@@ -95,15 +164,31 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
       <button id="exportBtn" class="ghost">تصدير JSON</button>
       <button id="printBtn" class="ghost">طباعة</button>
     </div>
+    <div class="viewtabs">
+      <button data-view="tree" class="active">🌳 الشجرة</button>
+      <button data-view="branches">☰ الفروع</button>
+      <button data-view="generations">▦ الأجيال</button>
+    </div>
     <div id="viewport"><div id="world"><svg id="lines"></svg><div id="cards"></div></div></div>
-    <p style="color:var(--muted)">اسحب أي بطاقة لتحريكها — مكانها بيتحفظ. اسحب المساحة الفارغة للتحريك، وعجلة الفأرة أو زري + و − للتكبير.</p>
+    <div id="branchesView" style="display:none">
+      <div class="bcontrols">
+        <label>إظهار حتى الجيل</label>
+        <select id="branchDepth"></select>
+        <button id="expandAllBtn" class="ghost">فتح الكل</button>
+        <button id="collapseAllBtn" class="ghost">طي الكل</button>
+      </div>
+      <div id="branchRows"></div>
+    </div>
+    <div id="generationsView" style="display:none"></div>
+    <p id="treeHint" style="color:var(--muted)">اسحب أي بطاقة لتحريكها — مكانها بيتحفظ. اسحب المساحة الفارغة للتحريك، وعجلة الفأرة أو زري + و − للتكبير.</p>
   </section>
 
   <section id="welcome" class="card">
     <img src="logo.svg" alt="شعار أصولنا" style="width:180px;max-width:60%;display:block;margin:0 auto 12px">
     <h2>أهلاً بيك في أصولنا</h2>
     <p>سجّل دخولك بحساب جوجل، وأنشئ شجرتك الخاصة: أضف الأسماء وتواريخ الميلاد والوفاة والآباء والأجداد، وابحث عن أي شخص، وصدّر نسخة احتياطية.</p>
-    <p><b>ملاحظة:</b> قواعد أمان Firestore لم تُنشر بعد في هذا الإصدار التجريبي — الوصول يعتمد على قواعد مشروع Firebase الحالية، وسيتم نشر قواعد أصولنا (مالك / مشاهد / مساهم / محرر) لاحقاً. لا يوجد حد 75 فرداً في هذه النسخة.</p>
+    <p style="color:var(--muted)">لا يوجد حد 75 فرداً في هذه النسخة — أضف كل عائلتك.</p>
+    <p class="statusline"><span class="dot"></span> جاهز للاستخدام — سجّل دخولك وابدأ شجرتك</p>
   </section>
 </main>
 
@@ -168,6 +253,9 @@ $("themeBtn").onclick = ()=>{ const h=document.documentElement; h.dataset.theme 
 
 let user=null, trees=[], persons=[], currentTree=null, selectedId=null;
 let transform={x:20,y:20,k:1};
+let viewMode="tree";           // tree | branches | generations
+let collapsedIds=new Set();    // branches view: collapsed nodes
+let branchDepth=0;             // 0 = show all generations
 let genderSel="ذكر";
 function setGender(g){ genderSel=g;
   [["gMale","ذكر"],["gFemale","أنثى"]].forEach(([id,v])=>{ const b=$(id); const on=g===v; b.style.background=on?"#0d9488":""; b.style.color=on?"#fff":""; b.style.outline=on?"2px solid #0d9488":""; });
@@ -237,6 +325,22 @@ function openTree(id){
 }
 $("backBtn").onclick=()=>{ currentTree=null; persons=[]; try{ localStorage.removeItem("osoulna_currentTree"); }catch(e){} $("treeView").style.display="none"; $("treesView").style.display="block"; closePanel(); };
 
+// view-mode tabs
+function setView(mode){
+  viewMode=mode;
+  document.querySelectorAll(".viewtabs button").forEach(b=>b.classList.toggle("active", b.dataset.view===mode));
+  $("viewport").style.display = mode==="tree"?"block":"none";
+  $("branchesView").style.display = mode==="branches"?"block":"none";
+  $("generationsView").style.display = mode==="generations"?"block":"none";
+  $("treeHint").style.display = mode==="tree"?"block":"none";
+  if(mode==="branches") renderBranches();
+  if(mode==="generations") renderGenerations();
+}
+document.querySelectorAll(".viewtabs button").forEach(b=>b.onclick=()=>setView(b.dataset.view));
+$("expandAllBtn").onclick=()=>{ collapsedIds.clear(); renderBranches(); };
+$("collapseAllBtn").onclick=()=>{ persons.forEach(p=>{ if(childrenMap()[p.id]?.length) collapsedIds.add(p.id); }); renderBranches(); };
+$("branchDepth").onchange=e=>{ branchDepth=parseInt(e.target.value)||0; renderBranches(); };
+
 function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function fullName(p){ return ((p.firstName||"")+" "+(p.familyName||"")).trim() || "بدون اسم"; }
 function years(p){
@@ -252,11 +356,32 @@ function ageOf(p){
   return ey-by;
 }
 function generations(){
-  const byId={}; persons.forEach(p=>byId[p.id]=p);
   const gen={}; const visit=(id,depth,seen)=>{ if(seen.has(id)) return; seen.add(id); gen[id]=Math.max(gen[id]??0,depth); persons.filter(c=>c.fatherId===id||c.motherId===id).forEach(c=>visit(c.id,depth+1,seen)); };
   persons.filter(p=>!p.fatherId && !p.motherId).forEach(r=>visit(r.id,0,new Set()));
   persons.forEach(p=>{ if(gen[p.id]==null) gen[p.id]=0; });
   return gen;
+}
+// families: one per root couple (distinct spouse pair) + one per root person without a spouse
+function familiesCount(){
+  const roots=persons.filter(p=>!p.fatherId && !p.motherId);
+  const pairs=new Set(); let singles=0;
+  roots.forEach(r=>{
+    if(r.spouseId && persons.some(x=>x.id===r.spouseId)) pairs.add([r.id,r.spouseId].sort().join("|"));
+    else singles++;
+  });
+  return pairs.size + singles;
+}
+// children map: a child is listed under fatherId if present, else motherId
+function childrenMap(){
+  const m={};
+  persons.forEach(p=>{ const par=p.fatherId||p.motherId; if(par){ (m[par]??=[]).push(p); } });
+  Object.values(m).forEach(list=>list.sort((a,b)=>String(a.birthDate||"").localeCompare(String(b.birthDate||""))));
+  return m;
+}
+function descendantsCount(id, map, seen){
+  seen=seen||new Set(); if(seen.has(id)) return 0; seen.add(id);
+  let n=0; (map[id]||[]).forEach(c=>{ n+=1+descendantsCount(c.id, map, seen); });
+  return n;
 }
 function layoutPositions(){
   const gen=generations(); const groups={};
@@ -272,32 +397,91 @@ function applyTransform(){ $("world").style.transform=`translate(${transform.x}p
 function renderTree(){
   if(!currentTree) return;
   const gen=generations();
-  const living=persons.filter(p=>p.alive).length, dead=persons.length-living;
-  const yearsList=persons.map(p=>p.birthDate?parseInt(String(p.birthDate).slice(0,4)):null).filter(Boolean);
+  const living=persons.filter(p=>p.alive).length;
   const maxGen=persons.length?Math.max(...Object.values(gen))+1:0;
   $("stats").innerHTML = [
-    [persons.length,"الأفراد"],[maxGen,"الأجيال"],[living,"الأحياء"],[dead,"المتوفون"],[yearsList.length?Math.min(...yearsList):"—","أقدم ميلاد"]
+    [persons.length,"الأفراد"],[maxGen,"الأجيال"],[living,"الأحياء"],[familiesCount(),"الأسر"]
   ].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+  // branches depth selector
+  const dep=$("branchDepth");
+  const cur=dep.value;
+  dep.innerHTML=`<option value="0">الكل</option>`+Array.from({length:maxGen},(_,i)=>`<option value="${i+1}">الجيل ${i+1}</option>`).join("");
+  dep.value=cur||"0";
+  if(viewMode==="tree") renderCanvas(gen);
+  else if(viewMode==="branches") renderBranches();
+  else renderGenerations();
+}
+function renderCanvas(gen){
   const pos=layoutPositions();
   const cards=$("cards"); cards.innerHTML="";
   const svg=$("lines"); svg.innerHTML="";
   const cx=id=>{ const p=persons.find(x=>x.id===id); if(!p) return null; const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[id]; return {x:pp.x+84, y:pp.y}; };
+  function byIdHas(id){ return persons.some(x=>x.id===id); }
   persons.forEach(p=>{
     const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[p.id];
     if(p.fatherId && byIdHas(p.fatherId)){ const f=cx(p.fatherId); if(f) svg.innerHTML+=`<path d="M ${f.x} ${f.y+92} C ${f.x} ${f.y+150}, ${pp.x+84} ${pp.y-60}, ${pp.x+84} ${pp.y}" stroke="#94a3b8" stroke-width="1.5" fill="none"/>`; }
     if(p.motherId && byIdHas(p.motherId)){ const m=cx(p.motherId); if(m) svg.innerHTML+=`<path d="M ${m.x} ${m.y+92} C ${m.x} ${m.y+150}, ${pp.x+84} ${pp.y-60}, ${pp.x+84} ${pp.y}" stroke="#94a3b8" stroke-width="1.5" fill="none"/>`; }
     if(p.spouseId && byIdHas(p.spouseId)){ const s=cx(p.spouseId); if(s) svg.innerHTML+=`<path d="M ${pp.x+168} ${pp.y+46} L ${s.x} ${s.y+46}" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>`; }
   });
-  function byIdHas(id){ return persons.some(x=>x.id===id); }
   persons.forEach(p=>{
     const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[p.id];
-    const d=document.createElement("div"); d.className="person"+(p.id===selectedId?" selected":""); d.style.left=pp.x+"px"; d.style.top=pp.y+"px"; d.dataset.id=p.id;
+    const d=document.createElement("div"); d.className="person"+(p.alive?"":" dead")+(p.id===selectedId?" selected":""); d.style.left=pp.x+"px"; d.style.top=pp.y+"px"; d.dataset.id=p.id;
     const init=(p.firstName||"?").trim().charAt(0);
     d.innerHTML=`<div class="init">${esc(init)}</div><div class="nm">${esc(fullName(p))}</div><div class="dt">${esc(years(p))}</div>${!p.alive?`<div class="dead">${p.gender==="أنثى"?"رحمها الله":"رحمه الله"}</div>`:""}<div class="acts"><button data-act="info">ⓘ</button><button data-act="add">+</button></div>`;
     d.addEventListener("pointerdown", e=>startDrag(e,p,pp));
     cards.appendChild(d);
   });
   applyTransform();
+}
+function renderBranches(){
+  const box=$("branchRows"); if(!box) return;
+  const gen=generations(); const map=childrenMap();
+  const roots=persons.filter(p=>!p.fatherId && !p.motherId).sort((a,b)=>String(a.birthDate||"").localeCompare(String(b.birthDate||"")));
+  let html="";
+  const walk=(p, depth)=>{
+    if(branchDepth && depth+1>branchDepth) return;
+    const kids=map[p.id]||[];
+    const collapsed=collapsedIds.has(p.id);
+    const init=(p.firstName||"?").trim().charAt(0);
+    html+=`<div class="brow${p.alive?"":" dead"}" style="margin-right:${gen[p.id]*20}px" data-id="${p.id}">
+      <button class="barrow" data-toggle="${p.id}">${kids.length?(collapsed?"▸":"▾"):"·"}</button>
+      <span class="binit">${esc(init)}</span>
+      <span class="bname">${esc(fullName(p))}</span>
+      <span class="byears">${esc(years(p))}</span>
+      <span class="bbadge">👥 ${descendantsCount(p.id, map)}</span>
+    </div>`;
+    if(!collapsed) kids.forEach(c=>walk(c, depth+1));
+  };
+  roots.forEach(r=>walk(r, 0));
+  // any person not reached (cycle / missing parent link) still listed at top level
+  const shown=new Set(); (function mark(list){ list.forEach(p=>{ shown.add(p.id); (map[p.id]||[]).forEach(c=>mark([c])); }); })(roots);
+  persons.filter(p=>!shown.has(p.id)).forEach(p=>walk(p, 0));
+  box.innerHTML=html||"<p style='color:var(--muted)'>لا يوجد أفراد بعد — أضف أول شخص.</p>";
+  box.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=e=>{
+    e.stopPropagation();
+    const id=b.dataset.toggle;
+    if(collapsedIds.has(id)) collapsedIds.delete(id); else collapsedIds.add(id);
+    renderBranches();
+  });
+  box.querySelectorAll(".brow").forEach(row=>row.onclick=()=>selectPerson(row.dataset.id));
+}
+const GEN_NAMES=["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر"];
+function renderGenerations(){
+  const box=$("generationsView"); if(!box) return;
+  const gen=generations(); const groups={};
+  persons.forEach(p=>{ (groups[gen[p.id]]??=[]).push(p); });
+  const keys=Object.keys(groups).sort((a,b)=>a-b);
+  if(!keys.length){ box.innerHTML="<p style='color:var(--muted)'>لا يوجد أفراد بعد — أضف أول شخص.</p>"; return; }
+  box.innerHTML=keys.map(g=>{
+    const n=Number(g);
+    const title=GEN_NAMES[n] ? `الجيل ${GEN_NAMES[n]}` : `الجيل ${n+1}`;
+    const cards=groups[g].sort((a,b)=>String(a.birthDate||"").localeCompare(String(b.birthDate||""))).map(p=>{
+      const init=(p.firstName||"?").trim().charAt(0);
+      return `<div class="gcard${p.alive?"":" dead"}" data-id="${p.id}"><div class="ginit">${esc(init)}</div><div class="gnm">${esc(fullName(p))}</div><div class="gdt">${esc(years(p))}</div>${!p.alive?`<div class="gdead">${p.gender==="أنثى"?"رحمها الله":"رحمه الله"}</div>`:""}</div>`;
+    }).join("");
+    return `<div class="gsec"><h3>${title} (${groups[g].length})</h3><div class="ggrid">${cards}</div></div>`;
+  }).join("");
+  box.querySelectorAll(".gcard").forEach(c=>c.onclick=()=>selectPerson(c.dataset.id));
 }
 // drag + pan
 let dragCtx=null;
@@ -342,20 +526,26 @@ function selectPerson(id){
   const father=persons.find(x=>x.id===p.fatherId), mother=persons.find(x=>x.id===p.motherId), spouse=persons.find(x=>x.id===p.spouseId);
   const kids=persons.filter(x=>x.fatherId===id||x.motherId===id);
   const age=ageOf(p);
+  const init=(p.firstName||"?").trim().charAt(0);
+  const relRow=(person, rel)=>person?`<div class="relrow" data-sel="${person.id}"><span class="rinit">${esc((person.firstName||"?").trim().charAt(0))}</span><span class="rname">${esc(fullName(person))}</span><span class="rrel">${rel}</span></div>`:"";
   $("panel").innerHTML=`
-    <button class="ghost" onclick="document.getElementById('panel').classList.remove('open');document.getElementById('panelBackdrop').style.display='none'">✕ إغلاق</button>
-    <h2>${esc(fullName(p))}</h2>
-    <div class="row">${esc(years(p))} ${age!=null?`· العمر ${age} عاماً`:""}</div>
-    <div class="row"><b>الجنس:</b> ${esc(p.gender||"—")} · <b>الحالة:</b> ${p.alive?"على قيد الحياة":"متوفى"}</div>
-    <div class="row"><b>تاريخ الميلاد:</b> ${esc(p.birthDate||"—")}</div>
-    <div class="row"><b>تاريخ الوفاة:</b> ${esc(p.deathDate||"—")}</div>
+    <button class="ghost pclose" onclick="document.getElementById('panel').classList.remove('open');document.getElementById('panelBackdrop').style.display='none'">✕</button>
+    <div class="phead">
+      <div class="pavatar${p.alive?" living":""}">${esc(init)}</div>
+      <h2>${esc(fullName(p))}</h2>
+      ${!p.alive?`<div class="pdead">${p.gender==="أنثى"?"رحمها الله":"رحمه الله"}</div>`:`<div style="color:var(--muted);font-size:14px">${esc(years(p))}${age!=null?` · العمر ${age} عاماً`:""}</div>`}
+    </div>
+    <div class="ptiles">
+      <div class="ptile"><div class="tl"><span>الجنس</span><span>${p.gender==="أنثى"?"♀":"♂"}</span></div><div class="tv">${esc(p.gender||"—")}</div></div>
+      <div class="ptile"><div class="tl"><span>الحالة</span><span>♥</span></div><div class="tv">${p.alive?"على قيد الحياة":"متوفى"}</div></div>
+      <div class="ptile"><div class="tl"><span>الميلاد</span><span>📅</span></div><div class="tv">${esc(p.birthDate||"—")}</div></div>
+      <div class="ptile"><div class="tl"><span>الوفاة</span><span>📅</span></div><div class="tv">${esc(p.deathDate||"—")}</div></div>
+    </div>
     <div class="row"><b>رقم الجوال:</b> ${esc(p.phone||"—")}</div>
-    <h3>قصة الحياة</h3><p>${esc(p.story||"لم تتم إضافة قصة حياة بعد")}</p>
+    <h3>قصة الحياة</h3><p class="story">${esc(p.story||"لم تتم إضافة قصة حياة بعد")}</p>
     <h3>الأقارب</h3>
-    <div class="row">الوالد: ${father?`<span class="rel" data-sel="${father.id}">${esc(fullName(father))}</span>`:"—"}</div>
-    <div class="row">الوالدة: ${mother?`<span class="rel" data-sel="${mother.id}">${esc(fullName(mother))}</span>`:"—"}</div>
-    <div class="row">الزوج/الزوجة: ${spouse?`<span class="rel" data-sel="${spouse.id}">${esc(fullName(spouse))}</span>`:"—"}</div>
-    <div class="row">الأبناء: ${kids.length?kids.map(k=>`<span class="rel" data-sel="${k.id}">${esc(fullName(k))}</span>`).join("، "):"—"}</div>
+    ${relRow(father,"الوالد")}${relRow(mother,"الوالدة")}${relRow(spouse,"الزوج/الزوجة")}${kids.map(k=>relRow(k,"ابن")).join("")||""}
+    ${!father && !mother && !spouse && !kids.length ? `<p style="color:var(--muted)">لا يوجد أقارب مسجلون بعد.</p>` : ""}
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
       <button data-f="child">+ إضافة ابن</button><button data-f="father" class="ghost">+ إضافة أب</button><button data-f="spouse" class="ghost">+ إضافة زوج/زوجة</button>
       <button data-f="edit" class="ghost">تعديل</button><button data-f="del" class="danger">حذف</button>
@@ -429,6 +619,7 @@ $("search").addEventListener("input", ()=>{
 });
 function jumpTo(id){
   const p=persons.find(x=>x.id===id); if(!p) return;
+  setView("tree");
   const pos=layoutPositions(); const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[id];
   transform={x:200-pp.x*transform.k, y:150-pp.y*transform.k, k:transform.k};
   selectPerson(id);
