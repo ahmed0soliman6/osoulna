@@ -127,6 +127,7 @@ html[data-theme="dark"] #viewport{background-image:radial-gradient(circle,rgba(0
 .person .acts button{width:30px;height:30px;padding:0;font-size:14px;display:inline-flex;align-items:center;justify-content:center;line-height:1;background:var(--btnbg);color:var(--btntext);border:1px solid var(--border);box-shadow:var(--btnshadow)}
 .person .acts button:active{box-shadow:var(--btnpress)}
 .icon-btn{width:38px;height:38px;padding:0 !important;font-size:18px;display:inline-flex;align-items:center;justify-content:center;line-height:1;flex:none}
+#themeBtnIcon{font-size:30px;line-height:1}
 /* light mode: icon buttons keep their raised backgrounds, black icons, thin outline, no white halo */
 html[data-theme="light"] .icon-btn{background:var(--btnbg);box-shadow:var(--btnshadow);color:#1F2937;border:1px solid rgba(31,41,55,.14)}
 html[data-theme="light"] .avatar-btn{box-shadow:var(--btnshadow);border:1px solid rgba(31,41,55,.14)}
@@ -322,6 +323,7 @@ html[data-theme="dark"] #demoBanner{background:#2a2118;border-color:#e8a33d;colo
 .lz-actions{display:flex;align-items:center;gap:10px;flex:none}
 .lz-mini{background:var(--btnbg);border:1px solid var(--border);color:var(--btntext);border-radius:50px;padding:8px 14px;font-size:14px;font-weight:700;box-shadow:var(--btnshadow);cursor:pointer}
 .lz-mini:active{box-shadow:var(--btnpress)}
+.lz-theme-ic{font-size:34px;line-height:1;vertical-align:middle}
 .lz-login{background:none;border:0;color:var(--text);font-weight:700;font-size:15px;box-shadow:none;padding:8px 10px;cursor:pointer}
 .lz-start{background:var(--btnbg);color:var(--btntext);border:1px solid var(--border);border-radius:50px;padding:10px 20px;font-weight:800;font-size:15px;box-shadow:var(--btnshadow);cursor:pointer}
 .lz-start:active{box-shadow:var(--btnpress)}
@@ -366,7 +368,7 @@ html[data-theme="dark"] #demoBanner{background:#2a2118;border-color:#e8a33d;colo
   .lz-top{padding:10px 14px;gap:10px}
   .lz-login{display:none}
 }
-@media (max-width:560px){ .lz-start{padding:12px 16px;font-size:14px} }
+@media (max-width:560px){ .lz-start{padding:12px 16px;font-size:14px} .lz-theme-ic{font-size:30px} }
 
 </style>
 </head>
