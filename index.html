@@ -329,7 +329,12 @@ html{scroll-padding-top:76px}
 .lz-mini:active{box-shadow:var(--btnpress)}
 .lz-theme-ic{width:34px;height:34px;display:inline-flex;flex:none;color:var(--accent)}
 .lz-theme-ic svg{width:100%;height:100%;display:block}
-.lz-login{background:none;border:0;color:var(--text);font-weight:700;font-size:15px;box-shadow:none;padding:8px 10px;cursor:pointer}
+.lz-login{height:48px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;padding:0 18px;font-size:15px;font-weight:800;border-radius:50px;background:var(--btnbg);border:1px solid var(--border);color:var(--btntext);box-shadow:var(--btnshadow);cursor:pointer}
+.lz-login:active{box-shadow:var(--btnpress)}
+/* landing theme menu: same popmenu as the app sidebar menu (sun/moon/monitor options) */
+.lz-theme-wrap{position:relative;flex:none}
+#lzThemeMenu{top:calc(100% + 8px)}
+#lzThemeMenu button svg{width:20px;height:20px;flex:none}
 .lz-start{background:var(--btnbg);color:var(--btntext);border:1px solid var(--border);box-shadow:var(--btnshadow)}
 .lz-start:active{box-shadow:var(--btnpress)}
 .lz-error{max-width:1200px;margin:16px auto 0;padding:12px 18px;background:var(--errbg);border:1px solid var(--errborder);color:var(--errtext);border-radius:14px}
@@ -466,7 +471,7 @@ html{scroll-padding-top:76px}
   </section>
 
   <section id="treeView" style="display:none">
-    <div id="demoBanner"><span>⚠️ شجرة نموذجية للتجربة: أضف وعدّل واحذف كما تشاء، فلا شيء يُحفظ.</span><button type="button" data-signin>ابدأ شجرتك</button><button type="button" class="ghost" data-exit-demo>إغلاق التجربة</button></div>
+    <div id="demoBanner"><span data-i18n="demoBanner">⚠️ شجرة نموذجية للتجربة: أضف وعدّل واحذف كما تشاء، فلا شيء يُحفظ.</span><button type="button" data-signin data-i18n="demoStart">ابدأ شجرتك</button><button type="button" class="ghost" data-exit-demo data-i18n="demoClose">إغلاق التجربة</button></div>
     <div class="stats" id="stats"></div>
     <div class="toolbar">
       <button id="backBtn" class="ghost">← كل الأشجار</button>
@@ -492,47 +497,54 @@ html{scroll-padding-top:76px}
 
 <div id="landing" style="display:block">
   <div class="lz-top">
-    <div class="lz-brand"><img src="logo.svg" alt="شعار أصولنا"><span>أصولنا</span></div>
+    <div class="lz-brand"><img src="logo.svg" alt="شعار أصولنا"><span data-i18n="title">أصولنا</span></div>
     <nav class="lz-nav">
-      <a href="#lzHero">الرئيسية</a>
+      <a href="#lzHero" data-i18n="navHome">الرئيسية</a>
     </nav>
     <div class="lz-actions">
       <button type="button" class="lz-mini" id="lzLangBtn">EN</button>
-      <button type="button" class="lz-mini" id="lzThemeBtn" title="المظهر"><span class="lz-theme-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span> <span class="lz-theme-tx">النظام</span></button>
-      <button type="button" class="lz-login" data-signin>تسجيل الدخول</button>
-      <button type="button" class="lz-start" data-signin>ابدأ مجاناً</button>
+      <span class="lz-theme-wrap">
+        <button type="button" class="lz-mini" id="lzThemeBtn" title="المظهر"><span class="lz-theme-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span> <span class="lz-theme-tx">النظام</span></button>
+        <span id="lzThemeMenu" class="popmenu">
+          <button type="button" data-theme-opt="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><span data-i18n="themeLight">فاتح</span> <span class="tcheck">✓</span></button>
+          <button type="button" data-theme-opt="dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-i18n="themeDark">داكن</span> <span class="tcheck">✓</span></button>
+          <button type="button" data-theme-opt="system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span data-i18n="themeSystem">النظام</span> <span class="tcheck">✓</span></button>
+        </span>
+      </span>
+      <button type="button" class="lz-login" data-signin data-i18n="login">تسجيل الدخول</button>
+      <button type="button" class="lz-start" data-signin data-i18n="startFree">ابدأ مجاناً</button>
     </div>
   </div>
   <div id="lzError" class="lz-error" style="display:none"></div>
 
   <section class="lz-hero" id="lzHero">
     <div class="lz-hero-text">
-      <h1>اصنع <span class="lz-acc">شجرة عائلتك</span><br>ووثّق <span class="lz-acc">نسبك</span></h1>
-      <p class="lz-lead">أنشئ شجرة عائلتك في دقائق: أضف الآباء والأبناء والأزواج، واربط العلاقات، ووثّق الأسماء والتواريخ والصور وقصص الحياة — مجاناً، وبدون إعلانات، وبدون حد لعدد الأفراد.</p>
+      <h1 data-i18n-html="heroA">اصنع <span class="lz-acc">شجرة عائلتك</span><br>ووثّق <span class="lz-acc">نسبك</span></h1>
+      <p class="lz-lead" data-i18n="heroLead">أنشئ شجرة عائلتك في دقائق: أضف الآباء والأبناء والأزواج، واربط العلاقات، ووثّق الأسماء والتواريخ والصور وقصص الحياة — مجاناً، وبدون إعلانات، وبدون حد لعدد الأفراد.</p>
       <div class="lz-badges">
-        <span><b>✓</b> مجاناً بالكامل</span>
-        <span><b>✓</b> بدون إعلانات</span>
-        <span><b>✓</b> خصوصية تامة</span>
+        <span data-i18n-html="badge1"><b>✓</b> مجاناً بالكامل</span>
+        <span data-i18n-html="badge2"><b>✓</b> بدون إعلانات</span>
+        <span data-i18n-html="badge3"><b>✓</b> خصوصية تامة</span>
       </div>
       <div class="lz-ctas">
-        <button type="button" class="lz-btn-primary" data-signin>ابدأ شجرتك مجاناً ←</button>
-        <button type="button" class="lz-btn-ghost" data-demo>جرّب شجرة نموذجية</button>
+        <button type="button" class="lz-btn-primary" data-signin data-i18n="ctaStart">ابدأ شجرتك مجاناً ←</button>
+        <button type="button" class="lz-btn-ghost" data-demo data-i18n="ctaDemo">جرّب شجرة نموذجية</button>
       </div>
-      <p class="lz-note">لا حاجة لبطاقة ائتمانية · مجاناً بدون حد لعدد الأفراد</p>
+      <p class="lz-note" data-i18n="heroNote">لا حاجة لبطاقة ائتمانية · مجاناً بدون حد لعدد الأفراد</p>
     </div>
     <div class="lz-card">
       <div class="lz-card-head">
-        <div><h3>شجرة القاضي</h3><p>مثال · 14 فرداً · 4 أجيال</p></div>
-        <span class="lz-badge">شجرة نموذجية</span>
+        <div><h3 data-i18n="cardTitle">شجرة القاضي</h3><p data-i18n="cardMeta">مثال · 14 فرداً · 4 أجيال</p></div>
+        <span class="lz-badge" data-i18n="cardBadge">شجرة نموذجية</span>
       </div>
-      <p class="lz-card-desc">شجرة عائلة القاضي — جرّبها بنفسك: اسحب البطاقات، أضف أفراداً، وعدّل كما تشاء، دون تسجيل دخول.</p>
+      <p class="lz-card-desc" data-i18n="cardDesc">شجرة عائلة القاضي — جرّبها بنفسك: اسحب البطاقات، أضف أفراداً، وعدّل كما تشاء، دون تسجيل دخول.</p>
       <div class="lz-card-stats">
-        <div><b>14</b><span>فرداً</span></div>
-        <div><b>4</b><span>أجيال</span></div>
-        <div><b>11</b><span>حياً</span></div>
-        <div><b>3</b><span>متوفين</span></div>
+        <div><b>14</b><span data-i18n="statPeople">فرداً</span></div>
+        <div><b>4</b><span data-i18n="statGen">أجيال</span></div>
+        <div><b>11</b><span data-i18n="statAlive">حياً</span></div>
+        <div><b>3</b><span data-i18n="statDead">متوفين</span></div>
       </div>
-      <svg class="lz-mini-tree" viewBox="0 0 600 292" role="img" aria-label="شجرة القاضي النموذجية">
+      <svg class="lz-mini-tree" viewBox="0 0 600 292" role="img" aria-label="شجرة القاضي النموذجية" data-i18n-aria="sampleTreeAria">
         <g class="lz-lines" stroke-width="1.2" fill="none">
           <path d="M272 34 H308"/>
           <path d="M290 57 V87 M90 87 H500 M90 87 V117 M290 87 V117 M500 87 V117"/>
@@ -540,45 +552,45 @@ html{scroll-padding-top:76px}
           <path d="M500 163 V193 M450 193 H540 M450 193 V223 M540 193 V223"/>
         </g>
         <g>
-          <rect x="168" y="11" width="104" height="46" rx="12" class="lz-node"/><circle cx="184" cy="34" r="12.5" class="lz-node-ic"/><text x="184" y="34" class="lz-node-tx" text-anchor="middle" dy=".35em">ع</text><text x="234" y="30" class="lz-node-name" text-anchor="middle">عبد الله</text><text x="234" y="46" class="lz-node-years" text-anchor="middle">1908–1979</text>
+          <rect x="168" y="11" width="104" height="46" rx="12" class="lz-node"/><circle cx="184" cy="34" r="12.5" class="lz-node-ic"/><text x="184" y="34" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init1">ع</text><text x="234" y="30" class="lz-node-name" text-anchor="middle" data-i18n="name1">عبد الله</text><text x="234" y="46" class="lz-node-years" text-anchor="middle">1908–1979</text>
         </g>
         <g>
-          <rect x="308" y="11" width="104" height="46" rx="12" class="lz-node"/><circle cx="324" cy="34" r="12.5" class="lz-node-ic"/><text x="324" y="34" class="lz-node-tx" text-anchor="middle" dy=".35em">ح</text><text x="374" y="30" class="lz-node-name" text-anchor="middle">حليمة</text><text x="374" y="46" class="lz-node-years" text-anchor="middle">1914–1990</text>
+          <rect x="308" y="11" width="104" height="46" rx="12" class="lz-node"/><circle cx="324" cy="34" r="12.5" class="lz-node-ic"/><text x="324" y="34" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init2">ح</text><text x="374" y="30" class="lz-node-name" text-anchor="middle" data-i18n="name2">حليمة</text><text x="374" y="46" class="lz-node-years" text-anchor="middle">1914–1990</text>
         </g>
         <g>
-          <rect x="38" y="117" width="104" height="46" rx="12" class="lz-node"/><circle cx="54" cy="140" r="12.5" class="lz-node-ic"/><text x="54" y="140" class="lz-node-tx" text-anchor="middle" dy=".35em">ف</text><text x="104" y="136" class="lz-node-name" text-anchor="middle">فاطمة</text><text x="104" y="152" class="lz-node-years" text-anchor="middle">1936</text>
+          <rect x="38" y="117" width="104" height="46" rx="12" class="lz-node"/><circle cx="54" cy="140" r="12.5" class="lz-node-ic"/><text x="54" y="140" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init3">ف</text><text x="104" y="136" class="lz-node-name" text-anchor="middle" data-i18n="name3">فاطمة</text><text x="104" y="152" class="lz-node-years" text-anchor="middle">1936</text>
         </g>
         <g>
-          <rect x="238" y="117" width="104" height="46" rx="12" class="lz-node"/><circle cx="254" cy="140" r="12.5" class="lz-node-ic"/><text x="254" y="140" class="lz-node-tx" text-anchor="middle" dy=".35em">م</text><text x="304" y="136" class="lz-node-name" text-anchor="middle">محمود</text><text x="304" y="152" class="lz-node-years" text-anchor="middle">1939–2011</text>
+          <rect x="238" y="117" width="104" height="46" rx="12" class="lz-node"/><circle cx="254" cy="140" r="12.5" class="lz-node-ic"/><text x="254" y="140" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init4">م</text><text x="304" y="136" class="lz-node-name" text-anchor="middle" data-i18n="name4">محمود</text><text x="304" y="152" class="lz-node-years" text-anchor="middle">1939–2011</text>
         </g>
         <g>
-          <rect x="448" y="117" width="104" height="46" rx="12" class="lz-node"/><circle cx="464" cy="140" r="12.5" class="lz-node-ic"/><text x="464" y="140" class="lz-node-tx" text-anchor="middle" dy=".35em">ي</text><text x="514" y="136" class="lz-node-name" text-anchor="middle">يوسف</text><text x="514" y="152" class="lz-node-years" text-anchor="middle">1945</text>
+          <rect x="448" y="117" width="104" height="46" rx="12" class="lz-node"/><circle cx="464" cy="140" r="12.5" class="lz-node-ic"/><text x="464" y="140" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init5">ي</text><text x="514" y="136" class="lz-node-name" text-anchor="middle" data-i18n="name5">يوسف</text><text x="514" y="152" class="lz-node-years" text-anchor="middle">1945</text>
         </g>
         <g>
-          <rect x="148" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="164" cy="246" r="12.5" class="lz-node-ic"/><text x="164" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em">س</text><text x="214" y="242" class="lz-node-name" text-anchor="middle">سعاد</text><text x="214" y="258" class="lz-node-years" text-anchor="middle">1958</text>
+          <rect x="148" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="164" cy="246" r="12.5" class="lz-node-ic"/><text x="164" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init6">س</text><text x="214" y="242" class="lz-node-name" text-anchor="middle" data-i18n="name6">سعاد</text><text x="214" y="258" class="lz-node-years" text-anchor="middle">1958</text>
         </g>
         <g>
-          <rect x="228" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="244" cy="246" r="12.5" class="lz-node-ic"/><text x="244" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em">أ</text><text x="294" y="242" class="lz-node-name" text-anchor="middle">أحمد</text><text x="294" y="258" class="lz-node-years" text-anchor="middle">1961</text>
+          <rect x="228" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="244" cy="246" r="12.5" class="lz-node-ic"/><text x="244" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init7">أ</text><text x="294" y="242" class="lz-node-name" text-anchor="middle" data-i18n="name7">أحمد</text><text x="294" y="258" class="lz-node-years" text-anchor="middle">1961</text>
         </g>
         <g>
-          <rect x="308" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="324" cy="246" r="12.5" class="lz-node-ic"/><text x="324" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em">ع</text><text x="374" y="242" class="lz-node-name" text-anchor="middle">عمر</text><text x="374" y="258" class="lz-node-years" text-anchor="middle">1966</text>
+          <rect x="308" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="324" cy="246" r="12.5" class="lz-node-ic"/><text x="324" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init8">ع</text><text x="374" y="242" class="lz-node-name" text-anchor="middle" data-i18n="name8">عمر</text><text x="374" y="258" class="lz-node-years" text-anchor="middle">1966</text>
         </g>
         <g>
-          <rect x="398" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="414" cy="246" r="12.5" class="lz-node-ic"/><text x="414" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em">خ</text><text x="464" y="242" class="lz-node-name" text-anchor="middle">خالد</text><text x="464" y="258" class="lz-node-years" text-anchor="middle">1971</text>
+          <rect x="398" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="414" cy="246" r="12.5" class="lz-node-ic"/><text x="414" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init9">خ</text><text x="464" y="242" class="lz-node-name" text-anchor="middle" data-i18n="name9">خالد</text><text x="464" y="258" class="lz-node-years" text-anchor="middle">1971</text>
         </g>
         <g>
-          <rect x="488" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="504" cy="246" r="12.5" class="lz-node-ic"/><text x="504" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em">م</text><text x="554" y="242" class="lz-node-name" text-anchor="middle">مريم</text><text x="554" y="258" class="lz-node-years" text-anchor="middle">1975</text>
+          <rect x="488" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="504" cy="246" r="12.5" class="lz-node-ic"/><text x="504" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init10">م</text><text x="554" y="242" class="lz-node-name" text-anchor="middle" data-i18n="name10">مريم</text><text x="554" y="258" class="lz-node-years" text-anchor="middle">1975</text>
         </g>
       </svg>
       <div class="lz-card-foot">
-        <button type="button" class="lz-link" data-demo>افتحها وجرّبها ←</button>
-        <button type="button" class="lz-link lz-link-acc" data-signin>ابدأ شجرتك مجاناً</button>
+        <button type="button" class="lz-link" data-demo data-i18n="cardOpen">افتحها وجرّبها ←</button>
+        <button type="button" class="lz-link lz-link-acc" data-signin data-i18n="cardStart">ابدأ شجرتك مجاناً</button>
       </div>
     </div>
   </section>
 
   <footer class="lz-footer">
-    <p>© 2026 أصولنا — منصة مفتوحة لشجرة العائلة</p>
+    <p data-i18n="footer">© 2026 أصولنا — منصة مفتوحة لشجرة العائلة</p>
   </footer>
 </div>
 
@@ -698,21 +710,98 @@ try { app = initializeApp(firebaseConfig); auth = getAuth(app); db = getFirestor
 catch(e){ showError("تعذر تهيئة Firebase: " + e.message); }
 
 const $ = id => document.getElementById(id);
-function showError(m){ const b=$("errorBox"); if(b){ b.style.display="block"; b.textContent=m; } const lz=$("lzError"); if(lz){ lz.style.display="block"; lz.textContent=m; } }
+function showError(m){ m=trErr(m); const b=$("errorBox"); if(b){ b.style.display="block"; b.textContent=m; } const lz=$("lzError"); if(lz){ lz.style.display="block"; lz.textContent=m; } }
 function clearError(){ $("errorBox").style.display="none"; const lz=$("lzError"); if(lz) lz.style.display="none"; }
 
 let lang = "ar";
+try{ const s=localStorage.getItem("osoulna_lang"); if(s==="en"||s==="ar") lang=s; }catch(e){}
 const I18N = {
-  ar:{title:"أصولنا",subtitle:"منصة مفتوحة لشجرة العائلة",myTrees:"أشجاري",search:"ابحث عن شخص..."},
-  en:{title:"Osoulna",subtitle:"Open family tree platform",myTrees:"My trees",search:"Search for a person..."}
+  ar:{title:"أصولنا",subtitle:"منصة مفتوحة لشجرة العائلة",myTrees:"أشجاري",search:"ابحث عن شخص...",
+    navHome:"الرئيسية",login:"تسجيل الدخول",startFree:"ابدأ مجاناً",
+    themeLight:"فاتح",themeDark:"داكن",themeSystem:"النظام",
+    heroA:'اصنع <span class="lz-acc">شجرة عائلتك</span><br>ووثّق <span class="lz-acc">نسبك</span>',
+    heroLead:"أنشئ شجرة عائلتك في دقائق: أضف الآباء والأبناء والأزواج، واربط العلاقات، ووثّق الأسماء والتواريخ والصور وقصص الحياة — مجاناً، وبدون إعلانات، وبدون حد لعدد الأفراد.",
+    badge1:"<b>✓</b> مجاناً بالكامل",badge2:"<b>✓</b> بدون إعلانات",badge3:"<b>✓</b> خصوصية تامة",
+    ctaStart:"ابدأ شجرتك مجاناً ←",ctaDemo:"جرّب شجرة نموذجية",
+    heroNote:"لا حاجة لبطاقة ائتمانية · مجاناً بدون حد لعدد الأفراد",
+    cardTitle:"شجرة القاضي",cardMeta:"مثال · 14 فرداً · 4 أجيال",cardBadge:"شجرة نموذجية",
+    cardDesc:"شجرة عائلة القاضي — جرّبها بنفسك: اسحب البطاقات، أضف أفراداً، وعدّل كما تشاء، دون تسجيل دخول.",
+    statPeople:"فرداً",statGen:"أجيال",statAlive:"حياً",statDead:"متوفين",
+    cardOpen:"افتحها وجرّبها ←",cardStart:"ابدأ شجرتك مجاناً",
+    sampleTreeAria:"شجرة القاضي النموذجية",
+    name1:"عبد الله",name2:"حليمة",name3:"فاطمة",name4:"محمود",name5:"يوسف",name6:"سعاد",name7:"أحمد",name8:"عمر",name9:"خالد",name10:"مريم",
+    init1:"ع",init2:"ح",init3:"ف",init4:"م",init5:"ي",init6:"س",init7:"أ",init8:"ع",init9:"خ",init10:"م",
+    demoBanner:"⚠️ شجرة نموذجية للتجربة: أضف وعدّل واحذف كما تشاء، فلا شيء يُحفظ.",demoStart:"ابدأ شجرتك",demoClose:"إغلاق التجربة",
+    footer:"© 2026 أصولنا — منصة مفتوحة لشجرة العائلة"},
+  en:{title:"Osoulna",subtitle:"Open family tree platform",myTrees:"My trees",search:"Search for a person...",
+    navHome:"Home",login:"Sign in",startFree:"Start free",
+    themeLight:"Light",themeDark:"Dark",themeSystem:"System",
+    heroA:'Build your <span class="lz-acc">family tree</span><br>and document your <span class="lz-acc">lineage</span>',
+    heroLead:"Create your family tree in minutes: add parents, children and spouses, link the relationships, and document names, dates, photos and life stories — free, with no ads, and no limit on the number of people.",
+    badge1:"<b>✓</b> Completely free",badge2:"<b>✓</b> No ads",badge3:"<b>✓</b> Full privacy",
+    ctaStart:"Start your tree for free →",ctaDemo:"Try a sample tree",
+    heroNote:"No credit card needed · Free, with no limit on the number of people",
+    cardTitle:"Al-Qadi Tree",cardMeta:"Sample · 14 people · 4 generations",cardBadge:"Sample tree",
+    cardDesc:"The Al-Qadi family tree — try it yourself: drag the cards, add people, and edit as you like, without signing in.",
+    statPeople:"people",statGen:"generations",statAlive:"living",statDead:"deceased",
+    cardOpen:"Open it and try it →",cardStart:"Start your tree for free",
+    sampleTreeAria:"Sample Al-Qadi tree",
+    name1:"Abdullah",name2:"Halima",name3:"Fatima",name4:"Mahmoud",name5:"Youssef",name6:"Souad",name7:"Ahmed",name8:"Omar",name9:"Khaled",name10:"Mariam",
+    init1:"A",init2:"H",init3:"F",init4:"M",init5:"Y",init6:"S",init7:"A",init8:"O",init9:"K",init10:"M",
+    demoBanner:"⚠️ Sample tree for trying things out: add, edit and delete as you like — nothing is saved.",demoStart:"Start your tree",demoClose:"Close the demo",
+    footer:"© 2026 Osoulna — An open family tree platform"}
 };
+// English versions of the landing-visible error messages (used by showError
+// via trErr). Full-string match first; otherwise the "Prefix: detail" fallback.
+const ERR_EN = {
+  "تسجيل جوجل غير مفعّل: فعّل Google في Firebase Authentication > Sign-in method، وأضف نطاق GitHub Pages في Authorized domains.":"Google sign-in is not enabled: enable Google in Firebase Authentication > Sign-in method, and add the GitHub Pages domain in Authorized domains.",
+  "لم يكتمل تسجيل الدخول: يبدو أن صفحة جوجل فُتحت في تبويب آخر فلم يصل تأكيد الدخول. اضغط «ابدأ مجاناً» مرة أخرى وأكمل الدخول في نفس التبويب.":"Sign-in did not complete: it looks like the Google page opened in another tab, so the sign-in confirmation never arrived. Tap “Start free” again and complete the sign-in in the same tab.",
+  "سجّل دخولك بجوجل لفتح هذه الشجرة.":"Sign in with Google to open this tree.",
+  "هذه الشجرة خاصة.":"This tree is private.",
+  "الشجرة غير موجودة.":"This tree does not exist.",
+  "هذه الشجرة خاصة — لديك دعوة، لكن يحتاج المالك إضافتك من قائمة الأعضاء في نافذة المشاركة.":"This tree is private — you have an invite, but the owner needs to add you from the members list in the share window.",
+  "تعذّر تحميل الأشجار: رفض Firestore الوصول. تأكد من نشر قواعد أصولنا في Firebase Console ومن تسجيل الدخول بحسابك.":"Could not load the trees: Firestore denied access. Make sure the Osoulna rules are published in the Firebase Console and that you are signed in with your account.",
+  "تعذّر قراءة الأشخاص: رفض Firestore الوصول (permission-denied).":"Could not read the people: Firestore denied access (permission-denied).",
+  "Firestore يمنع الوصول: قواعد Firestore لم تُنشر بعد.":"Firestore denied access: the Firestore rules are not allowing this read.",
+  "ليس لديك صلاحية التعديل على هذه الشجرة.":"You do not have permission to edit this tree.",
+  "ليس لديك صلاحية الحذف على هذه الشجرة.":"You do not have permission to delete from this tree.",
+  "تعذر تهيئة Firebase":"Could not initialize Firebase",
+  "تعذر تسجيل الدخول بجوجل":"Could not sign in with Google",
+  "تعذّر فتح الشجرة":"Could not open the tree",
+  "تعذر قراءة الأشجار من Firestore":"Could not read the trees from Firestore",
+  "تعذر قراءة الأشخاص":"Could not read the people",
+  "تعذر إنشاء الشجرة":"Could not create the tree",
+  "تعذّر قبول الاقتراح":"Could not approve the suggestion",
+  "تعذّر رفض الاقتراح":"Could not decline the suggestion",
+  "تعذّر إرسال الاقتراح":"Could not send the suggestion",
+  "تعذر الحفظ":"Could not save",
+  "تعذّر إزالة العضو":"Could not remove the member",
+  "تعذّر إضافة العضو":"Could not add the member",
+  "انسخ الرابط يدوياً":"Copy the link manually"
+};
+function trErr(m){
+  if(lang!=="en") return m;
+  try{
+    if(ERR_EN[m]) return ERR_EN[m];
+    const i=m.indexOf(": ");
+    if(i>0 && ERR_EN[m.slice(0,i)]) return ERR_EN[m.slice(0,i)]+": "+m.slice(i+2);
+  }catch(e){}
+  return m;
+}
+function setLang(l){ lang=(l==="en")?"en":"ar"; try{ localStorage.setItem("osoulna_lang", lang); }catch(e){} applyLang(); }
 function applyLang(){
   document.documentElement.lang = lang; document.documentElement.dir = lang==="ar"?"rtl":"ltr";
-  document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent = I18N[lang][el.dataset.i18n] || el.textContent; });
-  $("search").placeholder = I18N[lang].search; $("langBtn").textContent = lang==="ar"?"EN":"عربي";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ const v=I18N[lang][el.dataset.i18n]; if(v!=null) el.textContent=v; });
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{ const v=I18N[lang][el.dataset.i18nHtml]; if(v!=null) el.innerHTML=v; });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el=>{ const v=I18N[lang][el.dataset.i18nAria]; if(v!=null) el.setAttribute("aria-label", v); });
+  const s=$("search"); if(s) s.placeholder = I18N[lang].search;
+  const lb=$("langBtn"); if(lb) lb.textContent = lang==="ar"?"EN":"عربي";
+  const llb=$("lzLangBtn"); if(llb) llb.textContent = lang==="ar"?"EN":"عربي";
+  if(typeof syncLzThemeBtn==="function") syncLzThemeBtn();
+  if(typeof applyTheme==="function") applyTheme();
   renderTrees(); renderTree();
 }
-$("langBtn").onclick = ()=>{ lang = lang==="ar"?"en":"ar"; applyLang(); };
+$("langBtn").onclick = ()=>{ setLang(lang==="ar"?"en":"ar"); };
 // theme: light | dark | system (default: auto-detect system, live-updates)
 const themeMQ=window.matchMedia("(prefers-color-scheme: dark)");
 let themePref="system";
@@ -722,12 +811,17 @@ function effectiveTheme(){ return themePref==="system" ? (themeMQ.matches?"dark"
 // crescent moon in dark mode, drawn in the theme accent color (currentColor).
 const SUN_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
 const MOON_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+const MONITOR_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>';
+// Theme labels in the current language (used by both theme buttons).
+const THEME_LABELS={ar:{light:"فاتح",dark:"داكن",system:"النظام"},en:{light:"Light",dark:"Dark",system:"System"}};
+function themeIconFor(pref){ return pref==="dark"?MOON_SVG : pref==="light"?SUN_SVG : MONITOR_SVG; }
 function applyTheme(){
   const eff=effectiveTheme();
   document.documentElement.dataset.theme=eff;
-  const ti=$("themeBtnIcon"); if(ti) ti.innerHTML = eff==="dark"?MOON_SVG:SUN_SVG;
-  $("themeBtnLabel").textContent = " " + ({light:"فاتح",dark:"داكن",system:"النظام"}[themePref] || "");
+  const ti=$("themeBtnIcon"); if(ti) ti.innerHTML = themeIconFor(themePref);
+  const tl=$("themeBtnLabel"); if(tl) tl.textContent = " " + (THEME_LABELS[lang][themePref] || "");
   document.querySelectorAll("#themeMenu [data-theme-opt]").forEach(b=>b.classList.toggle("active", b.dataset.themeOpt===themePref));
+  document.querySelectorAll("#lzThemeMenu [data-theme-opt]").forEach(b=>b.classList.toggle("active", b.dataset.themeOpt===themePref));
   if(typeof syncLzThemeBtn==="function") syncLzThemeBtn();
 }
 function setThemePref(p){ themePref=p; try{ localStorage.setItem("osoulna_theme", p); }catch(e){} applyTheme(); }
@@ -756,9 +850,11 @@ $("manageAcctBtn").onclick=()=>{ window.open("https://myaccount.google.com","_bl
 $("logoutBtn2").onclick=()=>{ closeAcctMenu(); signOut(auth); };
 document.addEventListener("click", e=>{
   if(!$("themeWrap").contains(e.target)) $("themeMenu").classList.remove("open");
+  const lzWrap=document.querySelector(".lz-theme-wrap");
+  if(lzWrap && !lzWrap.contains(e.target)){ const m=$("lzThemeMenu"); if(m) m.classList.remove("open"); }
   if(!$("acctWrap").contains(e.target)) closeAcctMenu();
 });
-document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ $("themeMenu").classList.remove("open"); closeAcctMenu(); } });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ $("themeMenu").classList.remove("open"); const m=$("lzThemeMenu"); if(m) m.classList.remove("open"); closeAcctMenu(); } });
 
 // drawer (menu)
 function openDrawer(){ $("drawer").classList.add("open"); $("drawerBackdrop").style.display="block"; }
@@ -775,8 +871,11 @@ document.addEventListener("click", e=>{
   const dm=e.target.closest("[data-demo]"); if(dm){ openDemo(); return; }
   const ex=e.target.closest("[data-exit-demo]"); if(ex){ exitDemo(true); return; }
 });
-$("lzLangBtn") && ($("lzLangBtn").onclick=()=>{ lang = lang==="ar"?"en":"ar"; applyLang(); $("lzLangBtn").textContent = lang==="ar"?"EN":"عربي"; });
-$("lzThemeBtn") && ($("lzThemeBtn").onclick=()=>{ const order=["system","light","dark"]; setThemePref(order[(order.indexOf(themePref)+1)%3]); syncLzThemeBtn(); });
+$("lzLangBtn") && ($("lzLangBtn").onclick=()=>{ setLang(lang==="ar"?"en":"ar"); });
+// Landing theme button opens a menu (light / dark / system) — same choices
+// as the app sidebar menu, never a cycle. Options share the SVG line icons.
+$("lzThemeBtn") && ($("lzThemeBtn").onclick=e=>{ e.stopPropagation(); $("lzThemeMenu").classList.toggle("open"); });
+document.querySelectorAll("#lzThemeMenu [data-theme-opt]").forEach(b=>b.onclick=e=>{ e.stopPropagation(); setThemePref(b.dataset.themeOpt); $("lzThemeMenu").classList.remove("open"); syncLzThemeBtn(); });
 syncLzThemeBtn();
 // desktop: everything lives in the fixed dark sidebar (Soli Medical style);
 // mobile: slim header + far-left drawer, as before
@@ -1008,10 +1107,10 @@ $("loginBtn") && document.addEventListener("click", e=>{
 // ---- landing page (signed-out) + demo tree (القاضي, in-memory only) ----
 function syncLzThemeBtn(){
   const b=$("lzThemeBtn"); if(!b) return;
-  const eff=effectiveTheme();
   const ic=b.querySelector(".lz-theme-ic"), tx=b.querySelector(".lz-theme-tx");
-  if(ic) ic.innerHTML = eff==="dark"?MOON_SVG:SUN_SVG;
-  if(tx) tx.textContent = {light:"فاتح",dark:"داكن",system:"النظام"}[themePref]||"";
+  if(ic) ic.innerHTML = themeIconFor(themePref);
+  if(tx) tx.textContent = THEME_LABELS[lang][themePref]||"";
+  b.title = lang==="en" ? "Appearance" : "المظهر";
 }
 
 let demoMode=false;
@@ -1085,7 +1184,7 @@ if(auth) onAuthStateChanged(auth, u=>{
           openSharedTree(linkTreeId, linkRoleParam);
         }
       }catch(e){}
-    }, err=>{ if(err.code==="permission-denied") showError("Firestore يمنع الوصول: قواعد Firestore لم تُنشر بعد — انشر قواعد أصولنا في Firebase Console."); else showError("تعذر قراءة الأشجار من Firestore: "+err.message); });
+    }, err=>{ if(err.code==="permission-denied") showError("تعذّر تحميل الأشجار: رفض Firestore الوصول. تأكد من نشر قواعد أصولنا في Firebase Console ومن تسجيل الدخول بحسابك."); else showError("تعذر قراءة الأشجار من Firestore: "+err.message); });
     if(linkTreeId && (!currentTree || currentTree.id!==linkTreeId)) openSharedTree(linkTreeId, linkRoleParam);
   } else {
     $("authArea").innerHTML = `<button id="loginBtn" class="nav-item">تسجيل الدخول بجوجل</button>`;
@@ -1120,7 +1219,7 @@ function openTree(id, treeDoc){
   $("treeName").textContent = currentTree.name;
   $("treesView").style.display="none"; $("treeView").style.display="block"; $("landing").style.display="none";
   if(unsubPersons) unsubPersons();
-  unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap=>onPersonsSnapshot(snap), err=>{ if(err.code==="permission-denied") showError("Firestore يمنع الوصول: قواعد Firestore لم تُنشر بعد."); else showError("تعذر قراءة الأشخاص: "+err.message); });
+  unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap=>onPersonsSnapshot(snap), err=>{ if(err.code==="permission-denied") showError("تعذّر قراءة الأشخاص: رفض Firestore الوصول (permission-denied)."); else showError("تعذر قراءة الأشخاص: "+err.message); });
   applyRoleUI();
 }
 
@@ -1149,7 +1248,7 @@ async function openSharedTree(id, requestedRole){
         const inv = await getDoc(doc(db,"invites", id+"_"+requestedRole));
         if(inv.exists()){
           hadInvite=true;
-          await setDoc(doc(db,"members", id+"_"+user.uid), {treeId:id, userId:user.uid, role:requestedRole, token:inv.data().token||null, createdAt:serverTimestamp()});
+          await setDoc(doc(db,"members", id+"_"+user.uid), {treeId:id, ownerId:tree.ownerId||null, userId:user.uid, role:requestedRole, token:inv.data().token||null, createdAt:serverTimestamp()});
           role = requestedRole;
         }
       }catch(e){ /* invite redemption needs the owner to add the member (rules) */ }
@@ -1191,7 +1290,7 @@ function applyRoleUI(){
 function subscribeSuggestions(){
   if(unsubSugg) unsubSugg();
   if(!currentTree || accessRole!=="owner") return;
-  unsubSugg = onSnapshot(query(collection(db,"suggestions"), where("treeId","==",currentTree.id), where("status","==","pending")), snap=>{
+  unsubSugg = onSnapshot(query(collection(db,"suggestions"), where("treeId","==",currentTree.id), where("status","==","pending"), where("ownerId","==",user.uid)), snap=>{
     suggestions = snap.docs.map(d=>({id:d.id,...d.data()}));
     updateSuggCount(); renderSuggList();
   }, ()=>{});
@@ -1678,7 +1777,7 @@ $("personForm").onsubmit=async e=>{
   }
   if(accessRole==="contributor"){
     try{
-      const sug={ treeId:currentTree.id, type: formMode==="edit" ? "edit" : "add", personId: (formMode==="edit" && formTarget) ? formTarget.id : null, targetId: formTarget ? formTarget.id : null, relation: formMode==="edit" ? null : (formMode==="child" ? "child" : formMode==="father" ? "father" : formMode==="spouse" ? "spouse" : "root"), data:{...data, fatherId:null, motherId:null, spouseId:null}, status:"pending", byUserId:user.uid, byEmail:user.email||"", createdAt:serverTimestamp() };
+      const sug={ treeId:currentTree.id, ownerId:currentTree.ownerId||user.uid, type: formMode==="edit" ? "edit" : "add", personId: (formMode==="edit" && formTarget) ? formTarget.id : null, targetId: formTarget ? formTarget.id : null, relation: formMode==="edit" ? null : (formMode==="child" ? "child" : formMode==="father" ? "father" : formMode==="spouse" ? "spouse" : "root"), data:{...data, fatherId:null, motherId:null, spouseId:null}, status:"pending", byUserId:user.uid, byEmail:user.email||"", createdAt:serverTimestamp() };
       if(sug.relation==="child" && formTarget){
         if(formTarget.gender==="أنثى") sug.data.motherId=formTarget.id; else sug.data.fatherId=formTarget.id;
         if(formTarget.spouseId){ const sp=persons.find(x=>x.id===formTarget.spouseId); if(sp){ if(sp.gender==="أنثى") sug.data.motherId=sp.id; else sug.data.fatherId=sp.id; } }
@@ -1906,10 +2005,10 @@ $("waCardShare").onclick=async()=>{
 $("suggBtn").onclick=()=>{ renderSuggList(); $("suggModal").classList.add("open"); };
 $("closeSuggBtn").onclick=()=>$("suggModal").classList.remove("open");
 async function loadMembers(){
-  const box=$("membersList"); if(!box || !currentTree) return;
+  const box=$("membersList"); if(!box || !currentTree || !user) return;
   box.innerHTML="<p style='color:var(--muted)'>جارٍ التحميل...</p>";
   try{
-    const snap=await getDocs(query(collection(db,"members"), where("treeId","==",currentTree.id)));
+    const snap=await getDocs(query(collection(db,"members"), where("treeId","==",currentTree.id), where("ownerId","==",user.uid)));
     const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
     if(!rows.length){ box.innerHTML="<p style='color:var(--muted)'>لا يوجد أعضاء بعد — الأعضاء يظهرون هنا بعد إضافتهم.</p>"; return; }
     box.innerHTML=rows.map(m=>`<div class="tree-item"><div><b style="direction:ltr;unicode-bidi:plaintext">${esc(m.userId)}</b><div style="color:var(--muted);font-size:13px">${esc(m.role||"")}</div></div><button class="ghost" data-unmember="${esc(m.userId)}">إزالة</button></div>`).join("");
@@ -1922,13 +2021,15 @@ async function loadMembers(){
 $("addMemberBtn").onclick=async()=>{
   const uid=$("newMemberUid").value.trim(); const role=$("newMemberRole").value;
   if(!uid){ alert("اكتب معرّف المستخدم UID"); return; }
-  try{ await setDoc(doc(db,"members", currentTree.id+"_"+uid), {treeId:currentTree.id, userId:uid, role, createdAt:serverTimestamp()}); $("newMemberUid").value=""; loadMembers(); }
+  try{ await setDoc(doc(db,"members", currentTree.id+"_"+uid), {treeId:currentTree.id, ownerId:currentTree.ownerId||user.uid, userId:uid, role, createdAt:serverTimestamp()}); $("newMemberUid").value=""; loadMembers(); }
   catch(e){ showError("تعذّر إضافة العضو: "+e.message); }
 };
 // redraw lines once webfonts settle (card heights change) and on resize
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ if(viewMode==="tree") drawLines(); });
 window.addEventListener("resize", ()=>{ if(viewMode==="tree") drawLines(); });
 applyTransform();
+// Apply a persisted language choice (localStorage osoulna_lang) on load.
+if(lang==="en") applyLang();
 </script>
 </body>
 </html>
