@@ -40,8 +40,11 @@ main{max-width:1200px;margin:0 auto;padding:18px}
 .person .nm{font-weight:800;font-size:15px}
 .person .dt{font-size:13px;color:var(--muted)}
 .person .dead{font-size:12px;color:#b45309}
-.person .acts{display:flex;gap:4px;justify-content:center;margin-top:6px}
-.person .acts button{padding:4px 8px;font-size:12px}
+.person .acts{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.person .acts button{width:30px;height:30px;padding:0;font-size:14px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.icon-btn{width:38px;height:38px;padding:0 !important;font-size:18px;display:inline-flex;align-items:center;justify-content:center;line-height:1;flex:none}
+.toolbar button{padding:8px 14px;font-size:14px}
+header button{padding:8px 14px;font-size:14px}
 #panel{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:84vw;background:var(--card);box-shadow:var(--shadow);z-index:40;padding:18px;overflow:auto;display:none}
 #panelBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.28);z-index:35;display:none}
 #panel.open{display:block}
@@ -86,7 +89,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
     <div class="toolbar">
       <button id="backBtn" class="ghost">← كل الأشجار</button>
       <strong id="treeName"></strong>
-      <button id="zoomIn">+</button><button id="zoomOut">−</button><button id="fitBtn" class="ghost">عرض كامل</button>
+      <button id="zoomIn" class="icon-btn">+</button><button id="zoomOut" class="icon-btn">−</button><button id="fitBtn" class="ghost">عرض كامل</button>
       <button id="layoutBtn" class="ghost">ترتيب تلقائي</button>
       <button id="addRootBtn" class="ghost">+ إضافة شخص</button>
       <button id="exportBtn" class="ghost">تصدير JSON</button>
@@ -200,6 +203,7 @@ onAuthStateChanged(auth, u=>{
     if(unsubTrees) unsubTrees();
     unsubTrees = onSnapshot(query(collection(db,"trees"), where("ownerId","==",u.uid)), snap=>{
       trees = snap.docs.map(d=>({id:d.id,...d.data()})); renderTrees();
+      try{ const saved=localStorage.getItem("osoulna_currentTree"); if(saved && trees.some(t=>t.id===saved) && (!currentTree || currentTree.id!==saved)) openTree(saved); }catch(e){}
     }, err=>{ if(err.code==="permission-denied") showError("Firestore يمنع الوصول: قواعد Firestore لم تُنشر بعد — انشر قواعد أصولنا في Firebase Console."); else showError("تعذر قراءة الأشجار من Firestore: "+err.message); });
   } else {
     $("authArea").innerHTML = `<button id="loginBtn">تسجيل الدخول بجوجل</button>`;
@@ -223,6 +227,7 @@ $("createTreeBtn").onclick=async()=>{
 
 function openTree(id){
   currentTree = trees.find(t=>t.id===id); if(!currentTree) return;
+  try{ localStorage.setItem("osoulna_currentTree", id); }catch(e){}
   $("treeName").textContent = currentTree.name;
   $("treesView").style.display="none"; $("treeView").style.display="block"; $("welcome").style.display="none";
   if(unsubPersons) unsubPersons();
@@ -230,7 +235,7 @@ function openTree(id){
     persons = snap.docs.map(d=>({id:d.id,...d.data()})); renderTree();
   }, err=>{ if(err.code==="permission-denied") showError("Firestore يمنع الوصول: قواعد Firestore لم تُنشر بعد."); else showError("تعذر قراءة الأشخاص: "+err.message); });
 }
-$("backBtn").onclick=()=>{ currentTree=null; persons=[]; $("treeView").style.display="none"; $("treesView").style.display="block"; closePanel(); };
+$("backBtn").onclick=()=>{ currentTree=null; persons=[]; try{ localStorage.removeItem("osoulna_currentTree"); }catch(e){} $("treeView").style.display="none"; $("treesView").style.display="block"; closePanel(); };
 
 function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function fullName(p){ return ((p.firstName||"")+" "+(p.familyName||"")).trim() || "بدون اسم"; }
