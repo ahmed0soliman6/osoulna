@@ -42,7 +42,8 @@ main{max-width:1200px;margin:0 auto;padding:18px}
 .person .dead{font-size:12px;color:#b45309}
 .person .acts{display:flex;gap:4px;justify-content:center;margin-top:6px}
 .person .acts button{padding:4px 8px;font-size:12px}
-#panel{position:fixed;top:0;left:0;bottom:0;width:340px;max-width:92vw;background:var(--card);box-shadow:var(--shadow);z-index:40;padding:20px;overflow:auto;display:none}
+#panel{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:84vw;background:var(--card);box-shadow:var(--shadow);z-index:40;padding:18px;overflow:auto;display:none}
+#panelBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.28);z-index:35;display:none}
 #panel.open{display:block}
 #panel h2{margin:0 0 4px}
 #panel .row{margin:8px 0;font-size:14px}
@@ -103,6 +104,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
   </section>
 </main>
 
+<div id="panelBackdrop"></div>
 <aside id="panel"></aside>
 
 <div id="modal"><div class="box">
@@ -114,10 +116,8 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
     </div>
     <label>الجنس</label>
     <div style="display:flex;gap:8px"><button type="button" id="gMale" class="ghost">♂ ذكر</button><button type="button" id="gFemale" class="ghost">♀ أنثى</button></div>
-    <div class="two">
-      <div><label>تاريخ الميلاد</label><input id="fBirth" type="date"></div>
-      <div><label>تاريخ الوفاة</label><input id="fDeath" type="date"></div>
-    </div>
+    <div><label>سنة الميلاد</label><input id="fBirthY" type="number" min="1850" max="2026" inputmode="numeric" placeholder="مثال: 1938"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px"><select id="fBirthM" aria-label="شهر الميلاد"></select><select id="fBirthD" aria-label="يوم الميلاد"></select></div></div>
+    <div><label>سنة الوفاة</label><input id="fDeathY" type="number" min="1850" max="2026" inputmode="numeric" placeholder="مثال: 2024"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px"><select id="fDeathM" aria-label="شهر الوفاة"></select><select id="fDeathD" aria-label="يوم الوفاة"></select></div></div>
     <label><input type="checkbox" id="fAlive" checked style="width:auto"> على قيد الحياة</label>
     <label>رقم الجوال</label><input id="fPhone" type="tel" dir="ltr">
     <label>قصة الحياة</label><textarea id="fStory" placeholder="أضف قصة حياة أو ملاحظات هنا..."></textarea>
@@ -166,9 +166,18 @@ $("themeBtn").onclick = ()=>{ const h=document.documentElement; h.dataset.theme 
 let user=null, trees=[], persons=[], currentTree=null, selectedId=null;
 let transform={x:20,y:20,k:1};
 let genderSel="ذكر";
-function setGender(g){ genderSel=g; $("gMale").style.outline = g==="ذكر"?"2px solid #0d9488":""; $("gFemale").style.outline = g==="أنثى"?"2px solid #0d9488":""; }
+function setGender(g){ genderSel=g;
+  [["gMale","ذكر"],["gFemale","أنثى"]].forEach(([id,v])=>{ const b=$(id); const on=g===v; b.style.background=on?"#0d9488":""; b.style.color=on?"#fff":""; b.style.outline=on?"2px solid #0d9488":""; });
+}
 $("gMale").onclick=()=>setGender("ذكر"); $("gFemale").onclick=()=>setGender("أنثى");
-$("fAlive").onchange=e=>{ $("fDeath").disabled=e.target.checked; if(e.target.checked) $("fDeath").value=""; };
+const MONTHS=["—","يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+function fillDateSelects(){ ["fBirthM","fDeathM"].forEach(id=>{ $(id).innerHTML=MONTHS.map((m,i)=>`<option value="${i}">${m}</option>`).join(""); }); ["fBirthD","fDeathD"].forEach(id=>{ $(id).innerHTML=`<option value="">—</option>`+Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join(""); }); }
+fillDateSelects();
+function buildDate(y,m,d){ y=String(y||"").trim(); if(!y) return null; const mi=parseInt(m)||0, di=parseInt(d)||0; if(!mi && !di) return y; const mm=String(mi||1).padStart(2,"0"); const dd=String(di||1).padStart(2,"0"); return `${y}-${mm}-${dd}`; }
+function splitDate(v){ if(!v) return {y:"",m:"",d:""}; const a=String(v).split("-"); return {y:a[0]||"", m:a[1]?parseInt(a[1]):"", d:a[2]?parseInt(a[2]):""}; }
+function setDateFields(pfx, v){ const a=splitDate(v); $(pfx+"Y").value=a.y; $(pfx+"M").value=a.m||""; $(pfx+"D").value=a.d||""; }
+function setDeathDisabled(dis){ ["fDeathY","fDeathM","fDeathD"].forEach(id=>$(id).disabled=dis); if(dis){ $("fDeathY").value=""; $("fDeathM").value=""; $("fDeathD").value=""; } }
+$("fAlive").onchange=e=>{ setDeathDisabled(e.target.checked); };
 
 $("loginBtn") && document.addEventListener("click", e=>{
   if(e.target.id==="loginBtn"){
@@ -300,6 +309,7 @@ function startDrag(e,p,pp){
 }
 let panCtx=null;
 $("viewport").addEventListener("pointerdown", e=>{
+  if(!e.target.closest(".person")) closePanel();
   if(e.target.closest(".person")) return;
   panCtx={x:e.clientX, y:e.clientY, tx:transform.x, ty:transform.y};
   const mv=ev=>{ transform.x=panCtx.tx+(ev.clientX-panCtx.x); transform.y=panCtx.ty+(ev.clientY-panCtx.y); applyTransform(); };
@@ -328,7 +338,7 @@ function selectPerson(id){
   const kids=persons.filter(x=>x.fatherId===id||x.motherId===id);
   const age=ageOf(p);
   $("panel").innerHTML=`
-    <button class="ghost" onclick="document.getElementById('panel').classList.remove('open')">✕ إغلاق</button>
+    <button class="ghost" onclick="document.getElementById('panel').classList.remove('open');document.getElementById('panelBackdrop').style.display='none'">✕ إغلاق</button>
     <h2>${esc(fullName(p))}</h2>
     <div class="row">${esc(years(p))} ${age!=null?`· العمر ${age} عاماً`:""}</div>
     <div class="row"><b>الجنس:</b> ${esc(p.gender||"—")} · <b>الحالة:</b> ${p.alive?"على قيد الحياة":"متوفى"}</div>
@@ -345,7 +355,7 @@ function selectPerson(id){
       <button data-f="child">+ إضافة ابن</button><button data-f="father" class="ghost">+ إضافة أب</button><button data-f="spouse" class="ghost">+ إضافة زوج/زوجة</button>
       <button data-f="edit" class="ghost">تعديل</button><button data-f="del" class="danger">حذف</button>
     </div>`;
-  $("panel").classList.add("open");
+  $("panel").classList.add("open"); $("panelBackdrop").style.display="block";
   $("panel").querySelectorAll("[data-sel]").forEach(el=>el.onclick=()=>selectPerson(el.dataset.sel));
   $("panel").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{
     const f=b.dataset.f;
@@ -354,7 +364,8 @@ function selectPerson(id){
     else openForm(f, p);
   });
 }
-function closePanel(){ $("panel").classList.remove("open"); selectedId=null; }
+function closePanel(){ $("panel").classList.remove("open"); const bd=$("panelBackdrop"); if(bd) bd.style.display="none"; selectedId=null; renderTree(); }
+$("panelBackdrop").onclick=()=>closePanel();
 
 let formMode="add", formTarget=null;
 function openForm(mode, target){
@@ -362,17 +373,17 @@ function openForm(mode, target){
   $("formTitle").textContent = mode==="edit" ? "تعديل البيانات" : mode==="child" ? "إضافة ابن" : mode==="father" ? "إضافة أب" : mode==="spouse" ? "إضافة زوج/زوجة" : "إضافة شخص";
   if(mode==="edit" && target){
     $("fFirst").value=target.firstName||""; $("fFamily").value=target.familyName||""; setGender(target.gender||"ذكر");
-    $("fBirth").value=target.birthDate||""; $("fDeath").value=target.deathDate||""; $("fAlive").checked=!!target.alive; $("fDeath").disabled=!!target.alive;
+    setDateFields("fBirth", target.birthDate); setDateFields("fDeath", target.deathDate); $("fAlive").checked=!!target.alive; setDeathDisabled(!!target.alive);
     $("fPhone").value=target.phone||""; $("fStory").value=target.story||"";
   } else {
-    $("personForm").reset(); setGender(mode==="spouse" && target ? (target.gender==="ذكر"?"أنثى":"ذكر") : "ذكر"); $("fAlive").checked=true; $("fDeath").disabled=true;
+    $("personForm").reset(); fillDateSelects(); setGender(mode==="spouse" && target ? (target.gender==="ذكر"?"أنثى":"ذكر") : "ذكر"); $("fAlive").checked=true; setDeathDisabled(true);
   }
   $("modal").classList.add("open");
 }
 $("cancelForm").onclick=()=>$("modal").classList.remove("open");
 $("personForm").onsubmit=async e=>{
   e.preventDefault();
-  const data={ firstName:$("fFirst").value.trim(), familyName:$("fFamily").value.trim(), gender:genderSel, birthDate:$("fBirth").value||null, deathDate:$("fAlive").checked?null:($("fDeath").value||null), alive:$("fAlive").checked, phone:$("fPhone").value.trim(), story:$("fStory").value.trim(), updatedAt:serverTimestamp() };
+  const data={ firstName:$("fFirst").value.trim(), familyName:$("fFamily").value.trim(), gender:genderSel, birthDate:buildDate($("fBirthY").value,$("fBirthM").value,$("fBirthD").value), deathDate:$("fAlive").checked?null:buildDate($("fDeathY").value,$("fDeathM").value,$("fDeathD").value), alive:$("fAlive").checked, phone:$("fPhone").value.trim(), story:$("fStory").value.trim(), updatedAt:serverTimestamp() };
   if(!data.firstName){ alert("الاسم الأول مطلوب"); return; }
   try{
     if(formMode==="edit" && formTarget){ await updateDoc(doc(db,"persons",formTarget.id), data); }
