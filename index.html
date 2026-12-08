@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#E0E5EC;--bg-grad:#E0E5EC;--bg2:#E0E5EC;--card:#E0E5EC;--card2:#E0E5EC;--input:#E0E5EC;--teal:#1F2937;--teal2:#111827;--accent:#1F2937;--gold:#b45309;--goldsoft:#e8a33d;--statnum:#1F2937;--text:#4A5568;--muted:#8FA0B5;--border:#E0E5EC;--shadow:8px 8px 16px #C8CCD1,-8px -8px 16px #EDF1F5;--btnshadow:8px 8px 16px #C8CCD1,-8px -8px 16px #EDF1F5;--btnpress:inset 6px 6px 12px #C8CCD1,inset -6px -6px 12px #EDF1F5;--inputshadow:inset 8px 8px 16px #C8CCD1,inset -8px -8px 16px #EDF1F5;--btnbg:#E0E5EC;--btntext:#1F2937;--danger:#E53E3E;--deadbg:#fef3c7;--deadtext:#b45309;--errbg:#E0E5EC;--errtext:#E53E3E;--errborder:#E53E3E;--alive-on:#48BB78;--alive-off:#cbd5e1;--sweep:rgba(255,255,255,.2)}
+:root{--bg:#E0E5EC;--bg-grad:#E0E5EC;--bg2:#E0E5EC;--card:#E0E5EC;--card2:#E0E5EC;--input:#E0E5EC;--teal:#1F2937;--teal2:#111827;--accent:#1F2937;--gold:#b45309;--goldsoft:#e8a33d;--statnum:#1F2937;--text:#4A5568;--muted:#8FA0B5;--border:rgba(31,41,55,.14);--shadow:8px 8px 16px #C8CCD1,-8px -8px 16px #EDF1F5;--btnshadow:8px 8px 16px #C8CCD1,-8px -8px 16px #EDF1F5;--btnpress:inset 6px 6px 12px #C8CCD1,inset -6px -6px 12px #EDF1F5;--inputshadow:inset 8px 8px 16px #C8CCD1,inset -8px -8px 16px #EDF1F5;--btnbg:#E0E5EC;--btntext:#1F2937;--danger:#E53E3E;--deadbg:#fef3c7;--deadtext:#b45309;--errbg:#E0E5EC;--errtext:#E53E3E;--errborder:#E53E3E;--alive-on:#48BB78;--alive-off:#cbd5e1;--sweep:rgba(255,255,255,.2)}
 html[data-theme="dark"]{--bg:#050912;--bg-grad:radial-gradient(circle at center,#202a38 0%,#111827 45%,#050912 100%);--bg2:#0d1524;--card:#131e2c;--card2:#131e2c;--input:rgba(5,15,25,.8);--teal:#00d5ff;--teal2:#00ffff;--accent:#00ffff;--gold:#e8a33d;--goldsoft:#e8a33d;--statnum:#eafcff;--text:#e6f4f1;--muted:#8fa8b3;--border:rgba(255,255,255,.08);--shadow:8px 8px 16px rgba(0,0,0,.6),-8px -8px 16px rgba(255,255,255,.06);--btnshadow:8px 8px 16px rgba(0,0,0,.6),-8px -8px 16px rgba(255,255,255,.06);--btnpress:inset 6px 6px 12px rgba(0,0,0,.6),inset -6px -6px 12px rgba(255,255,255,.05);--btnbg:#131e2c;--btntext:#00ffff;--inputshadow:inset 6px 6px 14px rgba(0,0,0,.55),inset -6px -6px 14px rgba(255,255,255,.03);--deadbg:#2a2118;--deadtext:#e8a33d;--errbg:#3a1414;--errtext:#fca5a5;--errborder:#7f1d1d;--nav-glow1:#00eaff;--nav-glow2:#ffffff;--nav-softglow:0 0 16px rgba(0,234,255,.45);--alive-on:#00d5ff;--alive-off:#334155;--sweep:rgba(255,255,255,.15)}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Cairo',system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg-grad,var(--bg));background-attachment:fixed;color:var(--text)}
@@ -53,7 +53,7 @@ html[data-theme="dark"] .halo{display:block}
 /* view tabs: pill buttons; active tab is a solid accent pill, no animation */
 .navpill{display:flex;flex-direction:column;gap:8px;background:var(--card2);border:1px solid var(--border);border-radius:18px;padding:10px}
 .nav-item{position:relative;border-radius:50px;transition:background .3s,color .3s,box-shadow .2s}
-.navpill .nav-item{width:100%;padding:14px 25px;text-align:start;background:var(--btnbg);color:var(--btntext);border:0;font-size:15px;box-shadow:var(--btnshadow)}
+.navpill .nav-item{width:100%;padding:14px 25px;text-align:start;background:var(--btnbg);color:var(--btntext);border:1px solid var(--border);font-size:15px;box-shadow:var(--btnshadow)}
 .navpill .nav-item.active{background:var(--accent);color:#fff;box-shadow:var(--btnpress)}
 .navpill .nav-item:active{box-shadow:var(--btnpress)}
 html[data-theme="dark"] .navpill .nav-item.active{background:var(--accent);color:#050912;box-shadow:var(--btnpress)}
@@ -79,9 +79,9 @@ input,select,textarea,button{font-family:'Cairo',system-ui,-apple-system,"Segoe 
 ::placeholder{color:#8A97A8;opacity:1}
 html[data-theme="dark"] ::placeholder{color:var(--muted)}
 /* Login-button style (Nilesh animated embossed login): pill capsule, surface bg, raised dual shadows, bold accent text; press sinks inset. Dark mode: same pill/press with the dark palette. */
-button{cursor:pointer;border:0;border-radius:50px;padding:12px 22px;background:var(--btnbg);color:var(--btntext);font-weight:700;font-size:18px;box-shadow:var(--btnshadow);transition:box-shadow .2s ease,color .2s ease}
+button{cursor:pointer;border:1px solid var(--border);border-radius:50px;padding:12px 22px;background:var(--btnbg);color:var(--btntext);font-weight:700;font-size:18px;box-shadow:var(--btnshadow);transition:box-shadow .2s ease,color .2s ease}
 button:active{box-shadow:var(--btnpress)}
-button.ghost{background:var(--btnbg);color:var(--btntext);border:0}
+button.ghost{background:var(--btnbg);color:var(--btntext)}
 button.danger{background:var(--danger);color:#fff}
 button:disabled{opacity:.5;cursor:not-allowed}
 main{max-width:1200px;margin:0 auto;padding:18px;position:relative;z-index:1}
@@ -100,7 +100,7 @@ main{max-width:1200px;margin:0 auto;padding:18px;position:relative;z-index:1}
 .stat span{color:var(--muted);font-size:13px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .viewtabs{display:flex;flex-direction:column;gap:8px}
-#viewport{position:relative;height:62vh;overflow:hidden;background:var(--bg2);background-image:radial-gradient(circle,rgba(66,153,225,.14) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--border);border-radius:32px;touch-action:none;box-shadow:var(--shadow)}
+#viewport{position:relative;height:62vh;overflow:hidden;background:var(--bg2);background-image:radial-gradient(circle,rgba(31,41,55,.12) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--border);border-radius:32px;touch-action:none;box-shadow:var(--shadow)}
 html[data-theme="dark"] #viewport{background-image:radial-gradient(circle,rgba(0,255,255,.08) 1px,transparent 1px)}
 #world{position:absolute;top:0;left:0;transform-origin:0 0;width:4000px;height:2600px}
 #world svg{position:absolute;top:0;left:0;width:4000px;height:2600px;pointer-events:none}
@@ -112,15 +112,14 @@ html[data-theme="dark"] #viewport{background-image:radial-gradient(circle,rgba(0
 .person .dt{font-size:13px;color:var(--muted)}
 .person .dead{font-size:12px;color:var(--gold)}
 .person .acts{display:flex;gap:6px;justify-content:center;margin-top:8px}
-.person .acts button{width:30px;height:30px;padding:0;font-size:14px;display:inline-flex;align-items:center;justify-content:center;line-height:1;background:var(--btnbg);color:var(--btntext);border:0;box-shadow:var(--btnshadow)}
+.person .acts button{width:30px;height:30px;padding:0;font-size:14px;display:inline-flex;align-items:center;justify-content:center;line-height:1;background:var(--btnbg);color:var(--btntext);border:1px solid var(--border);box-shadow:var(--btnshadow)}
 .person .acts button:active{box-shadow:var(--btnpress)}
 .icon-btn{width:38px;height:38px;padding:0 !important;font-size:18px;display:inline-flex;align-items:center;justify-content:center;line-height:1;flex:none}
-/* light mode: icon buttons flat + transparent on the surface, black icons, no white halo */
-html[data-theme="light"] .icon-btn{background:transparent;box-shadow:none;color:#1F2937}
-html[data-theme="light"] .avatar-btn{box-shadow:none}
-html[data-theme="light"] .searchbox:not(.expanded){background:transparent;box-shadow:none}
+/* light mode: icon buttons keep their raised backgrounds, black icons, thin outline, no white halo */
+html[data-theme="light"] .icon-btn{background:var(--btnbg);box-shadow:var(--btnshadow);color:#1F2937;border:1px solid rgba(31,41,55,.14)}
+html[data-theme="light"] .avatar-btn{box-shadow:var(--btnshadow);border:1px solid rgba(31,41,55,.14)}
 html[data-theme="light"] .searchbox svg{color:#1F2937}
-html[data-theme="light"] .person .acts button,html[data-theme="light"] .calhead button{background:transparent;box-shadow:none;color:#1F2937}
+html[data-theme="light"] .person .acts button,html[data-theme="light"] .calhead button{background:var(--btnbg);box-shadow:var(--btnshadow);color:#1F2937;border:1px solid rgba(31,41,55,.14)}
 .toolbar button{padding:8px 14px;font-size:14px}
 header button{padding:8px 14px;font-size:14px}
 /* branches view */
@@ -193,7 +192,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
 .calpop{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:60;padding:12px}
 .calcard{background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:16px;width:330px;max-width:94vw;max-height:90vh;overflow:auto}
 .calhead{display:flex;align-items:center;gap:6px;margin-bottom:10px}
-.calhead button{background:var(--btnbg);color:var(--btntext);border:0;border-radius:50px;padding:8px 10px;font-size:15px;box-shadow:var(--btnshadow);flex:none}
+.calhead button{background:var(--btnbg);color:var(--btntext);border:1px solid var(--border);border-radius:50px;padding:8px 10px;font-size:15px;box-shadow:var(--btnshadow);flex:none}
 .calhead button:active{box-shadow:var(--btnpress)}
 .calhead #calMonthBtn,.calhead #calYearBtn{flex:1;font-weight:800}
 .callist{max-height:180px;overflow:auto;margin-bottom:10px;border:1px solid var(--border);border-radius:12px}
