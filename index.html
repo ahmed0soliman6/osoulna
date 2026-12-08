@@ -235,6 +235,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
 .popmenu button{display:flex;align-items:center;gap:10px;width:100%;background:none;color:var(--text);border:0;border-radius:12px;padding:11px 12px;font-size:15px;box-shadow:none;text-align:start}
 .popmenu button.active{background:var(--card2);color:var(--accent);font-weight:800}
 .popmenu button .tcheck{margin-inline-start:auto;visibility:hidden;font-weight:800}
+#themeMenu button svg{width:20px;height:20px;flex:none}
 .popmenu button.active .tcheck{visibility:visible}
 #acctMenu{width:270px}
 .avatar-btn{width:38px;height:38px;padding:0 !important;border-radius:50%;background:var(--teal);color:#fff;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;box-shadow:var(--btnshadow)}
@@ -402,9 +403,9 @@ html{scroll-padding-top:76px}
   <div class="theme-wrap" id="themeWrap">
     <button class="ghost icon-btn nav-item" id="themeBtn" type="button" title="المظهر"><span id="themeBtnIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span class="theme-label" id="themeBtnLabel"></span></button>
     <div id="themeMenu" class="popmenu">
-      <button type="button" data-theme-opt="light"><span aria-hidden="true">☀️</span> فاتح <span class="tcheck">✓</span></button>
-      <button type="button" data-theme-opt="dark"><span aria-hidden="true">🌙</span> داكن <span class="tcheck">✓</span></button>
-      <button type="button" data-theme-opt="system"><span aria-hidden="true">🖥️</span> النظام <span class="tcheck">✓</span></button>
+      <button type="button" data-theme-opt="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg> فاتح <span class="tcheck">✓</span></button>
+      <button type="button" data-theme-opt="dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> داكن <span class="tcheck">✓</span></button>
+      <button type="button" data-theme-opt="system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> النظام <span class="tcheck">✓</span></button>
     </div>
   </div>
   <button class="ghost icon-btn nav-item" id="menuBtn" title="القائمة">☰</button>
@@ -640,7 +641,7 @@ html{scroll-padding-top:76px}
     <select id="newMemberRole" style="width:auto"><option value="viewer">مشاهد</option><option value="editor">محرر</option><option value="contributor">مساهم</option></select>
     <button type="button" id="addMemberBtn" class="ghost">إضافة عضو</button>
   </div>
-  <p style="color:var(--muted);font-size:13px">معرّف المستخدم (UID) يظهر لكل شخص في قائمته الجانبية بعد تسجيل الدخول — انسخه من عنده وأضِفه هنا لمنحه دور محرر أو مساهم.</p>
+  <p style="color:var(--muted);font-size:13px">أدخل معرّف المستخدم (UID) الخاص بالشخص لمنحه دور محرر أو مساهم.</p>
   <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button type="button" id="waCardBtnShare" class="ghost">🟢 بطاقة واتساب</button><button type="button" id="closeShareBtn" class="ghost">إغلاق</button></div>
 </div></div>
 
@@ -911,12 +912,14 @@ function branchColorOf(p, seen){
 }
 function branchColorName(c){ const f=BRANCH_COLORS.find(x=>x.value===c); return f?f.name:"—"; }
 
-// Mobile browsers (and in-app WebViews) block or swallow signInWithPopup: the
-// popup opens in another tab and the promise never resolves, so the button
-// looks dead. On touch / small screens use a full-page redirect instead.
-function isMobileSignIn(){
-  return window.matchMedia("(max-width: 768px)").matches || "ontouchstart" in window || navigator.maxTouchPoints > 0;
-}
+// Sign-in strategy (v16): popup FIRST on every screen, including mobile.
+// The old assumption "popup is blocked on mobile" was never actually proven
+// — before v14 the buttons were dead because the module died at startup
+// (missing header id), so popup was never truly tested on Ahmed's phone.
+// With a popup the main tab stays open and listens for the auth result, so
+// the confirmation cannot get lost the way a redirect event can when Google
+// opens in another tab/app. Redirect is only the fallback when the popup
+// cannot be used at all.
 function setSigninBusy(busy){
   document.querySelectorAll("[data-signin]").forEach(b=>{ b.disabled = busy; });
 }
@@ -934,25 +937,43 @@ function readSigninPending(){ try{ const v=localStorage.getItem(SIGNIN_PENDING_K
 function googleSignIn(){
   const prov=new GoogleAuthProvider();
   setSigninBusy(true);
-  if(isMobileSignIn()){
+  let settled=false, popupTimer=null;
+  // Redirect fallback: used only when the popup cannot be used at all.
+  // No error is shown for the fallback itself — an error appears only if
+  // the redirect ALSO fails (see its catch below).
+  function fallbackToRedirect(){
+    if(settled) return; settled=true;
+    if(popupTimer){ clearTimeout(popupTimer); popupTimer=null; }
     markSigninPending();
     signInWithRedirect(auth, prov).catch(err=>{
       setSigninBusy(false);
       if(err.code==="auth/operation-not-allowed"||err.code==="auth/unauthorized-domain") showError("تسجيل جوجل غير مفعّل: فعّل Google في Firebase Authentication > Sign-in method، وأضف نطاق GitHub Pages في Authorized domains.");
       else showError("تعذر تسجيل الدخول بجوجل: " + err.message + " (" + err.code + ")");
     });
+  }
+  let popupPromise;
+  try{
+    popupPromise=signInWithPopup(auth, prov);
+  }catch(err){
+    fallbackToRedirect();
     return;
   }
-  signInWithPopup(auth, prov).catch(err=>{
-    if(err.code==="auth/popup-blocked"||err.code==="auth/cancelled-popup-request"||err.code==="auth/popup-closed-by-user"){
-      // popup unusable here (e.g. desktop browser blocking it): fall back to redirect
-      markSigninPending();
-      signInWithRedirect(auth, prov).catch(()=>{ setSigninBusy(false); showError("تعذّر فتح نافذة تسجيل جوجل — جرّب من متصفح آخر."); });
-      return;
-    }
+  // Guard against a hung popup: on some phones the popup opens in another
+  // tab and its promise never settles. After 60s, abandon it and fall back
+  // to redirect. The SDK does not expose the popup window handle, so the
+  // redirect navigation itself supersedes the stale popup.
+  popupTimer=setTimeout(()=>{ fallbackToRedirect(); }, 60000);
+  popupPromise.then(res=>{
+    if(settled) return; settled=true;
+    if(popupTimer){ clearTimeout(popupTimer); popupTimer=null; }
     setSigninBusy(false);
-    if(err.code==="auth/operation-not-allowed"||err.code==="auth/unauthorized-domain") showError("تسجيل جوجل غير مفعّل: فعّل Google في Firebase Authentication > Sign-in method، وأضف نطاق GitHub Pages في Authorized domains.");
-    else showError("تعذر تسجيل الدخول بجوجل: " + err.message + " (" + err.code + ")");
+    if(res && res.user) clearSigninPending();
+    // onAuthStateChanged switches the UI to the signed-in app.
+  }).catch(()=>{
+    // ANY popup failure (blocked, closed by user, cancelled, network, …)
+    // falls back to redirect; an error is shown only if redirect fails too.
+    if(settled) return;
+    fallbackToRedirect();
   });
 }
 // handle the return from a redirect sign-in (mobile): onAuthStateChanged below
@@ -981,7 +1002,6 @@ if(auth) getRedirectResult(auth).then(res=>{ if(res && res.user) clearSigninPend
 })();
 $("loginBtn") && document.addEventListener("click", e=>{
   if(e.target.id==="loginBtn") googleSignIn();
-  if(e.target.id==="copyUidBtn"){ const t=$("myUid")?.textContent||""; if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>{ e.target.textContent="تم ✓"; setTimeout(()=>{ e.target.textContent="نسخ"; },1200); }).catch(()=>{}); }
 });
 
 
@@ -1047,7 +1067,7 @@ if(auth) onAuthStateChanged(auth, u=>{
   user=u; clearError();
   if(u){
     clearSigninPending();
-    $("authArea").innerHTML = `<div class="drawer-user">${u.displayName||u.email}</div><div style="color:var(--muted);font-size:12px">UID: <span id="myUid" style="direction:ltr;unicode-bidi:plaintext">${u.uid}</span> <button class="ghost" id="copyUidBtn" style="padding:2px 8px;font-size:12px">نسخ</button></div>`;
+    $("authArea").innerHTML = `<div class="drawer-user">${esc(u.displayName||u.email||"")}</div>` + ((u.displayName&&u.email)?`<div style="color:var(--muted);font-size:12px">${esc(u.email)}</div>`:"");
     if(demoMode) exitDemo(false);
     renderAvatar(); $("landing").style.display="none"; document.body.classList.remove("signed-out"); $("treesView").style.display="block";
     const sb3=$("logoutBtn3"); if(sb3) sb3.style.display="";
