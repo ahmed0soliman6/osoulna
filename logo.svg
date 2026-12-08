@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" role="img" aria-labelledby="title desc">
+  <title id="title">أصولنا — OSOULNA</title>
+  <desc id="desc">شعار مسطح لشجرة عائلة بألوان الكحلي والأخضر والذهبي، بخلفية شفافة.</desc>
+  <defs>
+    <style>
+      .navy{fill:#102B46}.green{fill:#21834B}.green2{fill:#36A65C}.gold{fill:#C99A3B}.cream{fill:#FFF9E9}
+      .branch{fill:none;stroke:#102B46;stroke-width:25;stroke-linecap:round;stroke-linejoin:round}
+      .leaf{stroke:#176A3E;stroke-width:5;stroke-linejoin:round}
+      .medal{fill:#FFF9E9;stroke:#C99A3B;stroke-width:10}
+      .person{fill:#102B46}
+      .ar{font-family:'Noto Naskh Arabic','Amiri','Tahoma',serif;font-weight:700}
+      .en{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:17px}
+    </style>
+    <g id="leaf"><path class="green2 leaf" d="M0 0 C-42 -34 -35 -91 0 -119 C35 -91 42 -34 0 0Z"/><path d="M0 -4 Q0 -55 0 -105" fill="none" stroke="#FFF9E9" stroke-width="4"/></g>
+    <g id="male"><circle class="person" cx="0" cy="-19" r="20"/><path class="person" d="M-39 43 Q-36 4 0 4 Q36 4 39 43Z"/></g>
+    <g id="female"><circle class="person" cx="0" cy="-20" r="20"/><path class="person" d="M-43 43 Q-40 2 0 2 Q40 2 43 43Z"/><path class="person" d="M-28 -31 Q-37 -5 -34 13 L-22 4 L-18 -23Z M28 -31 Q37 -5 34 13 L22 4 L18 -23Z"/></g>
+    <g id="child"><circle class="person" cx="0" cy="-18" r="17"/><path class="person" d="M-32 37 Q-29 2 0 2 Q29 2 32 37Z"/></g>
+  </defs>
+  <!-- circular heritage frame -->
+  <path d="M180 715 A420 420 0 1 1 1020 715" fill="none" stroke="#C99A3B" stroke-width="13" stroke-linecap="round"/>
+  <path d="M205 700 A395 395 0 1 1 995 700" fill="none" stroke="#102B46" stroke-width="8" stroke-linecap="round"/>
+  <!-- tree trunk and branches -->
+  <path class="branch" d="M600 765 C590 650 600 545 600 420 M600 590 C510 520 420 480 330 400 M600 590 C690 520 780 480 870 400 M600 505 C535 420 500 350 470 285 M600 505 C665 420 700 350 730 285"/>
+  <path d="M600 760 C565 690 548 650 520 610 L600 642 L680 610 C652 650 635 690 600 760Z" class="navy"/>
+  <!-- leaves -->
+  <g transform="translate(600 320)"><use href="#leaf"/></g>
+  <g transform="translate(465 350) rotate(-38)"><use href="#leaf"/></g>
+  <g transform="translate(735 350) rotate(38)"><use href="#leaf"/></g>
+  <g transform="translate(350 425) rotate(-65)"><use href="#leaf"/></g>
+  <g transform="translate(850 425) rotate(65)"><use href="#leaf"/></g>
+  <g transform="translate(275 520) rotate(-85)"><use href="#leaf"/></g>
+  <g transform="translate(925 520) rotate(85)"><use href="#leaf"/></g>
+  <g transform="translate(420 500) rotate(-35) scale(.78)"><use href="#leaf"/></g>
+  <g transform="translate(780 500) rotate(35) scale(.78)"><use href="#leaf"/></g>
+  <!-- family profile medallions -->
+  <g><circle class="medal" cx="600" cy="235" r="76"/><use href="#male" transform="translate(600 238) scale(1.05)"/></g>
+  <g><circle class="medal" cx="390" cy="365" r="65"/><use href="#male" transform="translate(390 368) scale(.9)"/></g>
+  <g><circle class="medal" cx="810" cy="365" r="65"/><use href="#female" transform="translate(810 368) scale(.9)"/></g>
+  <g><circle class="medal" cx="275" cy="535" r="57"/><use href="#male" transform="translate(275 538) scale(.78)"/></g>
+  <g><circle class="medal" cx="445" cy="570" r="54"/><use href="#child" transform="translate(445 572) scale(.78)"/></g>
+  <g><circle class="medal" cx="755" cy="570" r="54"/><use href="#child" transform="translate(755 572) scale(.78)"/></g>
+  <g><circle class="medal" cx="925" cy="535" r="57"/><use href="#female" transform="translate(925 538) scale(.78)"/></g>
+  <!-- roots / foundation -->
+  <path d="M270 760 Q420 700 600 790 Q780 700 930 760 Q790 820 600 820 Q410 820 270 760Z" class="green" stroke="#C99A3B" stroke-width="9"/>
+  <path d="M600 805 L600 845" stroke="#C99A3B" stroke-width="9" stroke-linecap="round"/>
+  <!-- nameplate -->
+  <path d="M175 830 Q175 795 220 795 H980 Q1025 795 1025 840 V1010 Q1025 1050 980 1050 H220 Q175 1050 175 1010Z" class="navy" stroke="#C99A3B" stroke-width="13"/>
+  <path d="M205 842 H995" stroke="#C99A3B" stroke-width="4"/>
+  <text x="600" y="950" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" class="ar cream" font-size="112">أصولنا</text>
+  <path d="M320 982 H455 M745 982 H880" stroke="#C99A3B" stroke-width="5" stroke-linecap="round"/>
+  <text x="600" y="1007" text-anchor="middle" class="en" fill="#E6BD68" font-size="38">OSOULNA</text>
+  <g transform="translate(600 1090) scale(.38)"><use href="#leaf"/></g>
+</svg>
