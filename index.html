@@ -181,9 +181,9 @@ header button{padding:8px 14px;font-size:14px}
 .relrow .rinit{width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:none}
 .relrow .rname{font-weight:800;font-size:14px}
 .relrow .rrel{margin-inline-start:auto;color:var(--muted);font-size:12px}
-#modal,#shareModal,#suggModal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
-#modal.open,#shareModal.open,#suggModal.open{display:flex}
-#modal .box,#shareModal .box,#suggModal .box{background:var(--card);border:1px solid var(--border);border-radius:32px;box-shadow:var(--shadow);padding:22px;width:520px;max-width:96vw;max-height:92vh;overflow:auto}
+#modal,#shareModal,#suggModal,#guideModal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
+#modal.open,#shareModal.open,#suggModal.open,#guideModal.open{display:flex}
+#modal .box,#shareModal .box,#suggModal .box,#guideModal .box{background:var(--card);border:1px solid var(--border);border-radius:32px;box-shadow:var(--shadow);padding:22px;width:520px;max-width:96vw;max-height:92vh;overflow:auto}
 .roleopt{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;cursor:pointer;margin-bottom:8px}
 #shareModal .roleopt input[type=radio]{-webkit-appearance:none;appearance:none;width:22px !important;height:22px !important;border-radius:50%;border:2px solid var(--muted);background:var(--card);flex:none;margin-top:2px;padding:0 !important;cursor:pointer;box-shadow:none}
 #shareModal .roleopt input[type=radio]:checked{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px var(--card)}
@@ -251,15 +251,154 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
 .alive-toggle .alive-knob{position:absolute;top:4px;inset-inline-start:4px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .25s ease}
 .alive-toggle.on{background:var(--alive-on)}
 .alive-toggle.on .alive-knob{transform:translateX(-28px)}
-@media print{#viewport{height:auto;overflow:visible}header,.toolbar,#drawer,#drawerBackdrop,#panel,#branchesView,#generationsView,footer{display:none}}
+/* persistent desktop sidebar (Soli Medical style): dark navy, RTL start side,
+   stays dark navy in both light and dark modes; content follows the theme */
+#sidebar{display:none}
+@media (min-width:769px){
+  header{display:none}
+  body{padding-inline-start:300px}
+  #sidebar{display:flex;flex-direction:column;position:fixed;inset-inline-start:0;top:0;bottom:0;width:300px;background:#0d1524;color:#dbe7f3;z-index:30;padding:16px 14px;overflow-y:auto}
+}
+.sb-top{display:flex;align-items:center;gap:10px}
+.sb-brand{flex:1;min-width:0;display:flex;align-items:center;gap:10px}
+#sidebar .logo{width:44px;height:44px}
+#sidebar .brand h1{font-size:20px;color:#fff}
+#sidebar .brand .sub{display:none}
+.sb-topbtns{display:flex;gap:8px;flex:none}
+#sidebar .sb-topbtns #themeBtn{width:44px;height:44px;background:#1a2639;color:#00d5ff;border:1px solid rgba(255,255,255,.12);box-shadow:none}
+#sidebar .sb-topbtns #themeBtn .theme-label{display:none}
+#sidebar .sb-topbtns .navpill{background:none;border:0;padding:0;box-shadow:none}
+#sidebar .sb-topbtns .navpill .nav-item{width:auto;padding:0 16px;height:44px;display:flex;align-items:center;justify-content:center;background:#1a2639;color:#00d5ff;border:1px solid rgba(255,255,255,.12);box-shadow:none}
+.sb-search{margin-top:16px}
+#sidebar .search-wrap{width:100%}
+#sidebar .searchbox{width:50px;background:#1a2639;border:1px solid rgba(255,255,255,.12);box-shadow:none}
+#sidebar .searchbox.expanded{width:100%;max-width:none}
+#sidebar .searchbox svg{color:#8fa8b3}
+#sidebar .searchbox input{color:#e6f4f1}
+#sidebar .searchbox:focus-within{border-color:#00d5ff}
+#sidebar #suggest{width:100%;max-width:none;background:#131e2c;border-color:rgba(255,255,255,.12)}
+#sidebar #suggest div{color:#dbe7f3;border-bottom-color:rgba(255,255,255,.08)}
+#sidebar #suggest div:hover{background:#1a2639}
+.sb-user{display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:#111c2e}
+#sidebar #drawerAuth{flex:1;min-width:0}
+#sidebar #drawerAuth .drawer-user{max-width:none;color:#fff}
+#sidebar #drawerAuth .nav-item{width:100%;background:#1a2639;color:#00d5ff;border:1px solid rgba(255,255,255,.12);box-shadow:none}
+#sidebar #acctMenu{width:264px}
+.sb-sec{color:#8fa8b3;font-size:13px;font-weight:700;margin:18px 2px 8px}
+#sidebar .navpill{background:transparent;border:0;padding:0;box-shadow:none;display:flex;flex-direction:column;gap:6px}
+#sidebar .navpill .nav-item{width:100%;padding:12px 14px;text-align:start;background:transparent;color:#dbe7f3;border:1px solid transparent;border-radius:14px;box-shadow:none;display:flex;align-items:center;gap:10px;font-size:15px}
+#sidebar .navpill .nav-item:hover{background:rgba(255,255,255,.05)}
+#sidebar .navpill .nav-item:active{box-shadow:none}
+#sidebar .navpill .nav-item.active{background:#1a2639;color:#2DD4BF;border-color:rgba(45,212,191,.35);border-inline-start:1px solid transparent;border-inline-end:4px solid #00d5ff;box-shadow:none;font-weight:800}
+#sidebar #suggCount{background:#0D9488;color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;margin-inline-start:auto;font-weight:800}
+.sb-bottom{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
+.sb-status{display:flex;align-items:center;gap:8px;color:#8fa8b3;font-size:13px;margin-bottom:10px}
+.sb-status .dot{width:9px;height:9px;border-radius:50%;background:#64748b;flex:none}
+.sb-logout{width:100%;background:transparent;border:1px solid rgba(239,68,68,.6);color:#f87171;border-radius:12px;padding:11px;font-size:15px;box-shadow:none;font-weight:700}
+.sb-logout:active{box-shadow:none}
+@media print{#viewport{height:auto;overflow:visible}header,#sidebar,.toolbar,#drawer,#drawerBackdrop,#panel,#branchesView,#generationsView,footer{display:none}}
+/* ---- signed-out gating: no app chrome before sign-in ---- */
+body.signed-out{background:#14100d}
+body.signed-out header{display:none !important}
+body.signed-out #sidebar{display:none !important}
+body.signed-out #drawer,body.signed-out #drawerBackdrop{display:none !important}
+body.signed-out main{display:none}
+body.signed-out footer{display:none}
+@media (min-width:769px){ body.signed-out{padding-inline-start:0 !important} }
+/* ---- demo banner (in-memory demo tree) ---- */
+#demoBanner{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:#fef3c7;border:1px solid #e8a33d;color:#7c4a03;border-radius:16px;padding:10px 14px;margin-bottom:12px;font-weight:700}
+html[data-theme="dark"] #demoBanner{background:#2a2118;border-color:#e8a33d;color:#fcd34d}
+#demoBanner button{padding:8px 16px;font-size:14px}
+/* ---- landing page (Juzurna style, always dark) ---- */
+#landing{position:relative;z-index:1;min-height:100vh;background:radial-gradient(1000px 500px at 85% -5%,rgba(232,163,61,.14),transparent 60%),radial-gradient(800px 500px at 0% 20%,rgba(232,163,61,.07),transparent 55%),#14100d;color:#f7ead7;font-family:'Cairo',system-ui,sans-serif}
+#landing button{font-family:'Cairo',system-ui,sans-serif}
+.lz-top{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:12px 28px;background:rgba(20,16,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(247,234,215,.1)}
+.lz-brand{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:900;color:#f7ead7;flex:none}
+.lz-brand img{width:44px;height:44px;object-fit:contain}
+.lz-nav{display:flex;gap:26px;justify-self:center}
+.lz-nav a{color:#cbb694;text-decoration:none;font-weight:700;font-size:15px}
+.lz-nav a:hover{color:#f7ead7}
+.lz-actions{display:flex;align-items:center;gap:10px;flex:none}
+.lz-mini{background:transparent;border:1px solid rgba(247,234,215,.2);color:#f7ead7;border-radius:50px;padding:8px 14px;font-size:14px;font-weight:700;box-shadow:none;cursor:pointer}
+.lz-login{background:none;border:0;color:#f7ead7;font-weight:700;font-size:15px;box-shadow:none;padding:8px 10px;cursor:pointer}
+.lz-start{background:#e8a33d;color:#1a120a;border:0;border-radius:50px;padding:10px 20px;font-weight:800;font-size:15px;box-shadow:0 6px 20px rgba(232,163,61,.35);cursor:pointer}
+.lz-error{max-width:1200px;margin:16px auto 0;padding:12px 18px;background:#3a1414;border:1px solid #7f1d1d;color:#fca5a5;border-radius:14px}
+.lz-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;max-width:1200px;margin:0 auto;padding:72px 28px 40px;align-items:center}
+.lz-hero h1{font-size:clamp(36px,4.6vw,58px);line-height:1.25;font-weight:900;margin:0 0 18px;color:#f7ead7}
+.lz-acc{color:#e8a33d}
+.lz-swoosh{display:block;width:220px;max-width:60%;margin-top:4px}
+.lz-lead{font-size:18px;line-height:1.9;color:#d8c6a8;margin:0 0 20px}
+.lz-badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.lz-badges span{border:1px solid rgba(247,234,215,.18);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;color:#f7ead7}
+.lz-badges span b{color:#e8a33d}
+.lz-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.lz-btn-primary{background:#e8a33d;color:#1a120a;border:0;border-radius:50px;padding:15px 30px;font-weight:800;font-size:17px;box-shadow:0 8px 24px rgba(232,163,61,.35);cursor:pointer}
+.lz-btn-ghost{background:transparent;border:1px solid rgba(247,234,215,.35);color:#f7ead7;border-radius:50px;padding:15px 26px;font-weight:800;font-size:17px;box-shadow:none;cursor:pointer}
+.lz-note{color:#a68f6d;font-size:14px;margin:16px 0 0}
+.lz-card{background:#221a13;border:1px solid rgba(247,234,215,.12);border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.45);padding:22px}
+.lz-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.lz-card-head h3{margin:0;font-size:22px;font-weight:900;color:#f7ead7}
+.lz-card-head p{margin:4px 0 0;color:#a68f6d;font-size:13px}
+.lz-badge{background:rgba(232,163,61,.16);color:#f0b45c;border:1px solid rgba(232,163,61,.4);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;white-space:nowrap}
+.lz-card-desc{color:#d8c6a8;font-size:14px;line-height:1.8;margin:12px 0}
+.lz-card-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.lz-card-stats div{background:#1a130d;border:1px solid rgba(247,234,215,.1);border-radius:14px;padding:10px 4px;text-align:center}
+.lz-card-stats b{display:block;font-size:20px;color:#f0b45c;font-weight:800}
+.lz-card-stats span{font-size:12px;color:#a68f6d}
+.lz-mini-tree{width:100%;height:auto;display:block}
+.lz-node{fill:#2b2118;stroke:rgba(247,234,215,.14)}
+.lz-node-ic{fill:#e8a33d}
+.lz-node-tx{fill:#1a120a;font-size:13px;font-weight:800}
+.lz-node-name{fill:#f7ead7;font-size:12px;font-weight:700}
+.lz-node-years{fill:#a68f6d;font-size:10px}
+.lz-card-foot{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;border-top:1px solid rgba(247,234,215,.1);padding-top:14px}
+.lz-link{background:none;border:0;color:#f7ead7;font-weight:800;font-size:15px;box-shadow:none;padding:0;cursor:pointer}
+.lz-link-acc{color:#f0b45c}
+.lz-sec{max-width:1200px;margin:0 auto;padding:64px 28px}
+.lz-sec h2{text-align:center;font-size:32px;font-weight:900;margin:0 0 10px;color:#f7ead7}
+.lz-sub{text-align:center;color:#a68f6d;margin:0 0 36px;font-size:16px}
+.lz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lz-feat{background:#221a13;border:1px solid rgba(247,234,215,.1);border-radius:20px;padding:22px}
+.lz-feat .ic{font-size:28px}
+.lz-feat h3{margin:10px 0 6px;font-size:18px;color:#f7ead7}
+.lz-feat p{margin:0;color:#cbb694;font-size:14px;line-height:1.8}
+.lz-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.lz-step{background:#221a13;border:1px solid rgba(247,234,215,.1);border-radius:20px;padding:22px;text-align:center}
+.lz-step .n{width:44px;height:44px;border-radius:50%;background:#e8a33d;color:#1a120a;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;margin:0 auto 12px}
+.lz-step h3{margin:0 0 6px;font-size:17px;color:#f7ead7}
+.lz-step p{margin:0;color:#cbb694;font-size:14px;line-height:1.8}
+.lz-privacy{background:#221a13;border:1px solid rgba(247,234,215,.1);border-radius:24px;padding:36px;text-align:center}
+.lz-privacy h2{margin:0 0 12px}
+.lz-privacy p{color:#d8c6a8;line-height:1.9;max-width:760px;margin:0 auto;font-size:16px}
+.lz-faq-item{background:#221a13;border:1px solid rgba(247,234,215,.1);border-radius:16px;margin-bottom:10px;padding:6px 18px}
+.lz-faq-item summary{cursor:pointer;font-weight:800;font-size:16px;padding:12px 0;color:#f7ead7;list-style:none}
+.lz-faq-item summary::-webkit-details-marker{display:none}
+.lz-faq-item p{color:#cbb694;line-height:1.9;margin:0 0 14px;font-size:15px}
+.lz-final{text-align:center;padding:72px 28px;background:radial-gradient(600px 300px at 50% 0%,rgba(232,163,61,.16),transparent 70%)}
+.lz-final h2{font-size:32px;font-weight:900;margin:0 0 10px;color:#f7ead7}
+.lz-final p{color:#a68f6d;margin:0 0 26px}
+.lz-footer{border-top:1px solid rgba(247,234,215,.1);padding:28px;text-align:center;color:#a68f6d;font-size:14px}
+.lz-foot-links{display:flex;gap:22px;justify-content:center;margin-bottom:12px}
+.lz-foot-links a{color:#d8c6a8;text-decoration:none;font-weight:700}
+@media (max-width:900px){
+  .lz-hero{grid-template-columns:1fr;padding:40px 18px}
+  .lz-nav{display:none}
+  .lz-top{padding:10px 14px;gap:10px}
+  .lz-login{display:none}
+  .lz-grid{grid-template-columns:1fr}
+  .lz-steps{grid-template-columns:1fr 1fr}
+  .lz-sec{padding:44px 18px}
+}
+@media (max-width:560px){ .lz-steps{grid-template-columns:1fr} .lz-start{padding:8px 14px;font-size:14px} }
+
 </style>
 </head>
-<body>
+<body class="signed-out">
 <div class="halo" aria-hidden="true"></div>
 <header>
-  <div class="logo"><img src="logo.svg" alt="شعار أصولنا"></div>
-  <div class="brand"><h1 data-i18n="title">أصولنا</h1><div class="sub" data-i18n="subtitle">منصة مفتوحة لشجرة العائلة</div></div>
-  <div class="header-spacer"></div>
+  <div class="logo" id="logoBox"><img src="logo.svg" alt="شعار أصولنا"></div>
+  <div class="brand" id="brandBox"><h1 data-i18n="title">أصولنا</h1><div class="sub" data-i18n="subtitle">منصة مفتوحة لشجرة العائلة</div></div>
+  <div class="header-spacer" id="headerSpacer"></div>
   <div id="headerNav"></div>
   <div class="search-wrap" id="searchWrap">
     <div class="searchbox" id="searchBox">
@@ -286,6 +425,22 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
   </div>
   <button class="ghost icon-btn nav-item" id="menuBtn" title="القائمة">☰</button>
 </header>
+<aside id="sidebar" aria-label="القائمة الجانبية">
+  <div class="sb-top">
+    <div class="sb-brand" id="sbBrandSlot"></div>
+    <div class="sb-topbtns" id="sbTopBtns"></div>
+  </div>
+  <div class="sb-search" id="sbSearchSlot"></div>
+  <div class="sb-user" id="sbUserSlot"></div>
+  <div class="sb-sec">طريقة العرض</div>
+  <div id="sbViewsSlot"></div>
+  <div class="sb-sec">الأدوات</div>
+  <div id="sbToolsSlot"></div>
+  <div class="sb-bottom">
+    <div class="sb-status"><span class="dot" id="sbStatusDot"></span><span id="sbStatusText">غير مسجل</span></div>
+    <button id="logoutBtn3" class="sb-logout" style="display:none">🚪 تسجيل الخروج</button>
+  </div>
+</aside>
 <div id="drawerBackdrop"></div>
 <aside id="drawer" aria-label="القائمة">
   <div class="drawer-head">
@@ -303,10 +458,12 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
   </div>
   <div class="drawer-sec" id="toolsLabel">الأدوات</div>
   <div class="navpill" id="toolsWrap">
-    <button id="exportBtn" class="ghost nav-item">تصدير JSON</button>
-    <button id="printBtn" class="ghost nav-item">طباعة</button>
-    <button id="shareBtn" class="ghost nav-item">مشاركة</button>
-    <button id="suggBtn" class="ghost nav-item" style="display:none">الاقتراحات <span id="suggCount"></span></button>
+    <button id="exportBtn" class="ghost nav-item">📤 تصدير JSON</button>
+    <button id="printBtn" class="ghost nav-item">🖨️ طباعة</button>
+    <button id="shareBtn" class="ghost nav-item">🔗 مشاركة</button>
+    <button id="suggBtn" class="ghost nav-item" style="display:none">💡 الاقتراحات <span id="suggCount"></span></button>
+    <button id="layoutBtn" class="ghost nav-item">🔀 ترتيب تلقائي</button>
+    <button id="guideBtn" class="ghost nav-item">📖 دليل الاستخدام</button>
   </div>
   <div class="navpill" id="langWrap">
     <button class="ghost nav-item" id="langBtn">EN</button>
@@ -323,12 +480,12 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
   </section>
 
   <section id="treeView" style="display:none">
+    <div id="demoBanner"><span>⚠️ شجرة نموذجية للتجربة: أضف وعدّل واحذف كما تشاء، فلا شيء يُحفظ.</span><button type="button" data-signin>ابدأ شجرتك</button><button type="button" class="ghost" data-exit-demo>إغلاق التجربة</button></div>
     <div class="stats" id="stats"></div>
     <div class="toolbar">
       <button id="backBtn" class="ghost">← كل الأشجار</button>
       <strong id="treeName"></strong>
       <button id="zoomIn" class="icon-btn">+</button><button id="zoomOut" class="icon-btn">−</button><button id="fitBtn" class="ghost">عرض كامل</button>
-      <button id="layoutBtn" class="ghost">ترتيب تلقائي</button>
       <button id="addRootBtn" class="ghost">+ إضافة شخص</button>
     </div>
     <div id="viewport"><div id="world"><svg id="lines"></svg><div id="cards"></div></div></div>
@@ -345,14 +502,150 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
     <p id="treeHint" style="color:var(--muted)">اسحب أي بطاقة لتحريكها — مكانها بيتحفظ. اسحب المساحة الفارغة للتحريك، وعجلة الفأرة أو زري + و − للتكبير.</p>
   </section>
 
-  <section id="welcome" class="card">
-    <img src="logo.svg" alt="شعار أصولنا" style="width:180px;max-width:60%;display:block;margin:0 auto 12px">
-    <h2>أهلاً بيك في أصولنا</h2>
-    <p>سجّل دخولك بحساب جوجل، وأنشئ شجرتك الخاصة: أضف الأسماء وتواريخ الميلاد والوفاة والآباء والأجداد، وابحث عن أي شخص، وصدّر نسخة احتياطية.</p>
-    <p style="color:var(--muted)">لا يوجد حد 75 فرداً في هذه النسخة — أضف كل عائلتك.</p>
-    <p class="statusline"><span class="dot"></span> جاهز للاستخدام — سجّل دخولك وابدأ شجرتك</p>
-  </section>
 </main>
+
+<div id="landing" style="display:block">
+  <div class="lz-top">
+    <div class="lz-brand"><img src="logo.svg" alt="شعار أصولنا"><span>أصولنا</span></div>
+    <nav class="lz-nav">
+      <a href="#lzHero">الرئيسية</a>
+      <a href="#lzFeatures">المميزات</a>
+      <a href="#lzFaq">الأسئلة الشائعة</a>
+    </nav>
+    <div class="lz-actions">
+      <button type="button" class="lz-mini" id="lzLangBtn">EN</button>
+      <button type="button" class="lz-mini" id="lzThemeBtn" title="المظهر"><span class="lz-theme-ic">🌙</span> <span class="lz-theme-tx">النظام</span></button>
+      <button type="button" class="lz-login" data-signin>تسجيل الدخول</button>
+      <button type="button" class="lz-start" data-signin>ابدأ مجاناً</button>
+    </div>
+  </div>
+  <div id="lzError" class="lz-error" style="display:none"></div>
+
+  <section class="lz-hero" id="lzHero">
+    <div class="lz-hero-text">
+      <h1>اصنع <span class="lz-acc">شجرة عائلتك</span><br>ووثّق <span class="lz-acc">نسبك</span><svg class="lz-swoosh" viewBox="0 0 220 12" aria-hidden="true"><path d="M3 9 C 70 2, 150 2, 217 7" fill="none" stroke="#E8A33D" stroke-width="3" stroke-linecap="round"/></svg></h1>
+      <p class="lz-lead">أنشئ شجرة عائلتك في دقائق: أضف الآباء والأبناء والأزواج، واربط العلاقات، ووثّق الأسماء والتواريخ والصور وقصص الحياة — مجاناً، وبدون إعلانات، وبدون حد لعدد الأفراد.</p>
+      <div class="lz-badges">
+        <span><b>✓</b> مجاناً بالكامل</span>
+        <span><b>✓</b> بدون إعلانات</span>
+        <span><b>✓</b> خصوصية تامة</span>
+      </div>
+      <div class="lz-ctas">
+        <button type="button" class="lz-btn-primary" data-signin>ابدأ شجرتك مجاناً ←</button>
+        <button type="button" class="lz-btn-ghost" data-demo>جرّب شجرة نموذجية</button>
+      </div>
+      <p class="lz-note">لا حاجة لبطاقة ائتمانية · مجاناً بدون حد لعدد الأفراد</p>
+    </div>
+    <div class="lz-card">
+      <div class="lz-card-head">
+        <div><h3>آل منصور</h3><p>مثال · 14 فرداً · 4 أجيال</p></div>
+        <span class="lz-badge">شجرة نموذجية</span>
+      </div>
+      <p class="lz-card-desc">شجرة عائلة آل منصور — جرّبها بنفسك: اسحب البطاقات، أضف أفراداً، وعدّل كما تشاء، دون تسجيل دخول.</p>
+      <div class="lz-card-stats">
+        <div><b>14</b><span>فرداً</span></div>
+        <div><b>4</b><span>أجيال</span></div>
+        <div><b>11</b><span>حياً</span></div>
+        <div><b>3</b><span>متوفين</span></div>
+      </div>
+      <svg class="lz-mini-tree" viewBox="0 0 600 292" role="img" aria-label="شجرة آل منصور النموذجية">
+        <g stroke="rgba(247,234,215,.35)" stroke-width="1.2" fill="none">
+          <path d="M272 34 H308"/>
+          <path d="M290 57 V87 M90 87 H500 M90 87 V117 M290 87 V117 M500 87 V117"/>
+          <path d="M290 163 V193 M200 193 H360 M200 193 V223 M280 193 V223 M360 193 V223"/>
+          <path d="M500 163 V193 M450 193 H540 M450 193 V223 M540 193 V223"/>
+        </g>
+        <g>
+          <rect x="168" y="11" width="104" height="46" rx="12" class="lz-node"/><circle cx="184" cy="34" r="12.5" class="lz-node-ic"/><text x="184" y="34" class="lz-node-tx" text-anchor="middle" dy=".35em">ع</text><text x="234" y="30" class="lz-node-name" text-anchor="middle">عبد الله</text><text x="234" y="46" class="lz-node-years" text-anchor="middle">1908–1979</text>
+        </g>
+        <g>
+          <rect x="308" y="11" width="104" height="46" rx="12" class="lz-node"/><circle cx="324" cy="34" r="12.5" class="lz-node-ic"/><text x="324" y="34" class="lz-node-tx" text-anchor="middle" dy=".35em">ح</text><text x="374" y="30" class="lz-node-name" text-anchor="middle">حليمة</text><text x="374" y="46" class="lz-node-years" text-anchor="middle">1914–1990</text>
+        </g>
+        <g>
+          <rect x="38" y="117" width="104" height="46" rx="12" class="lz-node"/><circle cx="54" cy="140" r="12.5" class="lz-node-ic"/><text x="54" y="140" class="lz-node-tx" text-anchor="middle" dy=".35em">ف</text><text x="104" y="136" class="lz-node-name" text-anchor="middle">فاطمة</text><text x="104" y="152" class="lz-node-years" text-anchor="middle">1936</text>
+        </g>
+        <g>
+          <rect x="238" y="117" width="104" height="46" rx="12" class="lz-node"/><circle cx="254" cy="140" r="12.5" class="lz-node-ic"/><text x="254" y="140" class="lz-node-tx" text-anchor="middle" dy=".35em">م</text><text x="304" y="136" class="lz-node-name" text-anchor="middle">محمود</text><text x="304" y="152" class="lz-node-years" text-anchor="middle">1939–2011</text>
+        </g>
+        <g>
+          <rect x="448" y="117" width="104" height="46" rx="12" class="lz-node"/><circle cx="464" cy="140" r="12.5" class="lz-node-ic"/><text x="464" y="140" class="lz-node-tx" text-anchor="middle" dy=".35em">ي</text><text x="514" y="136" class="lz-node-name" text-anchor="middle">يوسف</text><text x="514" y="152" class="lz-node-years" text-anchor="middle">1945</text>
+        </g>
+        <g>
+          <rect x="148" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="164" cy="246" r="12.5" class="lz-node-ic"/><text x="164" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em">س</text><text x="214" y="242" class="lz-node-name" text-anchor="middle">سعاد</text><text x="214" y="258" class="lz-node-years" text-anchor="middle">1958</text>
+        </g>
+        <g>
+          <rect x="228" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="244" cy="246" r="12.5" class="lz-node-ic"/><text x="244" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em">أ</text><text x="294" y="242" class="lz-node-name" text-anchor="middle">أحمد</text><text x="294" y="258" class="lz-node-years" text-anchor="middle">1961</text>
+        </g>
+        <g>
+          <rect x="308" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="324" cy="246" r="12.5" class="lz-node-ic"/><text x="324" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em">ع</text><text x="374" y="242" class="lz-node-name" text-anchor="middle">عمر</text><text x="374" y="258" class="lz-node-years" text-anchor="middle">1966</text>
+        </g>
+        <g>
+          <rect x="398" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="414" cy="246" r="12.5" class="lz-node-ic"/><text x="414" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em">خ</text><text x="464" y="242" class="lz-node-name" text-anchor="middle">خالد</text><text x="464" y="258" class="lz-node-years" text-anchor="middle">1971</text>
+        </g>
+        <g>
+          <rect x="488" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="504" cy="246" r="12.5" class="lz-node-ic"/><text x="504" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em">م</text><text x="554" y="242" class="lz-node-name" text-anchor="middle">مريم</text><text x="554" y="258" class="lz-node-years" text-anchor="middle">1975</text>
+        </g>
+      </svg>
+      <div class="lz-card-foot">
+        <button type="button" class="lz-link" data-demo>افتحها وجرّبها ←</button>
+        <button type="button" class="lz-link lz-link-acc" data-signin>ابدأ شجرتك مجاناً</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="lz-sec" id="lzFeatures">
+    <h2>لماذا أصولنا؟</h2>
+    <p class="lz-sub">كل ما تحتاجه لتوثيق عائلتك في مكان واحد</p>
+    <div class="lz-grid">
+      <div class="lz-feat"><div class="ic">🌳</div><h3>شجرة تفاعلية</h3><p>اسحب بطاقات الأفراد ورتّب شجرتك بحرية — الخطوط تتبع البطاقات لحظياً، وبدّل العرض بين الشجرة والفروع والأجيال.</p></div>
+      <div class="lz-feat"><div class="ic">🔒</div><h3>خصوصية وأمان</h3><p>قواعد صارمة في قاعدة البيانات، وبيانات كل مستخدم معزولة عن غيره — شجرتك لا يراها أحد إلا من تدعوه أنت.</p></div>
+      <div class="lz-feat"><div class="ic">🔍</div><h3>بحث سريع</h3><p>ابحث عن أي شخص بالاسم وانتقل إليه في ثوانٍ، مع اقتراحات فورية أثناء الكتابة.</p></div>
+      <div class="lz-feat"><div class="ic">📜</div><h3>توثيق شامل</h3><p>تواريخ ميلاد ووفاة، وصور، وقصص حياة، وألوان فروع تميّز كل فرع من فروع عائلتك.</p></div>
+      <div class="lz-feat"><div class="ic">👨‍👩‍👧</div><h3>مشاركة العائلة</h3><p>ادعُ أقاربك برابط: مشاهدة فقط، أو تحرير مباشر، أو اقتراحات تحتاج موافقتك قبل أن تظهر.</p></div>
+      <div class="lz-feat"><div class="ic">🎉</div><h3>مجاناً بالكامل</h3><p>بدون حد لعدد الأفراد وبدون إعلانات — أضف عائلتك كلها، مهما كبرت.</p></div>
+    </div>
+  </section>
+
+  <section class="lz-sec" id="lzHow">
+    <h2>كيف تبدأ؟</h2>
+    <p class="lz-sub">أربع خطوات تفصلك عن شجرة عائلتك</p>
+    <div class="lz-steps">
+      <div class="lz-step"><div class="n">1</div><h3>سجّل دخولك بجوجل</h3><p>حسابك هو مفتاح شجرتك، وبياناتك معزولة عن غيرك.</p></div>
+      <div class="lz-step"><div class="n">2</div><h3>أنشئ شجرتك</h3><p>اختر اسماً لعائلتك وابدأ من الجد الأكبر.</p></div>
+      <div class="lz-step"><div class="n">3</div><h3>أضف أفراد عائلتك</h3><p>أضف الأبناء والآباء والأزواج واربطهم ببعض.</p></div>
+      <div class="lz-step"><div class="n">4</div><h3>شاركها مع عائلتك</h3><p>أرسل الرابط لأقاربك ليشاهدوا أو يساهموا.</p></div>
+    </div>
+  </section>
+
+  <section class="lz-sec">
+    <div class="lz-privacy">
+      <h2>خصوصيتك أولاً</h2>
+      <p>شجرتك ملكك وحدك: لا يراها أحد إلا من تدعوه أنت. كل مستخدم له أشجاره المعزولة، وقواعد قاعدة البيانات تمنع أي وصول غير مصرّح به، ويمكنك جعل شجرتك عامة أو خاصة في أي وقت — وأنت وحدك من يقرر.</p>
+    </div>
+  </section>
+
+  <section class="lz-sec" id="lzFaq">
+    <h2>الأسئلة الشائعة</h2>
+    <p class="lz-sub">كل ما تريد معرفته عن أصولنا</p>
+    <details class="lz-faq-item"><summary>هل أصولنا مجاني؟</summary><p>نعم، مجاني بالكامل وبدون حد لعدد الأفراد — أضف عائلتك كلها مهما كبرت، وبدون إعلانات.</p></details>
+    <details class="lz-faq-item"><summary>هل أحتاج بطاقة ائتمانية؟</summary><p>لا، التسجيل بحساب جوجل فقط، ولا نطلب أي بيانات دفع.</p></details>
+    <details class="lz-faq-item"><summary>هل بيانات عائلتي خاصة؟</summary><p>نعم، شجرتك خاصة افتراضياً ولا يراها أحد إلا من تدعوه أنت برابط مشاركة، ويمكنك إلغاء المشاركة في أي وقت.</p></details>
+    <details class="lz-faq-item"><summary>كيف أشارك شجرتي مع عائلتي؟</summary><p>من زر «مشاركة» داخل شجرتك: اختر دور الرابط — مشاهد للقراءة فقط، أو محرر للتعديل المباشر، أو مساهم يقترح تعديلات توافق عليها قبل أن تظهر.</p></details>
+    <details class="lz-faq-item"><summary>هل يمكنني تصدير شجرتي؟</summary><p>نعم، يمكنك تصدير نسخة احتياطية من شجرتك بصيغة JSON من زر «تصدير JSON» في القائمة الجانبية.</p></details>
+  </section>
+
+  <section class="lz-final">
+    <h2>ابدأ رحلة توثيق عائلتك اليوم</h2>
+    <p>شجرتك بانتظارك — مجاناً وبدون حد لعدد الأفراد.</p>
+    <button type="button" class="lz-btn-primary" data-signin>ابدأ مجاناً ←</button>
+  </section>
+
+  <footer class="lz-footer">
+    <div class="lz-foot-links"><a href="#lzHero">الرئيسية</a><a href="#lzFeatures">المميزات</a><a href="#lzFaq">الأسئلة الشائعة</a></div>
+    <p>© 2026 أصولنا — منصة مفتوحة لشجرة العائلة</p>
+  </footer>
+</div>
+
 
 <div id="panelBackdrop"></div>
 <aside id="panel"></aside>
@@ -423,6 +716,20 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
   <div style="display:flex;gap:8px;margin-top:14px"><button type="button" id="closeSuggBtn" class="ghost">إغلاق</button></div>
 </div></div>
 
+<div id="guideModal"><div class="box">
+  <h2>دليل الاستخدام</h2>
+  <p style="color:var(--muted);line-height:1.9">
+  • أنشئ شجرتك من «أشجاري» ثم افتحها.<br>
+  • أضف الأشخاص من زر «+ إضافة شخص» أو من بطاقة أي شخص (ابن / أب / زوج).<br>
+  • اسحب أي بطاقة لتحريكها — مكانها بيتحفظ تلقائيًا.<br>
+  • بدّل طريقة العرض بين الشجرة والفروع والأجيال من القائمة الجانبية.<br>
+  • اختر لون فرع لأي شخص من نموذج الإضافة — كل أبنائه ياخدوا نفس اللون.<br>
+  • شارك شجرتك من «مشاركة» واختار دور الرابط: مشاهد أو محرر أو مساهم.<br>
+  • صدّر نسخة احتياطية من شجرتك بصيغة JSON من «تصدير JSON».
+  </p>
+  <div style="display:flex;gap:8px;margin-top:14px"><button type="button" id="closeGuideBtn" class="ghost">إغلاق</button></div>
+</div></div>
+
 <footer>أصولنا — منصة مفتوحة لشجرة العائلة · Firebase + Google · إصدار تجريبي للاختبار على GitHub Pages</footer>
 
 <script type="module">
@@ -444,8 +751,8 @@ try { app = initializeApp(firebaseConfig); auth = getAuth(app); db = getFirestor
 catch(e){ showError("تعذر تهيئة Firebase: " + e.message); }
 
 const $ = id => document.getElementById(id);
-function showError(m){ const b=$("errorBox"); b.style.display="block"; b.textContent=m; }
-function clearError(){ $("errorBox").style.display="none"; }
+function showError(m){ const b=$("errorBox"); b.style.display="block"; b.textContent=m; const lz=$("lzError"); if(lz){ lz.style.display="block"; lz.textContent=m; } }
+function clearError(){ $("errorBox").style.display="none"; const lz=$("lzError"); if(lz) lz.style.display="none"; }
 
 let lang = "ar";
 const I18N = {
@@ -470,6 +777,7 @@ function applyTheme(){
   $("themeBtnIcon").textContent = eff==="dark"?"☀️":"🌙";
   $("themeBtnLabel").textContent = " " + ({light:"فاتح",dark:"داكن",system:"النظام"}[themePref] || "");
   document.querySelectorAll("#themeMenu [data-theme-opt]").forEach(b=>b.classList.toggle("active", b.dataset.themeOpt===themePref));
+  if(typeof syncLzThemeBtn==="function") syncLzThemeBtn();
 }
 function setThemePref(p){ themePref=p; try{ localStorage.setItem("osoulna_theme", p); }catch(e){} applyTheme(); }
 themeMQ.addEventListener("change", ()=>{ if(themePref==="system") applyTheme(); });
@@ -508,14 +816,24 @@ $("menuBtn").onclick=openDrawer;
 $("drawerClose").onclick=closeDrawer;
 $("drawerBackdrop").onclick=closeDrawer;
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeDrawer(); });
-// desktop: view tabs + language + auth live inline in the header; drawer is mobile-only
+// desktop: everything lives in the fixed dark sidebar (Soli Medical style);
+// mobile: slim header + far-left drawer, as before
 const mqDesktop=window.matchMedia("(min-width:769px)");
 function layoutNav(){
   if(mqDesktop.matches){
-    $("headerNav").append($("viewTabsWrap"),$("toolsWrap"),$("langWrap"),$("drawerAuth"));
-    $("menuBtn").before($("themeWrap"));
+    $("sbBrandSlot").append($("logoBox"),$("brandBox"));
+    $("sbTopBtns").append($("themeWrap"),$("langWrap"));
+    $("sbSearchSlot").append($("searchWrap"));
+    $("sbUserSlot").append($("acctWrap"),$("drawerAuth"));
+    $("sbViewsSlot").append($("viewTabsWrap"));
+    $("sbToolsSlot").append($("toolsWrap"));
     $("themeWrap").classList.remove("in-drawer");
   } else {
+    const hdr=$("header");
+    hdr.insertBefore($("logoBox"),$("headerSpacer"));
+    hdr.insertBefore($("brandBox"),$("headerSpacer"));
+    hdr.insertBefore($("acctWrap"),$("menuBtn"));
+    hdr.insertBefore($("searchWrap"),$("acctWrap"));
     $("drawerTopRow").append($("langWrap"),$("themeWrap"));
     $("drawer").append($("langThemeLabel"),$("drawerTopRow"),$("drawerAuth"),$("viewTabsLabel"),$("viewTabsWrap"),$("toolsLabel"),$("toolsWrap"));
     $("themeWrap").classList.add("in-drawer");
@@ -630,24 +948,95 @@ function branchColorOf(p, seen){
 }
 function branchColorName(c){ const f=BRANCH_COLORS.find(x=>x.value===c); return f?f.name:"—"; }
 
+function googleSignIn(){
+  const prov=new GoogleAuthProvider();
+  signInWithPopup(auth, prov).catch(err=>{
+    if(err.code==="auth/operation-not-allowed"||err.code==="auth/unauthorized-domain") showError("تسجيل جوجل غير مفعّل: فعّل Google في Firebase Authentication > Sign-in method، وأضف نطاق GitHub Pages في Authorized domains.");
+    else if(err.code==="auth/popup-closed-by-user") showError("أغلقت نافذة تسجيل جوجل قبل إتمام الدخول.");
+    else showError("تعذر تسجيل الدخول بجوجل: " + err.message + " (" + err.code + ")");
+  });
+}
 $("loginBtn") && document.addEventListener("click", e=>{
-  if(e.target.id==="loginBtn"){
-    const prov=new GoogleAuthProvider();
-    signInWithPopup(auth, prov).catch(err=>{
-      if(err.code==="auth/operation-not-allowed"||err.code==="auth/unauthorized-domain") showError("تسجيل جوجل غير مفعّل: فعّل Google في Firebase Authentication > Sign-in method، وأضف نطاق GitHub Pages في Authorized domains.");
-      else if(err.code==="auth/popup-closed-by-user") showError("أغلقت نافذة تسجيل جوجل قبل إتمام الدخول.");
-      else showError("تعذر تسجيل الدخول بجوجل: " + err.message + " (" + err.code + ")");
-    });
-  }
+  if(e.target.id==="loginBtn") googleSignIn();
   if(e.target.id==="copyUidBtn"){ const t=$("myUid")?.textContent||""; if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>{ e.target.textContent="تم ✓"; setTimeout(()=>{ e.target.textContent="نسخ"; },1200); }).catch(()=>{}); }
 });
+
+
+// ---- landing page (signed-out) + demo tree (آل منصور, in-memory only) ----
+function syncLzThemeBtn(){
+  const b=$("lzThemeBtn"); if(!b) return;
+  const eff=effectiveTheme();
+  const ic=b.querySelector(".lz-theme-ic"), tx=b.querySelector(".lz-theme-tx");
+  if(ic) ic.textContent = eff==="dark"?"☀️":"🌙";
+  if(tx) tx.textContent = {light:"فاتح",dark:"داكن",system:"النظام"}[themePref]||"";
+}
+document.addEventListener("click", e=>{
+  const si=e.target.closest("[data-signin]"); if(si){ googleSignIn(); return; }
+  const dm=e.target.closest("[data-demo]"); if(dm){ openDemo(); return; }
+  const ex=e.target.closest("[data-exit-demo]"); if(ex){ exitDemo(true); return; }
+});
+$("lzLangBtn") && ($("lzLangBtn").onclick=()=>{ lang = lang==="ar"?"en":"ar"; applyLang(); $("lzLangBtn").textContent = lang==="ar"?"EN":"عربي"; });
+$("lzThemeBtn") && ($("lzThemeBtn").onclick=()=>{ const order=["system","light","dark"]; setThemePref(order[(order.indexOf(themePref)+1)%3]); syncLzThemeBtn(); });
+syncLzThemeBtn();
+
+let demoMode=false;
+const DEMO_PERSONS=[
+  {id:"d1",firstName:"عبد الله",familyName:"منصور",gender:"ذكر",birthDate:"1908-01-01",deathDate:"1979-01-01",alive:false,phone:"",story:"",fatherId:null,motherId:null,spouseId:"d2",x:null,y:null,branchColor:null},
+  {id:"d2",firstName:"حليمة",familyName:"منصور",gender:"أنثى",birthDate:"1914-01-01",deathDate:"1990-01-01",alive:false,phone:"",story:"",fatherId:null,motherId:null,spouseId:"d1",x:null,y:null,branchColor:null},
+  {id:"d3",firstName:"فاطمة",familyName:"منصور",gender:"أنثى",birthDate:"1936-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d1",motherId:"d2",spouseId:null,x:null,y:null,branchColor:null},
+  {id:"d4",firstName:"محمود",familyName:"منصور",gender:"ذكر",birthDate:"1939-01-01",deathDate:"2011-01-01",alive:false,phone:"",story:"",fatherId:"d1",motherId:"d2",spouseId:null,x:null,y:null,branchColor:null},
+  {id:"d5",firstName:"يوسف",familyName:"منصور",gender:"ذكر",birthDate:"1945-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d1",motherId:"d2",spouseId:null,x:null,y:null,branchColor:null},
+  {id:"d6",firstName:"سعاد",familyName:"منصور",gender:"أنثى",birthDate:"1958-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d4",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
+  {id:"d7",firstName:"أحمد",familyName:"منصور",gender:"ذكر",birthDate:"1961-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d4",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
+  {id:"d8",firstName:"عمر",familyName:"منصور",gender:"ذكر",birthDate:"1966-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d4",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
+  {id:"d9",firstName:"خالد",familyName:"منصور",gender:"ذكر",birthDate:"1971-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d5",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
+  {id:"d10",firstName:"مريم",familyName:"منصور",gender:"أنثى",birthDate:"1975-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d5",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
+  {id:"d11",firstName:"نور",familyName:"منصور",gender:"أنثى",birthDate:"1989-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d7",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
+  {id:"d12",firstName:"ليلى",familyName:"منصور",gender:"أنثى",birthDate:"1994-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d7",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
+  {id:"d13",firstName:"يوسف",familyName:"منصور",gender:"ذكر",birthDate:"1999-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d8",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
+  {id:"d14",firstName:"سلمى",familyName:"منصور",gender:"أنثى",birthDate:"2003-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d8",motherId:null,spouseId:null,x:null,y:null,branchColor:null}
+];
+function openDemo(){
+  demoMode=true;
+  currentTree={id:"demo",name:"آل منصور"};
+  accessRole="owner";
+  persons=DEMO_PERSONS.map(p=>({...p}));
+  selectedId=null; viewMode="tree";
+  document.body.classList.remove("signed-out");
+  $("landing").style.display="none";
+  $("treesView").style.display="none";
+  $("treeView").style.display="block";
+  $("demoBanner").style.display="flex";
+  $("treeName").textContent="آل منصور — شجرة نموذجية";
+  $("backBtn").textContent="← الصفحة الرئيسية";
+  setView("tree");
+  renderTree();
+  applyRoleUI();
+  closeDrawer();
+}
+function exitDemo(showLanding){
+  demoMode=false; currentTree=null; persons=[]; accessRole=null; selectedId=null;
+  const b=$("demoBanner"); if(b) b.style.display="none";
+  $("treeView").style.display="none";
+  $("treesView").style.display="none";
+  $("backBtn").textContent="← كل الأشجار";
+  closePanel();
+  if(showLanding){
+    document.body.classList.add("signed-out");
+    $("landing").style.display="block";
+  }
+}
 
 let unsubTrees=null, unsubPersons=null, unsubSugg=null;
 onAuthStateChanged(auth, u=>{
   user=u; clearError();
   if(u){
     $("authArea").innerHTML = `<div class="drawer-user">${u.displayName||u.email}</div><div style="color:var(--muted);font-size:12px">UID: <span id="myUid" style="direction:ltr;unicode-bidi:plaintext">${u.uid}</span> <button class="ghost" id="copyUidBtn" style="padding:2px 8px;font-size:12px">نسخ</button></div>`;
-    renderAvatar(); $("welcome").style.display="none"; $("treesView").style.display="block";
+    if(demoMode) exitDemo(false);
+    renderAvatar(); $("landing").style.display="none"; document.body.classList.remove("signed-out"); $("treesView").style.display="block";
+    const sb3=$("logoutBtn3"); if(sb3) sb3.style.display="";
+    const sbt=$("sbStatusText"); if(sbt) sbt.textContent="متصل";
+    const sbd=$("sbStatusDot"); if(sbd) sbd.style.background="#48BB78";
     if(unsubTrees) unsubTrees();
     unsubTrees = onSnapshot(query(collection(db,"trees"), where("ownerId","==",u.uid)), snap=>{
       trees = snap.docs.map(d=>({id:d.id,...d.data()})); renderTrees();
@@ -664,8 +1053,12 @@ onAuthStateChanged(auth, u=>{
     if(linkTreeId && (!currentTree || currentTree.id!==linkTreeId)) openSharedTree(linkTreeId, linkRoleParam);
   } else {
     $("authArea").innerHTML = `<button id="loginBtn" class="nav-item">تسجيل الدخول بجوجل</button>`;
-    $("welcome").style.display="block"; $("treesView").style.display="none"; $("treeView").style.display="none";
+    if(demoMode) exitDemo(true);
+    $("landing").style.display="block"; document.body.classList.add("signed-out"); $("treesView").style.display="none"; $("treeView").style.display="none";
     renderAvatar(); trees=[]; persons=[]; currentTree=null; accessRole=null;
+    const sb3b=$("logoutBtn3"); if(sb3b) sb3b.style.display="none";
+    const sbtb=$("sbStatusText"); if(sbtb) sbtb.textContent="غير مسجل";
+    const sbdb=$("sbStatusDot"); if(sbdb) sbdb.style.background="#64748b";
     if(unsubSugg){ unsubSugg(); unsubSugg=null; } suggestions=[];
     if(linkTreeId) showError("سجّل دخولك بجوجل لفتح هذه الشجرة.");
   }
@@ -689,7 +1082,7 @@ function openTree(id, treeDoc){
   accessRole="owner";
   try{ localStorage.setItem("osoulna_currentTree", id); localStorage.setItem("osoulna_currentRole", "owner"); }catch(e){}
   $("treeName").textContent = currentTree.name;
-  $("treesView").style.display="none"; $("treeView").style.display="block"; $("welcome").style.display="none";
+  $("treesView").style.display="none"; $("treeView").style.display="block"; $("landing").style.display="none";
   if(unsubPersons) unsubPersons();
   unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap=>onPersonsSnapshot(snap), err=>{ if(err.code==="permission-denied") showError("Firestore يمنع الوصول: قواعد Firestore لم تُنشر بعد."); else showError("تعذر قراءة الأشخاص: "+err.message); });
   applyRoleUI();
@@ -733,7 +1126,7 @@ async function openSharedTree(id, requestedRole){
     accessRole=role; currentTree=tree;
     try{ localStorage.setItem("osoulna_currentTree", id); localStorage.setItem("osoulna_currentRole", role); }catch(e){}
     $("treeName").textContent = tree.name;
-    $("treesView").style.display="none"; $("treeView").style.display="block"; $("welcome").style.display="none";
+    $("treesView").style.display="none"; $("treeView").style.display="block"; $("landing").style.display="none";
     if(unsubPersons) unsubPersons();
     unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap2=>onPersonsSnapshot(snap2), err=>{ if(err.code==="permission-denied") showError("هذه الشجرة خاصة."); else showError("تعذر قراءة الأشخاص: "+err.message); });
     applyRoleUI();
@@ -741,6 +1134,13 @@ async function openSharedTree(id, requestedRole){
 }
 
 function applyRoleUI(){
+  $("exportBtn").style.display=""; $("printBtn").style.display="";
+  if(demoMode){
+    $("shareBtn").style.display="none"; $("suggBtn").style.display="none";
+    $("exportBtn").style.display="none"; $("printBtn").style.display="none";
+    $("addRootBtn").style.display=""; $("layoutBtn").style.display="";
+    return;
+  }
   const owner = accessRole==="owner";
   const editor = owner || accessRole==="editor";
   const contrib = accessRole==="contributor";
@@ -796,7 +1196,7 @@ async function rejectSuggestion(sg){
   try{ await updateDoc(doc(db,"suggestions",sg.id), {status:"rejected"}); }
   catch(e){ showError("تعذّر رفض الاقتراح: "+e.message); }
 }
-$("backBtn").onclick=()=>{ currentTree=null; persons=[]; accessRole=null; if(unsubSugg){unsubSugg();unsubSugg=null;} suggestions=[]; try{ localStorage.removeItem("osoulna_currentTree"); localStorage.removeItem("osoulna_currentRole"); }catch(e){} $("treeView").style.display="none"; $("treesView").style.display="block"; closePanel(); };
+$("backBtn").onclick=()=>{ if(demoMode){ exitDemo(true); return; } currentTree=null; persons=[]; accessRole=null; if(unsubSugg){unsubSugg();unsubSugg=null;} suggestions=[]; try{ localStorage.removeItem("osoulna_currentTree"); localStorage.removeItem("osoulna_currentRole"); }catch(e){} $("treeView").style.display="none"; $("treesView").style.display="block"; closePanel(); };
 
 // view-mode tabs
 function setView(mode){
@@ -1036,7 +1436,7 @@ function startDrag(e,p,pp){
     if(dragTarget){ el.style.left=dragTarget.x+"px"; el.style.top=dragTarget.y+"px"; p.x=dragTarget.x; p.y=dragTarget.y; dragTarget=null; drawLines(); }
     uiBusy=false;
     if(!moved){ selectPerson(p.id); }
-    else if(editable){ updateDoc(doc(db,"persons",p.id), {x:Math.round(p.x), y:Math.round(p.y), updatedAt:serverTimestamp()}).catch(err=>showError("تعذر حفظ مكان البطاقة: "+err.message)); }
+    else if(editable && !demoMode){ updateDoc(doc(db,"persons",p.id), {x:Math.round(p.x), y:Math.round(p.y), updatedAt:serverTimestamp()}).catch(err=>showError("تعذر حفظ مكان البطاقة: "+err.message)); }
     dragCtx=null;
     if(pendingRender){ pendingRender=false; renderTree(); }
   }
@@ -1144,7 +1544,7 @@ $("layoutBtn").onclick=async()=>{
   });
   persons.forEach(p=>{ if(pos[p.id]){ p.x=pos[p.id].x; p.y=pos[p.id].y; } });
   drawLines();
-  for(const p of persons){ try{ await updateDoc(doc(db,"persons",p.id), {x:pos[p.id].x, y:pos[p.id].y, updatedAt:serverTimestamp()}); }catch(e){ showError("تعذر الترتيب التلقائي: "+e.message); break; } }
+  if(!demoMode){ for(const p of persons){ try{ await updateDoc(doc(db,"persons",p.id), {x:pos[p.id].x, y:pos[p.id].y, updatedAt:serverTimestamp()}); }catch(e){ showError("تعذر الترتيب التلقائي: "+e.message); break; } } }
   uiBusy=false;
   if(pendingRender){ pendingRender=false; renderTree(); }
 };
@@ -1154,6 +1554,9 @@ $("exportBtn").onclick=()=>{
   const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=(currentTree?.name||"tree")+".json"; a.click();
 };
 $("printBtn").onclick=()=>window.print();
+$("guideBtn").onclick=()=>$("guideModal").classList.add("open");
+$("closeGuideBtn").onclick=()=>$("guideModal").classList.remove("open");
+$("logoutBtn3").onclick=()=>signOut(auth);
 
 function selectPerson(id){
   selectedId=id; renderTree();
@@ -1220,6 +1623,23 @@ $("personForm").onsubmit=async e=>{
   e.preventDefault();
   const data={ firstName:$("fFirst").value.trim(), familyName:$("fFamily").value.trim(), gender:genderSel, birthDate:getDateValue("birth"), deathDate:$("fAlive").checked?null:getDateValue("death"), branchColor:branchColorSel, alive:$("fAlive").checked, phone:$("fPhone").value.trim(), story:$("fStory").value.trim(), updatedAt:serverTimestamp() };
   if(!data.firstName){ alert("الاسم الأول مطلوب"); return; }
+  if(demoMode){
+    const {updatedAt, ...dd}=data;
+    if(formMode==="edit" && formTarget){ Object.assign(formTarget, dd); }
+    else{
+      const np={...dd, id:"d"+Date.now().toString(36), treeId:"demo", fatherId:null, motherId:null, spouseId:null, x:null, y:null};
+      if(formMode==="child" && formTarget){
+        if(formTarget.gender==="أنثى") np.motherId=formTarget.id; else np.fatherId=formTarget.id;
+        if(formTarget.spouseId){ const sp=persons.find(x=>x.id===formTarget.spouseId); if(sp){ if(sp.gender==="أنثى") np.motherId=sp.id; else np.fatherId=sp.id; } }
+      }
+      if(formMode==="spouse" && formTarget){ np.spouseId=formTarget.id; }
+      persons.push(np);
+      if(formMode==="father" && formTarget){ formTarget.fatherId=np.id; }
+      if(formMode==="spouse" && formTarget){ formTarget.spouseId=np.id; }
+    }
+    $("modal").classList.remove("open"); closePanel(); renderTree();
+    return;
+  }
   if(accessRole==="contributor"){
     try{
       const sug={ treeId:currentTree.id, type: formMode==="edit" ? "edit" : "add", personId: (formMode==="edit" && formTarget) ? formTarget.id : null, targetId: formTarget ? formTarget.id : null, relation: formMode==="edit" ? null : (formMode==="child" ? "child" : formMode==="father" ? "father" : formMode==="spouse" ? "spouse" : "root"), data:{...data, fatherId:null, motherId:null, spouseId:null}, status:"pending", byUserId:user.uid, byEmail:user.email||"", createdAt:serverTimestamp() };
@@ -1254,6 +1674,12 @@ $("personForm").onsubmit=async e=>{
 async function deletePerson(p){
   if(!canEditPersons()){ showError("ليس لديك صلاحية الحذف على هذه الشجرة."); return; }
   if(!confirm("هل أنت متأكد من حذف «"+fullName(p)+"»؟")) return;
+  if(demoMode){
+    persons=persons.filter(x=>x.id!==p.id);
+    persons.forEach(q=>{ if(q.fatherId===p.id) q.fatherId=null; if(q.motherId===p.id) q.motherId=null; if(q.spouseId===p.id) q.spouseId=null; });
+    closePanel();
+    return;
+  }
   try{
     await deleteDoc(doc(db,"persons",p.id));
     for(const q of persons){ const upd={}; if(q.fatherId===p.id) upd.fatherId=null; if(q.motherId===p.id) upd.motherId=null; if(q.spouseId===p.id) upd.spouseId=null; if(Object.keys(upd).length) await updateDoc(doc(db,"persons",q.id), upd); }
