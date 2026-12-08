@@ -29,7 +29,9 @@ service cloud.firestore {
     // Members: doc id is treeId_uid, fields {treeId, userId, role}. Only the owner manages members; a member may read only their own record.
     match /members/{memberId} {
       allow read: if isSignedIn() && (resource.data.userId == uid() || isOwner(resource.data.treeId));
-      allow create, update, delete: if isSignedIn() && isOwner(request.resource.data.treeId);
+      // Owner manages members; OR a signed-in user self-joins by presenting the invite token (link redemption). Token is checked against the owner-created invite doc invites/{treeId}_{role}.
+      allow create: if isSignedIn() && (isOwner(request.resource.data.treeId) || (request.resource.data.userId == uid() && request.resource.data.token != null && get(/databases/$(database)/documents/invites/$(request.resource.data.treeId + '_' + request.resource.data.role)).data.token == request.resource.data.token));
+      allow update, delete: if isSignedIn() && isOwner(request.resource.data.treeId);
     }
     // Invites: only the owner creates/manages them; any signed-in user may read one to redeem it (role is enforced by the members record, never by the link alone)
     match /invites/{inviteId} {
