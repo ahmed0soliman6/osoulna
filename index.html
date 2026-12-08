@@ -6,8 +6,8 @@
 <title>أصولنا — شجرة العائلة</title>
 <link rel="icon" href="logo.svg">
 <style>
-:root{--bg:#e9ebf0;--bg-grad:radial-gradient(circle at 50% 50%,#fff 0,#f1f3f7 55%,#e9ebf0 100%);--bg2:#eef0f4;--card:rgba(242,244,248,.86);--card2:rgba(242,244,248,.9);--input:#eef0f4;--teal:#0d9488;--teal2:#0f766e;--accent:#4c8dff;--gold:#b45309;--goldsoft:#e8a33d;--statnum:#0f766e;--text:#454851;--muted:#9296a0;--border:rgba(255,255,255,.85);--shadow:20px 20px 45px rgba(183,187,195,.55),-20px -20px 45px rgba(255,255,255,.95),inset 1px 1px 2px rgba(255,255,255,.9);--btnshadow:9px 9px 18px #d3d6dc,-9px -9px 18px #fff;--btnpress:inset 6px 6px 12px #d3d6dc,inset -6px -6px 12px #fff;--inputshadow:inset 6px 6px 12px #d8dbe1,inset -6px -6px 12px #fff;--danger:#c2410c;--deadbg:#fef3c7;--deadtext:#b45309;--errbg:#fef2f2;--errtext:#991b1b;--errborder:#fecaca}
-html[data-theme="dark"]{--bg:#050912;--bg-grad:radial-gradient(circle at center,#202a38 0%,#111827 45%,#050912 100%);--bg2:#0d1524;--card:radial-gradient(circle at 50% 30%,#1d2839,#0e1622 70%);--card2:#131e2c;--input:rgba(5,15,25,.8);--teal:#00d5ff;--teal2:#00ffff;--accent:#00ffff;--gold:#e8a33d;--goldsoft:#e8a33d;--statnum:#eafcff;--text:#e6f4f1;--muted:#8fa8b3;--border:rgba(255,255,255,.08);--shadow:inset 10px 10px 30px rgba(255,255,255,.04),inset -15px -15px 35px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.5);--btnshadow:0 0 12px rgba(0,255,255,.35);--btnpress:inset 0 0 12px rgba(0,255,255,.25);--inputshadow:inset 6px 6px 14px rgba(0,0,0,.55),inset -6px -6px 14px rgba(255,255,255,.03);--deadbg:#2a2118;--deadtext:#e8a33d;--errbg:#3a1414;--errtext:#fca5a5;--errborder:#7f1d1d}
+:root{--bg:#e9ebf0;--bg-grad:radial-gradient(circle at 50% 50%,#fff 0,#f1f3f7 55%,#e9ebf0 100%);--bg2:#eef0f4;--card:rgba(242,244,248,.86);--card2:rgba(242,244,248,.9);--input:#eef0f4;--teal:#0d9488;--teal2:#0f766e;--accent:#4c8dff;--gold:#b45309;--goldsoft:#e8a33d;--statnum:#0f766e;--text:#454851;--muted:#9296a0;--border:rgba(255,255,255,.85);--shadow:20px 20px 45px rgba(183,187,195,.55),-20px -20px 45px rgba(255,255,255,.95),inset 1px 1px 2px rgba(255,255,255,.9);--btnshadow:9px 9px 18px #d3d6dc,-9px -9px 18px #fff;--btnpress:inset 6px 6px 12px #d3d6dc,inset -6px -6px 12px #fff;--inputshadow:inset 6px 6px 12px #d8dbe1,inset -6px -6px 12px #fff;--danger:#c2410c;--deadbg:#fef3c7;--deadtext:#b45309;--errbg:#fef2f2;--errtext:#991b1b;--errborder:#fecaca;--nav-glow1:#4c8dff;--nav-glow2:#0d9488;--nav-softglow:0 0 14px rgba(76,141,255,.25)}
+html[data-theme="dark"]{--bg:#050912;--bg-grad:radial-gradient(circle at center,#202a38 0%,#111827 45%,#050912 100%);--bg2:#0d1524;--card:radial-gradient(circle at 50% 30%,#1d2839,#0e1622 70%);--card2:#131e2c;--input:rgba(5,15,25,.8);--teal:#00d5ff;--teal2:#00ffff;--accent:#00ffff;--gold:#e8a33d;--goldsoft:#e8a33d;--statnum:#eafcff;--text:#e6f4f1;--muted:#8fa8b3;--border:rgba(255,255,255,.08);--shadow:inset 10px 10px 30px rgba(255,255,255,.04),inset -15px -15px 35px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.5);--btnshadow:0 0 12px rgba(0,255,255,.35);--btnpress:inset 0 0 12px rgba(0,255,255,.25);--inputshadow:inset 6px 6px 14px rgba(0,0,0,.55),inset -6px -6px 14px rgba(255,255,255,.03);--deadbg:#2a2118;--deadtext:#e8a33d;--errbg:#3a1414;--errtext:#fca5a5;--errborder:#7f1d1d;--nav-glow1:#00eaff;--nav-glow2:#ffffff;--nav-softglow:0 0 16px rgba(0,234,255,.45)}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg-grad,var(--bg));background-attachment:fixed;color:var(--text)}
 .halo{position:fixed;top:6%;left:50%;transform:translateX(-50%);width:72vw;height:52vh;border-radius:50%;background:rgba(0,255,255,.15);filter:blur(30px);pointer-events:none;z-index:0;display:none;animation:haloPulse 6s ease-in-out infinite}
@@ -15,13 +15,59 @@ html[data-theme="dark"] .halo{display:block}
 @keyframes haloPulse{0%,100%{opacity:.55;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.06)}}
 @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes sweep{0%,55%{left:-90px}90%,100%{left:105%}}
-header{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--card);border-bottom:1px solid var(--border);box-shadow:var(--shadow);position:sticky;top:0;z-index:20;flex-wrap:wrap}
+@property --angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes rotateBorder{to{--angle:360deg}}
+/* slim single-row header */
+.brand{min-width:0;flex:none}
+.brand h1{white-space:nowrap}
+.header-spacer{flex:1;min-width:8px}
+/* animated expanding search: 50px circle -> 300px pill */
+.search-wrap{position:relative;flex:none}
+.searchbox{display:flex;align-items:center;width:50px;height:50px;border-radius:999px;background:var(--input);border:1px solid var(--border);box-shadow:var(--inputshadow);overflow:hidden;transition:width .4s ease-in-out,box-shadow .3s,border-color .3s;cursor:pointer;flex:none}
+.searchbox svg{flex:none;width:22px;height:22px;margin-inline-start:13px;color:var(--muted)}
+.searchbox input{flex:1;min-width:0;border:0;background:transparent;box-shadow:none;padding:0 8px;color:var(--text);font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.searchbox.expanded{width:300px;max-width:60vw}
+.searchbox.expanded input{opacity:1;pointer-events:auto}
+.searchbox:focus-within{border-color:var(--accent)}
+html[data-theme="dark"] .searchbox:focus-within{box-shadow:0 0 12px rgba(0,255,255,.45)}
+/* slide-in drawer */
+#drawerBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:44;display:none}
+#drawer{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:84vw;background:var(--card);border-inline-end:1px solid var(--border);box-shadow:var(--shadow);z-index:45;padding:18px;overflow:auto;transform:translateX(-105%);transition:transform .35s ease}
+#drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.drawer-sec{color:var(--muted);font-size:13px;font-weight:700;margin:16px 2px 8px}
+#drawerAuth{display:flex;flex-direction:column;gap:8px}
+#drawerAuth .nav-item{width:100%;padding:14px 25px;text-align:center}
+.drawer-user{font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* electric navigation: rotating luminous border, same mechanism both modes */
+.navpill{display:flex;flex-direction:column;gap:8px;background:var(--card2);border:1px solid var(--border);border-radius:18px;padding:10px}
+.nav-item{position:relative;isolation:isolate;border-radius:10px;transition:background .3s,color .3s,transform .3s,box-shadow .3s}
+.navpill .nav-item{width:100%;padding:14px 25px;text-align:start;background:var(--card2);color:var(--text);border:1px solid var(--border);font-size:15px}
+.navpill .nav-item.active{background:rgba(76,141,255,.12)}
+html[data-theme="dark"] .navpill .nav-item{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);color:var(--text);box-shadow:none}
+html[data-theme="dark"] .navpill .nav-item.active{background:linear-gradient(135deg,rgba(0,255,255,.12),#008cff33);color:#eafcff}
+.nav-item::before{content:"";position:absolute;inset:-2px;border-radius:12px;z-index:-1;background:conic-gradient(from var(--angle),transparent 0%,transparent 330deg,var(--nav-glow1) 345deg,var(--nav-glow2) 355deg,transparent 360deg);opacity:0;transition:opacity .3s;animation:rotateBorder 2s linear infinite;pointer-events:none}
+.nav-item:hover::before,.nav-item.active::before{opacity:1}
+.nav-item:hover,.nav-item.active{box-shadow:var(--nav-softglow)}
+.icon-btn.nav-item::before{border-radius:50%}
+/* smooth world transform + card positions (applied only for programmatic moves) */
+#world.smooth{transition:transform .35s ease}
+#cards.smooth .person{transition:left .35s ease,top .35s ease}
+@media (max-width:600px){
+  header{gap:8px;padding:10px 12px}
+  .logo{width:44px;height:44px}
+  header .sub{display:none}
+  h1{font-size:20px}
+  .searchbox.expanded{width:min(300px,52vw)}
+  header.search-open .brand{display:none}
+  header.search-open .searchbox.expanded{width:min(300px,62vw)}
+}
+header{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--card);border-bottom:1px solid var(--border);box-shadow:var(--shadow);position:sticky;top:0;z-index:20;flex-wrap:nowrap}
 .logo{width:52px;height:52px;border-radius:14px;background:transparent;overflow:hidden;flex:none}
 .logo img{width:100%;height:100%;object-fit:contain;display:block}
 h1{margin:0;font-size:24px;color:var(--teal2)}
 html[data-theme="dark"] h1,html[data-theme="dark"] #welcome h2,html[data-theme="dark"] .stat b{text-shadow:0 0 5px rgba(0,255,255,.8),0 0 15px rgba(0,255,255,.45)}
 header .sub{color:var(--muted);font-size:13px}
-header input[type=search]{flex:1;min-width:160px;padding:10px 14px;border:1px solid var(--border);border-radius:999px;background:var(--input);color:var(--text);box-shadow:var(--inputshadow)}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
 html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[data-theme="dark"] textarea:focus{box-shadow:0 0 10px rgba(0,255,255,.35)}
 button{cursor:pointer;border:0;border-radius:999px;padding:10px 16px;background:var(--teal);color:#fff;font-weight:700;box-shadow:var(--btnshadow);transition:transform .15s ease,box-shadow .2s ease}
@@ -42,7 +88,7 @@ html[data-theme="dark"] #welcome::after{background:linear-gradient(90deg,transpa
 .statusline{display:flex;align-items:center;gap:8px;font-size:14px}
 .statusline .dot{width:10px;height:10px;border-radius:50%;background:#42c978;box-shadow:0 0 8px #42c978;flex:none}
 #errorBox{display:none;background:var(--errbg);color:var(--errtext);border:1px solid var(--errborder);border-radius:14px;padding:12px;margin-bottom:14px}
-#suggest{position:absolute;top:58px;right:220px;left:220px;z-index:30;background:var(--card);border-radius:14px;box-shadow:var(--shadow);display:none;max-height:240px;overflow:auto}
+#suggest{position:absolute;top:58px;inset-inline-end:0;width:300px;max-width:80vw;z-index:30;background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);display:none;max-height:240px;overflow:auto}
 #suggest div{padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--border)}
 #suggest div:hover{background:var(--card2)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
@@ -50,11 +96,7 @@ html[data-theme="dark"] #welcome::after{background:linear-gradient(90deg,transpa
 .stat b{display:block;font-size:26px;color:var(--statnum);line-height:1.2}
 .stat span{color:var(--muted);font-size:13px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
-.viewtabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.viewtabs button{background:var(--card2);color:var(--text);border:1px solid var(--border);padding:8px 16px;font-size:14px}
-.viewtabs button.active{background:var(--accent);border-color:var(--accent);color:#fff}
-html[data-theme="dark"] .viewtabs button.active{background:linear-gradient(135deg,rgba(0,255,255,.12),#008cff33);border-color:#00ffff;color:#eafcff;box-shadow:0 0 14px rgba(0,255,255,.4)}
-html[data-theme="dark"] .viewtabs button:not(.active){background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);color:var(--text);box-shadow:none}
+.viewtabs{display:flex;flex-direction:column;gap:8px}
 #viewport{position:relative;height:62vh;overflow:hidden;background:var(--bg2);background-image:radial-gradient(circle,rgba(76,141,255,.14) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--border);border-radius:32px;touch-action:none;box-shadow:var(--shadow)}
 html[data-theme="dark"] #viewport{background-image:radial-gradient(circle,rgba(0,255,255,.08) 1px,transparent 1px)}
 #world{position:absolute;top:0;left:0;transform-origin:0 0;width:4000px;height:2600px}
@@ -119,30 +161,58 @@ header button{padding:8px 14px;font-size:14px}
 .relrow .rinit{width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:none}
 .relrow .rname{font-weight:800;font-size:14px}
 .relrow .rrel{margin-inline-start:auto;color:var(--muted);font-size:12px}
-#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
-#modal.open{display:flex}
-#modal .box{background:var(--card);border:1px solid var(--border);border-radius:32px;box-shadow:var(--shadow);padding:22px;width:520px;max-width:96vw;max-height:92vh;overflow:auto}
-#modal label{display:block;margin:10px 0 4px;font-weight:700}
-#modal input,#modal select,#modal textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--input);color:var(--text);box-shadow:var(--inputshadow)}
+#modal,#shareModal,#suggModal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
+#modal.open,#shareModal.open,#suggModal.open{display:flex}
+#modal .box,#shareModal .box,#suggModal .box{background:var(--card);border:1px solid var(--border);border-radius:32px;box-shadow:var(--shadow);padding:22px;width:520px;max-width:96vw;max-height:92vh;overflow:auto}
+.roleopt{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;cursor:pointer;margin-bottom:8px}
+.roleopt input{width:auto !important;flex:none;margin-top:3px}
+.roleopt b{font-size:15px}
+#modal label,#shareModal label,#suggModal label{display:block;margin:10px 0 4px;font-weight:700}
+#shareModal .roleopt,#shareModal label.inline{display:flex;margin:6px 0}
+#modal input,#modal select,#modal textarea,#shareModal input,#shareModal select,#suggModal input{width:100%;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--input);color:var(--text);box-shadow:var(--inputshadow)}
+#shareModal input[type=checkbox]{width:auto}
 #newTreeName{box-shadow:var(--inputshadow)}
 #modal textarea{min-height:90px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
 .tree-item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid var(--border)}
-@media print{#viewport{height:auto;overflow:visible}header,.toolbar,.viewtabs,#panel,#branchesView,#generationsView,footer{display:none}}
+@media print{#viewport{height:auto;overflow:visible}header,.toolbar,#drawer,#drawerBackdrop,#panel,#branchesView,#generationsView,footer{display:none}}
 </style>
 </head>
 <body>
 <div class="halo" aria-hidden="true"></div>
 <header>
   <div class="logo"><img src="logo.svg" alt="شعار أصولنا"></div>
-  <div><h1 data-i18n="title">أصولنا</h1><div class="sub" data-i18n="subtitle">منصة مفتوحة لشجرة العائلة</div></div>
-  <input type="search" id="search" placeholder="ابحث عن شخص..." autocomplete="off">
-  <button class="ghost" id="themeBtn" title="المظهر">🌙</button>
-  <button class="ghost" id="langBtn">EN</button>
-  <span id="authArea"><button id="loginBtn">تسجيل الدخول بجوجل</button></span>
+  <div class="brand"><h1 data-i18n="title">أصولنا</h1><div class="sub" data-i18n="subtitle">منصة مفتوحة لشجرة العائلة</div></div>
+  <div class="header-spacer"></div>
+  <button class="ghost icon-btn nav-item" id="menuBtn" title="القائمة">☰</button>
+  <div class="search-wrap" id="searchWrap">
+    <div class="searchbox" id="searchBox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+      <input type="search" id="search" placeholder="ابحث عن شخص..." autocomplete="off">
+    </div>
+    <div id="suggest"></div>
+  </div>
+  <button class="ghost icon-btn nav-item" id="themeBtn" title="المظهر">🌙</button>
 </header>
-<div id="suggest"></div>
+<div id="drawerBackdrop"></div>
+<aside id="drawer" aria-label="القائمة">
+  <div class="drawer-head">
+    <strong>القائمة</strong>
+    <button class="ghost icon-btn" id="drawerClose" title="إغلاق">✕</button>
+  </div>
+  <div id="drawerAuth"><div id="authArea"><button id="loginBtn" class="nav-item">تسجيل الدخول بجوجل</button></div></div>
+  <div class="drawer-sec">طريقة العرض</div>
+  <div class="viewtabs navpill">
+    <button data-view="tree" class="active nav-item">🌳 الشجرة</button>
+    <button data-view="branches" class="nav-item">☰ الفروع</button>
+    <button data-view="generations" class="nav-item">▦ الأجيال</button>
+  </div>
+  <div class="drawer-sec">اللغة</div>
+  <div class="navpill">
+    <button class="ghost nav-item" id="langBtn">EN</button>
+  </div>
+</aside>
 <main>
   <div id="errorBox"></div>
 
@@ -163,11 +233,8 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
       <button id="addRootBtn" class="ghost">+ إضافة شخص</button>
       <button id="exportBtn" class="ghost">تصدير JSON</button>
       <button id="printBtn" class="ghost">طباعة</button>
-    </div>
-    <div class="viewtabs">
-      <button data-view="tree" class="active">🌳 الشجرة</button>
-      <button data-view="branches">☰ الفروع</button>
-      <button data-view="generations">▦ الأجيال</button>
+      <button id="shareBtn" class="ghost">مشاركة</button>
+      <button id="suggBtn" class="ghost" style="display:none">الاقتراحات <span id="suggCount"></span></button>
     </div>
     <div id="viewport"><div id="world"><svg id="lines"></svg><div id="cards"></div></div></div>
     <div id="branchesView" style="display:none">
@@ -209,8 +276,38 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
     <label><input type="checkbox" id="fAlive" checked style="width:auto"> على قيد الحياة</label>
     <label>رقم الجوال</label><input id="fPhone" type="tel" dir="ltr">
     <label>قصة الحياة</label><textarea id="fStory" placeholder="أضف قصة حياة أو ملاحظات هنا..."></textarea>
-    <div style="display:flex;gap:8px;margin-top:14px"><button type="submit">حفظ</button><button type="button" id="cancelForm" class="ghost">إلغاء</button></div>
+    <div style="display:flex;gap:8px;margin-top:14px"><button type="submit" id="savePersonBtn">حفظ</button><button type="button" id="cancelForm" class="ghost">إلغاء</button></div>
   </form>
+</div></div>
+
+<div id="shareModal"><div class="box">
+  <h2>مشاركة الشجرة</h2>
+  <p style="color:var(--muted)">اختر دور الرابط — الافتراضي مشاهد فقط. الصلاحية تُمنح من سجل الأعضاء، والرابط وحده لا يكفي.</p>
+  <label>دور الرابط</label>
+  <div id="shareRoles">
+    <label class="roleopt"><input type="radio" name="shareRole" value="viewer" checked> <span><b>مشاهد</b> — قراءة فقط</span></label>
+    <label class="roleopt"><input type="radio" name="shareRole" value="editor"> <span><b>محرر</b> — يضيف ويعدّل ويحذف مباشرة</span></label>
+    <label class="roleopt"><input type="radio" name="shareRole" value="contributor"> <span><b>مساهم</b> — يقترح إضافات وتعديلات يوافق عليها المالك قبل أن تظهر</span></label>
+  </div>
+  <label>رابط المشاركة</label>
+  <div style="display:flex;gap:8px"><input id="shareLink" readonly dir="ltr" style="flex:1"><button type="button" id="copyLinkBtn">نسخ الرابط</button></div>
+  <label class="inline" style="align-items:center;gap:8px;margin-top:14px"><input type="checkbox" id="sharePublic" style="width:auto"> شجرة عامة — أي مسجّل دخول يقدر يشوفها (مشاهد فقط)</label>
+  <h3 style="margin:16px 0 8px">الأعضاء</h3>
+  <div id="membersList"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+    <input id="newMemberUid" placeholder="معرّف المستخدم UID" style="flex:1;min-width:160px" dir="ltr">
+    <select id="newMemberRole" style="width:auto"><option value="viewer">مشاهد</option><option value="editor">محرر</option><option value="contributor">مساهم</option></select>
+    <button type="button" id="addMemberBtn" class="ghost">إضافة عضو</button>
+  </div>
+  <p style="color:var(--muted);font-size:13px">معرّف المستخدم (UID) يظهر لكل شخص في قائمته الجانبية بعد تسجيل الدخول — انسخه من عنده وأضِفه هنا لمنحه دور محرر أو مساهم.</p>
+  <div style="display:flex;gap:8px;margin-top:14px"><button type="button" id="closeShareBtn" class="ghost">إغلاق</button></div>
+</div></div>
+
+<div id="suggModal"><div class="box">
+  <h2>الاقتراحات</h2>
+  <p style="color:var(--muted)">اقتراحات المساهمين — وافق عليها لتظهر في الشجرة أو ارفضها.</p>
+  <div id="suggList"></div>
+  <div style="display:flex;gap:8px;margin-top:14px"><button type="button" id="closeSuggBtn" class="ghost">إغلاق</button></div>
 </div></div>
 
 <footer>أصولنا — منصة مفتوحة لشجرة العائلة · Firebase + Google · إصدار تجريبي للاختبار على GitHub Pages</footer>
@@ -218,7 +315,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, query, where, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, where, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCCsVnguR-XNC1fM_jnRizAPFyQNPH7uU4",
@@ -251,7 +348,41 @@ function applyLang(){
 $("langBtn").onclick = ()=>{ lang = lang==="ar"?"en":"ar"; applyLang(); };
 $("themeBtn").onclick = ()=>{ const h=document.documentElement; h.dataset.theme = h.dataset.theme==="dark"?"light":"dark"; $("themeBtn").textContent = h.dataset.theme==="dark"?"☀️":"🌙"; };
 
+// drawer (menu)
+function openDrawer(){ $("drawer").classList.add("open"); $("drawerBackdrop").style.display="block"; }
+function closeDrawer(){ $("drawer").classList.remove("open"); $("drawerBackdrop").style.display="none"; }
+$("menuBtn").onclick=openDrawer;
+$("drawerClose").onclick=closeDrawer;
+$("drawerBackdrop").onclick=closeDrawer;
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeDrawer(); });
+
+// animated search: 50px circle expands to a 300px pill; collapses when empty + suggestions closed
+const searchBox=$("searchBox"), searchInput=$("search");
+function expandSearch(){ searchBox.classList.add("expanded"); document.querySelector("header").classList.add("search-open"); }
+function maybeCollapseSearch(){
+  setTimeout(()=>{
+    const box=$("suggest");
+    const suggestOpen = box && box.style.display==="block";
+    if(!searchInput.value.trim() && !suggestOpen){
+      searchBox.classList.remove("expanded");
+      document.querySelector("header").classList.remove("search-open");
+    }
+  }, 180);
+}
+searchBox.addEventListener("click", ()=>{ expandSearch(); searchInput.focus(); });
+searchInput.addEventListener("focus", expandSearch);
+searchInput.addEventListener("blur", maybeCollapseSearch);
+
 let user=null, trees=[], persons=[], currentTree=null, selectedId=null;
+// sharing roles (server-enforced by Firestore rules; the link alone grants nothing)
+let accessRole=null; // 'owner' | 'editor' | 'contributor' | 'viewer'
+let suggestions=[];
+let openingId=null;
+const linkParams=new URLSearchParams(location.search);
+const linkTreeId=linkParams.get("tree");
+const linkRoleParam=["viewer","editor","contributor"].includes(linkParams.get("role")) ? linkParams.get("role") : "viewer";
+function isOwnerOf(tree, u){ return !!(u && tree && tree.ownerId===u.uid); }
+function canEditPersons(){ return accessRole==="owner" || accessRole==="editor"; }
 let transform={x:20,y:20,k:1};
 let viewMode="tree";           // tree | branches | generations
 let collapsedIds=new Set();    // branches view: collapsed nodes
@@ -280,23 +411,35 @@ $("loginBtn") && document.addEventListener("click", e=>{
     });
   }
   if(e.target.id==="logoutBtn"){ signOut(auth); }
+  if(e.target.id==="copyUidBtn"){ const t=$("myUid")?.textContent||""; if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>{ e.target.textContent="تم ✓"; setTimeout(()=>{ e.target.textContent="نسخ"; },1200); }).catch(()=>{}); }
 });
 
-let unsubTrees=null, unsubPersons=null;
+let unsubTrees=null, unsubPersons=null, unsubSugg=null;
 onAuthStateChanged(auth, u=>{
   user=u; clearError();
   if(u){
-    $("authArea").innerHTML = `<span>${u.displayName||u.email}</span> <button id="logoutBtn" class="ghost">تسجيل الخروج</button>`;
+    $("authArea").innerHTML = `<div class="drawer-user">${u.displayName||u.email}</div><div style="color:var(--muted);font-size:12px">UID: <span id="myUid" style="direction:ltr;unicode-bidi:plaintext">${u.uid}</span> <button class="ghost" id="copyUidBtn" style="padding:2px 8px;font-size:12px">نسخ</button></div><button id="logoutBtn" class="ghost nav-item">تسجيل الخروج</button>`;
     $("welcome").style.display="none"; $("treesView").style.display="block";
     if(unsubTrees) unsubTrees();
     unsubTrees = onSnapshot(query(collection(db,"trees"), where("ownerId","==",u.uid)), snap=>{
       trees = snap.docs.map(d=>({id:d.id,...d.data()})); renderTrees();
-      try{ const saved=localStorage.getItem("osoulna_currentTree"); if(saved && trees.some(t=>t.id===saved) && (!currentTree || currentTree.id!==saved)) openTree(saved); }catch(e){}
+      try{
+        const saved=localStorage.getItem("osoulna_currentTree"); const savedRole=localStorage.getItem("osoulna_currentRole")||"viewer";
+        if(saved && (!currentTree || currentTree.id!==saved)){
+          if(trees.some(t=>t.id===saved)) openTree(saved);
+          else openSharedTree(saved, savedRole);
+        } else if(linkTreeId && (!currentTree || currentTree.id!==linkTreeId)){
+          openSharedTree(linkTreeId, linkRoleParam);
+        }
+      }catch(e){}
     }, err=>{ if(err.code==="permission-denied") showError("Firestore يمنع الوصول: قواعد Firestore لم تُنشر بعد — انشر قواعد أصولنا في Firebase Console."); else showError("تعذر قراءة الأشجار من Firestore: "+err.message); });
+    if(linkTreeId && (!currentTree || currentTree.id!==linkTreeId)) openSharedTree(linkTreeId, linkRoleParam);
   } else {
-    $("authArea").innerHTML = `<button id="loginBtn">تسجيل الدخول بجوجل</button>`;
+    $("authArea").innerHTML = `<button id="loginBtn" class="nav-item">تسجيل الدخول بجوجل</button>`;
     $("welcome").style.display="block"; $("treesView").style.display="none"; $("treeView").style.display="none";
-    trees=[]; persons=[]; currentTree=null;
+    trees=[]; persons=[]; currentTree=null; accessRole=null;
+    if(unsubSugg){ unsubSugg(); unsubSugg=null; } suggestions=[];
+    if(linkTreeId) showError("سجّل دخولك بجوجل لفتح هذه الشجرة.");
   }
 });
 
@@ -313,20 +456,127 @@ $("createTreeBtn").onclick=async()=>{
   catch(e){ showError("تعذر إنشاء الشجرة: "+e.message); }
 };
 
-function openTree(id){
-  currentTree = trees.find(t=>t.id===id); if(!currentTree) return;
-  try{ localStorage.setItem("osoulna_currentTree", id); }catch(e){}
+function openTree(id, treeDoc){
+  currentTree = treeDoc || trees.find(t=>t.id===id); if(!currentTree) return;
+  accessRole="owner";
+  try{ localStorage.setItem("osoulna_currentTree", id); localStorage.setItem("osoulna_currentRole", "owner"); }catch(e){}
   $("treeName").textContent = currentTree.name;
   $("treesView").style.display="none"; $("treeView").style.display="block"; $("welcome").style.display="none";
   if(unsubPersons) unsubPersons();
   unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap=>{
     persons = snap.docs.map(d=>({id:d.id,...d.data()})); renderTree();
   }, err=>{ if(err.code==="permission-denied") showError("Firestore يمنع الوصول: قواعد Firestore لم تُنشر بعد."); else showError("تعذر قراءة الأشخاص: "+err.message); });
+  applyRoleUI();
 }
-$("backBtn").onclick=()=>{ currentTree=null; persons=[]; try{ localStorage.removeItem("osoulna_currentTree"); }catch(e){} $("treeView").style.display="none"; $("treesView").style.display="block"; closePanel(); };
+
+// Open a tree from a share link (?tree=<id>&role=<viewer|editor|contributor>, default viewer).
+// The role comes ONLY from the members record (or public=viewer); the link role is the
+// requested invite role and is redeemed only if an owner-created invite exists for it.
+async function openSharedTree(id, requestedRole){
+  requestedRole = requestedRole || "viewer";
+  if(openingId===id || (currentTree && currentTree.id===id)) return;
+  if(!user){ showError("سجّل دخولك بجوجل لفتح هذه الشجرة."); return; }
+  openingId=id;
+  try{
+    let snap;
+    try{ snap = await getDoc(doc(db,"trees",id)); }
+    catch(e){ if(e.code==="permission-denied") showError("هذه الشجرة خاصة."); else showError("تعذّر فتح الشجرة: "+e.message); return; }
+    if(!snap.exists()){ showError("الشجرة غير موجودة."); return; }
+    const tree={id:snap.id, ...snap.data()};
+    if(isOwnerOf(tree, user)){ openTree(id, tree); return; }
+    let role=null, hadInvite=false;
+    try{
+      const m = await getDoc(doc(db,"members", id+"_"+user.uid));
+      if(m.exists()) role = m.data().role;
+    }catch(e){}
+    if(!role){
+      try{
+        const inv = await getDoc(doc(db,"invites", id+"_"+requestedRole));
+        if(inv.exists()){
+          hadInvite=true;
+          await setDoc(doc(db,"members", id+"_"+user.uid), {treeId:id, userId:user.uid, role:requestedRole, token:inv.data().token||null, createdAt:serverTimestamp()});
+          role = requestedRole;
+        }
+      }catch(e){ /* invite redemption needs the owner to add the member (rules) */ }
+    }
+    if(!role && tree.public===true) role="viewer";
+    if(!role){
+      showError(hadInvite ? "هذه الشجرة خاصة — لديك دعوة، لكن يحتاج المالك إضافتك من قائمة الأعضاء في نافذة المشاركة." : "هذه الشجرة خاصة.");
+      return;
+    }
+    accessRole=role; currentTree=tree;
+    try{ localStorage.setItem("osoulna_currentTree", id); localStorage.setItem("osoulna_currentRole", role); }catch(e){}
+    $("treeName").textContent = tree.name;
+    $("treesView").style.display="none"; $("treeView").style.display="block"; $("welcome").style.display="none";
+    if(unsubPersons) unsubPersons();
+    unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap2=>{
+      persons = snap2.docs.map(d=>({id:d.id,...d.data()})); renderTree();
+    }, err=>{ if(err.code==="permission-denied") showError("هذه الشجرة خاصة."); else showError("تعذر قراءة الأشخاص: "+err.message); });
+    applyRoleUI();
+  } finally { openingId=null; }
+}
+
+function applyRoleUI(){
+  const owner = accessRole==="owner";
+  const editor = owner || accessRole==="editor";
+  const contrib = accessRole==="contributor";
+  $("shareBtn").style.display = owner ? "" : "none";
+  $("suggBtn").style.display = owner ? "" : "none";
+  $("addRootBtn").style.display = (editor || contrib) ? "" : "none";
+  $("layoutBtn").style.display = editor ? "" : "none";
+  if(owner) subscribeSuggestions();
+  else { if(unsubSugg){ unsubSugg(); unsubSugg=null; } suggestions=[]; updateSuggCount(); }
+}
+
+function subscribeSuggestions(){
+  if(unsubSugg) unsubSugg();
+  if(!currentTree || accessRole!=="owner") return;
+  unsubSugg = onSnapshot(query(collection(db,"suggestions"), where("treeId","==",currentTree.id), where("status","==","pending")), snap=>{
+    suggestions = snap.docs.map(d=>({id:d.id,...d.data()}));
+    updateSuggCount(); renderSuggList();
+  }, ()=>{});
+}
+function updateSuggCount(){ const c=$("suggCount"); if(c) c.textContent = suggestions.length ? `(${suggestions.length})` : ""; }
+function renderSuggList(){
+  const box=$("suggList"); if(!box) return;
+  if(!suggestions.length){ box.innerHTML="<p style='color:var(--muted)'>لا توجد اقتراحات معلّقة.</p>"; return; }
+  const typeLabel={add:"إضافة", edit:"تعديل", delete:"حذف"};
+  box.innerHTML=suggestions.map(sg=>{
+    const d=sg.data||{};
+    const nm=((d.firstName||"")+" "+(d.familyName||"")).trim()||"بدون اسم";
+    return `<div class="tree-item"><div><b>${esc(typeLabel[sg.type]||sg.type)}: ${esc(nm)}</b><div style="color:var(--muted);font-size:13px">${esc(sg.byEmail||"")}${d.birthDate?` · ${esc(String(d.birthDate).slice(0,4))}`:""}</div></div><div style="display:flex;gap:6px"><button data-approve="${sg.id}">قبول</button><button data-reject="${sg.id}" class="ghost">رفض</button></div></div>`;
+  }).join("");
+  box.querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>approveSuggestion(suggestions.find(x=>x.id===b.dataset.approve)));
+  box.querySelectorAll("[data-reject]").forEach(b=>b.onclick=()=>rejectSuggestion(suggestions.find(x=>x.id===b.dataset.reject)));
+}
+async function approveSuggestion(sg){
+  if(!sg) return;
+  try{
+    if(sg.type==="add"){
+      const base={...sg.data, treeId:sg.treeId, x:null, y:null, updatedAt:serverTimestamp()};
+      const ref=await addDoc(collection(db,"persons"), base);
+      if(sg.relation==="father" && sg.targetId){ await updateDoc(doc(db,"persons",sg.targetId), {fatherId:ref.id}); }
+      if(sg.relation==="spouse" && sg.targetId){ await updateDoc(doc(db,"persons",sg.targetId), {spouseId:ref.id}); }
+    } else if(sg.type==="edit" && sg.personId){
+      const d={...sg.data}; delete d.fatherId; delete d.motherId; delete d.spouseId;
+      await updateDoc(doc(db,"persons",sg.personId), {...d, updatedAt:serverTimestamp()});
+    } else if(sg.type==="delete" && sg.personId){
+      await deleteDoc(doc(db,"persons",sg.personId));
+      for(const q of persons){ const upd={}; if(q.fatherId===sg.personId) upd.fatherId=null; if(q.motherId===sg.personId) upd.motherId=null; if(q.spouseId===sg.personId) upd.spouseId=null; if(Object.keys(upd).length) await updateDoc(doc(db,"persons",q.id), upd); }
+    }
+    await updateDoc(doc(db,"suggestions",sg.id), {status:"approved"});
+  }catch(e){ showError("تعذّر قبول الاقتراح: "+e.message); }
+}
+async function rejectSuggestion(sg){
+  if(!sg) return;
+  try{ await updateDoc(doc(db,"suggestions",sg.id), {status:"rejected"}); }
+  catch(e){ showError("تعذّر رفض الاقتراح: "+e.message); }
+}
+$("backBtn").onclick=()=>{ currentTree=null; persons=[]; accessRole=null; if(unsubSugg){unsubSugg();unsubSugg=null;} suggestions=[]; try{ localStorage.removeItem("osoulna_currentTree"); localStorage.removeItem("osoulna_currentRole"); }catch(e){} $("treeView").style.display="none"; $("treesView").style.display="block"; closePanel(); };
 
 // view-mode tabs
 function setView(mode){
+  if(!currentTree){ closeDrawer(); return; }
   viewMode=mode;
   document.querySelectorAll(".viewtabs button").forEach(b=>b.classList.toggle("active", b.dataset.view===mode));
   $("viewport").style.display = mode==="tree"?"block":"none";
@@ -336,7 +586,7 @@ function setView(mode){
   if(mode==="branches") renderBranches();
   if(mode==="generations") renderGenerations();
 }
-document.querySelectorAll(".viewtabs button").forEach(b=>b.onclick=()=>setView(b.dataset.view));
+document.querySelectorAll(".viewtabs button").forEach(b=>b.onclick=()=>{ setView(b.dataset.view); closeDrawer(); });
 $("expandAllBtn").onclick=()=>{ collapsedIds.clear(); renderBranches(); };
 $("collapseAllBtn").onclick=()=>{ persons.forEach(p=>{ if(childrenMap()[p.id]?.length) collapsedIds.add(p.id); }); renderBranches(); };
 $("branchDepth").onchange=e=>{ branchDepth=parseInt(e.target.value)||0; renderBranches(); };
@@ -394,6 +644,7 @@ function layoutPositions(){
   return pos;
 }
 function applyTransform(){ $("world").style.transform=`translate(${transform.x}px,${transform.y}px) scale(${transform.k})`; }
+function smoothWorld(){ const w=$("world"); w.classList.add("smooth"); clearTimeout(w._st); w._st=setTimeout(()=>w.classList.remove("smooth"),450); }
 function renderTree(){
   if(!currentTree) return;
   const gen=generations();
@@ -487,30 +738,97 @@ function renderGenerations(){
 let dragCtx=null;
 function startDrag(e,p,pp){
   e.stopPropagation();
+  $("cards").classList.remove("smooth"); $("world").classList.remove("smooth");
   const startX=e.clientX, startY=e.clientY, ox=pp.x, oy=pp.y; let moved=false;
   const el=e.currentTarget;
-  function mv(ev){ const dx=(ev.clientX-startX)/transform.k, dy=(ev.clientY-startY)/transform.k; if(Math.abs(dx)+Math.abs(dy)>5) moved=true; if(moved){ el.style.left=(ox+dx)+"px"; el.style.top=(oy+dy)+"px"; dragCtx={p, x:ox+dx, y:oy+dy}; } }
+  const editable=canEditPersons();
+  function mv(ev){ if(!editable) return; const dx=(ev.clientX-startX)/transform.k, dy=(ev.clientY-startY)/transform.k; if(Math.abs(dx)+Math.abs(dy)>5) moved=true; if(moved){ el.style.left=(ox+dx)+"px"; el.style.top=(oy+dy)+"px"; dragCtx={p, x:ox+dx, y:oy+dy}; } }
   function up(){ document.removeEventListener("pointermove",mv); document.removeEventListener("pointerup",up);
     if(!moved){ selectPerson(p.id); }
-    else if(dragCtx){ updateDoc(doc(db,"persons",p.id), {x:Math.round(dragCtx.x), y:Math.round(dragCtx.y), updatedAt:serverTimestamp()}).catch(err=>showError("تعذر حفظ مكان البطاقة: "+err.message)); }
+    else if(dragCtx && editable){ updateDoc(doc(db,"persons",p.id), {x:Math.round(dragCtx.x), y:Math.round(dragCtx.y), updatedAt:serverTimestamp()}).catch(err=>showError("تعذر حفظ مكان البطاقة: "+err.message)); }
     dragCtx=null; }
   document.addEventListener("pointermove",mv); document.addEventListener("pointerup",up);
 }
-let panCtx=null;
+// pan + pinch-to-zoom (two fingers) + double-tap zoom on the tree viewport
+const vptrs=new Map();
+let panCtx=null, pinchCtx=null, lastTap={t:0,x:0,y:0};
+function vpos(e){ const r=$("viewport").getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; }
+function toggleZoomAt(p){
+  smoothWorld();
+  if(transform.k>1.1){ transform={x:20,y:20,k:.85}; }
+  else{
+    const k=1.4;
+    const wx=(p.x-transform.x)/transform.k, wy=(p.y-transform.y)/transform.k;
+    transform={x:p.x-wx*k, y:p.y-wy*k, k};
+  }
+  applyTransform();
+}
 $("viewport").addEventListener("pointerdown", e=>{
-  if(!e.target.closest(".person")) closePanel();
   if(e.target.closest(".person")) return;
-  panCtx={x:e.clientX, y:e.clientY, tx:transform.x, ty:transform.y};
-  const mv=ev=>{ transform.x=panCtx.tx+(ev.clientX-panCtx.x); transform.y=panCtx.ty+(ev.clientY-panCtx.y); applyTransform(); };
-  const up=()=>{ document.removeEventListener("pointermove",mv); document.removeEventListener("pointerup",up); };
-  document.addEventListener("pointermove",mv); document.addEventListener("pointerup",up);
+  closePanel();
+  $("world").classList.remove("smooth");
+  const p=vpos(e);
+  vptrs.set(e.pointerId, p);
+  try{ $("viewport").setPointerCapture(e.pointerId); }catch(err){}
+  if(vptrs.size===2){
+    const [a,b]=[...vptrs.values()];
+    const d0=Math.hypot(b.x-a.x, b.y-a.y)||1;
+    const mid0={x:(a.x+b.x)/2, y:(a.y+b.y)/2};
+    pinchCtx={d0, k0:transform.k, wx:(mid0.x-transform.x)/transform.k, wy:(mid0.y-transform.y)/transform.k};
+    panCtx=null;
+    return;
+  }
+  if(vptrs.size===1) panCtx={x:e.clientX, y:e.clientY, tx:transform.x, ty:transform.y};
 });
-$("viewport").addEventListener("wheel", e=>{ e.preventDefault(); transform.k=Math.min(1.6,Math.max(.35,transform.k*(e.deltaY<0?1.1:0.9))); applyTransform(); }, {passive:false});
-$("zoomIn").onclick=()=>{ transform.k=Math.min(1.6,transform.k*1.2); applyTransform(); };
-$("zoomOut").onclick=()=>{ transform.k=Math.max(.35,transform.k/1.2); applyTransform(); };
-$("fitBtn").onclick=()=>{ transform={x:20,y:20,k:.85}; applyTransform(); };
+$("viewport").addEventListener("pointermove", e=>{
+  if(!vptrs.has(e.pointerId)) return;
+  vptrs.set(e.pointerId, vpos(e));
+  if(pinchCtx && vptrs.size>=2){
+    const [a,b]=[...vptrs.values()];
+    const d=Math.hypot(b.x-a.x, b.y-a.y);
+    const mid={x:(a.x+b.x)/2, y:(a.y+b.y)/2};
+    const k=Math.min(1.6, Math.max(.35, pinchCtx.k0*d/pinchCtx.d0));
+    transform.k=k;
+    transform.x=mid.x-pinchCtx.wx*k;
+    transform.y=mid.y-pinchCtx.wy*k;
+    applyTransform();
+    return;
+  }
+  if(panCtx && vptrs.size===1){
+    transform.x=panCtx.tx+(e.clientX-panCtx.x);
+    transform.y=panCtx.ty+(e.clientY-panCtx.y);
+    applyTransform();
+  }
+});
+function vend(e){
+  if(!vptrs.has(e.pointerId)) return;
+  const p=vpos(e);
+  let moved=0;
+  if(panCtx) moved=Math.hypot(e.clientX-panCtx.x, e.clientY-panCtx.y);
+  const wasPinch=!!pinchCtx;
+  vptrs.delete(e.pointerId);
+  if(wasPinch){ if(vptrs.size<2){ pinchCtx=null; panCtx=null; } return; }
+  panCtx=null;
+  if(moved>12){ lastTap={t:0,x:0,y:0}; return; }
+  const now=Date.now();
+  if(now-lastTap.t<320 && Math.hypot(p.x-lastTap.x, p.y-lastTap.y)<40){
+    lastTap={t:0,x:0,y:0};
+    toggleZoomAt(p);
+  } else lastTap={t:now, x:p.x, y:p.y};
+}
+$("viewport").addEventListener("pointerup", vend);
+$("viewport").addEventListener("pointercancel", vend);
+$("viewport").addEventListener("wheel", e=>{ e.preventDefault(); smoothWorld(); transform.k=Math.min(1.6,Math.max(.35,transform.k*(e.deltaY<0?1.1:0.9))); applyTransform(); }, {passive:false});
+$("zoomIn").onclick=()=>{ smoothWorld(); transform.k=Math.min(1.6,transform.k*1.2); applyTransform(); };
+$("zoomOut").onclick=()=>{ smoothWorld(); transform.k=Math.max(.35,transform.k/1.2); applyTransform(); };
+$("fitBtn").onclick=()=>{ smoothWorld(); transform={x:20,y:20,k:.85}; applyTransform(); };
 $("layoutBtn").onclick=async()=>{
+  if(!canEditPersons()) return;
   const pos=layoutPositions();
+  const cards=$("cards"); cards.classList.add("smooth");
+  persons.forEach(p=>{ const el=cards.querySelector(`[data-id="${p.id}"]`); if(el && pos[p.id]){ el.style.left=pos[p.id].x+"px"; el.style.top=pos[p.id].y+"px"; } });
+  await new Promise(r=>setTimeout(r,380));
+  cards.classList.remove("smooth");
   for(const p of persons){ try{ await updateDoc(doc(db,"persons",p.id), {x:pos[p.id].x, y:pos[p.id].y, updatedAt:serverTimestamp()}); }catch(e){ showError("تعذر الترتيب التلقائي: "+e.message); break; } }
 };
 $("addRootBtn").onclick=()=>openForm("add", null);
@@ -546,10 +864,11 @@ function selectPerson(id){
     <h3>الأقارب</h3>
     ${relRow(father,"الوالد")}${relRow(mother,"الوالدة")}${relRow(spouse,"الزوج/الزوجة")}${kids.map(k=>relRow(k,"ابن")).join("")||""}
     ${!father && !mother && !spouse && !kids.length ? `<p style="color:var(--muted)">لا يوجد أقارب مسجلون بعد.</p>` : ""}
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+    ${(canEditPersons() || accessRole==="contributor") ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
       <button data-f="child">+ إضافة ابن</button><button data-f="father" class="ghost">+ إضافة أب</button><button data-f="spouse" class="ghost">+ إضافة زوج/زوجة</button>
-      <button data-f="edit" class="ghost">تعديل</button><button data-f="del" class="danger">حذف</button>
-    </div>`;
+      <button data-f="edit" class="ghost">تعديل</button>
+      ${canEditPersons() ? `<button data-f="del" class="danger">حذف</button>` : ""}
+    </div>` : `<p style="color:var(--muted);font-size:13px;margin-top:14px">وضع العرض فقط.</p>`}`;
   $("panel").classList.add("open"); $("panelBackdrop").style.display="block";
   $("panel").querySelectorAll("[data-sel]").forEach(el=>el.onclick=()=>selectPerson(el.dataset.sel));
   $("panel").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{
@@ -565,7 +884,9 @@ $("panelBackdrop").onclick=()=>closePanel();
 let formMode="add", formTarget=null;
 function openForm(mode, target){
   formMode=mode; formTarget=target;
-  $("formTitle").textContent = mode==="edit" ? "تعديل البيانات" : mode==="child" ? "إضافة ابن" : mode==="father" ? "إضافة أب" : mode==="spouse" ? "إضافة زوج/زوجة" : "إضافة شخص";
+  const suggPrefix = accessRole==="contributor" ? "اقتراح " : "";
+  $("formTitle").textContent = suggPrefix + (mode==="edit" ? "تعديل البيانات" : mode==="child" ? "إضافة ابن" : mode==="father" ? "إضافة أب" : mode==="spouse" ? "إضافة زوج/زوجة" : "إضافة شخص");
+  $("savePersonBtn").textContent = accessRole==="contributor" ? "إرسال الاقتراح" : "حفظ";
   if(mode==="edit" && target){
     $("fFirst").value=target.firstName||""; $("fFamily").value=target.familyName||""; setGender(target.gender||"ذكر");
     setDateFields("fBirth", target.birthDate); setDateFields("fDeath", target.deathDate); $("fAlive").checked=!!target.alive; setDeathDisabled(!!target.alive);
@@ -580,6 +901,21 @@ $("personForm").onsubmit=async e=>{
   e.preventDefault();
   const data={ firstName:$("fFirst").value.trim(), familyName:$("fFamily").value.trim(), gender:genderSel, birthDate:buildDate($("fBirthY").value,$("fBirthM").value,$("fBirthD").value), deathDate:$("fAlive").checked?null:buildDate($("fDeathY").value,$("fDeathM").value,$("fDeathD").value), alive:$("fAlive").checked, phone:$("fPhone").value.trim(), story:$("fStory").value.trim(), updatedAt:serverTimestamp() };
   if(!data.firstName){ alert("الاسم الأول مطلوب"); return; }
+  if(accessRole==="contributor"){
+    try{
+      const sug={ treeId:currentTree.id, type: formMode==="edit" ? "edit" : "add", personId: (formMode==="edit" && formTarget) ? formTarget.id : null, targetId: formTarget ? formTarget.id : null, relation: formMode==="edit" ? null : (formMode==="child" ? "child" : formMode==="father" ? "father" : formMode==="spouse" ? "spouse" : "root"), data:{...data, fatherId:null, motherId:null, spouseId:null}, status:"pending", byUserId:user.uid, byEmail:user.email||"", createdAt:serverTimestamp() };
+      if(sug.relation==="child" && formTarget){
+        if(formTarget.gender==="أنثى") sug.data.motherId=formTarget.id; else sug.data.fatherId=formTarget.id;
+        if(formTarget.spouseId){ const sp=persons.find(x=>x.id===formTarget.spouseId); if(sp){ if(sp.gender==="أنثى") sug.data.motherId=sp.id; else sug.data.fatherId=sp.id; } }
+      }
+      if(sug.relation==="spouse" && formTarget){ sug.data.spouseId=formTarget.id; }
+      await addDoc(collection(db,"suggestions"), sug);
+      $("modal").classList.remove("open");
+      alert("تم إرسال الاقتراح إلى مالك الشجرة للموافقة عليه.");
+    }catch(err){ showError("تعذّر إرسال الاقتراح: "+err.message); }
+    return;
+  }
+  if(!canEditPersons()){ showError("ليس لديك صلاحية التعديل على هذه الشجرة."); return; }
   try{
     if(formMode==="edit" && formTarget){ await updateDoc(doc(db,"persons",formTarget.id), data); }
     else{
@@ -597,6 +933,7 @@ $("personForm").onsubmit=async e=>{
   }catch(err){ showError("تعذر الحفظ: "+err.message); }
 };
 async function deletePerson(p){
+  if(!canEditPersons()){ showError("ليس لديك صلاحية الحذف على هذه الشجرة."); return; }
   if(!confirm("هل أنت متأكد من حذف «"+fullName(p)+"»؟")) return;
   try{
     await deleteDoc(doc(db,"persons",p.id));
@@ -620,10 +957,66 @@ $("search").addEventListener("input", ()=>{
 function jumpTo(id){
   const p=persons.find(x=>x.id===id); if(!p) return;
   setView("tree");
+  smoothWorld();
   const pos=layoutPositions(); const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[id];
   transform={x:200-pp.x*transform.k, y:150-pp.y*transform.k, k:transform.k};
   selectPerson(id);
 }
+// sharing: roles, invite links, public toggle, members (owner only; rules enforce)
+function shareRoleSelected(){ return (document.querySelector('input[name="shareRole"]:checked')||{}).value || "viewer"; }
+function shareLinkFor(role){ return `https://ahmed0soliman6.github.io/osoulna/?tree=${currentTree.id}&role=${role}`; }
+function refreshShareLink(){ if(currentTree) $("shareLink").value = shareLinkFor(shareRoleSelected()); }
+async function ensureInvite(role){
+  const token = Math.random().toString(36).slice(2,10) + Date.now().toString(36);
+  try{
+    const ref = doc(db,"invites", currentTree.id+"_"+role);
+    const ex = await getDoc(ref);
+    if(!ex.exists()) await setDoc(ref, {treeId:currentTree.id, role, token, createdBy:user.uid, createdAt:serverTimestamp()});
+  }catch(e){ showError("تعذّر إنشاء الدعوة: "+e.message); }
+}
+$("shareBtn").onclick=()=>{
+  if(!currentTree || accessRole!=="owner") return;
+  refreshShareLink();
+  $("sharePublic").checked = !!currentTree.public;
+  $("shareModal").classList.add("open");
+  loadMembers();
+};
+document.querySelectorAll('input[name="shareRole"]').forEach(r=>r.addEventListener("change", refreshShareLink));
+$("copyLinkBtn").onclick=async()=>{
+  const role=shareRoleSelected();
+  await ensureInvite(role);
+  refreshShareLink();
+  const link=$("shareLink").value;
+  try{ await navigator.clipboard.writeText(link); $("copyLinkBtn").textContent="تم النسخ ✓"; setTimeout(()=>{ $("copyLinkBtn").textContent="نسخ الرابط"; },1500); }
+  catch(e){ $("shareLink").select(); document.execCommand("copy"); }
+};
+$("sharePublic").onchange=async e=>{
+  try{ await updateDoc(doc(db,"trees",currentTree.id), {public:e.target.checked}); currentTree.public=e.target.checked; }
+  catch(err){ showError("تعذّر تغيير الخصوصية: "+err.message); e.target.checked=!e.target.checked; }
+};
+$("closeShareBtn").onclick=()=>$("shareModal").classList.remove("open");
+$("suggBtn").onclick=()=>{ renderSuggList(); $("suggModal").classList.add("open"); };
+$("closeSuggBtn").onclick=()=>$("suggModal").classList.remove("open");
+async function loadMembers(){
+  const box=$("membersList"); if(!box || !currentTree) return;
+  box.innerHTML="<p style='color:var(--muted)'>جارٍ التحميل...</p>";
+  try{
+    const snap=await getDocs(query(collection(db,"members"), where("treeId","==",currentTree.id)));
+    const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
+    if(!rows.length){ box.innerHTML="<p style='color:var(--muted)'>لا يوجد أعضاء بعد — الأعضاء يظهرون هنا بعد إضافتهم.</p>"; return; }
+    box.innerHTML=rows.map(m=>`<div class="tree-item"><div><b style="direction:ltr;unicode-bidi:plaintext">${esc(m.userId)}</b><div style="color:var(--muted);font-size:13px">${esc(m.role||"")}</div></div><button class="ghost" data-unmember="${esc(m.userId)}">إزالة</button></div>`).join("");
+    box.querySelectorAll("[data-unmember]").forEach(b=>b.onclick=async()=>{
+      try{ await deleteDoc(doc(db,"members", currentTree.id+"_"+b.dataset.unmember)); loadMembers(); }
+      catch(e){ showError("تعذّر إزالة العضو: "+e.message); }
+    });
+  }catch(e){ box.innerHTML="<p style='color:var(--muted)'>تعذّر تحميل الأعضاء.</p>"; }
+}
+$("addMemberBtn").onclick=async()=>{
+  const uid=$("newMemberUid").value.trim(); const role=$("newMemberRole").value;
+  if(!uid){ alert("اكتب معرّف المستخدم UID"); return; }
+  try{ await setDoc(doc(db,"members", currentTree.id+"_"+uid), {treeId:currentTree.id, userId:uid, role, createdAt:serverTimestamp()}); $("newMemberUid").value=""; loadMembers(); }
+  catch(e){ showError("تعذّر إضافة العضو: "+e.message); }
+};
 applyTransform();
 </script>
 </body>
