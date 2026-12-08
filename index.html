@@ -6,8 +6,8 @@
 <title>أصولنا — شجرة العائلة</title>
 <link rel="icon" href="logo.svg">
 <style>
-:root{--bg:#E0E5EC;--bg-grad:#E0E5EC;--bg2:#E0E5EC;--card:#E0E5EC;--card2:#E0E5EC;--input:#E0E5EC;--teal:#4299E1;--teal2:#3182CE;--accent:#4299E1;--gold:#b45309;--goldsoft:#e8a33d;--statnum:#4299E1;--text:#4A5568;--muted:#8FA0B5;--border:#E0E5EC;--shadow:8px 8px 16px #C8CCD1,-8px -8px 16px #FFFFFF;--btnshadow:8px 8px 16px #C8CCD1,-8px -8px 16px #FFFFFF;--btnpress:inset 6px 6px 12px #C8CCD1,inset -6px -6px 12px #FFFFFF;--inputshadow:inset 8px 8px 16px #C8CCD1,inset -8px -8px 16px #FFFFFF;--btnbg:#E0E5EC;--btntext:#4299E1;--danger:#E53E3E;--deadbg:#fef3c7;--deadtext:#b45309;--errbg:#E0E5EC;--errtext:#E53E3E;--errborder:#E53E3E}
-html[data-theme="dark"]{--bg:#050912;--bg-grad:radial-gradient(circle at center,#202a38 0%,#111827 45%,#050912 100%);--bg2:#0d1524;--card:radial-gradient(circle at 50% 30%,#1d2839,#0e1622 70%);--card2:#131e2c;--input:rgba(5,15,25,.8);--teal:#00d5ff;--teal2:#00ffff;--accent:#00ffff;--gold:#e8a33d;--goldsoft:#e8a33d;--statnum:#eafcff;--text:#e6f4f1;--muted:#8fa8b3;--border:rgba(255,255,255,.08);--shadow:inset 10px 10px 30px rgba(255,255,255,.04),inset -15px -15px 35px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.5);--btnshadow:8px 8px 16px rgba(0,0,0,.6),-8px -8px 16px rgba(255,255,255,.06);--btnpress:inset 6px 6px 12px rgba(0,0,0,.6),inset -6px -6px 12px rgba(255,255,255,.05);--btnbg:#131e2c;--btntext:#00ffff;--inputshadow:inset 6px 6px 14px rgba(0,0,0,.55),inset -6px -6px 14px rgba(255,255,255,.03);--deadbg:#2a2118;--deadtext:#e8a33d;--errbg:#3a1414;--errtext:#fca5a5;--errborder:#7f1d1d;--nav-glow1:#00eaff;--nav-glow2:#ffffff;--nav-softglow:0 0 16px rgba(0,234,255,.45)}
+:root{--bg:#E0E5EC;--bg-grad:#E0E5EC;--bg2:#E0E5EC;--card:#E0E5EC;--card2:#E0E5EC;--input:#E0E5EC;--teal:#4299E1;--teal2:#3182CE;--accent:#4299E1;--gold:#b45309;--goldsoft:#e8a33d;--statnum:#4299E1;--text:#4A5568;--muted:#8FA0B5;--border:#E0E5EC;--shadow:8px 8px 16px #C8CCD1,-8px -8px 16px #FFFFFF;--btnshadow:8px 8px 16px #C8CCD1,-8px -8px 16px #FFFFFF;--btnpress:inset 6px 6px 12px #C8CCD1,inset -6px -6px 12px #FFFFFF;--inputshadow:inset 8px 8px 16px #C8CCD1,inset -8px -8px 16px #FFFFFF;--btnbg:#E0E5EC;--btntext:#4299E1;--danger:#E53E3E;--deadbg:#fef3c7;--deadtext:#b45309;--errbg:#E0E5EC;--errtext:#E53E3E;--errborder:#E53E3E;--alive-on:#48BB78;--alive-off:#cbd5e1;--sweep:rgba(255,255,255,.55)}
+html[data-theme="dark"]{--bg:#050912;--bg-grad:radial-gradient(circle at center,#202a38 0%,#111827 45%,#050912 100%);--bg2:#0d1524;--card:#131e2c;--card2:#131e2c;--input:rgba(5,15,25,.8);--teal:#00d5ff;--teal2:#00ffff;--accent:#00ffff;--gold:#e8a33d;--goldsoft:#e8a33d;--statnum:#eafcff;--text:#e6f4f1;--muted:#8fa8b3;--border:rgba(255,255,255,.08);--shadow:8px 8px 16px rgba(0,0,0,.6),-8px -8px 16px rgba(255,255,255,.06);--btnshadow:8px 8px 16px rgba(0,0,0,.6),-8px -8px 16px rgba(255,255,255,.06);--btnpress:inset 6px 6px 12px rgba(0,0,0,.6),inset -6px -6px 12px rgba(255,255,255,.05);--btnbg:#131e2c;--btntext:#00ffff;--inputshadow:inset 6px 6px 14px rgba(0,0,0,.55),inset -6px -6px 14px rgba(255,255,255,.03);--deadbg:#2a2118;--deadtext:#e8a33d;--errbg:#3a1414;--errtext:#fca5a5;--errborder:#7f1d1d;--nav-glow1:#00eaff;--nav-glow2:#ffffff;--nav-softglow:0 0 16px rgba(0,234,255,.45);--alive-on:#00d5ff;--alive-off:#334155;--sweep:rgba(255,255,255,.15)}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg-grad,var(--bg));background-attachment:fixed;color:var(--text)}
 .halo{position:fixed;top:6%;left:50%;transform:translateX(-50%);width:72vw;height:52vh;border-radius:50%;background:rgba(0,255,255,.15);filter:blur(30px);pointer-events:none;z-index:0;display:none;animation:haloPulse 6s ease-in-out infinite}
@@ -27,7 +27,6 @@ html[data-theme="dark"] .halo{display:block}
 .searchbox.expanded{width:300px;max-width:60vw}
 .searchbox.expanded input{opacity:1;pointer-events:auto}
 .searchbox:focus-within{border-color:var(--accent)}
-html[data-theme="dark"] .searchbox:focus-within{box-shadow:0 0 12px rgba(0,255,255,.45)}
 /* slide-in drawer */
 #drawerBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:44;display:none}
 #drawer{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:84vw;background:var(--card);border-inline-end:1px solid var(--border);box-shadow:var(--shadow);z-index:45;padding:18px;overflow:auto;transform:translateX(-105%);transition:transform .35s ease}
@@ -54,8 +53,7 @@ html[data-theme="dark"] .searchbox:focus-within{box-shadow:0 0 12px rgba(0,255,2
 .navpill .nav-item{width:100%;padding:14px 25px;text-align:start;background:var(--btnbg);color:var(--btntext);border:0;font-size:15px;box-shadow:var(--btnshadow)}
 .navpill .nav-item.active{background:var(--accent);color:#fff;box-shadow:var(--btnpress)}
 .navpill .nav-item:active{box-shadow:var(--btnpress)}
-html[data-theme="dark"] .navpill .nav-item{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);color:var(--text);box-shadow:none}
-html[data-theme="dark"] .navpill .nav-item.active{background:linear-gradient(135deg,rgba(0,255,255,.12),#008cff33);color:#eafcff}
+html[data-theme="dark"] .navpill .nav-item.active{background:var(--accent);color:#050912;box-shadow:var(--btnpress)}
 /* smooth world transform + card positions (applied only for programmatic moves) */
 #world.smooth{transition:transform .35s ease}
 #cards.smooth .person{transition:left .35s ease,top .35s ease}
@@ -72,25 +70,20 @@ header{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var
 .logo{width:52px;height:52px;border-radius:14px;background:transparent;overflow:hidden;flex:none}
 .logo img{width:100%;height:100%;object-fit:contain;display:block}
 h1{margin:0;font-size:24px;color:var(--teal2)}
-html[data-theme="dark"] h1,html[data-theme="dark"] #welcome h2,html[data-theme="dark"] .stat b{text-shadow:0 0 5px rgba(0,255,255,.8),0 0 15px rgba(0,255,255,.45)}
 header .sub{color:var(--muted);font-size:13px}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
 ::placeholder{color:#8A97A8;opacity:1}
 html[data-theme="dark"] ::placeholder{color:var(--muted)}
-html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[data-theme="dark"] textarea:focus{box-shadow:0 0 10px rgba(0,255,255,.35)}
 /* Login-button style (Nilesh animated embossed login): pill capsule, surface bg, raised dual shadows, bold accent text; press sinks inset. Dark mode: same pill/press with the dark palette. */
 button{cursor:pointer;border:0;border-radius:50px;padding:12px 22px;background:var(--btnbg);color:var(--btntext);font-weight:700;font-size:18px;box-shadow:var(--btnshadow);transition:box-shadow .2s ease,color .2s ease}
 button:active{box-shadow:var(--btnpress)}
 button.ghost{background:var(--btnbg);color:var(--btntext);border:0}
-html[data-theme="dark"] button{background:var(--btnbg);color:var(--btntext);border:0}
-html[data-theme="dark"] button.ghost{background:var(--btnbg);color:var(--btntext);border:0}
 button.danger{background:var(--danger);color:#fff}
 button:disabled{opacity:.5;cursor:not-allowed}
 main{max-width:1200px;margin:0 auto;padding:18px;position:relative;z-index:1}
 .card{background:var(--card);border:1px solid var(--border);border-radius:32px;box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
 #welcome{position:relative;overflow:hidden;animation:floatY 6s ease-in-out infinite}
-#welcome::after{content:"";position:absolute;top:0;bottom:0;left:-90px;width:70px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-15deg);animation:sweep 7s ease-in-out infinite;pointer-events:none}
-html[data-theme="dark"] #welcome::after{background:linear-gradient(90deg,transparent,rgba(0,255,255,.18),transparent)}
+#welcome::after{content:"";position:absolute;top:0;bottom:0;left:-90px;width:70px;background:linear-gradient(90deg,transparent,var(--sweep),transparent);transform:skewX(-15deg);animation:sweep 7s ease-in-out infinite;pointer-events:none}
 .statusline{display:flex;align-items:center;gap:8px;font-size:14px}
 .statusline .dot{width:10px;height:10px;border-radius:50%;background:#48BB78;box-shadow:0 0 8px #48BB78;flex:none}
 #errorBox{display:none;background:var(--errbg);color:var(--errtext);border:1px solid var(--errborder);border-radius:14px;padding:12px;margin-bottom:14px}
@@ -109,7 +102,6 @@ html[data-theme="dark"] #viewport{background-image:radial-gradient(circle,rgba(0
 #world svg{position:absolute;top:0;left:0;width:4000px;height:2600px;pointer-events:none}
 .person{position:absolute;width:168px;background:var(--card);border:1.5px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:12px 10px 10px;text-align:center;cursor:grab;user-select:none}
 .person.selected{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,163,61,.35)}
-html[data-theme="dark"] .person.selected{box-shadow:0 0 0 3px rgba(232,163,61,.35),0 0 18px rgba(0,255,255,.25)}
 .person .init{width:46px;height:46px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;margin:0 auto 6px}
 .person.dead .init{background:var(--deadbg);color:var(--deadtext);border:1px solid var(--goldsoft)}
 .person .nm{font-weight:800;font-size:15px}
@@ -210,6 +202,31 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
 .swatch.none{background:var(--card2);color:var(--muted);font-size:14px;border:2px dashed var(--border)}
 .swatch.sel{outline:3px solid var(--accent);outline-offset:2px;transform:scale(1.1)}
 .bswatch{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-inline-end:4px}
+/* theme menu + account menu (Juzurna-style dropdowns) */
+.theme-wrap,.acct-wrap{position:relative;flex:none}
+.popmenu{position:absolute;top:54px;inset-inline-end:0;width:190px;background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:6px;z-index:60;display:none}
+.popmenu.open{display:block}
+.popmenu button{display:flex;align-items:center;gap:10px;width:100%;background:none;color:var(--text);border:0;border-radius:12px;padding:11px 12px;font-size:15px;box-shadow:none;text-align:start}
+.popmenu button.active{background:var(--card2);color:var(--accent);font-weight:800}
+.popmenu button .tcheck{margin-inline-start:auto;visibility:hidden;font-weight:800}
+.popmenu button.active .tcheck{visibility:visible}
+#acctMenu{width:270px}
+.avatar-btn{width:38px;height:38px;padding:0 !important;border-radius:50%;background:var(--teal);color:#fff;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;box-shadow:var(--btnshadow)}
+.avatar-btn img{width:100%;height:100%;object-fit:cover}
+#avatarInit{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.acct-head{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--border);margin-bottom:6px}
+.acct-photo{width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;overflow:hidden;flex:none}
+.acct-photo img{width:100%;height:100%;object-fit:cover}
+.acct-id{min-width:0}
+.acct-name{font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-email{color:var(--muted);font-size:12px;word-break:break-all}
+/* big "alive" switch */
+.alive-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card2);border:1px solid var(--border);border-radius:50px;padding:10px 16px;margin:10px 0;box-shadow:var(--shadow)}
+.alive-label{font-weight:800;font-size:17px}
+.alive-toggle{width:64px !important;height:36px;min-width:64px;border-radius:999px !important;background:var(--alive-off);box-shadow:var(--inputshadow);padding:0 !important;position:relative;flex:none;transition:background .25s ease}
+.alive-toggle .alive-knob{position:absolute;top:4px;inset-inline-start:4px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .25s ease}
+.alive-toggle.on{background:var(--alive-on)}
+.alive-toggle.on .alive-knob{transform:translateX(-28px)}
 @media print{#viewport{height:auto;overflow:visible}header,.toolbar,#drawer,#drawerBackdrop,#panel,#branchesView,#generationsView,footer{display:none}}
 </style>
 </head>
@@ -220,7 +237,6 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
   <div class="brand"><h1 data-i18n="title">أصولنا</h1><div class="sub" data-i18n="subtitle">منصة مفتوحة لشجرة العائلة</div></div>
   <div class="header-spacer"></div>
   <div id="headerNav"></div>
-  <button class="ghost icon-btn nav-item" id="menuBtn" title="القائمة">☰</button>
   <div class="search-wrap" id="searchWrap">
     <div class="searchbox" id="searchBox">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
@@ -228,7 +244,23 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
     </div>
     <div id="suggest"></div>
   </div>
-  <button class="ghost icon-btn nav-item" id="themeBtn" title="المظهر">🌙</button>
+  <div class="acct-wrap" id="acctWrap" style="display:none">
+    <button class="avatar-btn" id="avatarBtn" type="button" title="الحساب"><img id="avatarImg" alt="" style="display:none"><span id="avatarInit" style="display:none"></span></button>
+    <div id="acctMenu" class="popmenu">
+      <div class="acct-head"><span class="acct-photo" id="acctPhoto"></span><div class="acct-id"><div id="acctName" class="acct-name"></div><div id="acctEmail" class="acct-email"></div></div></div>
+      <button type="button" id="manageAcctBtn"><span aria-hidden="true">⚙️</span> إدارة الحساب</button>
+      <button type="button" id="logoutBtn2"><span aria-hidden="true">🚪</span> تسجيل الخروج</button>
+    </div>
+  </div>
+  <div class="theme-wrap" id="themeWrap">
+    <button class="ghost icon-btn nav-item" id="themeBtn" type="button" title="المظهر">🌙</button>
+    <div id="themeMenu" class="popmenu">
+      <button type="button" data-theme-opt="light"><span aria-hidden="true">☀️</span> فاتح <span class="tcheck">✓</span></button>
+      <button type="button" data-theme-opt="dark"><span aria-hidden="true">🌙</span> داكن <span class="tcheck">✓</span></button>
+      <button type="button" data-theme-opt="system"><span aria-hidden="true">🖥️</span> النظام <span class="tcheck">✓</span></button>
+    </div>
+  </div>
+  <button class="ghost icon-btn nav-item" id="menuBtn" title="القائمة">☰</button>
 </header>
 <div id="drawerBackdrop"></div>
 <aside id="drawer" aria-label="القائمة">
@@ -308,7 +340,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
     <div style="display:flex;gap:8px"><button type="button" id="gMale" class="ghost">♂ ذكر</button><button type="button" id="gFemale" class="ghost">♀ أنثى</button></div>
     <div><label>تاريخ الميلاد</label><button type="button" class="datefield" id="fBirthField"><span id="fBirthLabel">اختر التاريخ</span><span aria-hidden="true">📅</span></button><input type="hidden" id="fBirthVal"></div>
     <div><label>تاريخ الوفاة</label><button type="button" class="datefield" id="fDeathField"><span id="fDeathLabel">اختر التاريخ</span><span aria-hidden="true">📅</span></button><input type="hidden" id="fDeathVal"></div>
-    <label><input type="checkbox" id="fAlive" checked style="width:auto"> على قيد الحياة</label>
+    <div class="alive-row"><span class="alive-label">على قيد الحياة</span><button type="button" id="fAliveToggle" class="alive-toggle on" role="switch" aria-checked="true" aria-label="على قيد الحياة"><span class="alive-knob"></span></button><input type="checkbox" id="fAlive" checked style="display:none"></div>
     <label>لون الفرع</label>
     <div id="branchColors" class="swatches"></div>
     <label>رقم الجوال</label><input id="fPhone" type="tel" dir="ltr">
@@ -399,7 +431,46 @@ function applyLang(){
   renderTrees(); renderTree();
 }
 $("langBtn").onclick = ()=>{ lang = lang==="ar"?"en":"ar"; applyLang(); };
-$("themeBtn").onclick = ()=>{ const h=document.documentElement; h.dataset.theme = h.dataset.theme==="dark"?"light":"dark"; $("themeBtn").textContent = h.dataset.theme==="dark"?"☀️":"🌙"; };
+// theme: light | dark | system (default: auto-detect system, live-updates)
+const themeMQ=window.matchMedia("(prefers-color-scheme: dark)");
+let themePref="system";
+try{ const s=localStorage.getItem("osoulna_theme"); if(["light","dark","system"].includes(s)) themePref=s; }catch(e){}
+function effectiveTheme(){ return themePref==="system" ? (themeMQ.matches?"dark":"light") : themePref; }
+function applyTheme(){
+  const eff=effectiveTheme();
+  document.documentElement.dataset.theme=eff;
+  $("themeBtn").textContent = eff==="dark"?"☀️":"🌙";
+  document.querySelectorAll("#themeMenu [data-theme-opt]").forEach(b=>b.classList.toggle("active", b.dataset.themeOpt===themePref));
+}
+function setThemePref(p){ themePref=p; try{ localStorage.setItem("osoulna_theme", p); }catch(e){} applyTheme(); }
+themeMQ.addEventListener("change", ()=>{ if(themePref==="system") applyTheme(); });
+$("themeBtn").onclick=e=>{ e.stopPropagation(); closeAcctMenu(); $("themeMenu").classList.toggle("open"); };
+document.querySelectorAll("#themeMenu [data-theme-opt]").forEach(b=>b.onclick=()=>{ setThemePref(b.dataset.themeOpt); $("themeMenu").classList.remove("open"); });
+applyTheme();
+
+// account menu: Google photo (or initial-letter fallback) avatar in the header, like Juzurna
+function closeAcctMenu(){ const m=$("acctMenu"); if(m) m.classList.remove("open"); }
+function renderAvatar(){
+  const wrap=$("acctWrap"); if(!wrap) return;
+  if(!user){ wrap.style.display="none"; return; }
+  wrap.style.display="";
+  const name=(user.displayName||user.email||"?").trim();
+  const init=name.charAt(0);
+  const img=$("avatarImg"), sp=$("avatarInit");
+  if(user.photoURL){ img.src=user.photoURL; img.style.display="block"; sp.style.display="none"; }
+  else { img.style.display="none"; sp.style.display="flex"; sp.textContent=init; }
+  $("acctName").textContent=user.displayName||"";
+  $("acctEmail").textContent=user.email||"";
+  $("acctPhoto").innerHTML = user.photoURL ? `<img src="${esc(user.photoURL)}" alt="">` : esc(init);
+}
+$("avatarBtn").onclick=e=>{ e.stopPropagation(); $("themeMenu").classList.remove("open"); $("acctMenu").classList.toggle("open"); };
+$("manageAcctBtn").onclick=()=>{ window.open("https://myaccount.google.com","_blank"); closeAcctMenu(); };
+$("logoutBtn2").onclick=()=>{ closeAcctMenu(); signOut(auth); };
+document.addEventListener("click", e=>{
+  if(!$("themeWrap").contains(e.target)) $("themeMenu").classList.remove("open");
+  if(!$("acctWrap").contains(e.target)) closeAcctMenu();
+});
+document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ $("themeMenu").classList.remove("open"); closeAcctMenu(); } });
 
 // drawer (menu)
 function openDrawer(){ $("drawer").classList.add("open"); $("drawerBackdrop").style.display="block"; }
@@ -460,6 +531,10 @@ function setDateValue(which, v){ $(which==="birth"?"fBirthVal":"fDeathVal").valu
 function getDateValue(which){ return $(which==="birth"?"fBirthVal":"fDeathVal").value||null; }
 function setDeathDisabled(dis){ $("fDeathField").disabled=dis; if(dis) setDateValue("death",""); }
 $("fAlive").onchange=e=>{ setDeathDisabled(e.target.checked); };
+function syncAliveToggle(){ const t=$("fAliveToggle"); if(!t) return; const on=$("fAlive").checked; t.classList.toggle("on",on); t.setAttribute("aria-checked",on?"true":"false"); }
+$("fAliveToggle").onclick=()=>{ $("fAlive").checked=!$("fAlive").checked; $("fAlive").dispatchEvent(new Event("change")); syncAliveToggle(); };
+$("fAlive").addEventListener("change", syncAliveToggle);
+syncAliveToggle();
 function openCal(which){
   calTarget=which;
   const v=getDateValue(which);
@@ -537,7 +612,7 @@ onAuthStateChanged(auth, u=>{
   user=u; clearError();
   if(u){
     $("authArea").innerHTML = `<div class="drawer-user">${u.displayName||u.email}</div><div style="color:var(--muted);font-size:12px">UID: <span id="myUid" style="direction:ltr;unicode-bidi:plaintext">${u.uid}</span> <button class="ghost" id="copyUidBtn" style="padding:2px 8px;font-size:12px">نسخ</button></div><button id="logoutBtn" class="ghost nav-item">تسجيل الخروج</button>`;
-    $("welcome").style.display="none"; $("treesView").style.display="block";
+    renderAvatar(); $("welcome").style.display="none"; $("treesView").style.display="block";
     if(unsubTrees) unsubTrees();
     unsubTrees = onSnapshot(query(collection(db,"trees"), where("ownerId","==",u.uid)), snap=>{
       trees = snap.docs.map(d=>({id:d.id,...d.data()})); renderTrees();
@@ -555,7 +630,7 @@ onAuthStateChanged(auth, u=>{
   } else {
     $("authArea").innerHTML = `<button id="loginBtn" class="nav-item">تسجيل الدخول بجوجل</button>`;
     $("welcome").style.display="block"; $("treesView").style.display="none"; $("treeView").style.display="none";
-    trees=[]; persons=[]; currentTree=null; accessRole=null;
+    renderAvatar(); trees=[]; persons=[]; currentTree=null; accessRole=null;
     if(unsubSugg){ unsubSugg(); unsubSugg=null; } suggestions=[];
     if(linkTreeId) showError("سجّل دخولك بجوجل لفتح هذه الشجرة.");
   }
@@ -1013,10 +1088,10 @@ function openForm(mode, target){
   $("savePersonBtn").textContent = accessRole==="contributor" ? "إرسال الاقتراح" : "حفظ";
   if(mode==="edit" && target){
     $("fFirst").value=target.firstName||""; $("fFamily").value=target.familyName||""; setGender(target.gender||"ذكر");
-    setDateValue("birth", target.birthDate); setDateValue("death", target.deathDate); $("fAlive").checked=!!target.alive; setDeathDisabled(!!target.alive); setBranchColor(target.branchColor||null);
+    setDateValue("birth", target.birthDate); setDateValue("death", target.deathDate); $("fAlive").checked=!!target.alive; setDeathDisabled(!!target.alive); syncAliveToggle(); setBranchColor(target.branchColor||null);
     $("fPhone").value=target.phone||""; $("fStory").value=target.story||"";
   } else {
-    $("personForm").reset(); setDateValue("birth",""); setDateValue("death",""); setBranchColor(null); setGender(mode==="spouse" && target ? (target.gender==="ذكر"?"أنثى":"ذكر") : "ذكر"); $("fAlive").checked=true; setDeathDisabled(true);
+    $("personForm").reset(); setDateValue("birth",""); setDateValue("death",""); setBranchColor(null); setGender(mode==="spouse" && target ? (target.gender==="ذكر"?"أنثى":"ذكر") : "ذكر"); $("fAlive").checked=true; setDeathDisabled(true); syncAliveToggle();
   }
   $("modal").classList.add("open");
 }
