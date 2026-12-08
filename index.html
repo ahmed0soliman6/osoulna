@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>أصولنا — شجرة العائلة</title>
 <link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#E0E5EC;--bg-grad:#E0E5EC;--bg2:#E0E5EC;--card:#E0E5EC;--card2:#E0E5EC;--input:#E0E5EC;--teal:#4299E1;--teal2:#3182CE;--accent:#4299E1;--gold:#b45309;--goldsoft:#e8a33d;--statnum:#4299E1;--text:#4A5568;--muted:#8FA0B5;--border:#E0E5EC;--shadow:8px 8px 16px #C8CCD1,-8px -8px 16px #FFFFFF;--btnshadow:8px 8px 16px #C8CCD1,-8px -8px 16px #FFFFFF;--btnpress:inset 6px 6px 12px #C8CCD1,inset -6px -6px 12px #FFFFFF;--inputshadow:inset 8px 8px 16px #C8CCD1,inset -8px -8px 16px #FFFFFF;--btnbg:#E0E5EC;--btntext:#4299E1;--danger:#E53E3E;--deadbg:#fef3c7;--deadtext:#b45309;--errbg:#E0E5EC;--errtext:#E53E3E;--errborder:#E53E3E;--alive-on:#48BB78;--alive-off:#cbd5e1;--sweep:rgba(255,255,255,.55)}
+:root{--bg:#E0E5EC;--bg-grad:#E0E5EC;--bg2:#E0E5EC;--card:#E0E5EC;--card2:#E0E5EC;--input:#E0E5EC;--teal:#1F2937;--teal2:#111827;--accent:#1F2937;--gold:#b45309;--goldsoft:#e8a33d;--statnum:#1F2937;--text:#4A5568;--muted:#8FA0B5;--border:#E0E5EC;--shadow:8px 8px 16px #C8CCD1,-8px -8px 16px #EDF1F5;--btnshadow:8px 8px 16px #C8CCD1,-8px -8px 16px #EDF1F5;--btnpress:inset 6px 6px 12px #C8CCD1,inset -6px -6px 12px #EDF1F5;--inputshadow:inset 8px 8px 16px #C8CCD1,inset -8px -8px 16px #EDF1F5;--btnbg:#E0E5EC;--btntext:#1F2937;--danger:#E53E3E;--deadbg:#fef3c7;--deadtext:#b45309;--errbg:#E0E5EC;--errtext:#E53E3E;--errborder:#E53E3E;--alive-on:#48BB78;--alive-off:#cbd5e1;--sweep:rgba(255,255,255,.2)}
 html[data-theme="dark"]{--bg:#050912;--bg-grad:radial-gradient(circle at center,#202a38 0%,#111827 45%,#050912 100%);--bg2:#0d1524;--card:#131e2c;--card2:#131e2c;--input:rgba(5,15,25,.8);--teal:#00d5ff;--teal2:#00ffff;--accent:#00ffff;--gold:#e8a33d;--goldsoft:#e8a33d;--statnum:#eafcff;--text:#e6f4f1;--muted:#8fa8b3;--border:rgba(255,255,255,.08);--shadow:8px 8px 16px rgba(0,0,0,.6),-8px -8px 16px rgba(255,255,255,.06);--btnshadow:8px 8px 16px rgba(0,0,0,.6),-8px -8px 16px rgba(255,255,255,.06);--btnpress:inset 6px 6px 12px rgba(0,0,0,.6),inset -6px -6px 12px rgba(255,255,255,.05);--btnbg:#131e2c;--btntext:#00ffff;--inputshadow:inset 6px 6px 14px rgba(0,0,0,.55),inset -6px -6px 14px rgba(255,255,255,.03);--deadbg:#2a2118;--deadtext:#e8a33d;--errbg:#3a1414;--errtext:#fca5a5;--errborder:#7f1d1d;--nav-glow1:#00eaff;--nav-glow2:#ffffff;--nav-softglow:0 0 16px rgba(0,234,255,.45);--alive-on:#00d5ff;--alive-off:#334155;--sweep:rgba(255,255,255,.15)}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg-grad,var(--bg));background-attachment:fixed;color:var(--text)}
+body{margin:0;font-family:'Cairo',system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg-grad,var(--bg));background-attachment:fixed;color:var(--text)}
 .halo{position:fixed;top:6%;left:50%;transform:translateX(-50%);width:72vw;height:52vh;border-radius:50%;background:rgba(0,255,255,.15);filter:blur(30px);pointer-events:none;z-index:0;display:none;animation:haloPulse 6s ease-in-out infinite}
 html[data-theme="dark"] .halo{display:block}
 @keyframes haloPulse{0%,100%{opacity:.55;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.06)}}
@@ -69,9 +72,10 @@ html[data-theme="dark"] .navpill .nav-item.active{background:var(--accent);color
 header{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--card);border-bottom:1px solid var(--border);box-shadow:var(--shadow);position:sticky;top:0;z-index:20;flex-wrap:nowrap}
 .logo{width:52px;height:52px;border-radius:14px;background:transparent;overflow:hidden;flex:none}
 .logo img{width:100%;height:100%;object-fit:contain;display:block}
-h1{margin:0;font-size:24px;color:var(--teal2)}
+h1{margin:0;font-size:24px;color:var(--teal2);font-weight:900}
 header .sub{color:var(--muted);font-size:13px}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+input,select,textarea,button{font-family:'Cairo',system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
 ::placeholder{color:#8A97A8;opacity:1}
 html[data-theme="dark"] ::placeholder{color:var(--muted)}
 /* Login-button style (Nilesh animated embossed login): pill capsule, surface bg, raised dual shadows, bold accent text; press sinks inset. Dark mode: same pill/press with the dark palette. */
@@ -92,7 +96,7 @@ main{max-width:1200px;margin:0 auto;padding:18px;position:relative;z-index:1}
 #suggest div:hover{background:var(--card2)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
 .stat{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:12px 8px;text-align:center}
-.stat b{display:block;font-size:26px;color:var(--statnum);line-height:1.2}
+.stat b{display:block;font-size:26px;color:var(--statnum);line-height:1.2;font-weight:800}
 .stat span{color:var(--muted);font-size:13px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .viewtabs{display:flex;flex-direction:column;gap:8px}
@@ -111,6 +115,12 @@ html[data-theme="dark"] #viewport{background-image:radial-gradient(circle,rgba(0
 .person .acts button{width:30px;height:30px;padding:0;font-size:14px;display:inline-flex;align-items:center;justify-content:center;line-height:1;background:var(--btnbg);color:var(--btntext);border:0;box-shadow:var(--btnshadow)}
 .person .acts button:active{box-shadow:var(--btnpress)}
 .icon-btn{width:38px;height:38px;padding:0 !important;font-size:18px;display:inline-flex;align-items:center;justify-content:center;line-height:1;flex:none}
+/* light mode: icon buttons flat + transparent on the surface, black icons, no white halo */
+html[data-theme="light"] .icon-btn{background:transparent;box-shadow:none;color:#1F2937}
+html[data-theme="light"] .avatar-btn{box-shadow:none}
+html[data-theme="light"] .searchbox:not(.expanded){background:transparent;box-shadow:none}
+html[data-theme="light"] .searchbox svg{color:#1F2937}
+html[data-theme="light"] .person .acts button,html[data-theme="light"] .calhead button{background:transparent;box-shadow:none;color:#1F2937}
 .toolbar button{padding:8px 14px;font-size:14px}
 header button{padding:8px 14px;font-size:14px}
 /* branches view */
