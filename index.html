@@ -32,7 +32,7 @@ html[data-theme="dark"] .halo{display:block}
 .searchbox:focus-within{border-color:var(--accent)}
 /* slide-in drawer */
 #drawerBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:44;display:none}
-#drawer{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:84vw;background:var(--card);border-inline-end:1px solid var(--border);box-shadow:var(--shadow);z-index:45;padding:18px;overflow:auto;transform:translateX(-105%);transition:transform .35s ease}
+#drawer{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:84vw;background:var(--card);border-inline-end:1px solid var(--border);box-shadow:var(--shadow);z-index:45;padding:14px 16px 20px;overflow:auto;transform:translateX(-105%);transition:transform .35s ease}
 #drawer.open{transform:translateX(0)}
 /* drawer is mobile-only; on desktop the controls live inline in the header */
 @media (min-width:769px){#menuBtn{display:none}#drawer,#drawerBackdrop{display:none}}
@@ -45,18 +45,30 @@ html[data-theme="dark"] .halo{display:block}
 #headerNav #drawerAuth{flex-direction:row;align-items:center}
 #headerNav #drawerAuth .nav-item{width:auto}
 #headerNav .drawer-user{max-width:160px}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.drawer-sec{color:var(--muted);font-size:13px;font-weight:700;margin:16px 2px 8px}
-#drawerAuth{display:flex;flex-direction:column;gap:8px}
-#drawerAuth .nav-item{width:100%;padding:14px 25px;text-align:center}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.drawer-sec{color:var(--muted);font-size:13px;font-weight:700;margin:14px 2px 6px;border-top:1px solid var(--border);padding-top:12px}
+#langThemeLabel{border-top:0;padding-top:0;margin-top:2px}
+#drawerAuth{display:flex;flex-direction:column;gap:6px}
+#drawerAuth .nav-item{width:100%;padding:12px 20px;text-align:center}
+/* drawer top row: language + theme side by side, both pill style */
+.drawer-toprow{display:flex;gap:8px;margin-bottom:4px}
+.drawer-toprow>*{flex:1;min-width:0}
+.drawer-toprow .navpill{background:none;border:0;padding:0;box-shadow:none}
+.drawer-toprow .navpill .nav-item{width:100%;padding:12px 10px;text-align:center}
+.drawer-toprow #themeBtn{width:100%;height:auto;padding:12px 10px !important;font-size:15px}
+#themeBtn .theme-label{display:none}
+.drawer-toprow #themeBtn .theme-label{display:inline}
+.drawer-toprow .popmenu{inset-inline-end:auto;inset-inline-start:0;top:calc(100% + 8px)}
+#toolsWrap{margin-bottom:4px}
 .drawer-user{font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* view tabs: pill buttons; active tab is a solid accent pill, no animation */
 .navpill{display:flex;flex-direction:column;gap:8px;background:var(--card2);border:1px solid var(--border);border-radius:18px;padding:10px}
 .nav-item{position:relative;border-radius:50px;transition:background .3s,color .3s,box-shadow .2s}
 .navpill .nav-item{width:100%;padding:14px 25px;text-align:start;background:var(--btnbg);color:var(--btntext);border:1px solid var(--border);font-size:15px;box-shadow:var(--btnshadow)}
-.navpill .nav-item.active{background:var(--accent);color:#fff;box-shadow:var(--btnpress)}
+/* selected view, Sehtak style: mint tint + teal text + thin teal side bar, no dark block */
+.navpill .nav-item.active{background:#E6F7F0;color:#0D9488;border-color:#0D9488;border-inline-start:4px solid #0D9488;box-shadow:var(--btnpress);font-weight:800}
 .navpill .nav-item:active{box-shadow:var(--btnpress)}
-html[data-theme="dark"] .navpill .nav-item.active{background:var(--accent);color:#050912;box-shadow:var(--btnpress)}
+html[data-theme="dark"] .navpill .nav-item.active{background:rgba(13,148,136,.22);color:#2DD4BF;border-color:#2DD4BF;border-inline-start:4px solid #2DD4BF;box-shadow:var(--btnpress)}
 /* smooth world transform + card positions (applied only for programmatic moves) */
 #world.smooth{transition:transform .35s ease}
 #cards.smooth .person{transition:left .35s ease,top .35s ease}
@@ -173,7 +185,10 @@ header button{padding:8px 14px;font-size:14px}
 #modal.open,#shareModal.open,#suggModal.open{display:flex}
 #modal .box,#shareModal .box,#suggModal .box{background:var(--card);border:1px solid var(--border);border-radius:32px;box-shadow:var(--shadow);padding:22px;width:520px;max-width:96vw;max-height:92vh;overflow:auto}
 .roleopt{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;cursor:pointer;margin-bottom:8px}
-.roleopt input{width:auto !important;flex:none;margin-top:3px}
+#shareModal .roleopt input[type=radio]{-webkit-appearance:none;appearance:none;width:22px !important;height:22px !important;border-radius:50%;border:2px solid var(--muted);background:var(--card);flex:none;margin-top:2px;padding:0 !important;cursor:pointer;box-shadow:none}
+#shareModal .roleopt input[type=radio]:checked{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px var(--card)}
+.roleopt:has(input:checked),.roleopt.sel{border-color:var(--accent);border-inline-start:4px solid var(--accent);background:var(--card);box-shadow:var(--shadow)}
+.roleopt:has(input:checked) b,.roleopt.sel b{color:var(--accent)}
 .roleopt b{font-size:15px}
 #modal label,#shareModal label,#suggModal label{display:block;margin:10px 0 4px;font-weight:700}
 #shareModal .roleopt,#shareModal label.inline{display:flex;margin:6px 0}
@@ -262,7 +277,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
     </div>
   </div>
   <div class="theme-wrap" id="themeWrap">
-    <button class="ghost icon-btn nav-item" id="themeBtn" type="button" title="المظهر">🌙</button>
+    <button class="ghost icon-btn nav-item" id="themeBtn" type="button" title="المظهر"><span id="themeBtnIcon">🌙</span><span class="theme-label" id="themeBtnLabel"></span></button>
     <div id="themeMenu" class="popmenu">
       <button type="button" data-theme-opt="light"><span aria-hidden="true">☀️</span> فاتح <span class="tcheck">✓</span></button>
       <button type="button" data-theme-opt="dark"><span aria-hidden="true">🌙</span> داكن <span class="tcheck">✓</span></button>
@@ -277,6 +292,8 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
     <strong>القائمة</strong>
     <button class="ghost icon-btn" id="drawerClose" title="إغلاق">✕</button>
   </div>
+  <div class="drawer-sec" id="langThemeLabel">اللغة والمظهر</div>
+  <div id="drawerTopRow" class="drawer-toprow"></div>
   <div id="drawerAuth"><div id="authArea"><button id="loginBtn" class="nav-item">تسجيل الدخول بجوجل</button></div></div>
   <div class="drawer-sec" id="viewTabsLabel">طريقة العرض</div>
   <div class="viewtabs navpill" id="viewTabsWrap">
@@ -284,7 +301,13 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
     <button data-view="branches" class="nav-item">☰ الفروع</button>
     <button data-view="generations" class="nav-item">▦ الأجيال</button>
   </div>
-  <div class="drawer-sec" id="langLabel">اللغة</div>
+  <div class="drawer-sec" id="toolsLabel">الأدوات</div>
+  <div class="navpill" id="toolsWrap">
+    <button id="exportBtn" class="ghost nav-item">تصدير JSON</button>
+    <button id="printBtn" class="ghost nav-item">طباعة</button>
+    <button id="shareBtn" class="ghost nav-item">مشاركة</button>
+    <button id="suggBtn" class="ghost nav-item" style="display:none">الاقتراحات <span id="suggCount"></span></button>
+  </div>
   <div class="navpill" id="langWrap">
     <button class="ghost nav-item" id="langBtn">EN</button>
   </div>
@@ -307,10 +330,6 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
       <button id="zoomIn" class="icon-btn">+</button><button id="zoomOut" class="icon-btn">−</button><button id="fitBtn" class="ghost">عرض كامل</button>
       <button id="layoutBtn" class="ghost">ترتيب تلقائي</button>
       <button id="addRootBtn" class="ghost">+ إضافة شخص</button>
-      <button id="exportBtn" class="ghost">تصدير JSON</button>
-      <button id="printBtn" class="ghost">طباعة</button>
-      <button id="shareBtn" class="ghost">مشاركة</button>
-      <button id="suggBtn" class="ghost" style="display:none">الاقتراحات <span id="suggCount"></span></button>
     </div>
     <div id="viewport"><div id="world"><svg id="lines"></svg><div id="cards"></div></div></div>
     <div id="branchesView" style="display:none">
@@ -448,7 +467,8 @@ function effectiveTheme(){ return themePref==="system" ? (themeMQ.matches?"dark"
 function applyTheme(){
   const eff=effectiveTheme();
   document.documentElement.dataset.theme=eff;
-  $("themeBtn").textContent = eff==="dark"?"☀️":"🌙";
+  $("themeBtnIcon").textContent = eff==="dark"?"☀️":"🌙";
+  $("themeBtnLabel").textContent = " " + ({light:"فاتح",dark:"داكن",system:"النظام"}[themePref] || "");
   document.querySelectorAll("#themeMenu [data-theme-opt]").forEach(b=>b.classList.toggle("active", b.dataset.themeOpt===themePref));
 }
 function setThemePref(p){ themePref=p; try{ localStorage.setItem("osoulna_theme", p); }catch(e){} applyTheme(); }
@@ -491,8 +511,15 @@ document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeDrawer(); })
 // desktop: view tabs + language + auth live inline in the header; drawer is mobile-only
 const mqDesktop=window.matchMedia("(min-width:769px)");
 function layoutNav(){
-  if(mqDesktop.matches){ $("headerNav").append($("viewTabsWrap"),$("langWrap"),$("drawerAuth")); }
-  else{ $("drawer").append($("drawerAuth"),$("viewTabsLabel"),$("viewTabsWrap"),$("langLabel"),$("langWrap")); }
+  if(mqDesktop.matches){
+    $("headerNav").append($("viewTabsWrap"),$("toolsWrap"),$("langWrap"),$("drawerAuth"));
+    $("menuBtn").before($("themeWrap"));
+    $("themeWrap").classList.remove("in-drawer");
+  } else {
+    $("drawerTopRow").append($("langWrap"),$("themeWrap"));
+    $("drawer").append($("langThemeLabel"),$("drawerTopRow"),$("drawerAuth"),$("viewTabsLabel"),$("viewTabsWrap"),$("toolsLabel"),$("toolsWrap"));
+    $("themeWrap").classList.add("in-drawer");
+  }
 }
 mqDesktop.addEventListener("change",layoutNav); layoutNav();
 
@@ -612,7 +639,6 @@ $("loginBtn") && document.addEventListener("click", e=>{
       else showError("تعذر تسجيل الدخول بجوجل: " + err.message + " (" + err.code + ")");
     });
   }
-  if(e.target.id==="logoutBtn"){ signOut(auth); }
   if(e.target.id==="copyUidBtn"){ const t=$("myUid")?.textContent||""; if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>{ e.target.textContent="تم ✓"; setTimeout(()=>{ e.target.textContent="نسخ"; },1200); }).catch(()=>{}); }
 });
 
@@ -620,7 +646,7 @@ let unsubTrees=null, unsubPersons=null, unsubSugg=null;
 onAuthStateChanged(auth, u=>{
   user=u; clearError();
   if(u){
-    $("authArea").innerHTML = `<div class="drawer-user">${u.displayName||u.email}</div><div style="color:var(--muted);font-size:12px">UID: <span id="myUid" style="direction:ltr;unicode-bidi:plaintext">${u.uid}</span> <button class="ghost" id="copyUidBtn" style="padding:2px 8px;font-size:12px">نسخ</button></div><button id="logoutBtn" class="ghost nav-item">تسجيل الخروج</button>`;
+    $("authArea").innerHTML = `<div class="drawer-user">${u.displayName||u.email}</div><div style="color:var(--muted);font-size:12px">UID: <span id="myUid" style="direction:ltr;unicode-bidi:plaintext">${u.uid}</span> <button class="ghost" id="copyUidBtn" style="padding:2px 8px;font-size:12px">نسخ</button></div>`;
     renderAvatar(); $("welcome").style.display="none"; $("treesView").style.display="block";
     if(unsubTrees) unsubTrees();
     unsubTrees = onSnapshot(query(collection(db,"trees"), where("ownerId","==",u.uid)), snap=>{
@@ -665,9 +691,7 @@ function openTree(id, treeDoc){
   $("treeName").textContent = currentTree.name;
   $("treesView").style.display="none"; $("treeView").style.display="block"; $("welcome").style.display="none";
   if(unsubPersons) unsubPersons();
-  unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap=>{
-    persons = snap.docs.map(d=>({id:d.id,...d.data()})); renderTree();
-  }, err=>{ if(err.code==="permission-denied") showError("Firestore يمنع الوصول: قواعد Firestore لم تُنشر بعد."); else showError("تعذر قراءة الأشخاص: "+err.message); });
+  unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap=>onPersonsSnapshot(snap), err=>{ if(err.code==="permission-denied") showError("Firestore يمنع الوصول: قواعد Firestore لم تُنشر بعد."); else showError("تعذر قراءة الأشخاص: "+err.message); });
   applyRoleUI();
 }
 
@@ -711,9 +735,7 @@ async function openSharedTree(id, requestedRole){
     $("treeName").textContent = tree.name;
     $("treesView").style.display="none"; $("treeView").style.display="block"; $("welcome").style.display="none";
     if(unsubPersons) unsubPersons();
-    unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap2=>{
-      persons = snap2.docs.map(d=>({id:d.id,...d.data()})); renderTree();
-    }, err=>{ if(err.code==="permission-denied") showError("هذه الشجرة خاصة."); else showError("تعذر قراءة الأشخاص: "+err.message); });
+    unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap2=>onPersonsSnapshot(snap2), err=>{ if(err.code==="permission-denied") showError("هذه الشجرة خاصة."); else showError("تعذر قراءة الأشخاص: "+err.message); });
     applyRoleUI();
   } finally { openingId=null; }
 }
@@ -845,6 +867,46 @@ function layoutPositions(){
   });
   return pos;
 }
+// connector lines: measured from the LIVE card elements (never hardcoded sizes).
+// Parent anchor = parent bottom-edge center; child anchor = child top-edge center;
+// spouse anchors = facing side centers. All in world coordinates, same space as the cards.
+function cardGeom(p, pos){
+  const el=$("cards")?.querySelector(`[data-id="${p.id}"]`);
+  if(el){
+    const x=parseFloat(el.style.left), y=parseFloat(el.style.top);
+    return {x:isNaN(x)?0:x, y:isNaN(y)?0:y, w:el.offsetWidth||168, h:el.offsetHeight||156};
+  }
+  const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[p.id];
+  if(!pp) return null;
+  return {x:pp.x, y:pp.y, w:168, h:156};
+}
+function drawLines(){
+  const svg=$("lines"); if(!svg || !currentTree || viewMode!=="tree") return;
+  const pos=layoutPositions();
+  const byId={}; persons.forEach(p=>byId[p.id]=p);
+  const g={}; persons.forEach(p=>{ const gg=cardGeom(p,pos); if(gg) g[p.id]=gg; });
+  const paths=[];
+  const parentLink=(p,parId)=>{
+    const par=byId[parId]; if(!par||!g[parId]||!g[p.id]) return;
+    const a=g[parId], b=g[p.id];
+    const x1=a.x+a.w/2, y1=a.y+a.h, x2=b.x+b.w/2, y2=b.y;
+    const dy=Math.max(40, Math.abs(y2-y1)*0.5);
+    const col=branchColorOf(par)||"#94a3b8";
+    paths.push(`<path d="M ${x1} ${y1} C ${x1} ${y1+dy}, ${x2} ${y2-dy}, ${x2} ${y2}" stroke="${esc(col)}" stroke-width="1.5" fill="none"/>`);
+  };
+  persons.forEach(p=>{
+    if(p.fatherId && byId[p.fatherId]) parentLink(p, p.fatherId);
+    if(p.motherId && byId[p.motherId]) parentLink(p, p.motherId);
+    if(p.spouseId && byId[p.spouseId]){
+      const a=g[p.id], b=g[p.spouseId]; if(!a||!b) return;
+      const y1=a.y+a.h/2, y2=b.y+b.h/2;
+      const x1=(b.x>=a.x) ? a.x+a.w : a.x;
+      const x2=(b.x>=a.x) ? b.x : b.x+b.w;
+      paths.push(`<path d="M ${x1} ${y1} L ${x2} ${y2}" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>`);
+    }
+  });
+  svg.innerHTML=paths.join("");
+}
 function applyTransform(){ $("world").style.transform=`translate(${transform.x}px,${transform.y}px) scale(${transform.k})`; }
 function smoothWorld(){ const w=$("world"); w.classList.add("smooth"); clearTimeout(w._st); w._st=setTimeout(()=>w.classList.remove("smooth"),450); }
 function renderTree(){
@@ -867,15 +929,7 @@ function renderTree(){
 function renderCanvas(gen){
   const pos=layoutPositions();
   const cards=$("cards"); cards.innerHTML="";
-  const svg=$("lines"); svg.innerHTML="";
-  const cx=id=>{ const p=persons.find(x=>x.id===id); if(!p) return null; const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[id]; return {x:pp.x+84, y:pp.y}; };
-  function byIdHas(id){ return persons.some(x=>x.id===id); }
-  persons.forEach(p=>{
-    const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[p.id];
-    if(p.fatherId && byIdHas(p.fatherId)){ const f=cx(p.fatherId); if(f) svg.innerHTML+=`<path d="M ${f.x} ${f.y+92} C ${f.x} ${f.y+150}, ${pp.x+84} ${pp.y-60}, ${pp.x+84} ${pp.y}" stroke="${esc(branchColorOf(persons.find(x=>x.id===p.fatherId))||"#94a3b8")}" stroke-width="1.5" fill="none"/>`; }
-    if(p.motherId && byIdHas(p.motherId)){ const m=cx(p.motherId); if(m) svg.innerHTML+=`<path d="M ${m.x} ${m.y+92} C ${m.x} ${m.y+150}, ${pp.x+84} ${pp.y-60}, ${pp.x+84} ${pp.y}" stroke="${esc(branchColorOf(persons.find(x=>x.id===p.motherId))||"#94a3b8")}" stroke-width="1.5" fill="none"/>`; }
-    if(p.spouseId && byIdHas(p.spouseId)){ const s=cx(p.spouseId); if(s) svg.innerHTML+=`<path d="M ${pp.x+168} ${pp.y+46} L ${s.x} ${s.y+46}" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>`; }
-  });
+  $("lines").innerHTML="";
   persons.forEach(p=>{
     const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[p.id];
     const d=document.createElement("div"); d.className="person"+(p.alive?"":" dead")+(p.id===selectedId?" selected":""); d.style.left=pp.x+"px"; d.style.top=pp.y+"px"; d.dataset.id=p.id;
@@ -886,6 +940,7 @@ function renderCanvas(gen){
     d.addEventListener("pointerdown", e=>startDrag(e,p,pp));
     cards.appendChild(d);
   });
+  drawLines();
   applyTransform();
 }
 function renderBranches(){
@@ -940,19 +995,51 @@ function renderGenerations(){
   }).join("");
   box.querySelectorAll(".gcard").forEach(c=>c.onclick=()=>selectPerson(c.dataset.id));
 }
+// Live-render guard: while a drag or layout glide is running, Firestore snapshots
+// update the data but defer the full re-render until the motion ends — otherwise the
+// rebuild destroys the dragged element mid-drag and the motion stutters.
+let uiBusy=false, pendingRender=false;
+function onPersonsSnapshot(snap){
+  persons = snap.docs.map(d=>({id:d.id,...d.data()}));
+  if(uiBusy){ pendingRender=true; return; }
+  renderTree();
+}
 // drag + pan
 let dragCtx=null;
+let dragRaf=0, dragTarget=null;
 function startDrag(e,p,pp){
   e.stopPropagation();
   $("cards").classList.remove("smooth"); $("world").classList.remove("smooth");
   const startX=e.clientX, startY=e.clientY, ox=pp.x, oy=pp.y; let moved=false;
   const el=e.currentTarget;
   const editable=canEditPersons();
-  function mv(ev){ if(!editable) return; const dx=(ev.clientX-startX)/transform.k, dy=(ev.clientY-startY)/transform.k; if(Math.abs(dx)+Math.abs(dy)>5) moved=true; if(moved){ el.style.left=(ox+dx)+"px"; el.style.top=(oy+dy)+"px"; dragCtx={p, x:ox+dx, y:oy+dy}; } }
-  function up(){ document.removeEventListener("pointermove",mv); document.removeEventListener("pointerup",up);
+  uiBusy=true; pendingRender=false;
+  function applyDrag(){
+    dragRaf=0;
+    if(!dragTarget) return;
+    el.style.left=dragTarget.x+"px"; el.style.top=dragTarget.y+"px";
+    p.x=dragTarget.x; p.y=dragTarget.y;   // live data: lines follow in the same frame
+    drawLines();
+  }
+  function mv(ev){
+    if(!editable) return;
+    const dx=(ev.clientX-startX)/transform.k, dy=(ev.clientY-startY)/transform.k;
+    if(Math.abs(dx)+Math.abs(dy)>5) moved=true;
+    if(moved){
+      dragTarget={x:ox+dx, y:oy+dy};
+      if(!dragRaf) dragRaf=requestAnimationFrame(applyDrag);
+    }
+  }
+  function up(){
+    document.removeEventListener("pointermove",mv); document.removeEventListener("pointerup",up);
+    if(dragRaf){ cancelAnimationFrame(dragRaf); dragRaf=0; }
+    if(dragTarget){ el.style.left=dragTarget.x+"px"; el.style.top=dragTarget.y+"px"; p.x=dragTarget.x; p.y=dragTarget.y; dragTarget=null; drawLines(); }
+    uiBusy=false;
     if(!moved){ selectPerson(p.id); }
-    else if(dragCtx && editable){ updateDoc(doc(db,"persons",p.id), {x:Math.round(dragCtx.x), y:Math.round(dragCtx.y), updatedAt:serverTimestamp()}).catch(err=>showError("تعذر حفظ مكان البطاقة: "+err.message)); }
-    dragCtx=null; }
+    else if(editable){ updateDoc(doc(db,"persons",p.id), {x:Math.round(p.x), y:Math.round(p.y), updatedAt:serverTimestamp()}).catch(err=>showError("تعذر حفظ مكان البطاقة: "+err.message)); }
+    dragCtx=null;
+    if(pendingRender){ pendingRender=false; renderTree(); }
+  }
   document.addEventListener("pointermove",mv); document.addEventListener("pointerup",up);
 }
 // pan + pinch-to-zoom (two fingers) + double-tap zoom on the tree viewport
@@ -1031,11 +1118,35 @@ $("fitBtn").onclick=()=>{ smoothWorld(); transform={x:20,y:20,k:.85}; applyTrans
 $("layoutBtn").onclick=async()=>{
   if(!canEditPersons()) return;
   const pos=layoutPositions();
-  const cards=$("cards"); cards.classList.add("smooth");
-  persons.forEach(p=>{ const el=cards.querySelector(`[data-id="${p.id}"]`); if(el && pos[p.id]){ el.style.left=pos[p.id].x+"px"; el.style.top=pos[p.id].y+"px"; } });
-  await new Promise(r=>setTimeout(r,380));
-  cards.classList.remove("smooth");
+  const cards=$("cards");
+  const from={};
+  persons.forEach(p=>{
+    const el=cards.querySelector(`[data-id="${p.id}"]`);
+    from[p.id]= el ? {x:parseFloat(el.style.left)||0, y:parseFloat(el.style.top)||0} : {x:(p.x??pos[p.id]?.x??0), y:(p.y??pos[p.id]?.y??0)};
+  });
+  uiBusy=true; pendingRender=false;
+  // rAF glide (same .35s as before): cards AND lines move together every frame
+  const dur=350, t0=performance.now();
+  await new Promise(res=>{
+    (function frame(now){
+      const t=Math.min(1,(now-t0)/dur);
+      const e=t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; // easeInOutCubic
+      persons.forEach(p=>{
+        const f=from[p.id], tg=pos[p.id]; if(!f||!tg) return;
+        const x=f.x+(tg.x-f.x)*e, y=f.y+(tg.y-f.y)*e;
+        const el=cards.querySelector(`[data-id="${p.id}"]`);
+        if(el){ el.style.left=x+"px"; el.style.top=y+"px"; }
+        p.x=x; p.y=y;
+      });
+      drawLines();
+      if(t<1) requestAnimationFrame(frame); else res();
+    })(t0);
+  });
+  persons.forEach(p=>{ if(pos[p.id]){ p.x=pos[p.id].x; p.y=pos[p.id].y; } });
+  drawLines();
   for(const p of persons){ try{ await updateDoc(doc(db,"persons",p.id), {x:pos[p.id].x, y:pos[p.id].y, updatedAt:serverTimestamp()}); }catch(e){ showError("تعذر الترتيب التلقائي: "+e.message); break; } }
+  uiBusy=false;
+  if(pendingRender){ pendingRender=false; renderTree(); }
 };
 $("addRootBtn").onclick=()=>openForm("add", null);
 $("exportBtn").onclick=()=>{
@@ -1189,7 +1300,9 @@ $("shareBtn").onclick=()=>{
   $("shareModal").classList.add("open");
   loadMembers();
 };
-document.querySelectorAll('input[name="shareRole"]').forEach(r=>r.addEventListener("change", refreshShareLink));
+function syncRoleSel(){ document.querySelectorAll("#shareRoles .roleopt").forEach(l=>l.classList.toggle("sel", !!l.querySelector("input:checked"))); }
+document.querySelectorAll('input[name="shareRole"]').forEach(r=>r.addEventListener("change", ()=>{ syncRoleSel(); refreshShareLink(); }));
+syncRoleSel();
 $("copyLinkBtn").onclick=async()=>{
   const role=shareRoleSelected();
   await ensureInvite(role);
@@ -1225,6 +1338,9 @@ $("addMemberBtn").onclick=async()=>{
   try{ await setDoc(doc(db,"members", currentTree.id+"_"+uid), {treeId:currentTree.id, userId:uid, role, createdAt:serverTimestamp()}); $("newMemberUid").value=""; loadMembers(); }
   catch(e){ showError("تعذّر إضافة العضو: "+e.message); }
 };
+// redraw lines once webfonts settle (card heights change) and on resize
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ if(viewMode==="tree") drawLines(); });
+window.addEventListener("resize", ()=>{ if(viewMode==="tree") drawLines(); });
 applyTransform();
 </script>
 </body>
