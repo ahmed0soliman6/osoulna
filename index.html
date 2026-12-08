@@ -6,8 +6,8 @@
 <title>أصولنا — شجرة العائلة</title>
 <link rel="icon" href="logo.svg">
 <style>
-:root{--bg:#e9ebf0;--bg-grad:radial-gradient(circle at 50% 50%,#fff 0,#f1f3f7 55%,#e9ebf0 100%);--bg2:#eef0f4;--card:rgba(242,244,248,.86);--card2:rgba(242,244,248,.9);--input:#eef0f4;--teal:#0d9488;--teal2:#0f766e;--accent:#4c8dff;--gold:#b45309;--goldsoft:#e8a33d;--statnum:#0f766e;--text:#454851;--muted:#9296a0;--border:rgba(255,255,255,.85);--shadow:20px 20px 45px rgba(183,187,195,.55),-20px -20px 45px rgba(255,255,255,.95),inset 1px 1px 2px rgba(255,255,255,.9);--btnshadow:9px 9px 18px #d3d6dc,-9px -9px 18px #fff;--btnpress:inset 6px 6px 12px #d3d6dc,inset -6px -6px 12px #fff;--inputshadow:inset 6px 6px 12px #d8dbe1,inset -6px -6px 12px #fff;--danger:#c2410c;--deadbg:#fef3c7;--deadtext:#b45309;--errbg:#fef2f2;--errtext:#991b1b;--errborder:#fecaca;--nav-glow1:#4c8dff;--nav-glow2:#0d9488;--nav-softglow:0 0 14px rgba(76,141,255,.25)}
-html[data-theme="dark"]{--bg:#050912;--bg-grad:radial-gradient(circle at center,#202a38 0%,#111827 45%,#050912 100%);--bg2:#0d1524;--card:radial-gradient(circle at 50% 30%,#1d2839,#0e1622 70%);--card2:#131e2c;--input:rgba(5,15,25,.8);--teal:#00d5ff;--teal2:#00ffff;--accent:#00ffff;--gold:#e8a33d;--goldsoft:#e8a33d;--statnum:#eafcff;--text:#e6f4f1;--muted:#8fa8b3;--border:rgba(255,255,255,.08);--shadow:inset 10px 10px 30px rgba(255,255,255,.04),inset -15px -15px 35px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.5);--btnshadow:0 0 12px rgba(0,255,255,.35);--btnpress:inset 0 0 12px rgba(0,255,255,.25);--inputshadow:inset 6px 6px 14px rgba(0,0,0,.55),inset -6px -6px 14px rgba(255,255,255,.03);--deadbg:#2a2118;--deadtext:#e8a33d;--errbg:#3a1414;--errtext:#fca5a5;--errborder:#7f1d1d;--nav-glow1:#00eaff;--nav-glow2:#ffffff;--nav-softglow:0 0 16px rgba(0,234,255,.45)}
+:root{--bg:#E0E5EC;--bg-grad:#E0E5EC;--bg2:#E0E5EC;--card:#E0E5EC;--card2:#E0E5EC;--input:#E0E5EC;--teal:#4299E1;--teal2:#3182CE;--accent:#4299E1;--gold:#b45309;--goldsoft:#e8a33d;--statnum:#4299E1;--text:#4A5568;--muted:#8FA0B5;--border:#E0E5EC;--shadow:8px 8px 16px #C8CCD1,-8px -8px 16px #FFFFFF;--btnshadow:8px 8px 16px #C8CCD1,-8px -8px 16px #FFFFFF;--btnpress:inset 6px 6px 12px #C8CCD1,inset -6px -6px 12px #FFFFFF;--inputshadow:inset 8px 8px 16px #C8CCD1,inset -8px -8px 16px #FFFFFF;--btnbg:#E0E5EC;--btntext:#4299E1;--danger:#E53E3E;--deadbg:#fef3c7;--deadtext:#b45309;--errbg:#E0E5EC;--errtext:#E53E3E;--errborder:#E53E3E}
+html[data-theme="dark"]{--bg:#050912;--bg-grad:radial-gradient(circle at center,#202a38 0%,#111827 45%,#050912 100%);--bg2:#0d1524;--card:radial-gradient(circle at 50% 30%,#1d2839,#0e1622 70%);--card2:#131e2c;--input:rgba(5,15,25,.8);--teal:#00d5ff;--teal2:#00ffff;--accent:#00ffff;--gold:#e8a33d;--goldsoft:#e8a33d;--statnum:#eafcff;--text:#e6f4f1;--muted:#8fa8b3;--border:rgba(255,255,255,.08);--shadow:inset 10px 10px 30px rgba(255,255,255,.04),inset -15px -15px 35px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.5);--btnshadow:8px 8px 16px rgba(0,0,0,.6),-8px -8px 16px rgba(255,255,255,.06);--btnpress:inset 6px 6px 12px rgba(0,0,0,.6),inset -6px -6px 12px rgba(255,255,255,.05);--btnbg:#131e2c;--btntext:#00ffff;--inputshadow:inset 6px 6px 14px rgba(0,0,0,.55),inset -6px -6px 14px rgba(255,255,255,.03);--deadbg:#2a2118;--deadtext:#e8a33d;--errbg:#3a1414;--errtext:#fca5a5;--errborder:#7f1d1d;--nav-glow1:#00eaff;--nav-glow2:#ffffff;--nav-softglow:0 0 16px rgba(0,234,255,.45)}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg-grad,var(--bg));background-attachment:fixed;color:var(--text)}
 .halo{position:fixed;top:6%;left:50%;transform:translateX(-50%);width:72vw;height:52vh;border-radius:50%;background:rgba(0,255,255,.15);filter:blur(30px);pointer-events:none;z-index:0;display:none;animation:haloPulse 6s ease-in-out infinite}
@@ -15,8 +15,6 @@ html[data-theme="dark"] .halo{display:block}
 @keyframes haloPulse{0%,100%{opacity:.55;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.06)}}
 @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes sweep{0%,55%{left:-90px}90%,100%{left:105%}}
-@property --angle{syntax:"<angle>";initial-value:0deg;inherits:false}
-@keyframes rotateBorder{to{--angle:360deg}}
 /* slim single-row header */
 .brand{min-width:0;flex:none}
 .brand h1{white-space:nowrap}
@@ -34,22 +32,30 @@ html[data-theme="dark"] .searchbox:focus-within{box-shadow:0 0 12px rgba(0,255,2
 #drawerBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:44;display:none}
 #drawer{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:84vw;background:var(--card);border-inline-end:1px solid var(--border);box-shadow:var(--shadow);z-index:45;padding:18px;overflow:auto;transform:translateX(-105%);transition:transform .35s ease}
 #drawer.open{transform:translateX(0)}
+/* drawer is mobile-only; on desktop the controls live inline in the header */
+@media (min-width:769px){#menuBtn{display:none}#drawer,#drawerBackdrop{display:none}}
+#headerNav{display:none;align-items:center;gap:8px;min-width:0}
+@media (min-width:769px){#headerNav{display:flex}}
+#headerNav .drawer-sec{display:none}
+#headerNav .navpill{flex-direction:row;background:none;border:0;padding:0;box-shadow:none}
+#headerNav .viewtabs{flex-direction:row}
+#headerNav .navpill .nav-item{width:auto;padding:8px 14px;font-size:14px;text-align:center}
+#headerNav #drawerAuth{flex-direction:row;align-items:center}
+#headerNav #drawerAuth .nav-item{width:auto}
+#headerNav .drawer-user{max-width:160px}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .drawer-sec{color:var(--muted);font-size:13px;font-weight:700;margin:16px 2px 8px}
 #drawerAuth{display:flex;flex-direction:column;gap:8px}
 #drawerAuth .nav-item{width:100%;padding:14px 25px;text-align:center}
 .drawer-user{font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* electric navigation: rotating luminous border, same mechanism both modes */
+/* view tabs: pill buttons; active tab is a solid accent pill, no animation */
 .navpill{display:flex;flex-direction:column;gap:8px;background:var(--card2);border:1px solid var(--border);border-radius:18px;padding:10px}
-.nav-item{position:relative;isolation:isolate;border-radius:10px;transition:background .3s,color .3s,transform .3s,box-shadow .3s}
-.navpill .nav-item{width:100%;padding:14px 25px;text-align:start;background:var(--card2);color:var(--text);border:1px solid var(--border);font-size:15px}
-.navpill .nav-item.active{background:rgba(76,141,255,.12)}
+.nav-item{position:relative;border-radius:50px;transition:background .3s,color .3s,box-shadow .2s}
+.navpill .nav-item{width:100%;padding:14px 25px;text-align:start;background:var(--btnbg);color:var(--btntext);border:0;font-size:15px;box-shadow:var(--btnshadow)}
+.navpill .nav-item.active{background:var(--accent);color:#fff;box-shadow:var(--btnpress)}
+.navpill .nav-item:active{box-shadow:var(--btnpress)}
 html[data-theme="dark"] .navpill .nav-item{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);color:var(--text);box-shadow:none}
 html[data-theme="dark"] .navpill .nav-item.active{background:linear-gradient(135deg,rgba(0,255,255,.12),#008cff33);color:#eafcff}
-.nav-item::before{content:"";position:absolute;inset:-2px;border-radius:12px;z-index:-1;background:conic-gradient(from var(--angle),transparent 0%,transparent 330deg,var(--nav-glow1) 345deg,var(--nav-glow2) 355deg,transparent 360deg);opacity:0;transition:opacity .3s;animation:rotateBorder 2s linear infinite;pointer-events:none}
-.nav-item:hover::before,.nav-item.active::before{opacity:1}
-.nav-item:hover,.nav-item.active{box-shadow:var(--nav-softglow)}
-.icon-btn.nav-item::before{border-radius:50%}
 /* smooth world transform + card positions (applied only for programmatic moves) */
 #world.smooth{transition:transform .35s ease}
 #cards.smooth .person{transition:left .35s ease,top .35s ease}
@@ -69,16 +75,16 @@ h1{margin:0;font-size:24px;color:var(--teal2)}
 html[data-theme="dark"] h1,html[data-theme="dark"] #welcome h2,html[data-theme="dark"] .stat b{text-shadow:0 0 5px rgba(0,255,255,.8),0 0 15px rgba(0,255,255,.45)}
 header .sub{color:var(--muted);font-size:13px}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+::placeholder{color:#8A97A8;opacity:1}
+html[data-theme="dark"] ::placeholder{color:var(--muted)}
 html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[data-theme="dark"] textarea:focus{box-shadow:0 0 10px rgba(0,255,255,.35)}
-button{cursor:pointer;border:0;border-radius:999px;padding:10px 16px;background:var(--teal);color:#fff;font-weight:700;box-shadow:var(--btnshadow);transition:transform .15s ease,box-shadow .2s ease}
-button:hover{transform:translateY(-1px)}
-button:active{box-shadow:var(--btnpress);transform:translateY(0)}
-button.ghost{background:var(--card2);color:var(--text);border:1px solid var(--border)}
-html[data-theme="dark"] button{background:linear-gradient(135deg,rgba(0,255,255,.08),#008cff26);border:1px solid #00ffff;color:#eafcff;box-shadow:0 0 12px rgba(0,255,255,.35)}
-html[data-theme="dark"] button:hover{box-shadow:0 0 22px rgba(0,255,255,.55)}
-html[data-theme="dark"] button.ghost{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);color:var(--text);box-shadow:none}
-html[data-theme="dark"] button.ghost:hover{border-color:rgba(0,255,255,.5);box-shadow:0 0 12px rgba(0,255,255,.25)}
-button.danger{background:var(--danger)}
+/* Login-button style (Nilesh animated embossed login): pill capsule, surface bg, raised dual shadows, bold accent text; press sinks inset. Dark mode: same pill/press with the dark palette. */
+button{cursor:pointer;border:0;border-radius:50px;padding:12px 22px;background:var(--btnbg);color:var(--btntext);font-weight:700;font-size:18px;box-shadow:var(--btnshadow);transition:box-shadow .2s ease,color .2s ease}
+button:active{box-shadow:var(--btnpress)}
+button.ghost{background:var(--btnbg);color:var(--btntext);border:0}
+html[data-theme="dark"] button{background:var(--btnbg);color:var(--btntext);border:0}
+html[data-theme="dark"] button.ghost{background:var(--btnbg);color:var(--btntext);border:0}
+button.danger{background:var(--danger);color:#fff}
 button:disabled{opacity:.5;cursor:not-allowed}
 main{max-width:1200px;margin:0 auto;padding:18px;position:relative;z-index:1}
 .card{background:var(--card);border:1px solid var(--border);border-radius:32px;box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
@@ -86,7 +92,7 @@ main{max-width:1200px;margin:0 auto;padding:18px;position:relative;z-index:1}
 #welcome::after{content:"";position:absolute;top:0;bottom:0;left:-90px;width:70px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-15deg);animation:sweep 7s ease-in-out infinite;pointer-events:none}
 html[data-theme="dark"] #welcome::after{background:linear-gradient(90deg,transparent,rgba(0,255,255,.18),transparent)}
 .statusline{display:flex;align-items:center;gap:8px;font-size:14px}
-.statusline .dot{width:10px;height:10px;border-radius:50%;background:#42c978;box-shadow:0 0 8px #42c978;flex:none}
+.statusline .dot{width:10px;height:10px;border-radius:50%;background:#48BB78;box-shadow:0 0 8px #48BB78;flex:none}
 #errorBox{display:none;background:var(--errbg);color:var(--errtext);border:1px solid var(--errborder);border-radius:14px;padding:12px;margin-bottom:14px}
 #suggest{position:absolute;top:58px;inset-inline-end:0;width:300px;max-width:80vw;z-index:30;background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);display:none;max-height:240px;overflow:auto}
 #suggest div{padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--border)}
@@ -97,7 +103,7 @@ html[data-theme="dark"] #welcome::after{background:linear-gradient(90deg,transpa
 .stat span{color:var(--muted);font-size:13px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .viewtabs{display:flex;flex-direction:column;gap:8px}
-#viewport{position:relative;height:62vh;overflow:hidden;background:var(--bg2);background-image:radial-gradient(circle,rgba(76,141,255,.14) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--border);border-radius:32px;touch-action:none;box-shadow:var(--shadow)}
+#viewport{position:relative;height:62vh;overflow:hidden;background:var(--bg2);background-image:radial-gradient(circle,rgba(66,153,225,.14) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--border);border-radius:32px;touch-action:none;box-shadow:var(--shadow)}
 html[data-theme="dark"] #viewport{background-image:radial-gradient(circle,rgba(0,255,255,.08) 1px,transparent 1px)}
 #world{position:absolute;top:0;left:0;transform-origin:0 0;width:4000px;height:2600px}
 #world svg{position:absolute;top:0;left:0;width:4000px;height:2600px;pointer-events:none}
@@ -110,13 +116,14 @@ html[data-theme="dark"] .person.selected{box-shadow:0 0 0 3px rgba(232,163,61,.3
 .person .dt{font-size:13px;color:var(--muted)}
 .person .dead{font-size:12px;color:var(--gold)}
 .person .acts{display:flex;gap:6px;justify-content:center;margin-top:8px}
-.person .acts button{width:30px;height:30px;padding:0;font-size:14px;display:inline-flex;align-items:center;justify-content:center;line-height:1;background:var(--card2);color:var(--text);border:1px solid var(--border);box-shadow:none}
+.person .acts button{width:30px;height:30px;padding:0;font-size:14px;display:inline-flex;align-items:center;justify-content:center;line-height:1;background:var(--btnbg);color:var(--btntext);border:0;box-shadow:var(--btnshadow)}
+.person .acts button:active{box-shadow:var(--btnpress)}
 .icon-btn{width:38px;height:38px;padding:0 !important;font-size:18px;display:inline-flex;align-items:center;justify-content:center;line-height:1;flex:none}
 .toolbar button{padding:8px 14px;font-size:14px}
 header button{padding:8px 14px;font-size:14px}
 /* branches view */
 #branchesView .bcontrols{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;color:var(--muted);font-size:14px}
-#branchesView select{background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:8px}
+#branchesView select{background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:50px;padding:8px 14px}
 .brow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
 .brow:hover{border-color:var(--teal)}
 .brow .barrow{background:none;color:var(--muted);padding:0 4px;font-size:14px;width:22px;flex:none;box-shadow:none}
@@ -169,7 +176,8 @@ header button{padding:8px 14px;font-size:14px}
 .roleopt b{font-size:15px}
 #modal label,#shareModal label,#suggModal label{display:block;margin:10px 0 4px;font-weight:700}
 #shareModal .roleopt,#shareModal label.inline{display:flex;margin:6px 0}
-#modal input,#modal select,#modal textarea,#shareModal input,#shareModal select,#suggModal input{width:100%;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--input);color:var(--text);box-shadow:var(--inputshadow)}
+#modal input,#modal select,#modal textarea,#shareModal input,#shareModal select,#suggModal input{width:100%;padding:10px 16px;border:1px solid var(--border);border-radius:50px;background:var(--input);color:var(--text);box-shadow:var(--inputshadow)}
+#modal textarea{border-radius:20px}
 #shareModal input[type=checkbox]{width:auto}
 #newTreeName{box-shadow:var(--inputshadow)}
 #modal textarea{min-height:90px}
@@ -178,12 +186,13 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
 .tree-item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid var(--border)}
 
 /* custom in-site date picker (Juzurna style) */
-.datefield{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--input);color:var(--text);box-shadow:var(--inputshadow);font-size:15px;font-weight:400;text-align:start}
+.datefield{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px 16px;border:1px solid var(--border);border-radius:50px;background:var(--input);color:var(--text);box-shadow:var(--inputshadow);font-size:15px;font-weight:400;text-align:start}
 .datefield:disabled{opacity:.5;cursor:not-allowed}
 .calpop{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:60;padding:12px}
 .calcard{background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:16px;width:330px;max-width:94vw;max-height:90vh;overflow:auto}
 .calhead{display:flex;align-items:center;gap:6px;margin-bottom:10px}
-.calhead button{background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:15px;box-shadow:none;flex:none}
+.calhead button{background:var(--btnbg);color:var(--btntext);border:0;border-radius:50px;padding:8px 10px;font-size:15px;box-shadow:var(--btnshadow);flex:none}
+.calhead button:active{box-shadow:var(--btnpress)}
 .calhead #calMonthBtn,.calhead #calYearBtn{flex:1;font-weight:800}
 .callist{max-height:180px;overflow:auto;margin-bottom:10px;border:1px solid var(--border);border-radius:12px}
 .callitem{display:block;width:100%;background:none;color:var(--text);border:0;border-radius:0;padding:9px 12px;font-size:15px;text-align:center;box-shadow:none}
@@ -210,6 +219,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
   <div class="logo"><img src="logo.svg" alt="شعار أصولنا"></div>
   <div class="brand"><h1 data-i18n="title">أصولنا</h1><div class="sub" data-i18n="subtitle">منصة مفتوحة لشجرة العائلة</div></div>
   <div class="header-spacer"></div>
+  <div id="headerNav"></div>
   <button class="ghost icon-btn nav-item" id="menuBtn" title="القائمة">☰</button>
   <div class="search-wrap" id="searchWrap">
     <div class="searchbox" id="searchBox">
@@ -227,14 +237,14 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
     <button class="ghost icon-btn" id="drawerClose" title="إغلاق">✕</button>
   </div>
   <div id="drawerAuth"><div id="authArea"><button id="loginBtn" class="nav-item">تسجيل الدخول بجوجل</button></div></div>
-  <div class="drawer-sec">طريقة العرض</div>
-  <div class="viewtabs navpill">
+  <div class="drawer-sec" id="viewTabsLabel">طريقة العرض</div>
+  <div class="viewtabs navpill" id="viewTabsWrap">
     <button data-view="tree" class="active nav-item">🌳 الشجرة</button>
     <button data-view="branches" class="nav-item">☰ الفروع</button>
     <button data-view="generations" class="nav-item">▦ الأجيال</button>
   </div>
-  <div class="drawer-sec">اللغة</div>
-  <div class="navpill">
+  <div class="drawer-sec" id="langLabel">اللغة</div>
+  <div class="navpill" id="langWrap">
     <button class="ghost nav-item" id="langBtn">EN</button>
   </div>
 </aside>
@@ -244,7 +254,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
   <section id="treesView" class="card" style="display:none">
     <h2 data-i18n="myTrees">أشجاري</h2>
     <p style="color:var(--muted)">كل مستخدم ليه أشجاره الخاصة المعزولة عن غيره. اختر شجرة لفتحها، أو أنشئ شجرة جديدة.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="newTreeName" placeholder="اسم الشجرة، مثال: القاضي" style="flex:1;min-width:200px;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--input);color:var(--text)"><button id="createTreeBtn">+ إنشاء شجرة جديدة</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="newTreeName" placeholder="اسم الشجرة، مثال: القاضي" style="flex:1;min-width:200px;padding:10px;border:1px solid var(--border);border-radius:50px;background:var(--input);color:var(--text)"><button id="createTreeBtn">+ إنشاء شجرة جديدة</button></div>
     <div id="treeList" style="margin-top:12px"></div>
   </section>
 
@@ -398,6 +408,13 @@ $("menuBtn").onclick=openDrawer;
 $("drawerClose").onclick=closeDrawer;
 $("drawerBackdrop").onclick=closeDrawer;
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeDrawer(); });
+// desktop: view tabs + language + auth live inline in the header; drawer is mobile-only
+const mqDesktop=window.matchMedia("(min-width:769px)");
+function layoutNav(){
+  if(mqDesktop.matches){ $("headerNav").append($("viewTabsWrap"),$("langWrap"),$("drawerAuth")); }
+  else{ $("drawer").append($("drawerAuth"),$("viewTabsLabel"),$("viewTabsWrap"),$("langLabel"),$("langWrap")); }
+}
+mqDesktop.addEventListener("change",layoutNav); layoutNav();
 
 // animated search: 50px circle expands to a 300px pill; collapses when empty + suggestions closed
 const searchBox=$("searchBox"), searchInput=$("search");
