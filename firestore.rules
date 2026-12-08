@@ -2,35 +2,44 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function isSignedIn() { return request.auth != null; }
-    function isTreeOwner(treeId) {
-      return isSignedIn() && get(/databases/$(database)/documents/trees/$(treeId)).data.ownerId == request.auth.uid;
+    function uid() { return request.auth.uid; }
+    function treeDoc(treeId) { return get(/databases/$(database)/documents/trees/$(treeId)); }
+    function isOwner(treeId) { return isSignedIn() && treeDoc(treeId).data.ownerId == uid(); }
+    function memberDocPath(treeId) { return /databases/$(database)/documents/members/$(treeId + '_' + uid()); }
+    function memberRole(treeId) {
+      return isSignedIn() && exists(memberDocPath(treeId)) ? get(memberDocPath(treeId)).data.role : null;
     }
-    function isTreePublic(treeId) {
-      return get(/databases/$(database)/documents/trees/$(treeId)).data.public == true;
+    function canReadTree(treeId) {
+      return isSignedIn() && (treeDoc(treeId).data.public == true || isOwner(treeId) || memberRole(treeId) in ['viewer', 'contributor', 'editor']);
     }
-    function canReadTree(treeId) { return isTreeOwner(treeId) || isTreePublic(treeId); }
+    function canEditTree(treeId) { return isOwner(treeId) || memberRole(treeId) == 'editor'; }
 
+    // Trees: owner creates; anyone signed-in reads only public / own / invited trees; only owner updates/deletes (incl. public toggle)
     match /trees/{treeId} {
-      allow create: if isSignedIn() && request.resource.data.ownerId == request.auth.uid;
-      allow read: if isSignedIn() && (resource.data.ownerId == request.auth.uid || resource.data.public == true);
-      allow update, delete: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.ownerId == uid();
+      allow read: if isSignedIn() && (resource.data.public == true || resource.data.ownerId == uid() || memberRole(treeId) in ['viewer', 'contributor', 'editor']);
+      allow update, delete: if isSignedIn() && resource.data.ownerId == uid();
     }
+    // Persons: read only via a readable tree; write only owner or invited editor — viewer and contributor get NO direct writes
     match /persons/{personId} {
-      allow create: if isSignedIn() && isTreeOwner(request.resource.data.treeId);
+      allow create: if isSignedIn() && canEditTree(request.resource.data.treeId);
       allow read: if isSignedIn() && canReadTree(resource.data.treeId);
-      allow update, delete: if isSignedIn() && isTreeOwner(resource.data.treeId);
+      allow update, delete: if isSignedIn() && canEditTree(resource.data.treeId);
     }
+    // Members: doc id is treeId_uid, fields {treeId, userId, role}. Only the owner manages members; a member may read only their own record.
+    match /members/{memberId} {
+      allow read: if isSignedIn() && (resource.data.userId == uid() || isOwner(resource.data.treeId));
+      allow create, update, delete: if isSignedIn() && isOwner(request.resource.data.treeId);
+    }
+    // Invites: only the owner creates/manages them; any signed-in user may read one to redeem it (role is enforced by the members record, never by the link alone)
     match /invites/{inviteId} {
       allow read: if isSignedIn();
-      allow create, update, delete: if isSignedIn() && isTreeOwner(request.resource.data.treeId);
+      allow create, update, delete: if isSignedIn() && isOwner(request.resource.data.treeId);
     }
-    match /members/{memberId} {
-      allow read: if isSignedIn();
-      allow create, update, delete: if isSignedIn() && isTreeOwner(request.resource.data.treeId);
-    }
+    // Suggestions (contributor proposals): create only by owner/contributor/editor of that tree; only the owner reads/approves/deletes them
     match /suggestions/{suggestionId} {
-      allow create: if isSignedIn();
-      allow read, update, delete: if isSignedIn() && isTreeOwner(resource.data.treeId);
+      allow create: if isSignedIn() && (isOwner(request.resource.data.treeId) || memberRole(request.resource.data.treeId) in ['contributor', 'editor']);
+      allow read, update, delete: if isSignedIn() && isOwner(resource.data.treeId);
     }
   }
 }
