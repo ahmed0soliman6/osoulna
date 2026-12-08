@@ -312,7 +312,7 @@ html[data-theme="dark"] #demoBanner{background:#2a2118;border-color:#e8a33d;colo
 #waCardImg{width:100%;border-radius:16px;border:1px solid var(--border);display:block;background:var(--card2)}
 /* ---- landing page (Osoulna theme) ---- */
 #landing{position:relative;z-index:1;min-height:100vh;background:var(--bg-grad);color:var(--text);font-family:'Cairo',system-ui,sans-serif}
-#landing button{font-family:'Cairo',system-ui,sans-serif}
+#landing button{font-family:'Cairo',system-ui,sans-serif;touch-action:manipulation;min-height:44px}
 .lz-top{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:12px 28px;background:var(--card);border-bottom:1px solid var(--border);backdrop-filter:blur(8px)}
 .lz-brand{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:900;color:var(--text);flex:none}
 .lz-brand img{width:44px;height:44px;object-fit:contain}
@@ -359,42 +359,14 @@ html[data-theme="dark"] #demoBanner{background:#2a2118;border-color:#e8a33d;colo
 .lz-card-foot{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;border-top:1px solid var(--border);padding-top:14px}
 .lz-link{background:none;border:0;color:var(--text);font-weight:800;font-size:15px;box-shadow:none;padding:0;cursor:pointer}
 .lz-link-acc{color:var(--accent)}
-.lz-sec{max-width:1200px;margin:0 auto;padding:64px 28px}
-.lz-sec h2{text-align:center;font-size:32px;font-weight:900;margin:0 0 10px;color:var(--text)}
-.lz-sub{text-align:center;color:var(--muted);margin:0 0 36px;font-size:16px}
-.lz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.lz-feat{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
-.lz-feat .ic{font-size:28px}
-.lz-feat h3{margin:10px 0 6px;font-size:18px;color:var(--text)}
-.lz-feat p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
-.lz-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.lz-step{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;text-align:center;box-shadow:var(--shadow)}
-.lz-step .n{width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;margin:0 auto 12px}
-.lz-step h3{margin:0 0 6px;font-size:17px;color:var(--text)}
-.lz-step p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
-.lz-privacy{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:36px;text-align:center;box-shadow:var(--shadow)}
-.lz-privacy h2{margin:0 0 12px}
-.lz-privacy p{color:var(--muted);line-height:1.9;max-width:760px;margin:0 auto;font-size:16px}
-.lz-faq-item{background:var(--card);border:1px solid var(--border);border-radius:16px;margin-bottom:10px;padding:6px 18px}
-.lz-faq-item summary{cursor:pointer;font-weight:800;font-size:16px;padding:12px 0;color:var(--text);list-style:none}
-.lz-faq-item summary::-webkit-details-marker{display:none}
-.lz-faq-item p{color:var(--muted);line-height:1.9;margin:0 0 14px;font-size:15px}
-.lz-final{text-align:center;padding:72px 28px;background:var(--bg2)}
-.lz-final h2{font-size:32px;font-weight:900;margin:0 0 10px;color:var(--text)}
-.lz-final p{color:var(--muted);margin:0 0 26px}
 .lz-footer{border-top:1px solid var(--border);padding:28px;text-align:center;color:var(--muted);font-size:14px}
-.lz-foot-links{display:flex;gap:22px;justify-content:center;margin-bottom:12px}
-.lz-foot-links a{color:var(--text);text-decoration:none;font-weight:700}
 @media (max-width:900px){
   .lz-hero{grid-template-columns:1fr;padding:40px 18px}
   .lz-nav{display:none}
   .lz-top{padding:10px 14px;gap:10px}
   .lz-login{display:none}
-  .lz-grid{grid-template-columns:1fr}
-  .lz-steps{grid-template-columns:1fr 1fr}
-  .lz-sec{padding:44px 18px}
 }
-@media (max-width:560px){ .lz-steps{grid-template-columns:1fr} .lz-start{padding:8px 14px;font-size:14px} }
+@media (max-width:560px){ .lz-start{padding:12px 16px;font-size:14px} }
 
 </style>
 </head>
@@ -515,8 +487,6 @@ html[data-theme="dark"] #demoBanner{background:#2a2118;border-color:#e8a33d;colo
     <div class="lz-brand"><img src="logo.svg" alt="شعار أصولنا"><span>أصولنا</span></div>
     <nav class="lz-nav">
       <a href="#lzHero">الرئيسية</a>
-      <a href="#lzFeatures">المميزات</a>
-      <a href="#lzFaq">الأسئلة الشائعة</a>
     </nav>
     <div class="lz-actions">
       <button type="button" class="lz-mini" id="lzLangBtn">EN</button>
@@ -544,17 +514,17 @@ html[data-theme="dark"] #demoBanner{background:#2a2118;border-color:#e8a33d;colo
     </div>
     <div class="lz-card">
       <div class="lz-card-head">
-        <div><h3>آل منصور</h3><p>مثال · 14 فرداً · 4 أجيال</p></div>
+        <div><h3>شجرة القاضي</h3><p>مثال · 14 فرداً · 4 أجيال</p></div>
         <span class="lz-badge">شجرة نموذجية</span>
       </div>
-      <p class="lz-card-desc">شجرة عائلة آل منصور — جرّبها بنفسك: اسحب البطاقات، أضف أفراداً، وعدّل كما تشاء، دون تسجيل دخول.</p>
+      <p class="lz-card-desc">شجرة عائلة القاضي — جرّبها بنفسك: اسحب البطاقات، أضف أفراداً، وعدّل كما تشاء، دون تسجيل دخول.</p>
       <div class="lz-card-stats">
         <div><b>14</b><span>فرداً</span></div>
         <div><b>4</b><span>أجيال</span></div>
         <div><b>11</b><span>حياً</span></div>
         <div><b>3</b><span>متوفين</span></div>
       </div>
-      <svg class="lz-mini-tree" viewBox="0 0 600 292" role="img" aria-label="شجرة آل منصور النموذجية">
+      <svg class="lz-mini-tree" viewBox="0 0 600 292" role="img" aria-label="شجرة القاضي النموذجية">
         <g class="lz-lines" stroke-width="1.2" fill="none">
           <path d="M272 34 H308"/>
           <path d="M290 57 V87 M90 87 H500 M90 87 V117 M290 87 V117 M500 87 V117"/>
@@ -599,55 +569,7 @@ html[data-theme="dark"] #demoBanner{background:#2a2118;border-color:#e8a33d;colo
     </div>
   </section>
 
-  <section class="lz-sec" id="lzFeatures">
-    <h2>لماذا أصولنا؟</h2>
-    <p class="lz-sub">كل ما تحتاجه لتوثيق عائلتك في مكان واحد</p>
-    <div class="lz-grid">
-      <div class="lz-feat"><div class="ic">🌳</div><h3>شجرة تفاعلية</h3><p>اسحب بطاقات الأفراد ورتّب شجرتك بحرية — الخطوط تتبع البطاقات لحظياً، وبدّل العرض بين الشجرة والفروع والأجيال.</p></div>
-      <div class="lz-feat"><div class="ic">🔒</div><h3>خصوصية وأمان</h3><p>قواعد صارمة في قاعدة البيانات، وبيانات كل مستخدم معزولة عن غيره — شجرتك لا يراها أحد إلا من تدعوه أنت.</p></div>
-      <div class="lz-feat"><div class="ic">🔍</div><h3>بحث سريع</h3><p>ابحث عن أي شخص بالاسم وانتقل إليه في ثوانٍ، مع اقتراحات فورية أثناء الكتابة.</p></div>
-      <div class="lz-feat"><div class="ic">📜</div><h3>توثيق شامل</h3><p>تواريخ ميلاد ووفاة، وصور، وقصص حياة، وألوان فروع تميّز كل فرع من فروع عائلتك.</p></div>
-      <div class="lz-feat"><div class="ic">👨‍👩‍👧</div><h3>مشاركة العائلة</h3><p>ادعُ أقاربك برابط: مشاهدة فقط، أو تحرير مباشر، أو اقتراحات تحتاج موافقتك قبل أن تظهر.</p></div>
-      <div class="lz-feat"><div class="ic">🎉</div><h3>مجاناً بالكامل</h3><p>بدون حد لعدد الأفراد وبدون إعلانات — أضف عائلتك كلها، مهما كبرت.</p></div>
-    </div>
-  </section>
-
-  <section class="lz-sec" id="lzHow">
-    <h2>كيف تبدأ؟</h2>
-    <p class="lz-sub">أربع خطوات تفصلك عن شجرة عائلتك</p>
-    <div class="lz-steps">
-      <div class="lz-step"><div class="n">1</div><h3>سجّل دخولك بجوجل</h3><p>حسابك هو مفتاح شجرتك، وبياناتك معزولة عن غيرك.</p></div>
-      <div class="lz-step"><div class="n">2</div><h3>أنشئ شجرتك</h3><p>اختر اسماً لعائلتك وابدأ من الجد الأكبر.</p></div>
-      <div class="lz-step"><div class="n">3</div><h3>أضف أفراد عائلتك</h3><p>أضف الأبناء والآباء والأزواج واربطهم ببعض.</p></div>
-      <div class="lz-step"><div class="n">4</div><h3>شاركها مع عائلتك</h3><p>أرسل الرابط لأقاربك ليشاهدوا أو يساهموا.</p></div>
-    </div>
-  </section>
-
-  <section class="lz-sec">
-    <div class="lz-privacy">
-      <h2>خصوصيتك أولاً</h2>
-      <p>شجرتك ملكك وحدك: لا يراها أحد إلا من تدعوه أنت. كل مستخدم له أشجاره المعزولة، وقواعد قاعدة البيانات تمنع أي وصول غير مصرّح به، ويمكنك جعل شجرتك عامة أو خاصة في أي وقت — وأنت وحدك من يقرر.</p>
-    </div>
-  </section>
-
-  <section class="lz-sec" id="lzFaq">
-    <h2>الأسئلة الشائعة</h2>
-    <p class="lz-sub">كل ما تريد معرفته عن أصولنا</p>
-    <details class="lz-faq-item"><summary>هل أصولنا مجاني؟</summary><p>نعم، مجاني بالكامل وبدون حد لعدد الأفراد — أضف عائلتك كلها مهما كبرت، وبدون إعلانات.</p></details>
-    <details class="lz-faq-item"><summary>هل أحتاج بطاقة ائتمانية؟</summary><p>لا، التسجيل بحساب جوجل فقط، ولا نطلب أي بيانات دفع.</p></details>
-    <details class="lz-faq-item"><summary>هل بيانات عائلتي خاصة؟</summary><p>نعم، شجرتك خاصة افتراضياً ولا يراها أحد إلا من تدعوه أنت برابط مشاركة، ويمكنك إلغاء المشاركة في أي وقت.</p></details>
-    <details class="lz-faq-item"><summary>كيف أشارك شجرتي مع عائلتي؟</summary><p>من زر «مشاركة» داخل شجرتك: اختر دور الرابط — مشاهد للقراءة فقط، أو محرر للتعديل المباشر، أو مساهم يقترح تعديلات توافق عليها قبل أن تظهر.</p></details>
-    <details class="lz-faq-item"><summary>هل يمكنني تصدير شجرتي؟</summary><p>نعم، يمكنك تصدير نسخة احتياطية من شجرتك بصيغة JSON من زر «تصدير JSON» في القائمة الجانبية.</p></details>
-  </section>
-
-  <section class="lz-final">
-    <h2>ابدأ رحلة توثيق عائلتك اليوم</h2>
-    <p>شجرتك بانتظارك — مجاناً وبدون حد لعدد الأفراد.</p>
-    <button type="button" class="lz-btn-primary" data-signin>ابدأ مجاناً ←</button>
-  </section>
-
   <footer class="lz-footer">
-    <div class="lz-foot-links"><a href="#lzHero">الرئيسية</a><a href="#lzFeatures">المميزات</a><a href="#lzFaq">الأسئلة الشائعة</a></div>
     <p>© 2026 أصولنا — منصة مفتوحة لشجرة العائلة</p>
   </footer>
 </div>
@@ -751,7 +673,7 @@ html[data-theme="dark"] #demoBanner{background:#2a2118;border-color:#e8a33d;colo
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, where, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -965,21 +887,53 @@ function branchColorOf(p, seen){
 }
 function branchColorName(c){ const f=BRANCH_COLORS.find(x=>x.value===c); return f?f.name:"—"; }
 
+// Mobile browsers (and in-app WebViews) block or swallow signInWithPopup: the
+// popup opens in another tab and the promise never resolves, so the button
+// looks dead. On touch / small screens use a full-page redirect instead.
+function isMobileSignIn(){
+  return window.matchMedia("(max-width: 768px)").matches || "ontouchstart" in window || navigator.maxTouchPoints > 0;
+}
+function setSigninBusy(busy){
+  document.querySelectorAll("[data-signin]").forEach(b=>{ b.disabled = busy; });
+}
 function googleSignIn(){
   const prov=new GoogleAuthProvider();
+  setSigninBusy(true);
+  if(isMobileSignIn()){
+    signInWithRedirect(auth, prov).catch(err=>{
+      setSigninBusy(false);
+      if(err.code==="auth/operation-not-allowed"||err.code==="auth/unauthorized-domain") showError("تسجيل جوجل غير مفعّل: فعّل Google في Firebase Authentication > Sign-in method، وأضف نطاق GitHub Pages في Authorized domains.");
+      else showError("تعذر تسجيل الدخول بجوجل: " + err.message + " (" + err.code + ")");
+    });
+    return;
+  }
   signInWithPopup(auth, prov).catch(err=>{
+    if(err.code==="auth/popup-blocked"||err.code==="auth/cancelled-popup-request"||err.code==="auth/popup-closed-by-user"){
+      // popup unusable here (e.g. desktop browser blocking it): fall back to redirect
+      signInWithRedirect(auth, prov).catch(()=>{ setSigninBusy(false); showError("تعذّر فتح نافذة تسجيل جوجل — جرّب من متصفح آخر."); });
+      return;
+    }
+    setSigninBusy(false);
     if(err.code==="auth/operation-not-allowed"||err.code==="auth/unauthorized-domain") showError("تسجيل جوجل غير مفعّل: فعّل Google في Firebase Authentication > Sign-in method، وأضف نطاق GitHub Pages في Authorized domains.");
-    else if(err.code==="auth/popup-closed-by-user") showError("أغلقت نافذة تسجيل جوجل قبل إتمام الدخول.");
     else showError("تعذر تسجيل الدخول بجوجل: " + err.message + " (" + err.code + ")");
   });
 }
+// handle the return from a redirect sign-in (mobile): onAuthStateChanged below
+// picks the user up, but surface redirect errors instead of failing silently.
+getRedirectResult(auth).catch(err=>{
+  setSigninBusy(false);
+  if(err && err.code && err.code!=="auth/no-auth-event"){
+    if(err.code==="auth/operation-not-allowed"||err.code==="auth/unauthorized-domain") showError("تسجيل جوجل غير مفعّل: فعّل Google في Firebase Authentication > Sign-in method، وأضف نطاق GitHub Pages في Authorized domains.");
+    else showError("تعذر تسجيل الدخول بجوجل: " + err.message + " (" + err.code + ")");
+  }
+});
 $("loginBtn") && document.addEventListener("click", e=>{
   if(e.target.id==="loginBtn") googleSignIn();
   if(e.target.id==="copyUidBtn"){ const t=$("myUid")?.textContent||""; if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>{ e.target.textContent="تم ✓"; setTimeout(()=>{ e.target.textContent="نسخ"; },1200); }).catch(()=>{}); }
 });
 
 
-// ---- landing page (signed-out) + demo tree (آل منصور, in-memory only) ----
+// ---- landing page (signed-out) + demo tree (القاضي, in-memory only) ----
 function syncLzThemeBtn(){
   const b=$("lzThemeBtn"); if(!b) return;
   const eff=effectiveTheme();
@@ -998,24 +952,24 @@ syncLzThemeBtn();
 
 let demoMode=false;
 const DEMO_PERSONS=[
-  {id:"d1",firstName:"عبد الله",familyName:"منصور",gender:"ذكر",birthDate:"1908-01-01",deathDate:"1979-01-01",alive:false,phone:"",story:"",fatherId:null,motherId:null,spouseId:"d2",x:null,y:null,branchColor:null},
-  {id:"d2",firstName:"حليمة",familyName:"منصور",gender:"أنثى",birthDate:"1914-01-01",deathDate:"1990-01-01",alive:false,phone:"",story:"",fatherId:null,motherId:null,spouseId:"d1",x:null,y:null,branchColor:null},
-  {id:"d3",firstName:"فاطمة",familyName:"منصور",gender:"أنثى",birthDate:"1936-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d1",motherId:"d2",spouseId:null,x:null,y:null,branchColor:null},
-  {id:"d4",firstName:"محمود",familyName:"منصور",gender:"ذكر",birthDate:"1939-01-01",deathDate:"2011-01-01",alive:false,phone:"",story:"",fatherId:"d1",motherId:"d2",spouseId:null,x:null,y:null,branchColor:null},
-  {id:"d5",firstName:"يوسف",familyName:"منصور",gender:"ذكر",birthDate:"1945-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d1",motherId:"d2",spouseId:null,x:null,y:null,branchColor:null},
-  {id:"d6",firstName:"سعاد",familyName:"منصور",gender:"أنثى",birthDate:"1958-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d4",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
-  {id:"d7",firstName:"أحمد",familyName:"منصور",gender:"ذكر",birthDate:"1961-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d4",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
-  {id:"d8",firstName:"عمر",familyName:"منصور",gender:"ذكر",birthDate:"1966-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d4",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
-  {id:"d9",firstName:"خالد",familyName:"منصور",gender:"ذكر",birthDate:"1971-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d5",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
-  {id:"d10",firstName:"مريم",familyName:"منصور",gender:"أنثى",birthDate:"1975-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d5",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
-  {id:"d11",firstName:"نور",familyName:"منصور",gender:"أنثى",birthDate:"1989-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d7",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
-  {id:"d12",firstName:"ليلى",familyName:"منصور",gender:"أنثى",birthDate:"1994-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d7",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
-  {id:"d13",firstName:"يوسف",familyName:"منصور",gender:"ذكر",birthDate:"1999-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d8",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
-  {id:"d14",firstName:"سلمى",familyName:"منصور",gender:"أنثى",birthDate:"2003-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d8",motherId:null,spouseId:null,x:null,y:null,branchColor:null}
+  {id:"d1",firstName:"عبد الله",familyName:"القاضي",gender:"ذكر",birthDate:"1908-01-01",deathDate:"1979-01-01",alive:false,phone:"",story:"",fatherId:null,motherId:null,spouseId:"d2",x:null,y:null,branchColor:null},
+  {id:"d2",firstName:"حليمة",familyName:"القاضي",gender:"أنثى",birthDate:"1914-01-01",deathDate:"1990-01-01",alive:false,phone:"",story:"",fatherId:null,motherId:null,spouseId:"d1",x:null,y:null,branchColor:null},
+  {id:"d3",firstName:"فاطمة",familyName:"القاضي",gender:"أنثى",birthDate:"1936-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d1",motherId:"d2",spouseId:null,x:null,y:null,branchColor:null},
+  {id:"d4",firstName:"محمود",familyName:"القاضي",gender:"ذكر",birthDate:"1939-01-01",deathDate:"2011-01-01",alive:false,phone:"",story:"",fatherId:"d1",motherId:"d2",spouseId:null,x:null,y:null,branchColor:null},
+  {id:"d5",firstName:"يوسف",familyName:"القاضي",gender:"ذكر",birthDate:"1945-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d1",motherId:"d2",spouseId:null,x:null,y:null,branchColor:null},
+  {id:"d6",firstName:"سعاد",familyName:"القاضي",gender:"أنثى",birthDate:"1958-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d4",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
+  {id:"d7",firstName:"أحمد",familyName:"القاضي",gender:"ذكر",birthDate:"1961-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d4",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
+  {id:"d8",firstName:"عمر",familyName:"القاضي",gender:"ذكر",birthDate:"1966-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d4",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
+  {id:"d9",firstName:"خالد",familyName:"القاضي",gender:"ذكر",birthDate:"1971-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d5",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
+  {id:"d10",firstName:"مريم",familyName:"القاضي",gender:"أنثى",birthDate:"1975-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d5",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
+  {id:"d11",firstName:"نور",familyName:"القاضي",gender:"أنثى",birthDate:"1989-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d7",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
+  {id:"d12",firstName:"ليلى",familyName:"القاضي",gender:"أنثى",birthDate:"1994-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d7",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
+  {id:"d13",firstName:"يوسف",familyName:"القاضي",gender:"ذكر",birthDate:"1999-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d8",motherId:null,spouseId:null,x:null,y:null,branchColor:null},
+  {id:"d14",firstName:"سلمى",familyName:"القاضي",gender:"أنثى",birthDate:"2003-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d8",motherId:null,spouseId:null,x:null,y:null,branchColor:null}
 ];
 function openDemo(){
   demoMode=true;
-  currentTree={id:"demo",name:"آل منصور"};
+  currentTree={id:"demo",name:"القاضي"};
   accessRole="owner";
   persons=DEMO_PERSONS.map(p=>({...p}));
   selectedId=null; viewMode="tree";
@@ -1024,7 +978,7 @@ function openDemo(){
   $("treesView").style.display="none";
   $("treeView").style.display="block";
   $("demoBanner").style.display="flex";
-  $("treeName").textContent="آل منصور — شجرة نموذجية";
+  $("treeName").textContent="القاضي — شجرة نموذجية";
   $("backBtn").textContent="← الصفحة الرئيسية";
   setView("tree");
   renderTree();
