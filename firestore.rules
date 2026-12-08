@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() { return request.auth != null; }
+    function isTreeOwner(treeId) {
+      return isSignedIn() && get(/databases/$(database)/documents/trees/$(treeId)).data.ownerId == request.auth.uid;
+    }
+    function isTreePublic(treeId) {
+      return get(/databases/$(database)/documents/trees/$(treeId)).data.public == true;
+    }
+    function canReadTree(treeId) { return isTreeOwner(treeId) || isTreePublic(treeId); }
+
+    match /trees/{treeId} {
+      allow create: if isSignedIn() && request.resource.data.ownerId == request.auth.uid;
+      allow read: if isSignedIn() && (resource.data.ownerId == request.auth.uid || resource.data.public == true);
+      allow update, delete: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+    }
+    match /persons/{personId} {
+      allow create: if isSignedIn() && isTreeOwner(request.resource.data.treeId);
+      allow read: if isSignedIn() && canReadTree(resource.data.treeId);
+      allow update, delete: if isSignedIn() && isTreeOwner(resource.data.treeId);
+    }
+    match /invites/{inviteId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isSignedIn() && isTreeOwner(request.resource.data.treeId);
+    }
+    match /members/{memberId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isSignedIn() && isTreeOwner(request.resource.data.treeId);
+    }
+    match /suggestions/{suggestionId} {
+      allow create: if isSignedIn();
+      allow read, update, delete: if isSignedIn() && isTreeOwner(resource.data.treeId);
+    }
+  }
+}
