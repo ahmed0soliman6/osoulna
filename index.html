@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أصولنا — شجرة العائلة</title>
+<style>
+:root{--bg:#e9f5f1;--bg2:#f4faf8;--card:#ffffff;--teal:#0d9488;--teal2:#0f766e;--text:#122a2e;--muted:#5b7a7d;--border:#d5e8e3;--shadow:0 8px 24px rgba(13,148,136,.12);--danger:#c2410c}
+html[data-theme="dark"]{--bg:#101a1c;--bg2:#162425;--card:#1d2f31;--text:#e8f2f0;--muted:#9db8b6;--border:#2c4446;--shadow:0 8px 24px rgba(0,0,0,.4)}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--card);box-shadow:var(--shadow);position:sticky;top:0;z-index:20;flex-wrap:wrap}
+.logo{width:44px;height:44px;border-radius:14px;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900}
+h1{margin:0;font-size:24px;color:var(--teal2)}
+header .sub{color:var(--muted);font-size:13px}
+header input[type=search]{flex:1;min-width:160px;padding:10px 14px;border:1px solid var(--border);border-radius:999px;background:var(--bg2);color:var(--text)}
+button{cursor:pointer;border:0;border-radius:999px;padding:10px 16px;background:var(--teal);color:#fff;font-weight:700}
+button.ghost{background:var(--bg2);color:var(--text);border:1px solid var(--border)}
+button.danger{background:var(--danger)}
+button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1200px;margin:0 auto;padding:18px}
+.card{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+#errorBox{display:none;background:#fef2f2;color:#991b1b;border:1px solid #fecaca;border-radius:14px;padding:12px;margin-bottom:14px}
+#suggest{position:absolute;top:58px;right:220px;left:220px;z-index:30;background:var(--card);border-radius:14px;box-shadow:var(--shadow);display:none;max-height:240px;overflow:auto}
+#suggest div{padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--border)}
+#suggest div:hover{background:var(--bg2)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.stat{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:10px 16px;min-width:110px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--teal2)}
+.stat span{color:var(--muted);font-size:13px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+#viewport{position:relative;height:62vh;overflow:hidden;background:var(--bg2);border:1px solid var(--border);border-radius:24px;touch-action:none}
+#world{position:absolute;top:0;left:0;transform-origin:0 0;width:4000px;height:2600px}
+#world svg{position:absolute;top:0;left:0;width:4000px;height:2600px;pointer-events:none}
+.person{position:absolute;width:168px;background:var(--card);border:2px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:10px;text-align:center;cursor:grab;user-select:none}
+.person.selected{border-color:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.35)}
+.person .init{width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;margin:0 auto 6px}
+.person .nm{font-weight:800;font-size:15px}
+.person .dt{font-size:13px;color:var(--muted)}
+.person .dead{font-size:12px;color:#b45309}
+.person .acts{display:flex;gap:4px;justify-content:center;margin-top:6px}
+.person .acts button{padding:4px 8px;font-size:12px}
+#panel{position:fixed;top:0;left:0;bottom:0;width:340px;max-width:92vw;background:var(--card);box-shadow:var(--shadow);z-index:40;padding:20px;overflow:auto;display:none}
+#panel.open{display:block}
+#panel h2{margin:0 0 4px}
+#panel .row{margin:8px 0;font-size:14px}
+#panel .row b{color:var(--teal2)}
+.rel{cursor:pointer;color:var(--teal2);text-decoration:underline}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
+#modal.open{display:flex}
+#modal .box{background:var(--card);border-radius:24px;padding:22px;width:520px;max-width:96vw;max-height:92vh;overflow:auto}
+#modal label{display:block;margin:10px 0 4px;font-weight:700}
+#modal input,#modal select,#modal textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--bg2);color:var(--text)}
+#modal textarea{min-height:90px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
+.tree-item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid var(--border)}
+@media print{#viewport{height:auto;overflow:visible}header,.toolbar,#panel,footer{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🌳</div>
+  <div><h1 data-i18n="title">أصولنا</h1><div class="sub" data-i18n="subtitle">منصة مفتوحة لشجرة العائلة</div></div>
+  <input type="search" id="search" placeholder="ابحث عن شخص..." autocomplete="off">
+  <button class="ghost" id="themeBtn" title="المظهر">🌙</button>
+  <button class="ghost" id="langBtn">EN</button>
+  <span id="authArea"><button id="loginBtn">تسجيل الدخول بجوجل</button></span>
+</header>
+<div id="suggest"></div>
+<main>
+  <div id="errorBox"></div>
+
+  <section id="treesView" class="card" style="display:none">
+    <h2 data-i18n="myTrees">أشجاري</h2>
+    <p style="color:var(--muted)">كل مستخدم ليه أشجاره الخاصة المعزولة عن غيره. اختر شجرة لفتحها، أو أنشئ شجرة جديدة.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="newTreeName" placeholder="اسم الشجرة، مثال: القاضي" style="flex:1;min-width:200px;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--bg2);color:var(--text)"><button id="createTreeBtn">+ إنشاء شجرة جديدة</button></div>
+    <div id="treeList" style="margin-top:12px"></div>
+  </section>
+
+  <section id="treeView" style="display:none">
+    <div class="stats" id="stats"></div>
+    <div class="toolbar">
+      <button id="backBtn" class="ghost">← كل الأشجار</button>
+      <strong id="treeName"></strong>
+      <button id="zoomIn">+</button><button id="zoomOut">−</button><button id="fitBtn" class="ghost">عرض كامل</button>
+      <button id="layoutBtn" class="ghost">ترتيب تلقائي</button>
+      <button id="addRootBtn" class="ghost">+ إضافة شخص</button>
+      <button id="exportBtn" class="ghost">تصدير JSON</button>
+      <button id="printBtn" class="ghost">طباعة</button>
+    </div>
+    <div id="viewport"><div id="world"><svg id="lines"></svg><div id="cards"></div></div></div>
+    <p style="color:var(--muted)">اسحب أي بطاقة لتحريكها — مكانها بيتحفظ. اسحب المساحة الفارغة للتحريك، وعجلة الفأرة أو زري + و − للتكبير.</p>
+  </section>
+
+  <section id="welcome" class="card">
+    <h2>أهلاً بيك في أصولنا 🌳</h2>
+    <p>سجّل دخولك بحساب جوجل، وأنشئ شجرتك الخاصة: أضف الأسماء وتواريخ الميلاد والوفاة والآباء والأجداد، وابحث عن أي شخص، وصدّر نسخة احتياطية.</p>
+    <p><b>ملاحظة:</b> قواعد أمان Firestore لم تُنشر بعد في هذا الإصدار التجريبي — الوصول يعتمد على قواعد مشروع Firebase الحالية، وسيتم نشر قواعد أصولنا (مالك / مشاهد / مساهم / محرر) لاحقاً. لا يوجد حد 75 فرداً في هذه النسخة.</p>
+  </section>
+</main>
+
+<aside id="panel"></aside>
+
+<div id="modal"><div class="box">
+  <h2 id="formTitle">إضافة شخص</h2>
+  <form id="personForm">
+    <div class="two">
+      <div><label>الاسم الأول *</label><input id="fFirst" required></div>
+      <div><label>اسم العائلة</label><input id="fFamily"></div>
+    </div>
+    <label>الجنس</label>
+    <div style="display:flex;gap:8px"><button type="button" id="gMale" class="ghost">♂ ذكر</button><button type="button" id="gFemale" class="ghost">♀ أنثى</button></div>
+    <div class="two">
+      <div><label>تاريخ الميلاد</label><input id="fBirth" type="date"></div>
+      <div><label>تاريخ الوفاة</label><input id="fDeath" type="date"></div>
+    </div>
+    <label><input type="checkbox" id="fAlive" checked style="width:auto"> على قيد الحياة</label>
+    <label>رقم الجوال</label><input id="fPhone" type="tel" dir="ltr">
+    <label>قصة الحياة</label><textarea id="fStory" placeholder="أضف قصة حياة أو ملاحظات هنا..."></textarea>
+    <div style="display:flex;gap:8px;margin-top:14px"><button type="submit">حفظ</button><button type="button" id="cancelForm" class="ghost">إلغاء</button></div>
+  </form>
+</div></div>
+
+<footer>أصولنا — منصة مفتوحة لشجرة العائلة · Firebase + Google · إصدار تجريبي للاختبار على GitHub Pages</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, query, where, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCCsVnguR-XNC1fM_jnRizAPFyQNPH7uU4",
+  authDomain: "osoulna.firebaseapp.com",
+  projectId: "osoulna",
+  storageBucket: "osoulna.firebasestorage.app",
+  messagingSenderId: "35550490318",
+  appId: "1:35550490318:web:b99bebcf3fde407cc26a9f",
+  measurementId: "G-EZ333HHEVK"
+};
+let app, auth, db, authOk = true;
+try { app = initializeApp(firebaseConfig); auth = getAuth(app); db = getFirestore(app); }
+catch(e){ showError("تعذر تهيئة Firebase: " + e.message); }
+
+const $ = id => document.getElementById(id);
+function showError(m){ const b=$("errorBox"); b.style.display="block"; b.textContent=m; }
+function clearError(){ $("errorBox").style.display="none"; }
+
+let lang = "ar";
+const I18N = {
+  ar:{title:"أصولنا",subtitle:"منصة مفتوحة لشجرة العائلة",myTrees:"أشجاري",search:"ابحث عن شخص..."},
+  en:{title:"Osoulna",subtitle:"Open family tree platform",myTrees:"My trees",search:"Search for a person..."}
+};
+function applyLang(){
+  document.documentElement.lang = lang; document.documentElement.dir = lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent = I18N[lang][el.dataset.i18n] || el.textContent; });
+  $("search").placeholder = I18N[lang].search; $("langBtn").textContent = lang==="ar"?"EN":"عربي";
+  renderTrees(); renderTree();
+}
+$("langBtn").onclick = ()=>{ lang = lang==="ar"?"en":"ar"; applyLang(); };
+$("themeBtn").onclick = ()=>{ const h=document.documentElement; h.dataset.theme = h.dataset.theme==="dark"?"light":"dark"; $("themeBtn").textContent = h.dataset.theme==="dark"?"☀️":"🌙"; };
+
+let user=null, trees=[], persons=[], currentTree=null, selectedId=null;
+let transform={x:20,y:20,k:1};
+let genderSel="ذكر";
+function setGender(g){ genderSel=g; $("gMale").style.outline = g==="ذكر"?"2px solid #0d9488":""; $("gFemale").style.outline = g==="أنثى"?"2px solid #0d9488":""; }
+$("gMale").onclick=()=>setGender("ذكر"); $("gFemale").onclick=()=>setGender("أنثى");
+$("fAlive").onchange=e=>{ $("fDeath").disabled=e.target.checked; if(e.target.checked) $("fDeath").value=""; };
+
+$("loginBtn") && document.addEventListener("click", e=>{
+  if(e.target.id==="loginBtn"){
+    const prov=new GoogleAuthProvider();
+    signInWithPopup(auth, prov).catch(err=>{
+      if(err.code==="auth/operation-not-allowed"||err.code==="auth/unauthorized-domain") showError("تسجيل جوجل غير مفعّل: فعّل Google في Firebase Authentication > Sign-in method، وأضف نطاق GitHub Pages في Authorized domains.");
+      else if(err.code==="auth/popup-closed-by-user") showError("أغلقت نافذة تسجيل جوجل قبل إتمام الدخول.");
+      else showError("تعذر تسجيل الدخول بجوجل: " + err.message + " (" + err.code + ")");
+    });
+  }
+  if(e.target.id==="logoutBtn"){ signOut(auth); }
+});
+
+let unsubTrees=null, unsubPersons=null;
+onAuthStateChanged(auth, u=>{
+  user=u; clearError();
+  if(u){
+    $("authArea").innerHTML = `<span>${u.displayName||u.email}</span> <button id="logoutBtn" class="ghost">تسجيل الخروج</button>`;
+    $("welcome").style.display="none"; $("treesView").style.display="block";
+    if(unsubTrees) unsubTrees();
+    unsubTrees = onSnapshot(query(collection(db,"trees"), where("ownerId","==",u.uid)), snap=>{
+      trees = snap.docs.map(d=>({id:d.id,...d.data()})); renderTrees();
+    }, err=>{ if(err.code==="permission-denied") showError("Firestore يمنع الوصول: قواعد Firestore لم تُنشر بعد — انشر قواعد أصولنا في Firebase Console."); else showError("تعذر قراءة الأشجار من Firestore: "+err.message); });
+  } else {
+    $("authArea").innerHTML = `<button id="loginBtn">تسجيل الدخول بجوجل</button>`;
+    $("welcome").style.display="block"; $("treesView").style.display="none"; $("treeView").style.display="none";
+    trees=[]; persons=[]; currentTree=null;
+  }
+});
+
+function renderTrees(){
+  const el=$("treeList"); if(!el) return;
+  if(!trees.length){ el.innerHTML="<p style='color:var(--muted)'>لا توجد أشجار بعد — أنشئ أول شجرة.</p>"; return; }
+  el.innerHTML = trees.map(t=>`<div class="tree-item"><div><b>${esc(t.name||"شجرة")}</b><div style="color:var(--muted);font-size:13px">${t.ownerEmail||""}</div></div><button data-open="${t.id}">فتح الشجرة</button></div>`).join("");
+  el.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openTree(b.dataset.open));
+}
+$("createTreeBtn").onclick=async()=>{
+  const name=$("newTreeName").value.trim(); if(!name){ alert("اكتب اسم الشجرة أولاً"); return; }
+  if(!user){ alert("سجّل دخولك أولاً"); return; }
+  try{ await addDoc(collection(db,"trees"), {name, ownerId:user.uid, ownerEmail:user.email||"", public:false, createdAt:serverTimestamp()}); $("newTreeName").value=""; }
+  catch(e){ showError("تعذر إنشاء الشجرة: "+e.message); }
+};
+
+function openTree(id){
+  currentTree = trees.find(t=>t.id===id); if(!currentTree) return;
+  $("treeName").textContent = currentTree.name;
+  $("treesView").style.display="none"; $("treeView").style.display="block"; $("welcome").style.display="none";
+  if(unsubPersons) unsubPersons();
+  unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap=>{
+    persons = snap.docs.map(d=>({id:d.id,...d.data()})); renderTree();
+  }, err=>{ if(err.code==="permission-denied") showError("Firestore يمنع الوصول: قواعد Firestore لم تُنشر بعد."); else showError("تعذر قراءة الأشخاص: "+err.message); });
+}
+$("backBtn").onclick=()=>{ currentTree=null; persons=[]; $("treeView").style.display="none"; $("treesView").style.display="block"; closePanel(); };
+
+function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function fullName(p){ return ((p.firstName||"")+" "+(p.familyName||"")).trim() || "بدون اسم"; }
+function years(p){
+  const b = p.birthDate ? String(p.birthDate).slice(0,4) : "?";
+  if(p.alive) return b+" – ؟";
+  const d = p.deathDate ? String(p.deathDate).slice(0,4) : "?";
+  return b+" – "+d;
+}
+function ageOf(p){
+  if(!p.birthDate) return null;
+  const by=parseInt(String(p.birthDate).slice(0,4)); if(!by) return null;
+  const ey = (!p.alive && p.deathDate) ? parseInt(String(p.deathDate).slice(0,4)) : new Date().getFullYear();
+  return ey-by;
+}
+function generations(){
+  const byId={}; persons.forEach(p=>byId[p.id]=p);
+  const gen={}; const visit=(id,depth,seen)=>{ if(seen.has(id)) return; seen.add(id); gen[id]=Math.max(gen[id]??0,depth); persons.filter(c=>c.fatherId===id||c.motherId===id).forEach(c=>visit(c.id,depth+1,seen)); };
+  persons.filter(p=>!p.fatherId && !p.motherId).forEach(r=>visit(r.id,0,new Set()));
+  persons.forEach(p=>{ if(gen[p.id]==null) gen[p.id]=0; });
+  return gen;
+}
+function layoutPositions(){
+  const gen=generations(); const groups={};
+  persons.forEach(p=>{ (groups[gen[p.id]]??=[]).push(p); });
+  const pos={};
+  Object.keys(groups).sort((a,b)=>a-b).forEach(g=>{
+    groups[g].sort((a,b)=>String(a.birthDate||"").localeCompare(String(b.birthDate||"")));
+    groups[g].forEach((p,i)=>{ pos[p.id]={x:40+i*200, y:30+Number(g)*180}; });
+  });
+  return pos;
+}
+function applyTransform(){ $("world").style.transform=`translate(${transform.x}px,${transform.y}px) scale(${transform.k})`; }
+function renderTree(){
+  if(!currentTree) return;
+  const gen=generations();
+  const living=persons.filter(p=>p.alive).length, dead=persons.length-living;
+  const yearsList=persons.map(p=>p.birthDate?parseInt(String(p.birthDate).slice(0,4)):null).filter(Boolean);
+  const maxGen=persons.length?Math.max(...Object.values(gen))+1:0;
+  $("stats").innerHTML = [
+    [persons.length,"الأفراد"],[maxGen,"الأجيال"],[living,"الأحياء"],[dead,"المتوفون"],[yearsList.length?Math.min(...yearsList):"—","أقدم ميلاد"]
+  ].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+  const pos=layoutPositions();
+  const cards=$("cards"); cards.innerHTML="";
+  const svg=$("lines"); svg.innerHTML="";
+  const cx=id=>{ const p=persons.find(x=>x.id===id); if(!p) return null; const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[id]; return {x:pp.x+84, y:pp.y}; };
+  persons.forEach(p=>{
+    const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[p.id];
+    if(p.fatherId && byIdHas(p.fatherId)){ const f=cx(p.fatherId); if(f) svg.innerHTML+=`<path d="M ${f.x} ${f.y+92} C ${f.x} ${f.y+150}, ${pp.x+84} ${pp.y-60}, ${pp.x+84} ${pp.y}" stroke="#94a3b8" stroke-width="1.5" fill="none"/>`; }
+    if(p.motherId && byIdHas(p.motherId)){ const m=cx(p.motherId); if(m) svg.innerHTML+=`<path d="M ${m.x} ${m.y+92} C ${m.x} ${m.y+150}, ${pp.x+84} ${pp.y-60}, ${pp.x+84} ${pp.y}" stroke="#94a3b8" stroke-width="1.5" fill="none"/>`; }
+    if(p.spouseId && byIdHas(p.spouseId)){ const s=cx(p.spouseId); if(s) svg.innerHTML+=`<path d="M ${pp.x+168} ${pp.y+46} L ${s.x} ${s.y+46}" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>`; }
+  });
+  function byIdHas(id){ return persons.some(x=>x.id===id); }
+  persons.forEach(p=>{
+    const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[p.id];
+    const d=document.createElement("div"); d.className="person"+(p.id===selectedId?" selected":""); d.style.left=pp.x+"px"; d.style.top=pp.y+"px"; d.dataset.id=p.id;
+    const init=(p.firstName||"?").trim().charAt(0);
+    d.innerHTML=`<div class="init">${esc(init)}</div><div class="nm">${esc(fullName(p))}</div><div class="dt">${esc(years(p))}</div>${!p.alive?`<div class="dead">${p.gender==="أنثى"?"رحمها الله":"رحمه الله"}</div>`:""}<div class="acts"><button data-act="info">ⓘ</button><button data-act="add">+</button></div>`;
+    d.addEventListener("pointerdown", e=>startDrag(e,p,pp));
+    cards.appendChild(d);
+  });
+  applyTransform();
+}
+// drag + pan
+let dragCtx=null;
+function startDrag(e,p,pp){
+  e.stopPropagation();
+  const startX=e.clientX, startY=e.clientY, ox=pp.x, oy=pp.y; let moved=false;
+  const el=e.currentTarget;
+  function mv(ev){ const dx=(ev.clientX-startX)/transform.k, dy=(ev.clientY-startY)/transform.k; if(Math.abs(dx)+Math.abs(dy)>5) moved=true; if(moved){ el.style.left=(ox+dx)+"px"; el.style.top=(oy+dy)+"px"; dragCtx={p, x:ox+dx, y:oy+dy}; } }
+  function up(){ document.removeEventListener("pointermove",mv); document.removeEventListener("pointerup",up);
+    if(!moved){ selectPerson(p.id); }
+    else if(dragCtx){ updateDoc(doc(db,"persons",p.id), {x:Math.round(dragCtx.x), y:Math.round(dragCtx.y), updatedAt:serverTimestamp()}).catch(err=>showError("تعذر حفظ مكان البطاقة: "+err.message)); }
+    dragCtx=null; }
+  document.addEventListener("pointermove",mv); document.addEventListener("pointerup",up);
+}
+let panCtx=null;
+$("viewport").addEventListener("pointerdown", e=>{
+  if(e.target.closest(".person")) return;
+  panCtx={x:e.clientX, y:e.clientY, tx:transform.x, ty:transform.y};
+  const mv=ev=>{ transform.x=panCtx.tx+(ev.clientX-panCtx.x); transform.y=panCtx.ty+(ev.clientY-panCtx.y); applyTransform(); };
+  const up=()=>{ document.removeEventListener("pointermove",mv); document.removeEventListener("pointerup",up); };
+  document.addEventListener("pointermove",mv); document.addEventListener("pointerup",up);
+});
+$("viewport").addEventListener("wheel", e=>{ e.preventDefault(); transform.k=Math.min(1.6,Math.max(.35,transform.k*(e.deltaY<0?1.1:0.9))); applyTransform(); }, {passive:false});
+$("zoomIn").onclick=()=>{ transform.k=Math.min(1.6,transform.k*1.2); applyTransform(); };
+$("zoomOut").onclick=()=>{ transform.k=Math.max(.35,transform.k/1.2); applyTransform(); };
+$("fitBtn").onclick=()=>{ transform={x:20,y:20,k:.85}; applyTransform(); };
+$("layoutBtn").onclick=async()=>{
+  const pos=layoutPositions();
+  for(const p of persons){ try{ await updateDoc(doc(db,"persons",p.id), {x:pos[p.id].x, y:pos[p.id].y, updatedAt:serverTimestamp()}); }catch(e){ showError("تعذر الترتيب التلقائي: "+e.message); break; } }
+};
+$("addRootBtn").onclick=()=>openForm("add", null);
+$("exportBtn").onclick=()=>{
+  const blob=new Blob([JSON.stringify({tree:currentTree, persons}, null, 2)], {type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=(currentTree?.name||"tree")+".json"; a.click();
+};
+$("printBtn").onclick=()=>window.print();
+
+function selectPerson(id){
+  selectedId=id; renderTree();
+  const p=persons.find(x=>x.id===id); if(!p) return;
+  const father=persons.find(x=>x.id===p.fatherId), mother=persons.find(x=>x.id===p.motherId), spouse=persons.find(x=>x.id===p.spouseId);
+  const kids=persons.filter(x=>x.fatherId===id||x.motherId===id);
+  const age=ageOf(p);
+  $("panel").innerHTML=`
+    <button class="ghost" onclick="document.getElementById('panel').classList.remove('open')">✕ إغلاق</button>
+    <h2>${esc(fullName(p))}</h2>
+    <div class="row">${esc(years(p))} ${age!=null?`· العمر ${age} عاماً`:""}</div>
+    <div class="row"><b>الجنس:</b> ${esc(p.gender||"—")} · <b>الحالة:</b> ${p.alive?"على قيد الحياة":"متوفى"}</div>
+    <div class="row"><b>تاريخ الميلاد:</b> ${esc(p.birthDate||"—")}</div>
+    <div class="row"><b>تاريخ الوفاة:</b> ${esc(p.deathDate||"—")}</div>
+    <div class="row"><b>رقم الجوال:</b> ${esc(p.phone||"—")}</div>
+    <h3>قصة الحياة</h3><p>${esc(p.story||"لم تتم إضافة قصة حياة بعد")}</p>
+    <h3>الأقارب</h3>
+    <div class="row">الوالد: ${father?`<span class="rel" data-sel="${father.id}">${esc(fullName(father))}</span>`:"—"}</div>
+    <div class="row">الوالدة: ${mother?`<span class="rel" data-sel="${mother.id}">${esc(fullName(mother))}</span>`:"—"}</div>
+    <div class="row">الزوج/الزوجة: ${spouse?`<span class="rel" data-sel="${spouse.id}">${esc(fullName(spouse))}</span>`:"—"}</div>
+    <div class="row">الأبناء: ${kids.length?kids.map(k=>`<span class="rel" data-sel="${k.id}">${esc(fullName(k))}</span>`).join("، "):"—"}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+      <button data-f="child">+ إضافة ابن</button><button data-f="father" class="ghost">+ إضافة أب</button><button data-f="spouse" class="ghost">+ إضافة زوج/زوجة</button>
+      <button data-f="edit" class="ghost">تعديل</button><button data-f="del" class="danger">حذف</button>
+    </div>`;
+  $("panel").classList.add("open");
+  $("panel").querySelectorAll("[data-sel]").forEach(el=>el.onclick=()=>selectPerson(el.dataset.sel));
+  $("panel").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{
+    const f=b.dataset.f;
+    if(f==="edit") openForm("edit", p);
+    else if(f==="del") deletePerson(p);
+    else openForm(f, p);
+  });
+}
+function closePanel(){ $("panel").classList.remove("open"); selectedId=null; }
+
+let formMode="add", formTarget=null;
+function openForm(mode, target){
+  formMode=mode; formTarget=target;
+  $("formTitle").textContent = mode==="edit" ? "تعديل البيانات" : mode==="child" ? "إضافة ابن" : mode==="father" ? "إضافة أب" : mode==="spouse" ? "إضافة زوج/زوجة" : "إضافة شخص";
+  if(mode==="edit" && target){
+    $("fFirst").value=target.firstName||""; $("fFamily").value=target.familyName||""; setGender(target.gender||"ذكر");
+    $("fBirth").value=target.birthDate||""; $("fDeath").value=target.deathDate||""; $("fAlive").checked=!!target.alive; $("fDeath").disabled=!!target.alive;
+    $("fPhone").value=target.phone||""; $("fStory").value=target.story||"";
+  } else {
+    $("personForm").reset(); setGender(mode==="spouse" && target ? (target.gender==="ذكر"?"أنثى":"ذكر") : "ذكر"); $("fAlive").checked=true; $("fDeath").disabled=true;
+  }
+  $("modal").classList.add("open");
+}
+$("cancelForm").onclick=()=>$("modal").classList.remove("open");
+$("personForm").onsubmit=async e=>{
+  e.preventDefault();
+  const data={ firstName:$("fFirst").value.trim(), familyName:$("fFamily").value.trim(), gender:genderSel, birthDate:$("fBirth").value||null, deathDate:$("fAlive").checked?null:($("fDeath").value||null), alive:$("fAlive").checked, phone:$("fPhone").value.trim(), story:$("fStory").value.trim(), updatedAt:serverTimestamp() };
+  if(!data.firstName){ alert("الاسم الأول مطلوب"); return; }
+  try{
+    if(formMode==="edit" && formTarget){ await updateDoc(doc(db,"persons",formTarget.id), data); }
+    else{
+      const base={...data, treeId:currentTree.id, fatherId:null, motherId:null, spouseId:null, x:null, y:null};
+      if(formMode==="child" && formTarget){
+        if(formTarget.gender==="أنثى") base.motherId=formTarget.id; else base.fatherId=formTarget.id;
+        if(formTarget.spouseId){ const sp=persons.find(x=>x.id===formTarget.spouseId); if(sp){ if(sp.gender==="أنثى") base.motherId=sp.id; else base.fatherId=sp.id; } }
+      }
+      if(formMode==="spouse" && formTarget){ base.spouseId=formTarget.id; }
+      const ref=await addDoc(collection(db,"persons"), base);
+      if(formMode==="father" && formTarget){ await updateDoc(doc(db,"persons",formTarget.id), {fatherId:ref.id}); }
+      if(formMode==="spouse" && formTarget){ await updateDoc(doc(db,"persons",formTarget.id), {spouseId:ref.id}); }
+    }
+    $("modal").classList.remove("open");
+  }catch(err){ showError("تعذر الحفظ: "+err.message); }
+};
+async function deletePerson(p){
+  if(!confirm("هل أنت متأكد من حذف «"+fullName(p)+"»؟")) return;
+  try{
+    await deleteDoc(doc(db,"persons",p.id));
+    for(const q of persons){ const upd={}; if(q.fatherId===p.id) upd.fatherId=null; if(q.motherId===p.id) upd.motherId=null; if(q.spouseId===p.id) upd.spouseId=null; if(Object.keys(upd).length) await updateDoc(doc(db,"persons",q.id), upd); }
+    closePanel();
+  }catch(err){ showError("تعذر الحذف: "+err.message); }
+}
+
+// search
+$("search").addEventListener("input", ()=>{
+  const q=$("search").value.trim(); const box=$("suggest");
+  if(!q || !currentTree){ box.style.display="none"; return; }
+  const hits=persons.filter(p=>fullName(p).includes(q)).slice(0,8);
+  if(!hits.length){ box.style.display="none"; return; }
+  box.innerHTML=hits.map(p=>`<div data-id="${p.id}">${esc(fullName(p))} — ${esc(years(p))}</div>`).join("");
+  box.style.display="block";
+  box.querySelectorAll("[data-id]").forEach(el=>el.onclick=()=>{
+    box.style.display="none"; jumpTo(el.dataset.id);
+  });
+});
+function jumpTo(id){
+  const p=persons.find(x=>x.id===id); if(!p) return;
+  const pos=layoutPositions(); const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[id];
+  transform={x:200-pp.x*transform.k, y:150-pp.y*transform.k, k:transform.k};
+  selectPerson(id);
+}
+applyTransform();
+</script>
+</body>
+</html>
