@@ -920,10 +920,22 @@ function isMobileSignIn(){
 function setSigninBusy(busy){
   document.querySelectorAll("[data-signin]").forEach(b=>{ b.disabled = busy; });
 }
+// Redirect sign-in state lives in sessionStorage (per-tab) inside the Firebase
+// SDK: if the OAuth round-trip returns in a DIFFERENT tab (common on Android —
+// Google sign-in opens in a new tab / the Google app / a Custom Tab), the
+// pending redirect event is gone, getRedirectResult resolves null with NO
+// error, and the user stays signed out silently. We keep our own cross-tab
+// marker in localStorage (shared across tabs of this origin) so a lost
+// redirect fails VISIBLY instead of silently.
+const SIGNIN_PENDING_KEY="osoulna_signin_pending";
+function markSigninPending(){ try{ localStorage.setItem(SIGNIN_PENDING_KEY, String(Date.now())); }catch(e){} }
+function clearSigninPending(){ try{ localStorage.removeItem(SIGNIN_PENDING_KEY); }catch(e){} }
+function readSigninPending(){ try{ const v=localStorage.getItem(SIGNIN_PENDING_KEY); return v?parseInt(v,10):0; }catch(e){ return 0; } }
 function googleSignIn(){
   const prov=new GoogleAuthProvider();
   setSigninBusy(true);
   if(isMobileSignIn()){
+    markSigninPending();
     signInWithRedirect(auth, prov).catch(err=>{
       setSigninBusy(false);
       if(err.code==="auth/operation-not-allowed"||err.code==="auth/unauthorized-domain") showError("تسجيل جوجل غير مفعّل: فعّل Google في Firebase Authentication > Sign-in method، وأضف نطاق GitHub Pages في Authorized domains.");
@@ -934,6 +946,7 @@ function googleSignIn(){
   signInWithPopup(auth, prov).catch(err=>{
     if(err.code==="auth/popup-blocked"||err.code==="auth/cancelled-popup-request"||err.code==="auth/popup-closed-by-user"){
       // popup unusable here (e.g. desktop browser blocking it): fall back to redirect
+      markSigninPending();
       signInWithRedirect(auth, prov).catch(()=>{ setSigninBusy(false); showError("تعذّر فتح نافذة تسجيل جوجل — جرّب من متصفح آخر."); });
       return;
     }
@@ -944,13 +957,28 @@ function googleSignIn(){
 }
 // handle the return from a redirect sign-in (mobile): onAuthStateChanged below
 // picks the user up, but surface redirect errors instead of failing silently.
-if(auth) getRedirectResult(auth).catch(err=>{
+if(auth) getRedirectResult(auth).then(res=>{ if(res && res.user) clearSigninPending(); }).catch(err=>{
   setSigninBusy(false);
   if(err && err.code && err.code!=="auth/no-auth-event"){
     if(err.code==="auth/operation-not-allowed"||err.code==="auth/unauthorized-domain") showError("تسجيل جوجل غير مفعّل: فعّل Google في Firebase Authentication > Sign-in method، وأضف نطاق GitHub Pages في Authorized domains.");
     else showError("تعذر تسجيل الدخول بجوجل: " + err.message + " (" + err.code + ")");
   }
 });
+// Watchdog for a LOST redirect: if a redirect sign-in was started (marker set)
+// but we are still signed out after auth settles, the redirect result never
+// arrived in this tab — say so visibly instead of leaving the user on the
+// landing page wondering. The UI switch itself stays driven ONLY by
+// onAuthStateChanged below; this only shows an error. The message clears
+// itself via clearError() if sign-in completes later.
+(function watchPendingSignIn(){
+  const started=readSigninPending(); if(!started) return;
+  if(Date.now()-started > 15*60*1000){ clearSigninPending(); return; }
+  setTimeout(()=>{
+    if(user){ clearSigninPending(); return; }
+    clearSigninPending(); setSigninBusy(false);
+    showError("لم يكتمل تسجيل الدخول: يبدو أن صفحة جوجل فُتحت في تبويب آخر فلم يصل تأكيد الدخول. اضغط «ابدأ مجاناً» مرة أخرى وأكمل الدخول في نفس التبويب.");
+  }, 5000);
+})();
 $("loginBtn") && document.addEventListener("click", e=>{
   if(e.target.id==="loginBtn") googleSignIn();
   if(e.target.id==="copyUidBtn"){ const t=$("myUid")?.textContent||""; if(navigator.clipboard) navigator.clipboard.writeText(t).then(()=>{ e.target.textContent="تم ✓"; setTimeout(()=>{ e.target.textContent="نسخ"; },1200); }).catch(()=>{}); }
@@ -1018,6 +1046,7 @@ let unsubTrees=null, unsubPersons=null, unsubSugg=null;
 if(auth) onAuthStateChanged(auth, u=>{
   user=u; clearError();
   if(u){
+    clearSigninPending();
     $("authArea").innerHTML = `<div class="drawer-user">${u.displayName||u.email}</div><div style="color:var(--muted);font-size:12px">UID: <span id="myUid" style="direction:ltr;unicode-bidi:plaintext">${u.uid}</span> <button class="ghost" id="copyUidBtn" style="padding:2px 8px;font-size:12px">نسخ</button></div>`;
     if(demoMode) exitDemo(false);
     renderAvatar(); $("landing").style.display="none"; document.body.classList.remove("signed-out"); $("treesView").style.display="block";
