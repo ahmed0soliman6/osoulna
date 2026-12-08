@@ -176,6 +176,31 @@ header button{padding:8px 14px;font-size:14px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
 .tree-item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid var(--border)}
+
+/* custom in-site date picker (Juzurna style) */
+.datefield{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--input);color:var(--text);box-shadow:var(--inputshadow);font-size:15px;font-weight:400;text-align:start}
+.datefield:disabled{opacity:.5;cursor:not-allowed}
+.calpop{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:60;padding:12px}
+.calcard{background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:16px;width:330px;max-width:94vw;max-height:90vh;overflow:auto}
+.calhead{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.calhead button{background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:15px;box-shadow:none;flex:none}
+.calhead #calMonthBtn,.calhead #calYearBtn{flex:1;font-weight:800}
+.callist{max-height:180px;overflow:auto;margin-bottom:10px;border:1px solid var(--border);border-radius:12px}
+.callitem{display:block;width:100%;background:none;color:var(--text);border:0;border-radius:0;padding:9px 12px;font-size:15px;text-align:center;box-shadow:none}
+.callitem.sel{background:#f97316;color:#fff;font-weight:800}
+.calweek,.caldays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.calweek span{font-size:12px;color:var(--muted);font-weight:700;padding:4px 0}
+.calday{width:100%;aspect-ratio:1;border-radius:10px;background:var(--card2);color:var(--text);border:1px solid transparent;padding:0;font-size:14px;box-shadow:none}
+.calday:hover{border-color:var(--accent)}
+.calday.sel{background:#f97316;color:#fff;font-weight:800}
+.calday.empty{background:none;border:0;box-shadow:none;cursor:default}
+.calfoot{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+/* branch color swatches */
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 6px}
+.swatch{width:32px;height:32px;border-radius:50%;border:2px solid rgba(255,255,255,.7);padding:0;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2);flex:none}
+.swatch.none{background:var(--card2);color:var(--muted);font-size:14px;border:2px dashed var(--border)}
+.swatch.sel{outline:3px solid var(--accent);outline-offset:2px;transform:scale(1.1)}
+.bswatch{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-inline-end:4px}
 @media print{#viewport{height:auto;overflow:visible}header,.toolbar,#drawer,#drawerBackdrop,#panel,#branchesView,#generationsView,footer{display:none}}
 </style>
 </head>
@@ -271,14 +296,32 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
     </div>
     <label>الجنس</label>
     <div style="display:flex;gap:8px"><button type="button" id="gMale" class="ghost">♂ ذكر</button><button type="button" id="gFemale" class="ghost">♀ أنثى</button></div>
-    <div><label>سنة الميلاد</label><input id="fBirthY" type="number" min="1850" max="2026" inputmode="numeric" placeholder="مثال: 1938"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px"><select id="fBirthM" aria-label="شهر الميلاد"></select><select id="fBirthD" aria-label="يوم الميلاد"></select></div></div>
-    <div><label>سنة الوفاة</label><input id="fDeathY" type="number" min="1850" max="2026" inputmode="numeric" placeholder="مثال: 2024"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px"><select id="fDeathM" aria-label="شهر الوفاة"></select><select id="fDeathD" aria-label="يوم الوفاة"></select></div></div>
+    <div><label>تاريخ الميلاد</label><button type="button" class="datefield" id="fBirthField"><span id="fBirthLabel">اختر التاريخ</span><span aria-hidden="true">📅</span></button><input type="hidden" id="fBirthVal"></div>
+    <div><label>تاريخ الوفاة</label><button type="button" class="datefield" id="fDeathField"><span id="fDeathLabel">اختر التاريخ</span><span aria-hidden="true">📅</span></button><input type="hidden" id="fDeathVal"></div>
     <label><input type="checkbox" id="fAlive" checked style="width:auto"> على قيد الحياة</label>
+    <label>لون الفرع</label>
+    <div id="branchColors" class="swatches"></div>
     <label>رقم الجوال</label><input id="fPhone" type="tel" dir="ltr">
     <label>قصة الحياة</label><textarea id="fStory" placeholder="أضف قصة حياة أو ملاحظات هنا..."></textarea>
     <div style="display:flex;gap:8px;margin-top:14px"><button type="submit" id="savePersonBtn">حفظ</button><button type="button" id="cancelForm" class="ghost">إلغاء</button></div>
   </form>
 </div></div>
+
+<div id="calPop" class="calpop">
+  <div class="calcard">
+    <div class="calhead">
+      <button type="button" id="calPrev" aria-label="الشهر السابق">‹</button>
+      <button type="button" id="calMonthBtn">ديسمبر ⌄</button>
+      <button type="button" id="calYearBtn">2026 ⌄</button>
+      <button type="button" id="calNext" aria-label="الشهر التالي">›</button>
+    </div>
+    <div id="calMonthList" class="callist" style="display:none"></div>
+    <div id="calYearList" class="callist" style="display:none"></div>
+    <div class="calweek"><span>س</span><span>ح</span><span>ن</span><span>ث</span><span>ر</span><span>خ</span><span>ج</span></div>
+    <div id="calDays" class="caldays"></div>
+    <div class="calfoot"><button type="button" id="calClear" class="ghost">مسح</button><button type="button" id="calCancel" class="ghost">إلغاء</button></div>
+  </div>
+</div>
 
 <div id="shareModal"><div class="box">
   <h2>مشاركة الشجرة</h2>
@@ -393,13 +436,71 @@ function setGender(g){ genderSel=g;
 }
 $("gMale").onclick=()=>setGender("ذكر"); $("gFemale").onclick=()=>setGender("أنثى");
 const MONTHS=["—","يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
-function fillDateSelects(){ ["fBirthM","fDeathM"].forEach(id=>{ $(id).innerHTML=MONTHS.map((m,i)=>`<option value="${i}">${m}</option>`).join(""); }); ["fBirthD","fDeathD"].forEach(id=>{ $(id).innerHTML=`<option value="">—</option>`+Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join(""); }); }
-fillDateSelects();
-function buildDate(y,m,d){ y=String(y||"").trim(); if(!y) return null; const mi=parseInt(m)||0, di=parseInt(d)||0; if(!mi && !di) return y; const mm=String(mi||1).padStart(2,"0"); const dd=String(di||1).padStart(2,"0"); return `${y}-${mm}-${dd}`; }
-function splitDate(v){ if(!v) return {y:"",m:"",d:""}; const a=String(v).split("-"); return {y:a[0]||"", m:a[1]?parseInt(a[1]):"", d:a[2]?parseInt(a[2]):""}; }
-function setDateFields(pfx, v){ const a=splitDate(v); $(pfx+"Y").value=a.y; $(pfx+"M").value=a.m||""; $(pfx+"D").value=a.d||""; }
-function setDeathDisabled(dis){ ["fDeathY","fDeathM","fDeathD"].forEach(id=>$(id).disabled=dis); if(dis){ $("fDeathY").value=""; $("fDeathM").value=""; $("fDeathD").value=""; } }
+// ---- custom in-site date picker (Juzurna style; no native date input, no browser calendar) ----
+let calTarget="birth", calView={y:new Date().getFullYear(), m:new Date().getMonth()+1};
+function fmtDateLabel(v){ if(!v) return "اختر التاريخ"; const a=String(v).split("-"); if(a.length===1) return a[0]; const y=parseInt(a[0]), m=parseInt(a[1]), d=parseInt(a[2]); return `${d} ${MONTHS[m]||""} ${y}`.trim(); }
+function setDateValue(which, v){ $(which==="birth"?"fBirthVal":"fDeathVal").value=v||""; $(which==="birth"?"fBirthLabel":"fDeathLabel").textContent=fmtDateLabel(v); }
+function getDateValue(which){ return $(which==="birth"?"fBirthVal":"fDeathVal").value||null; }
+function setDeathDisabled(dis){ $("fDeathField").disabled=dis; if(dis) setDateValue("death",""); }
 $("fAlive").onchange=e=>{ setDeathDisabled(e.target.checked); };
+function openCal(which){
+  calTarget=which;
+  const v=getDateValue(which);
+  if(v){ const a=String(v).split("-"); calView={y:parseInt(a[0])||2026, m:(a.length>1?parseInt(a[1])||1:1)}; }
+  else { const n=new Date(); calView={y:n.getFullYear(), m:n.getMonth()+1}; }
+  renderCal(); $("calPop").style.display="flex";
+}
+function closeCal(){ $("calPop").style.display="none"; $("calMonthList").style.display="none"; $("calYearList").style.display="none"; }
+function renderCal(){
+  $("calMonthBtn").textContent=(MONTHS[calView.m]||"")+" ⌄";
+  $("calYearBtn").textContent=calView.y+" ⌄";
+  const first=new Date(calView.y, calView.m-1, 1).getDay();
+  const offset=(first+1)%7; // week starts Saturday (س)
+  const days=new Date(calView.y, calView.m, 0).getDate();
+  const cur=getDateValue(calTarget);
+  let selDay=null;
+  if(cur){ const a=String(cur).split("-"); if(a.length===3 && parseInt(a[0])===calView.y && parseInt(a[1])===calView.m) selDay=parseInt(a[2]); }
+  let cells="";
+  for(let i=0;i<offset;i++) cells+=`<span class="calday empty"></span>`;
+  for(let d=1;d<=days;d++) cells+=`<button type="button" class="calday${d===selDay?" sel":""}" data-day="${d}">${d}</button>`;
+  $("calDays").innerHTML=cells;
+  $("calDays").querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{ const v=`${calView.y}-${String(calView.m).padStart(2,"0")}-${String(b.dataset.day).padStart(2,"0")}`; setDateValue(calTarget, v); closeCal(); });
+  $("calMonthList").innerHTML=MONTHS.slice(1).map((m,i)=>`<button type="button" class="callitem${i+1===calView.m?" sel":""}" data-m="${i+1}">${m}</button>`).join("");
+  $("calMonthList").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{ calView.m=parseInt(b.dataset.m); $("calMonthList").style.display="none"; renderCal(); });
+  let years="";
+  for(let y=2026;y>=1850;y--) years+=`<button type="button" class="callitem${y===calView.y?" sel":""}" data-y="${y}">${y}</button>`;
+  $("calYearList").innerHTML=years;
+  $("calYearList").querySelectorAll("[data-y]").forEach(b=>b.onclick=()=>{ calView.y=parseInt(b.dataset.y); $("calYearList").style.display="none"; renderCal(); });
+}
+$("fBirthField").onclick=()=>openCal("birth");
+$("fDeathField").onclick=()=>openCal("death");
+$("calMonthBtn").onclick=e=>{ e.stopPropagation(); $("calYearList").style.display="none"; const l=$("calMonthList"); l.style.display=l.style.display==="none"?"block":"none"; };
+$("calYearBtn").onclick=e=>{ e.stopPropagation(); $("calMonthList").style.display="none"; const l=$("calYearList"); const show=l.style.display==="none"; l.style.display=show?"block":"none"; if(show){ const sel=l.querySelector(".sel"); if(sel) sel.scrollIntoView({block:"center"}); } };
+$("calPrev").onclick=()=>{ calView.m--; if(calView.m<1){ calView.m=12; calView.y--; } if(calView.y<1850){ calView.y=1850; calView.m=1; } renderCal(); };
+$("calNext").onclick=()=>{ calView.m++; if(calView.m>12){ calView.m=1; calView.y++; } if(calView.y>2026){ calView.y=2026; calView.m=12; } renderCal(); };
+$("calClear").onclick=()=>{ setDateValue(calTarget,""); closeCal(); };
+$("calCancel").onclick=closeCal;
+$("calPop").addEventListener("click", e=>{ if(e.target===$("calPop")) closeCal(); });
+// ---- branch colors ----
+const BRANCH_COLORS=[{name:"بدون لون",value:null},{name:"أصفر",value:"#EAB308"},{name:"أزرق",value:"#3B82F6"},{name:"أخضر",value:"#22C55E"},{name:"أحمر",value:"#EF4444"},{name:"بنفسجي",value:"#A855F7"},{name:"برتقالي",value:"#F97316"},{name:"تركوازي",value:"#0D9488"},{name:"وردي",value:"#EC4899"}];
+let branchColorSel=null;
+function renderBranchSwatches(){
+  $("branchColors").innerHTML=BRANCH_COLORS.map(c=> c.value? `<button type="button" class="swatch${branchColorSel===c.value?" sel":""}" title="${c.name}" data-c="${c.value}" style="background:${c.value}"></button>` : `<button type="button" class="swatch none${branchColorSel===null?" sel":""}" title="بدون لون" data-c="">✕</button>`).join("");
+  $("branchColors").querySelectorAll(".swatch").forEach(b=>b.onclick=()=>{ branchColorSel=b.dataset.c||null; renderBranchSwatches(); });
+}
+function setBranchColor(c){ branchColorSel=c||null; renderBranchSwatches(); }
+renderBranchSwatches();
+// nearest ancestor's branch color (father first, then mother); null if none
+function branchColorOf(p, seen){
+  seen=seen||new Set();
+  if(!p || seen.has(p.id)) return null;
+  seen.add(p.id);
+  if(p.branchColor) return p.branchColor;
+  const f=persons.find(x=>x.id===p.fatherId);
+  const m=persons.find(x=>x.id===p.motherId);
+  return branchColorOf(f, seen) || branchColorOf(m, seen);
+}
+function branchColorName(c){ const f=BRANCH_COLORS.find(x=>x.value===c); return f?f.name:"—"; }
 
 $("loginBtn") && document.addEventListener("click", e=>{
   if(e.target.id==="loginBtn"){
@@ -670,15 +771,17 @@ function renderCanvas(gen){
   function byIdHas(id){ return persons.some(x=>x.id===id); }
   persons.forEach(p=>{
     const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[p.id];
-    if(p.fatherId && byIdHas(p.fatherId)){ const f=cx(p.fatherId); if(f) svg.innerHTML+=`<path d="M ${f.x} ${f.y+92} C ${f.x} ${f.y+150}, ${pp.x+84} ${pp.y-60}, ${pp.x+84} ${pp.y}" stroke="#94a3b8" stroke-width="1.5" fill="none"/>`; }
-    if(p.motherId && byIdHas(p.motherId)){ const m=cx(p.motherId); if(m) svg.innerHTML+=`<path d="M ${m.x} ${m.y+92} C ${m.x} ${m.y+150}, ${pp.x+84} ${pp.y-60}, ${pp.x+84} ${pp.y}" stroke="#94a3b8" stroke-width="1.5" fill="none"/>`; }
+    if(p.fatherId && byIdHas(p.fatherId)){ const f=cx(p.fatherId); if(f) svg.innerHTML+=`<path d="M ${f.x} ${f.y+92} C ${f.x} ${f.y+150}, ${pp.x+84} ${pp.y-60}, ${pp.x+84} ${pp.y}" stroke="${esc(branchColorOf(persons.find(x=>x.id===p.fatherId))||"#94a3b8")}" stroke-width="1.5" fill="none"/>`; }
+    if(p.motherId && byIdHas(p.motherId)){ const m=cx(p.motherId); if(m) svg.innerHTML+=`<path d="M ${m.x} ${m.y+92} C ${m.x} ${m.y+150}, ${pp.x+84} ${pp.y-60}, ${pp.x+84} ${pp.y}" stroke="${esc(branchColorOf(persons.find(x=>x.id===p.motherId))||"#94a3b8")}" stroke-width="1.5" fill="none"/>`; }
     if(p.spouseId && byIdHas(p.spouseId)){ const s=cx(p.spouseId); if(s) svg.innerHTML+=`<path d="M ${pp.x+168} ${pp.y+46} L ${s.x} ${s.y+46}" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>`; }
   });
   persons.forEach(p=>{
     const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[p.id];
     const d=document.createElement("div"); d.className="person"+(p.alive?"":" dead")+(p.id===selectedId?" selected":""); d.style.left=pp.x+"px"; d.style.top=pp.y+"px"; d.dataset.id=p.id;
     const init=(p.firstName||"?").trim().charAt(0);
-    d.innerHTML=`<div class="init">${esc(init)}</div><div class="nm">${esc(fullName(p))}</div><div class="dt">${esc(years(p))}</div>${!p.alive?`<div class="dead">${p.gender==="أنثى"?"رحمها الله":"رحمه الله"}</div>`:""}<div class="acts"><button data-act="info">ⓘ</button><button data-act="add">+</button></div>`;
+    const bc=branchColorOf(p);
+    if(bc){ d.style.borderColor=bc; d.style.borderTopWidth="4px"; d.style.borderTopColor=bc; }
+    d.innerHTML=`<div class="init"${bc?` style="background:${esc(bc)}"`:""}>${esc(init)}</div><div class="nm">${esc(fullName(p))}</div><div class="dt">${esc(years(p))}</div>${!p.alive?`<div class="dead">${p.gender==="أنثى"?"رحمها الله":"رحمه الله"}</div>`:""}<div class="acts"><button data-act="info">ⓘ</button><button data-act="add">+</button></div>`;
     d.addEventListener("pointerdown", e=>startDrag(e,p,pp));
     cards.appendChild(d);
   });
@@ -694,9 +797,10 @@ function renderBranches(){
     const kids=map[p.id]||[];
     const collapsed=collapsedIds.has(p.id);
     const init=(p.firstName||"?").trim().charAt(0);
-    html+=`<div class="brow${p.alive?"":" dead"}" style="margin-right:${gen[p.id]*20}px" data-id="${p.id}">
+    const bc=branchColorOf(p);
+    html+=`<div class="brow${p.alive?"":" dead"}" style="margin-right:${gen[p.id]*20}px${bc?`;border-inline-start:4px solid ${bc}`:""}" data-id="${p.id}">
       <button class="barrow" data-toggle="${p.id}">${kids.length?(collapsed?"▸":"▾"):"·"}</button>
-      <span class="binit">${esc(init)}</span>
+      <span class="binit"${bc?` style="background:${esc(bc)}"`:""}>${esc(init)}</span>
       <span class="bname">${esc(fullName(p))}</span>
       <span class="byears">${esc(years(p))}</span>
       <span class="bbadge">👥 ${descendantsCount(p.id, map)}</span>
@@ -728,7 +832,8 @@ function renderGenerations(){
     const title=GEN_NAMES[n] ? `الجيل ${GEN_NAMES[n]}` : `الجيل ${n+1}`;
     const cards=groups[g].sort((a,b)=>String(a.birthDate||"").localeCompare(String(b.birthDate||""))).map(p=>{
       const init=(p.firstName||"?").trim().charAt(0);
-      return `<div class="gcard${p.alive?"":" dead"}" data-id="${p.id}"><div class="ginit">${esc(init)}</div><div class="gnm">${esc(fullName(p))}</div><div class="gdt">${esc(years(p))}</div>${!p.alive?`<div class="gdead">${p.gender==="أنثى"?"رحمها الله":"رحمه الله"}</div>`:""}</div>`;
+      const bc=branchColorOf(p);
+      return `<div class="gcard${p.alive?"":" dead"}" data-id="${p.id}"${bc?` style="border-color:${esc(bc)}"`:``}><div class="ginit"${bc?` style="background:${esc(bc)}"`:""}>${esc(init)}</div><div class="gnm">${esc(fullName(p))}</div><div class="gdt">${esc(years(p))}</div>${!p.alive?`<div class="gdead">${p.gender==="أنثى"?"رحمها الله":"رحمه الله"}</div>`:""}</div>`;
     }).join("");
     return `<div class="gsec"><h3>${title} (${groups[g].length})</h3><div class="ggrid">${cards}</div></div>`;
   }).join("");
@@ -845,6 +950,7 @@ function selectPerson(id){
   const kids=persons.filter(x=>x.fatherId===id||x.motherId===id);
   const age=ageOf(p);
   const init=(p.firstName||"?").trim().charAt(0);
+  const bcPanel=branchColorOf(p);
   const relRow=(person, rel)=>person?`<div class="relrow" data-sel="${person.id}"><span class="rinit">${esc((person.firstName||"?").trim().charAt(0))}</span><span class="rname">${esc(fullName(person))}</span><span class="rrel">${rel}</span></div>`:"";
   $("panel").innerHTML=`
     <button class="ghost pclose" onclick="document.getElementById('panel').classList.remove('open');document.getElementById('panelBackdrop').style.display='none'">✕</button>
@@ -860,6 +966,7 @@ function selectPerson(id){
       <div class="ptile"><div class="tl"><span>الوفاة</span><span>📅</span></div><div class="tv">${esc(p.deathDate||"—")}</div></div>
     </div>
     <div class="row"><b>رقم الجوال:</b> ${esc(p.phone||"—")}</div>
+    ${bcPanel?`<div class="row"><b>لون الفرع:</b> <span class="bswatch" style="background:${esc(bcPanel)}"></span>${esc(branchColorName(bcPanel))}</div>`:""}
     <h3>قصة الحياة</h3><p class="story">${esc(p.story||"لم تتم إضافة قصة حياة بعد")}</p>
     <h3>الأقارب</h3>
     ${relRow(father,"الوالد")}${relRow(mother,"الوالدة")}${relRow(spouse,"الزوج/الزوجة")}${kids.map(k=>relRow(k,"ابن")).join("")||""}
@@ -889,17 +996,17 @@ function openForm(mode, target){
   $("savePersonBtn").textContent = accessRole==="contributor" ? "إرسال الاقتراح" : "حفظ";
   if(mode==="edit" && target){
     $("fFirst").value=target.firstName||""; $("fFamily").value=target.familyName||""; setGender(target.gender||"ذكر");
-    setDateFields("fBirth", target.birthDate); setDateFields("fDeath", target.deathDate); $("fAlive").checked=!!target.alive; setDeathDisabled(!!target.alive);
+    setDateValue("birth", target.birthDate); setDateValue("death", target.deathDate); $("fAlive").checked=!!target.alive; setDeathDisabled(!!target.alive); setBranchColor(target.branchColor||null);
     $("fPhone").value=target.phone||""; $("fStory").value=target.story||"";
   } else {
-    $("personForm").reset(); fillDateSelects(); setGender(mode==="spouse" && target ? (target.gender==="ذكر"?"أنثى":"ذكر") : "ذكر"); $("fAlive").checked=true; setDeathDisabled(true);
+    $("personForm").reset(); setDateValue("birth",""); setDateValue("death",""); setBranchColor(null); setGender(mode==="spouse" && target ? (target.gender==="ذكر"?"أنثى":"ذكر") : "ذكر"); $("fAlive").checked=true; setDeathDisabled(true);
   }
   $("modal").classList.add("open");
 }
 $("cancelForm").onclick=()=>$("modal").classList.remove("open");
 $("personForm").onsubmit=async e=>{
   e.preventDefault();
-  const data={ firstName:$("fFirst").value.trim(), familyName:$("fFamily").value.trim(), gender:genderSel, birthDate:buildDate($("fBirthY").value,$("fBirthM").value,$("fBirthD").value), deathDate:$("fAlive").checked?null:buildDate($("fDeathY").value,$("fDeathM").value,$("fDeathD").value), alive:$("fAlive").checked, phone:$("fPhone").value.trim(), story:$("fStory").value.trim(), updatedAt:serverTimestamp() };
+  const data={ firstName:$("fFirst").value.trim(), familyName:$("fFamily").value.trim(), gender:genderSel, birthDate:getDateValue("birth"), deathDate:$("fAlive").checked?null:getDateValue("death"), branchColor:branchColorSel, alive:$("fAlive").checked, phone:$("fPhone").value.trim(), story:$("fStory").value.trim(), updatedAt:serverTimestamp() };
   if(!data.firstName){ alert("الاسم الأول مطلوب"); return; }
   if(accessRole==="contributor"){
     try{
