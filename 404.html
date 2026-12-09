@@ -352,6 +352,105 @@ header button{padding:8px 14px;font-size:14px}
 #modal input,#modal select,#modal textarea,#shareModal input,#shareModal select,#suggModal input{width:100%;padding:10px 16px;border:1px solid var(--border);border-radius:50px;background:var(--input);color:var(--text);box-shadow:var(--inputshadow)}
 #modal textarea{border-radius:20px}
 #shareModal input[type=checkbox]{width:auto}
+/* v42 — smaller fonts + icons, consistent across the share modal, the
+   detail panel and the person form (Ahmed 21:58 — the three screenshots).
+   Target ≈15–20% down on titles/labels/body/icons in these three screens
+   ONLY; the rest of the app (header, toolbar, canvas, trees list) is
+   untouched. Common scale after v42: titles 19px, labels 13px,
+   body/values 12px, buttons 13–14px (form inputs stay 14px so they stay
+   usable). v42 sizes supersede v38's for these screens. */
+/* — share modal — */
+#shareModal .box{padding:18px}
+#shareModal .box h2{font-size:19px}
+#shareModal .box p{font-size:13px}
+#shareModal .box label{font-size:13px}
+#shareModal .box input{font-size:13px}
+#shareModal .box button{font-size:14px;padding:8px 14px}
+#shareModal .box h3{font-size:14px}
+#shareModal .roleopt{padding:8px 10px}
+#shareModal .roleopt b{font-size:13px}
+#shareModal .roleopt span{font-size:13px}
+#shareModal .roleopt input[type=radio]{width:18px !important;height:18px !important}
+#shareModal .member-ava{width:30px;height:30px;font-size:13px}
+#shareModal .member-id b{font-size:12px}
+#shareModal .member-email{font-size:11px}
+#shareModal .member-role,#shareModal .member-role-sel{font-size:10px}
+/* — detail panel — */
+#panel{padding:12px}
+#panel .phead h2{font-size:19px}
+#panel .pavatar{width:62px;height:62px;font-size:28px}
+#panel .pdead{font-size:12px}
+#panel .ptile{padding:8px 10px}
+#panel .ptile .tl{font-size:11px}
+#panel .ptile .tl svg{width:13px;height:13px}
+#panel .ptile .tv{font-size:12px}
+#panel h3{font-size:13px}
+#panel .story{font-size:12px}
+#panel .row{font-size:12px}
+#panel .bswatch{width:13px;height:13px}
+#panel .relrow{padding:8px 10px}
+#panel .relrow .rinit{width:28px;height:28px;font-size:13px}
+#panel .relrow .rname{font-size:12px}
+#panel .relrow .rrel{font-size:11px}
+#panel .pclose{padding:8px;font-size:12px}
+#panel .pclose svg{width:16px;height:16px}
+/* v42 (B) — panel action buttons: TWO PER ROW, half width each.
+   «+ إضافة ابن» + «+ إضافة أب» sit side by side on row 1; spouse/edit
+   row 2; delete row 3. Longest label «+ إضافة زوج/زوجة» is 101.7px at
+   real Cairo 13px/700 (PIL/libraqm); the 320px slot is (320*0.84 − 24
+   padding − 8 gap)/2 = 118.4px, so 101.7 + 12 padding = 113.7 fits. */
+#panel .pbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#panel .pbtns button{flex:1 1 calc(50% - 4px);font-size:13px;padding:8px 6px}
+/* — person form — */
+#modal .box{padding:18px}
+#modal .box h2{font-size:19px}
+#modal .box label{font-size:13px}
+#modal .box input,#modal .box select,#modal .box textarea{font-size:14px}
+#modal .box .datefield{font-size:13px}
+#modal .datefield svg{width:15px;height:15px}
+#modal .box .alive-label{font-size:13px}
+#modal .alive-toggle{width:44px !important;height:26px;min-width:44px}
+#modal .alive-toggle .alive-knob{width:20px;height:20px;top:3px}
+#modal .alive-toggle.on .alive-knob{transform:translateX(-18px)}
+/* v42 (F) sets the final swatch size (19px) — see below. */
+#modal .swatch{width:19px;height:19px}
+#modal .swatch.none{font-size:12px}
+/* v42 — the :not() exclusions matter: without :not(.swatch) this rule
+   would override .swatch's padding:0 (specificity (1,2,1) vs (0,1,0))
+   and blow every color circle up to 58px wide. */
+#modal .box button:not(.datefield):not(.swatch):not(.alive-toggle){font-size:14px;padding:9px 16px}
+/* v42 (D) — gender + alive in ONE row (Ahmed 22:02): [ذكر] [أنثى]
+   [على قيد الحياة + switch]. The toggle moves up from its own
+   full-width row into the gender row; the row is compact — the alive box
+   is content-sized with the label stacked above the switch, the two
+   gender pills share the rest. A literal quarter each is impossible
+   (the «على قيد الحياة» label alone is 76.7px at real Cairo 12px/700),
+   so the boxes are compact instead: at 320px the row is 271.2px inner,
+   the alive box ≈92.7px and each pill ≈81px (gaps 16px). The switch
+   shrinks 64×36 → 44×26 (knob 20px, travel 18px) to match. IDs and
+   wiring (fAliveToggle/fAlive/fDeathField) are untouched; the toggle
+   still sits above the death-date field in form order (gender row →
+   birth → death). v42 SUPERSEDES the v38 form order (birth → alive →
+   death). */
+#modal .box .gender-row{display:flex;gap:8px;align-items:stretch;margin:4px 0}
+#modal .box .gender-row>button#gMale,#modal .box .gender-row>button#gFemale{flex:1 1 0;min-width:0;padding:9px 6px}
+#modal .box .gender-row .alive-row{flex:0 0 auto;margin:0;padding:6px 8px;gap:2px;flex-direction:column;justify-content:center;align-items:center}
+#modal .box .gender-row .alive-label{font-size:12px}
+/* v42 (E) — phone field (Ahmed 22:03): the input box is compact — half
+   width, less padding — while the font stays 14px (Part A). An 11-digit
+   number is 85.6px at real Cairo 14px, so 85.6 + 24 padding = 109.6 ≤
+   135.6px (50% of the 271.2px inner width at 320px). The label was also
+   renamed to «رقم الهاتف» in the markup, form + panel. */
+#modal #fPhone{width:50%;padding:8px 12px}
+/* v42 (F) — branch colors in ONE row (Ahmed 22:03): label + all 9
+   circles side by side, no wrap. Label is 53.0px at real Cairo 13px/700;
+   9 circles at 19px + 8 gaps of 4px = 203px; 53 + 8 + 203 = 264.0 ≤
+   271.2px inner width at 320px (20px circles would be 273.0 — over).
+   The selected ring and the × (no color) are unchanged; color
+   inheritance is untouched. */
+#modal .box .color-row{display:flex;align-items:center;gap:8px;margin:10px 0 4px}
+#modal .box .color-row>label{margin:0;flex:none}
+#modal .box .color-row .swatches{flex:1;min-width:0;flex-wrap:nowrap;gap:4px;margin:0}
 #newTreeName{box-shadow:var(--inputshadow)}
 #modal textarea{min-height:90px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -394,17 +493,43 @@ html[data-theme="light"] .tree-card .mini-tree{border-bottom-color:#1F2937}
 .datefield{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px 16px;border:1px solid var(--border);border-radius:50px;background:var(--input);color:var(--text);box-shadow:var(--inputshadow);font-size:15px;font-weight:400;text-align:start}
 .datefield:disabled{opacity:.5;cursor:not-allowed}
 .calpop{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:60;padding:12px}
-.calcard{background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:16px;width:330px;max-width:94vw;max-height:90vh;overflow:auto}
-.calhead{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+/* v42 (G) — date picker SHAPE redesign (Ahmed 22:14 «انا مش عاوز أغير
+   اللون أنا عاوز أغير شكل اختار التاريخ» + 22:16 «هوه يبقا كده» with the
+   two reference screenshots). The screenshots are a REFERENCE picker,
+   not the current one — proven by code: the old header DOM order was
+   prev, month, year, next (arrows split at both ends); the reference
+   header right→left is month, year, next, prev (month+year grouped,
+   arrows grouped). COLORS are NOT changed: the picker keeps Osoulna's
+   theme tokens (var(--card), var(--accent), the #f97316 selected
+   highlight) — the screenshots' brown-black background / orange palette
+   is NOT adopted. What changes is SHAPE only:
+   - header: month+year grouped on one side, prev+next grouped on the
+     other (DOM order month, year, next, prev — RTL puts month at right);
+   - month/year lists open as FLOATING overlay panels under their buttons
+     (position:absolute, overlaying the day grid, scrollable), with the
+     current value scrolled to the bottom and highlighted, and the open
+     button's chevron flipping UP (⌃) while its list is open;
+   - years render ASCENDING (1850→2026) so the current year lands at the
+     bottom when scrolled there (was descending 2026→1850);
+   - wider card (360px), larger day numbers (16px), roomier grid (6px).
+   Kept: Saturday-first grid, 2026→1850 year range, مسح / إلغاء footer,
+   backdrop-click close, all behavior and colors. */
+.calcard{position:relative;background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:16px;width:360px;max-width:94vw;max-height:90vh;overflow:auto}
+.calhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.calhead-group{display:flex;gap:6px;align-items:center;min-width:0}
+.calhead-group:first-child{flex:1}
+.calhead-group:last-child{flex:none}
 .calhead button{background:var(--btnbg);color:var(--btntext);border:1px solid var(--border);border-radius:50px;padding:8px 10px;font-size:15px;box-shadow:var(--btnshadow);flex:none}
 .calhead button:active{box-shadow:var(--btnpress)}
 .calhead #calMonthBtn,.calhead #calYearBtn{flex:1;font-weight:800}
-.callist{max-height:180px;overflow:auto;margin-bottom:10px;border:1px solid var(--border);border-radius:12px}
-.callitem{display:block;width:100%;background:none;color:var(--text);border:0;border-radius:0;padding:9px 12px;font-size:15px;text-align:center;box-shadow:none}
+.callist{position:absolute;top:64px;z-index:5;max-height:220px;overflow:auto;margin:0;border:1px solid var(--border);border-radius:12px;background:var(--card);box-shadow:var(--shadow)}
+#calMonthList{inset-inline-start:16px;width:45%}
+#calYearList{left:50%;width:45%;transform:translateX(-50%)}
+.callitem{display:block;width:100%;background:none;color:var(--text);border:0;border-radius:0;padding:9px 12px;font-size:16px;text-align:center;box-shadow:none}
 .callitem.sel{background:#f97316;color:#fff;font-weight:800}
-.calweek,.caldays{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.calweek,.caldays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
 .calweek span{font-size:12px;color:var(--muted);font-weight:700;padding:4px 0}
-.calday{width:100%;aspect-ratio:1;border-radius:10px;background:var(--card2);color:var(--text);border:1px solid transparent;padding:0;font-size:14px;box-shadow:none}
+.calday{width:100%;aspect-ratio:1;border-radius:10px;background:var(--card2);color:var(--text);border:1px solid transparent;padding:0;font-size:16px;box-shadow:none}
 .calday:hover{border-color:var(--accent)}
 .calday.sel{background:#f97316;color:#fff;font-weight:800}
 .calday.empty{background:none;border:0;box-shadow:none;cursor:default}
@@ -452,10 +577,10 @@ html[data-theme="dark"] .osl-pill-btn:hover{box-shadow:10px 10px 20px rgba(0,0,0
 /* big "alive" switch */
 .alive-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card2);border:1px solid var(--border);border-radius:50px;padding:10px 16px;margin:10px 0;box-shadow:var(--shadow)}
 .alive-label{font-weight:800;font-size:17px}
-.alive-toggle{width:64px !important;height:36px;min-width:64px;border-radius:999px !important;background:var(--alive-off);box-shadow:var(--inputshadow);padding:0 !important;position:relative;flex:none;transition:background .25s ease}
-.alive-toggle .alive-knob{position:absolute;top:4px;inset-inline-start:4px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .25s ease}
+.alive-toggle{width:44px !important;height:26px;min-width:44px;border-radius:999px !important;background:var(--alive-off);box-shadow:var(--inputshadow);padding:0 !important;position:relative;flex:none;transition:background .25s ease}
+.alive-toggle .alive-knob{position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .25s ease}
 .alive-toggle.on{background:var(--alive-on)}
-.alive-toggle.on .alive-knob{transform:translateX(-28px)}
+.alive-toggle.on .alive-knob{transform:translateX(-18px)}
 /* v24 — desktop top bar (Juzurna-style layout, Osoulna theme): replaces the
    sidebar on desktop (>=1024px). The mobile header + drawer are untouched.
    The sidebar element is gone; its slots are replaced by the topbar slots. */
@@ -1195,13 +1320,11 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
       <div><label>اسم العائلة</label><input id="fFamily"></div>
     </div>
     <label>الجنس</label>
-    <div style="display:flex;gap:8px"><button type="button" id="gMale" class="ghost">♂ ذكر</button><button type="button" id="gFemale" class="ghost">♀ أنثى</button></div>
+    <div class="gender-row"><button type="button" id="gMale" class="ghost">♂ ذكر</button><button type="button" id="gFemale" class="ghost">♀ أنثى</button><span class="alive-row"><span class="alive-label">على قيد الحياة</span><button type="button" id="fAliveToggle" class="alive-toggle on" role="switch" aria-checked="true" aria-label="على قيد الحياة"><span class="alive-knob"></span></button><input type="checkbox" id="fAlive" checked style="display:none"></span></div>
     <div><label>تاريخ الميلاد</label><button type="button" class="datefield" id="fBirthField"><span id="fBirthLabel">اختر التاريخ</span><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span></button><input type="hidden" id="fBirthVal"></div>
-    <div class="alive-row"><span class="alive-label">على قيد الحياة</span><button type="button" id="fAliveToggle" class="alive-toggle on" role="switch" aria-checked="true" aria-label="على قيد الحياة"><span class="alive-knob"></span></button><input type="checkbox" id="fAlive" checked style="display:none"></div>
     <div><label>تاريخ الوفاة</label><button type="button" class="datefield" id="fDeathField"><span id="fDeathLabel">اختر التاريخ</span><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span></button><input type="hidden" id="fDeathVal"></div>
-    <label>لون الفرع</label>
-    <div id="branchColors" class="swatches"></div>
-    <label>رقم الجوال</label><input id="fPhone" type="tel" dir="ltr">
+    <div class="color-row"><label>لون الفرع</label><div id="branchColors" class="swatches"></div></div>
+    <label>رقم الهاتف</label><input id="fPhone" type="tel" dir="ltr">
     <label>قصة الحياة</label><textarea id="fStory" placeholder="أضف قصة حياة أو ملاحظات هنا..."></textarea>
     <div style="display:flex;gap:8px;margin-top:14px"><button type="submit" id="savePersonBtn">حفظ</button><button type="button" id="cancelForm" class="ghost">إلغاء</button></div>
   </form>
@@ -1222,10 +1345,14 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
 <div id="calPop" class="calpop">
   <div class="calcard">
     <div class="calhead">
-      <button type="button" id="calPrev" aria-label="الشهر السابق">‹</button>
-      <button type="button" id="calMonthBtn">ديسمبر ⌄</button>
-      <button type="button" id="calYearBtn">2026 ⌄</button>
-      <button type="button" id="calNext" aria-label="الشهر التالي">›</button>
+      <div class="calhead-group">
+        <button type="button" id="calMonthBtn">ديسمبر ⌄</button>
+        <button type="button" id="calYearBtn">2026 ⌄</button>
+      </div>
+      <div class="calhead-group">
+        <button type="button" id="calNext" aria-label="الشهر التالي">›</button>
+        <button type="button" id="calPrev" aria-label="الشهر السابق">‹</button>
+      </div>
     </div>
     <div id="calMonthList" class="callist" style="display:none"></div>
     <div id="calYearList" class="callist" style="display:none"></div>
@@ -1800,10 +1927,17 @@ function openCal(which){
   else { const n=new Date(); calView={y:n.getFullYear(), m:n.getMonth()+1}; }
   renderCal(); $("calPop").style.display="flex";
 }
-function closeCal(){ $("calPop").style.display="none"; $("calMonthList").style.display="none"; $("calYearList").style.display="none"; }
+function closeCal(){ $("calPop").style.display="none"; $("calMonthList").style.display="none"; $("calYearList").style.display="none"; syncCalChevrons(); }
+// v42 Part G — chevron direction follows list state: the open list's
+// button shows ⌃ (up), a closed list's button shows ⌄ (down), exactly
+// like Ahmed's reference screenshots (month ⌃ while its list is open,
+// year ⌄ while closed, and vice versa).
+function syncCalChevrons(){
+  $("calMonthBtn").textContent=(MONTHS[calView.m]||"")+($("calMonthList").style.display==="none"?" ⌄":" ⌃");
+  $("calYearBtn").textContent=calView.y+($("calYearList").style.display==="none"?" ⌄":" ⌃");
+}
 function renderCal(){
-  $("calMonthBtn").textContent=(MONTHS[calView.m]||"")+" ⌄";
-  $("calYearBtn").textContent=calView.y+" ⌄";
+  syncCalChevrons();
   const first=new Date(calView.y, calView.m-1, 1).getDay();
   const offset=(first+1)%7; // week starts Saturday (س)
   const days=new Date(calView.y, calView.m, 0).getDate();
@@ -1817,15 +1951,27 @@ function renderCal(){
   $("calDays").querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{ const v=`${calView.y}-${String(calView.m).padStart(2,"0")}-${String(b.dataset.day).padStart(2,"0")}`; setDateValue(calTarget, v); closeCal(); });
   $("calMonthList").innerHTML=MONTHS.slice(1).map((m,i)=>`<button type="button" class="callitem${i+1===calView.m?" sel":""}" data-m="${i+1}">${m}</button>`).join("");
   $("calMonthList").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{ calView.m=parseInt(b.dataset.m); $("calMonthList").style.display="none"; renderCal(); });
+  // v42 Part G — years render ASCENDING (1850→2026) so the current year
+  // is the LAST item: when the list is opened and scrolled to the bottom
+  // (scrollIntoView block:"end" below), the highlighted current year sits
+  // at the bottom, as in Ahmed's reference screenshot. Same range as
+  // before (1850–2026), only the order changed. Months were already
+  // ascending (يناير→ديسمبر), so ديسمبر is already last.
   let years="";
-  for(let y=2026;y>=1850;y--) years+=`<button type="button" class="callitem${y===calView.y?" sel":""}" data-y="${y}">${y}</button>`;
+  for(let y=1850;y<=2026;y++) years+=`<button type="button" class="callitem${y===calView.y?" sel":""}" data-y="${y}">${y}</button>`;
   $("calYearList").innerHTML=years;
   $("calYearList").querySelectorAll("[data-y]").forEach(b=>b.onclick=()=>{ calView.y=parseInt(b.dataset.y); $("calYearList").style.display="none"; renderCal(); });
 }
 $("fBirthField").onclick=()=>openCal("birth");
 $("fDeathField").onclick=()=>openCal("death");
-$("calMonthBtn").onclick=e=>{ e.stopPropagation(); $("calYearList").style.display="none"; const l=$("calMonthList"); l.style.display=l.style.display==="none"?"block":"none"; };
-$("calYearBtn").onclick=e=>{ e.stopPropagation(); $("calMonthList").style.display="none"; const l=$("calYearList"); const show=l.style.display==="none"; l.style.display=show?"block":"none"; if(show){ const sel=l.querySelector(".sel"); if(sel) sel.scrollIntoView({block:"center"}); } };
+// v42 Part G — both list toggles are symmetric: hide the other list,
+// toggle this one, and on open scroll the highlighted current value into
+// view at the BOTTOM of the panel (block:"end") — the current month/year
+// is the last item in its list, so it lands highlighted at the bottom,
+// as in Ahmed's reference screenshots. Chevron flips via
+// syncCalChevrons() (open = ⌃, closed = ⌄).
+$("calMonthBtn").onclick=e=>{ e.stopPropagation(); $("calYearList").style.display="none"; const l=$("calMonthList"); const show=l.style.display==="none"; l.style.display=show?"block":"none"; if(show){ const sel=l.querySelector(".sel"); if(sel) sel.scrollIntoView({block:"end"}); } syncCalChevrons(); };
+$("calYearBtn").onclick=e=>{ e.stopPropagation(); $("calMonthList").style.display="none"; const l=$("calYearList"); const show=l.style.display==="none"; l.style.display=show?"block":"none"; if(show){ const sel=l.querySelector(".sel"); if(sel) sel.scrollIntoView({block:"end"}); } syncCalChevrons(); };
 $("calPrev").onclick=()=>{ calView.m--; if(calView.m<1){ calView.m=12; calView.y--; } if(calView.y<1850){ calView.y=1850; calView.m=1; } renderCal(); };
 $("calNext").onclick=()=>{ calView.m++; if(calView.m>12){ calView.m=1; calView.y++; } if(calView.y>2026){ calView.y=2026; calView.m=12; } renderCal(); };
 $("calClear").onclick=()=>{ setDateValue(calTarget,""); closeCal(); };
@@ -3173,7 +3319,7 @@ function selectPerson(id){
     <div class="phead">
       <div class="pavatar${p.alive?" living":""}">${esc(init)}</div>
       <h2>${esc(fullName(p))}</h2>
-      ${!p.alive?`<div class="pdead">${p.gender==="أنثى"?"رحمها الله":"رحمه الله"}</div>`:`<div style="color:var(--muted);font-size:14px">${esc(years(p))}${age!=null?` · العمر ${age} عاماً`:""}</div>`}
+      ${!p.alive?`<div class="pdead">${p.gender==="أنثى"?"رحمها الله":"رحمه الله"}</div>`:`<div style="color:var(--muted);font-size:12px">${esc(years(p))}${age!=null?` · العمر ${age} عاماً`:""}</div>`}
     </div>
     <div class="ptiles">
       <div class="ptile"><div class="tl"><span>الجنس</span><span>${p.gender==="أنثى"?"♀":"♂"}</span></div><div class="tv">${esc(p.gender||"—")}</div></div>
@@ -3181,17 +3327,17 @@ function selectPerson(id){
       <div class="ptile"><div class="tl"><span>الميلاد</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span></div><div class="tv">${esc(p.birthDate||"—")}</div></div>
       <div class="ptile"><div class="tl"><span>الوفاة</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span></div><div class="tv">${esc(p.deathDate||"—")}</div></div>
     </div>
-    <div class="row"><b>رقم الجوال:</b> ${esc(p.phone||"—")}</div>
+    <div class="row"><b>رقم الهاتف:</b> ${esc(p.phone||"—")}</div>
     ${bcPanel?`<div class="row"><b>لون الفرع:</b> <span class="bswatch" style="background:${esc(bcPanel)}"></span>${esc(branchColorName(bcPanel))}</div>`:""}
     <h3>قصة الحياة</h3><p class="story">${esc(p.story||"لم تتم إضافة قصة حياة بعد")}</p>
     <h3>الأقارب</h3>
     ${relRow(father,"الوالد")}${relRow(mother,"الوالدة")}${relRow(spouse,"الزوج/الزوجة")}${kids.map(k=>relRow(k,k.gender==="أنثى"?"ابنة":"ابن")).join("")||""}
     ${!father && !mother && !spouse && !kids.length ? `<p style="color:var(--muted)">لا يوجد أقارب مسجلون بعد.</p>` : ""}
-    ${(canEditPersons() || accessRole==="contributor") ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+    ${(canEditPersons() || accessRole==="contributor") ? `<div class="pbtns">
       <button data-f="child">+ إضافة ابن</button><button data-f="father" class="ghost">+ إضافة أب</button><button data-f="spouse" class="ghost">+ إضافة زوج/زوجة</button>
       <button data-f="edit" class="ghost">تعديل</button>
       ${canEditPersons() ? `<button data-f="del" class="danger">حذف</button>` : ""}
-    </div>` : `<p style="color:var(--muted);font-size:13px;margin-top:14px">وضع العرض فقط.</p>`}`;
+    </div>` : `<p style="color:var(--muted);font-size:12px;margin-top:14px">وضع العرض فقط.</p>`}`;
   $("panel").classList.add("open"); $("panelBackdrop").style.display="block";
   $("panel").querySelectorAll("[data-sel]").forEach(el=>el.onclick=()=>selectPerson(el.dataset.sel));
   $("panel").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{
@@ -3218,6 +3364,19 @@ function openForm(mode, target){
     $("personForm").reset(); setDateValue("birth",""); setDateValue("death",""); setBranchColor(null); setGender(mode==="spouse" && target ? (target.gender==="ذكر"?"أنثى":"ذكر") : "ذكر"); $("fAlive").checked=true; setDeathDisabled(true); syncAliveToggle();
   }
   $("modal").classList.add("open");
+  // v42 (C) — reset the box's internal scroll on EVERY open (Ahmed
+  // 21:58: the form opened with the name field hidden above the viewport
+  // and he had to scroll UP to write the name). ROOT CAUSE: the .box is
+  // ONE shared element (max-height:92vh + overflow:auto) and its
+  // scrollTop persists in the DOM between opens — on a phone the form is
+  // taller than the viewport, so the first open is inevitably scrolled
+  // (to reach حفظ, or by the keyboard), and the next open re-appears
+  // mid-form. v38's top-anchoring positions the BOX inside the modal
+  // container; it does nothing about the box's INTERNAL scroll position.
+  // Resetting scrollTop here makes the name field (the first field)
+  // visible at once, every time, on every open path (add/child/father/
+  // spouse/edit).
+  $("modal").querySelector(".box").scrollTop = 0;
 }
 $("cancelForm").onclick=()=>$("modal").classList.remove("open");
 $("personForm").onsubmit=async e=>{
