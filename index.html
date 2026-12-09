@@ -174,8 +174,28 @@ main{max-width:1200px;margin:0 auto;padding:18px;position:relative;z-index:1}
 .viewtabs{display:flex;flex-direction:column;gap:8px}
 #viewport{position:relative;height:62vh;overflow:hidden;background:var(--bg2);background-image:radial-gradient(circle,rgba(31,41,55,.12) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--border);border-radius:32px;touch-action:none;box-shadow:var(--shadow)}
 html[data-theme="dark"] #viewport{background-image:radial-gradient(circle,rgba(0,255,255,.08) 1px,transparent 1px)}
-#world{position:absolute;top:0;left:0;transform-origin:0 0;width:4000px;height:2600px}
-#world svg{position:absolute;top:0;left:0;width:4000px;height:2600px;pointer-events:none}
+#world{position:absolute;top:0;left:0;transform-origin:0 0;width:30000px;height:30000px}
+#world svg{position:absolute;top:0;left:0;width:30000px;height:30000px;pointer-events:none;overflow:visible}
+/* v23 — minimap (bottom-right) + view controls (bottom-left), dark in both themes, like the reference */
+#flowCtl{position:absolute;left:12px;bottom:12px;z-index:6;display:flex;flex-direction:column;background:#0d1524;border:1px solid rgba(255,255,255,.14);border-radius:12px;overflow:hidden}
+#flowCtl button{width:38px;height:38px;padding:0;background:transparent;color:#dbe7f3;border:none;border-bottom:1px solid rgba(255,255,255,.10);box-shadow:none;font-size:20px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#flowCtl button:last-child{border-bottom:none}
+#flowCtl button:hover{background:#1a2639;color:#00d5ff}
+#flowCtl button svg{width:18px;height:18px}
+#minimap{position:absolute;right:12px;bottom:12px;z-index:6;background:#0d1524;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:6px}
+#mmSvg{display:block;border-radius:6px;cursor:grab;touch-action:none}
+#mmToggle{position:absolute;top:2px;inset-inline-end:2px;width:24px;height:24px;padding:0;background:rgba(13,21,36,.85);color:#00d5ff;border:1px solid rgba(255,255,255,.14);border-radius:8px;box-shadow:none;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+#mmToggle svg{width:14px;height:14px}
+#minimap.collapsed{padding:2px}
+#minimap.collapsed #mmSvg{display:none}
+#minimap.collapsed #mmToggle{position:static}
+@media (max-width:600px){
+  #mmSvg{width:110px;height:84px}
+  #flowCtl button{width:32px;height:32px;font-size:18px}
+  #flowCtl,#minimap{bottom:8px}
+  #flowCtl{left:8px}
+  #minimap{right:8px}
+}
 .person{position:absolute;width:168px;background:var(--card);border:1.5px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:12px 10px 10px;text-align:center;cursor:grab;user-select:none}
 .person.selected{border-color:var(--gold);box-shadow:0 0 0 3px var(--goldsoft)}
 /* light mode: flat cards, no glow — thin black border like the header icon buttons.
@@ -198,11 +218,11 @@ html[data-theme="light"] .tree-item{border:1px solid #1F2937;border-radius:14px;
 .icon-btn{width:38px;height:38px;padding:0 !important;font-size:18px;display:inline-flex;align-items:center;justify-content:center;line-height:1;flex:none}
 #themeBtnIcon{width:30px;height:30px;display:inline-flex;flex:none;color:var(--accent)}
 #themeBtnIcon svg{width:100%;height:100%;display:block}
-/* light mode: icon buttons keep their raised backgrounds, black icons, thin outline, no white halo */
-html[data-theme="light"] .icon-btn{background:var(--btnbg);box-shadow:var(--btnshadow);color:#1F2937;border:1px solid rgba(31,41,55,.14)}
-html[data-theme="light"] .avatar-btn{box-shadow:var(--btnshadow);border:1px solid rgba(31,41,55,.14)}
+/* light mode: icon buttons flat (no raised shadow), black icons, thin outline */
+html[data-theme="light"] .icon-btn{background:var(--btnbg);box-shadow:none;color:#1F2937;border:1px solid rgba(31,41,55,.14)}
+html[data-theme="light"] .avatar-btn{box-shadow:none;border:1px solid rgba(31,41,55,.14)}
 html[data-theme="light"] .searchbox svg{color:#1F2937}
-html[data-theme="light"] .person .acts button,html[data-theme="light"] .calhead button{background:var(--btnbg);box-shadow:var(--btnshadow);color:#1F2937;border:1px solid rgba(31,41,55,.14)}
+html[data-theme="light"] .person .acts button,html[data-theme="light"] .calhead button{background:var(--btnbg);box-shadow:none;color:#1F2937;border:1px solid rgba(31,41,55,.14)}
 .toolbar button{padding:8px 14px;font-size:14px}
 .toolbar #layoutBtn{white-space:nowrap}
 .toolbar #layoutBtn svg{width:18px;height:18px;vertical-align:-3px}
@@ -464,6 +484,19 @@ html{scroll-padding-top:76px}
   .lz-login{display:none}
 }
 @media (max-width:560px){ .lz-mini,.lz-start{padding:0 14px;font-size:14px} .lz-theme-ic{width:30px;height:30px} }
+/* v23 — light mode: NO white glow anywhere in the signed-in app. Every
+   card/button/input/panel is flat with a thin #1F2937 border, like dark mode.
+   The selected person card keeps its 2px accent border + gold ring and the
+   active pill keeps its cyan border (borders, not glow). The landing is
+   untouched — it lives outside <main>/<header> and keeps its own style. */
+html[data-theme="light"] header,
+html[data-theme="light"] header :is(.popmenu, #suggest),
+html[data-theme="light"] main :is(button, input, select, textarea, .card, .stat, .person, .tree-item, .brow, .gcard, .swatch, .datefield, .alive-row, .alive-toggle, .alive-knob, .popmenu),
+html[data-theme="light"] main :is(#viewport, #treesView, #newTreeName),
+html[data-theme="light"] #panel,
+html[data-theme="light"] #panel :is(button, input, select, textarea),
+html[data-theme="light"] :is(#modal, #shareModal, #suggModal, #guideModal, #waCardModal) :is(.box, button, input, select, textarea, .datefield, .alive-row, .alive-toggle, .alive-knob, .roleopt, .swatch),
+html[data-theme="light"] .calpop :is(.calcard, button){box-shadow:none}
 
 </style>
 </head>
@@ -561,7 +594,18 @@ html{scroll-padding-top:76px}
       <button id="zoomIn" class="icon-btn">+</button><button id="zoomOut" class="icon-btn">−</button><button id="fitBtn" class="ghost">عرض كامل</button>
       <button id="addRootBtn" class="ghost">+ إضافة شخص</button>
     </div>
-    <div id="viewport"><div id="world"><svg id="lines"></svg><div id="cards"></div></div></div>
+    <div id="viewport"><div id="world"><svg id="lines" preserveAspectRatio="none"></svg><div id="cards"></div></div>
+        <!-- v23 — React Flow-style view controls (bottom-left) + tree minimap (bottom-right) -->
+        <div id="flowCtl">
+          <button id="mmZoomIn" type="button" title="تكبير">+</button>
+          <button id="mmZoomOut" type="button" title="تصغير">−</button>
+          <button id="mmFit" type="button" title="عرض كامل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+        </div>
+        <div id="minimap">
+          <button id="mmToggle" type="button" title="إظهار/إخفاء الخريطة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="8" y="8" width="6" height="6" rx="1"/></svg></button>
+          <svg id="mmSvg" viewBox="0 0 150 110" width="150" height="110" role="img" aria-label="خريطة الشجرة"><rect x="0" y="0" width="150" height="110" fill="none"/><g id="mmDots"></g><rect id="mmView" x="0" y="0" width="0" height="0" fill="rgba(0,213,255,.08)" stroke="#00d5ff" stroke-width="1.5" rx="2"/></svg>
+        </div>
+      </div>
     <div id="branchesView" style="display:none">
       <div class="bcontrols">
         <label>إظهار حتى الجيل</label>
@@ -1014,6 +1058,18 @@ const linkRoleParam=["viewer","editor","contributor"].includes(linkParams.get("r
 function isOwnerOf(tree, u){ return !!(u && tree && tree.ownerId===u.uid); }
 function canEditPersons(){ return accessRole==="owner" || accessRole==="editor"; }
 let transform={x:20,y:20,k:1};
+// v23 — big zoom-out: manual zoom floor 0.05 (a 75-person tree fits on a phone), ceiling 3. fitView may go to 0.01 so any tree always fits.
+const ZOOM_MIN=0.05, ZOOM_MAX=3, ZOOM_FIT_MIN=0.01;
+function zoomStep(factor){ // factor>1 zoom in, <1 zoom out; below the floor (set by fit) zoom-out does nothing, zoom-in scales smoothly
+  if(factor<1 && transform.k<=ZOOM_MIN) return;
+  let nk=transform.k*factor;
+  if(factor<1 && nk<ZOOM_MIN) nk=ZOOM_MIN;
+  if(factor>1 && nk>ZOOM_MAX) nk=ZOOM_MAX;
+  transform.k=nk;
+}
+function doZoomIn(){ smoothWorld(); zoomStep(1.2); applyTransform(); }
+function doZoomOut(){ smoothWorld(); zoomStep(1/1.2); applyTransform(); }
+function doFit(){ smoothWorld(); fitView(); }
 let viewMode="tree";           // tree | branches | generations
 let collapsedIds=new Set();    // branches view: collapsed nodes
 let branchDepth=0;             // 0 = show all generations
@@ -1509,14 +1565,37 @@ function drawLines(){
   const pos=layoutPositions();
   const byId={}; persons.forEach(p=>byId[p.id]=p);
   const g={}; persons.forEach(p=>{ const gg=cardGeom(p,pos); if(gg) g[p.id]=gg; });
+  // v23 — size the SVG to the actual content bounds (+240px pad) so lines are
+  // never clipped by the old fixed 4000×2600 box when the tree grows or is dragged.
+  let minX=Infinity, minY=Infinity, maxX=-Infinity, maxY=-Infinity;
+  Object.values(g).forEach(r=>{ minX=Math.min(minX,r.x); minY=Math.min(minY,r.y); maxX=Math.max(maxX,r.x+r.w); maxY=Math.max(maxY,r.y+r.h); });
+  if(minX!==Infinity){
+    const PAD=240;
+    svg.setAttribute("viewBox", `${minX-PAD} ${minY-PAD} ${maxX-minX+PAD*2} ${maxY-minY+PAD*2}`);
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.style.left=(minX-PAD)+"px"; svg.style.top=(minY-PAD)+"px";
+    svg.style.width=(maxX-minX+PAD*2)+"px"; svg.style.height=(maxY-minY+PAD*2)+"px";
+  }
   const paths=[];
   const parentLink=(p,parId)=>{
     const par=byId[parId]; if(!par||!g[parId]||!g[p.id]) return;
     const a=g[parId], b=g[p.id];
-    const x1=a.x+a.w/2, y1=a.y+a.h, x2=b.x+b.w/2, y2=b.y;
-    const dy=Math.max(40, Math.abs(y2-y1)*0.5);
+    const x1=a.x+a.w/2, x2=b.x+b.w/2;
+    // v23 — tuck each end 3px INSIDE the card edge so no gap is possible,
+    // even when the measured geometry is a few px off.
+    const y1=a.y+a.h-3, y2=b.y+3;
     const col=branchColorOf(par)||"#94a3b8";
-    paths.push(`<path d="M ${x1} ${y1} C ${x1} ${y1+dy}, ${x2} ${y2-dy}, ${x2} ${y2}" stroke="${esc(col)}" stroke-width="1.5" fill="none"/>`);
+    if(y2 > y1+8){
+      // child clearly below the parent: smooth cubic curve
+      const dy=Math.max(40, Math.abs(y2-y1)*0.5);
+      paths.push(`<path d="M ${x1} ${y1} C ${x1} ${y1+dy}, ${x2} ${y2-dy}, ${x2} ${y2}" stroke="${esc(col)}" stroke-width="1.5" fill="none"/>`);
+    } else {
+      // child at the same height or ABOVE the parent (free drag): a bezier with
+      // vertical-only control points loops into a U and looks broken. Use a
+      // rounded-corner elbow instead: down out of the parent, across, up into the child.
+      const midY=y1+60, r=14;
+      paths.push(`<path d="M ${x1} ${y1} L ${x1} ${midY-r} Q ${x1} ${midY} ${x1+Math.sign(x2-x1||1)*r} ${midY} L ${x2-Math.sign(x2-x1||1)*r} ${midY} Q ${x2} ${midY} ${x2} ${midY+r} L ${x2} ${y2}" stroke="${esc(col)}" stroke-width="1.5" fill="none"/>`);
+    }
   };
   persons.forEach(p=>{
     if(p.fatherId && byId[p.fatherId]) parentLink(p, p.fatherId);
@@ -1524,14 +1603,79 @@ function drawLines(){
     if(p.spouseId && byId[p.spouseId]){
       const a=g[p.id], b=g[p.spouseId]; if(!a||!b) return;
       const y1=a.y+a.h/2, y2=b.y+b.h/2;
-      const x1=(b.x>=a.x) ? a.x+a.w : a.x;
-      const x2=(b.x>=a.x) ? b.x : b.x+b.w;
+      // v23 — tuck 3px inside each facing side edge
+      const x1=(b.x>=a.x) ? a.x+a.w-3 : a.x+3;
+      const x2=(b.x>=a.x) ? b.x+3 : b.x+b.w-3;
       paths.push(`<path d="M ${x1} ${y1} L ${x2} ${y2}" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>`);
     }
   });
   svg.innerHTML=paths.join("");
+  updateMinimap();
 }
-function applyTransform(){ $("world").style.transform=`translate(${transform.x}px,${transform.y}px) scale(${transform.k})`; }
+function applyTransform(){ $("world").style.transform=`translate(${transform.x}px,${transform.y}px) scale(${transform.k})`; updateMinimap(); }
+// v23 — minimap (bottom-right) + view controls (bottom-left)
+const MM_W=150, MM_H=110;
+function mmBounds(){
+  if(!persons.length) return null;
+  const pos=layoutPositions();
+  let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+  persons.forEach(p=>{
+    const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[p.id]; if(!pp) return;
+    const g=cardGeom(p,pos); const w=g?g.w:168, h=g?g.h:156;
+    minX=Math.min(minX,pp.x); minY=Math.min(minY,pp.y);
+    maxX=Math.max(maxX,pp.x+w); maxY=Math.max(maxY,pp.y+h);
+  });
+  if(!isFinite(minX)) return null;
+  return {minX,minY,maxX,maxY};
+}
+function mmScale(b){ return Math.min(MM_W/(b.maxX-b.minX+48), MM_H/(b.maxY-b.minY+48)); }
+function updateMinimap(){
+  const dots=$("mmDots"), view=$("mmView"), svg=$("mmSvg");
+  if(!dots||!view||!svg) return;
+  if(!currentTree || viewMode!=="tree" || !persons.length){ dots.innerHTML=""; view.setAttribute("width","0"); view.setAttribute("height","0"); return; }
+  const b=mmBounds(); if(!b) return;
+  const s=mmScale(b);
+  const ox=(MM_W-(b.maxX-b.minX)*s)/2-b.minX*s, oy=(MM_H-(b.maxY-b.minY)*s)/2-b.minY*s;
+  const pos=layoutPositions();
+  dots.innerHTML=persons.map(p=>{
+    const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[p.id]; if(!pp) return "";
+    const g=cardGeom(p,pos); const w=g?g.w:168, h=g?g.h:156;
+    const x=ox+pp.x*s, y=oy+pp.y*s, dw=Math.max(3,w*s), dh=Math.max(3,h*s);
+    const fill=branchColorOf(p)||"#dbe7f3";
+    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${dw.toFixed(1)}" height="${dh.toFixed(1)}" rx="1.5" fill="${esc(fill)}"/>`;
+  }).join("");
+  const vp=$("viewport"); if(!vp) return;
+  const vx=ox+(-transform.x/transform.k)*s, vy=oy+(-transform.y/transform.k)*s;
+  const vw=vp.clientWidth/transform.k*s, vh=vp.clientHeight/transform.k*s;
+  view.setAttribute("x", vx.toFixed(1)); view.setAttribute("y", vy.toFixed(1));
+  view.setAttribute("width", Math.min(MM_W, Math.max(0,vw)).toFixed(1));
+  view.setAttribute("height", Math.min(MM_H, Math.max(0,vh)).toFixed(1));
+  svg._map={minX:b.minX, minY:b.minY, s, ox, oy};
+}
+function mmPanTo(clientX, clientY){
+  const svg=$("mmSvg"); if(!svg) return;
+  const r=svg.getBoundingClientRect(); if(!r.width||!r.height) return;
+  const m=svg._map; if(!m) return;
+  const mx=(clientX-r.left)*MM_W/r.width, my=(clientY-r.top)*MM_H/r.height;
+  const wx=(mx-m.ox)/m.s, wy=(my-m.oy)/m.s;
+  const vp=$("viewport");
+  transform.x=vp.clientWidth/2-wx*transform.k;
+  transform.y=vp.clientHeight/2-wy*transform.k;
+  applyTransform();
+}
+$("mmZoomIn").onclick=doZoomIn;
+$("mmZoomOut").onclick=doZoomOut;
+$("mmFit").onclick=doFit;
+$("mmToggle").onclick=()=>{ $("minimap").classList.toggle("collapsed"); };
+(function(){
+  const svg=$("mmSvg"); if(!svg) return;
+  let dragging=false;
+  svg.addEventListener("pointerdown", e=>{ e.stopPropagation(); dragging=true; try{ svg.setPointerCapture(e.pointerId); }catch(err){} mmPanTo(e.clientX, e.clientY); });
+  svg.addEventListener("pointermove", e=>{ if(dragging) mmPanTo(e.clientX, e.clientY); });
+  const end=()=>{ dragging=false; };
+  svg.addEventListener("pointerup", end);
+  svg.addEventListener("pointercancel", end);
+})();
 // v22 — REAL fit-to-view: scale + center the whole tree inside the viewport, so
 // no card is cut off on open or on "عرض كامل". The old fit button used a fixed
 // {x:20,y:20,k:.85} transform that never fit narrow screens (cards ran off the
@@ -1552,7 +1696,9 @@ function fitView(){
     maxX=Math.max(maxX,pp.x+w); maxY=Math.max(maxY,pp.y+h);
   });
   if(!isFinite(minX)) return false;
-  const k=Math.min(vw/(maxX-minX+48), vh/(maxY-minY+48), 1.1);
+  // v23 — fit always fits (floor 0.01) even for a very large tree; manual zoom
+  // stops at ZOOM_MIN (0.05) instead.
+  const k=Math.max(ZOOM_FIT_MIN, Math.min(vw/(maxX-minX+48), vh/(maxY-minY+48), 1.1));
   transform={x:(vw-(maxX-minX)*k)/2-minX*k, y:(vh-(maxY-minY)*k)/2-minY*k, k};
   applyTransform();
   return true;
@@ -1590,6 +1736,10 @@ function renderCanvas(gen){
     cards.appendChild(d);
   });
   drawLines();
+  // v23 — one extra redraw on the next frame: card geometry can settle a
+  // fraction later (fonts, layout), and a stale measure is exactly what left
+  // the old lines hanging short of the cards.
+  if(!renderCanvas._raf){ renderCanvas._raf=requestAnimationFrame(()=>{ renderCanvas._raf=0; if(viewMode==="tree"&&currentTree) drawLines(); }); }
   applyTransform();
   if(needFit && fitView()) needFit=false;
 }
@@ -1657,6 +1807,18 @@ function onPersonsSnapshot(snap){
 // drag + pan
 let dragCtx=null;
 let dragRaf=0, dragTarget=null;
+// v23 — the WHOLE family that moves with a dragged person: the person, their
+// spouse(s), and all descendants recursively (each descendant's spouse too).
+// childrenOf checks BOTH fatherId and motherId, so a child is never missed
+// when only one parent is recorded.
+function childrenOf(id){ return persons.filter(p=>p.fatherId===id||p.motherId===id); }
+function familyGroup(rootId){
+  const seen=new Set(), out=[];
+  const byId={}; persons.forEach(p=>byId[p.id]=p);
+  const walk=id=>{ const p=byId[id]; if(!p||seen.has(id)) return; seen.add(id); out.push(p); if(p.spouseId) walk(p.spouseId); childrenOf(id).forEach(c=>walk(c.id)); };
+  walk(rootId);
+  return out;
+}
 function startDrag(e,p,pp){
   e.stopPropagation();
   $("cards").classList.remove("smooth"); $("world").classList.remove("smooth");
@@ -1664,11 +1826,15 @@ function startDrag(e,p,pp){
   const el=e.currentTarget;
   const editable=canEditPersons();
   uiBusy=true; pendingRender=false;
+  // v23 — group drag: the dragged person + spouse(s) + all descendants move
+  // together, keeping their relative offsets. A person with no family drags
+  // exactly as before (group of one).
+  const group=familyGroup(p.id);
+  const members=group.map(m=>{ const mEl=document.querySelector(`#cards .person[data-id="${m.id}"]`); const sx=mEl?parseFloat(mEl.style.left):m.x, sy=mEl?parseFloat(mEl.style.top):m.y; return {m, el:mEl, sx:isNaN(sx)?m.x:sx, sy:isNaN(sy)?m.y:sy}; });
   function applyDrag(){
     dragRaf=0;
     if(!dragTarget) return;
-    el.style.left=dragTarget.x+"px"; el.style.top=dragTarget.y+"px";
-    p.x=dragTarget.x; p.y=dragTarget.y;   // live data: lines follow in the same frame
+    members.forEach(({m,el:sEl,sx,sy})=>{ const nx=dragTarget.x+(sx-ox), ny=dragTarget.y+(sy-oy); if(sEl){ sEl.style.left=nx+"px"; sEl.style.top=ny+"px"; } m.x=nx; m.y=ny; });
     drawLines();
   }
   function mv(ev){
@@ -1683,10 +1849,14 @@ function startDrag(e,p,pp){
   function up(){
     document.removeEventListener("pointermove",mv); document.removeEventListener("pointerup",up);
     if(dragRaf){ cancelAnimationFrame(dragRaf); dragRaf=0; }
-    if(dragTarget){ el.style.left=dragTarget.x+"px"; el.style.top=dragTarget.y+"px"; p.x=dragTarget.x; p.y=dragTarget.y; dragTarget=null; drawLines(); }
+    if(dragTarget){ members.forEach(({m,el:sEl,sx,sy})=>{ const nx=dragTarget.x+(sx-ox), ny=dragTarget.y+(sy-oy); if(sEl){ sEl.style.left=nx+"px"; sEl.style.top=ny+"px"; } m.x=nx; m.y=ny; }); dragTarget=null; drawLines(); }
     uiBusy=false;
     if(!moved){ selectPerson(p.id); }
-    else if(editable && !demoMode){ updateDoc(doc(db,"persons",p.id), {x:Math.round(p.x), y:Math.round(p.y), updatedAt:serverTimestamp()}).catch(err=>showError("تعذر حفظ مكان البطاقة: "+err.message)); }
+    else if(editable && !demoMode){
+      // v23 — persist the new position of EVERY moved person, not just the dragged one
+      Promise.all(members.map(({m})=>updateDoc(doc(db,"persons",m.id), {x:Math.round(m.x), y:Math.round(m.y), updatedAt:serverTimestamp()})))
+        .catch(err=>showError("تعذر حفظ مكان البطاقة: "+err.message));
+    }
     dragCtx=null;
     if(pendingRender){ pendingRender=false; renderTree(); }
   }
@@ -1707,7 +1877,7 @@ function toggleZoomAt(p){
   applyTransform();
 }
 $("viewport").addEventListener("pointerdown", e=>{
-  if(e.target.closest(".person")) return;
+  if(e.target.closest(".person,#flowCtl,#minimap")) return;
   closePanel();
   $("world").classList.remove("smooth");
   const p=vpos(e);
@@ -1730,17 +1900,20 @@ $("viewport").addEventListener("pointermove", e=>{
     const [a,b]=[...vptrs.values()];
     const d=Math.hypot(b.x-a.x, b.y-a.y);
     const mid={x:(a.x+b.x)/2, y:(a.y+b.y)/2};
-    const k=Math.min(1.6, Math.max(.35, pinchCtx.k0*d/pinchCtx.d0));
+    const lo=Math.min(ZOOM_MIN, pinchCtx.k0); // below the floor (set by fit) pinch-out does nothing, pinch-in scales smoothly
+    const k=Math.min(ZOOM_MAX, Math.max(lo, pinchCtx.k0*d/pinchCtx.d0));
     transform.k=k;
     transform.x=mid.x-pinchCtx.wx*k;
     transform.y=mid.y-pinchCtx.wy*k;
     applyTransform();
+    drawLines();
     return;
   }
   if(panCtx && vptrs.size===1){
     transform.x=panCtx.tx+(e.clientX-panCtx.x);
     transform.y=panCtx.ty+(e.clientY-panCtx.y);
     applyTransform();
+    drawLines();
   }
 });
 function vend(e){
@@ -1761,10 +1934,10 @@ function vend(e){
 }
 $("viewport").addEventListener("pointerup", vend);
 $("viewport").addEventListener("pointercancel", vend);
-$("viewport").addEventListener("wheel", e=>{ e.preventDefault(); smoothWorld(); transform.k=Math.min(1.6,Math.max(.35,transform.k*(e.deltaY<0?1.1:0.9))); applyTransform(); }, {passive:false});
-$("zoomIn").onclick=()=>{ smoothWorld(); transform.k=Math.min(1.6,transform.k*1.2); applyTransform(); };
-$("zoomOut").onclick=()=>{ smoothWorld(); transform.k=Math.max(.35,transform.k/1.2); applyTransform(); };
-$("fitBtn").onclick=()=>{ smoothWorld(); fitView(); };
+$("viewport").addEventListener("wheel", e=>{ e.preventDefault(); smoothWorld(); zoomStep(e.deltaY<0?1.1:0.9); applyTransform(); drawLines(); }, {passive:false});
+$("zoomIn").onclick=doZoomIn;
+$("zoomOut").onclick=doZoomOut;
+$("fitBtn").onclick=doFit;
 $("layoutBtn").onclick=async()=>{
   if(!canEditPersons()) return;
   const pos=layoutPositions();
