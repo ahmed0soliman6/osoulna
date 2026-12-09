@@ -1523,6 +1523,7 @@ const I18N = {
 const ERR_EN = {
   "تسجيل جوجل غير مفعّل: فعّل Google في Firebase Authentication > Sign-in method، وأضف نطاق GitHub Pages في Authorized domains.":"Google sign-in is not enabled: enable Google in Firebase Authentication > Sign-in method, and add the GitHub Pages domain in Authorized domains.",
   "لم يكتمل تسجيل الدخول: يبدو أن صفحة جوجل فُتحت في تبويب آخر فلم يصل تأكيد الدخول. اضغط «ابدأ مجاناً» مرة أخرى وأكمل الدخول في نفس التبويب.":"Sign-in did not complete: it looks like the Google page opened in another tab, so the sign-in confirmation never arrived. Tap “Start free” again and complete the sign-in in the same tab.",
+  "لم يكتمل تسجيل الدخول: عاد المتصفح من جوجل دون تأكيد الدخول. اضغط «ابدأ مجاناً» مرة أخرى وسيتم الدخول عبر نافذة منبثقة.":"Sign-in did not complete: the browser returned from Google without a sign-in confirmation. Tap “Start free” again and sign-in will use a popup window.",
   "سجّل دخولك بجوجل لفتح هذه الشجرة.":"Sign in with Google to open this tree.",
   "هذه الشجرة خاصة.":"This tree is private.",
   "الشجرة غير موجودة.":"This tree does not exist.",
@@ -2024,22 +2025,29 @@ function branchColorOf(p, seen){
 }
 function branchColorName(c){ const f=BRANCH_COLORS.find(x=>x.value===c); return f?f.name:"—"; }
 
-// Sign-in strategy (v43 SUPERSEDES v16's "popup FIRST on every screen"):
-// v16's popup-first was proven wrong on real mobile Chrome 2026-12-09: a
-// brand-new user on phone Chrome tapped «ابدأ مجاناً» on the plain home
-// page, completed Google's flow, and STILL got the watchdog banner — then
-// retried the same tap and failed identically. Both mechanisms lose the
-// result across tabs on Android Chrome (popup: postMessage to an opener
-// that may be discarded; redirect: pending event in per-tab
-// sessionStorage), and the retry repeated popup-first every time, so the
-// same broken path ran twice. v43: (1) touch devices use REDIRECT first —
-// a same-tab navigation to Google and back, no popup window to lose, and
-// the return URL is the page URL, so a tree link + ?role= survives;
-// desktop keeps popup-first (proven working). (2) Every attempt records
-// its method; a tap after a failed attempt uses the OTHER mechanism, so a
-// retry never repeats the path that just failed. (3) The watchdog (below)
-// re-checks getRedirectResult + auth.currentUser and auto-recovers via
-// the other mechanism, once per attempt.
+// Sign-in strategy (v44 SUPERSEDES v43's "redirect FIRST on touch"):
+// v43 SUPERSEDES v16's "popup FIRST on every screen" — v43 made redirect
+// primary on touch, on the theory that a same-tab navigation cannot lose
+// the result the way a popup can. That theory was WRONG on real phone
+// Chrome: the redirect round-trip loses its result every time (the
+// pending redirect event lives in per-tab sessionStorage; Google opens in
+// a Custom Tab / new tab and returns to a fresh tab, so getRedirectResult
+// resolves null with NO error), while the popup SUCCEEDS — proven
+// 2026-12-09 23:34: Ahmed's first v43 attempt (redirect) failed with the
+// watchdog banner, and his retry (popup, via the alternation rule)
+// succeeded. His popup-first sign-in had worked for months before v43
+// (08:27, full test 19:22, v41 live test 21:53). The invitee's popup
+// failed once under v42, so NEITHER mechanism is universal — but popup
+// is the proven default for Ahmed, so v44 restores popup-first on EVERY
+// screen, including touch/Chrome/Android; redirect stays ONLY as the
+// alternation fallback after a failed popup. The v43 parts that stay:
+// (1) every attempt records its method; a tap after a failed attempt uses
+// the OTHER mechanism, so a retry never repeats the path that just
+// failed. (2) The watchdog (below) re-checks getRedirectResult +
+// auth.currentUser and auto-recovers via the other mechanism, once per
+// attempt. (3) The watchdog banner text now matches the failed method
+// (v44) — the old single text blamed a popup lost in another tab even
+// after a redirect failure.
 function setSigninBusy(busy){
   document.querySelectorAll("[data-signin]").forEach(b=>{ b.disabled = busy; });
 }
@@ -2066,12 +2074,14 @@ function readSigninMethod(){ try{ const v=localStorage.getItem(SIGNIN_METHOD_KEY
 function clearSigninMethod(){ try{ localStorage.removeItem(SIGNIN_METHOD_KEY); }catch(e){} }
 function readSigninRecovered(){ try{ return localStorage.getItem(SIGNIN_RECOVERED_KEY)||""; }catch(e){ return ""; } }
 function clearSigninRecovered(){ try{ localStorage.removeItem(SIGNIN_RECOVERED_KEY); }catch(e){} }
-// v43 (D) — touch = phone/tablet (also the phone in-app browser, which is
-// a single WebView with no tabs to lose the result in, so redirect is
-// equally safe there). Evaluated at sign-in time, not at load. NOTE: the
-// 'ontouchstart' in window check is deliberately NOT used — jsdom defines
-// it on every window (so it would be true even on desktop), and real
-// touch devices are already caught by maxTouchPoints + coarse pointer.
+// v44 — touch detection, RETAINED for the harness/diagnostics but no
+// longer used to pick the sign-in mechanism. v43 used it to make redirect
+// primary on touch; that proved wrong on Ahmed's phone Chrome (redirect
+// fails, popup succeeds — 2026-12-09 23:34), so the default is popup on
+// every screen. NOTE: the 'ontouchstart' in window check is deliberately
+// NOT used — jsdom defines it on every window (so it would be true even
+// on desktop), and real touch devices are already caught by
+// maxTouchPoints + coarse pointer.
 function isTouchSignIn(){
   try{
     if(typeof navigator!=="undefined" && navigator.maxTouchPoints>0) return true;
@@ -2095,12 +2105,15 @@ function startRedirectSignIn(prov){
 function googleSignIn(){
   const prov=new GoogleAuthProvider();
   setSigninBusy(true);
-  // v43 (D) — pick the mechanism. Default: redirect on touch, popup on
-  // desktop. But a tap after a FAILED attempt must use the OTHER mechanism
-  // than the one that just failed — repeating the identical path is what
-  // the 2026-12-09 retry did, and it failed identically. The last failed
-  // method is only trusted while fresh (<15 min, see readSigninMethod).
-  const defaultMethod=isTouchSignIn()?"redirect":"popup";
+  // v44 SUPERSEDES v43 — popup-first on EVERY screen again (v16 behavior).
+  // v43 made redirect primary on touch; on Ahmed's phone Chrome the
+  // redirect round-trip loses its result every time while the popup
+  // succeeds (proven 2026-12-09 23:34: first v43 attempt redirect failed,
+  // retry via alternation used popup and succeeded). A user must not have
+  // to fail once to get in. Redirect stays only as the fallback after a
+  // failed popup (60s hang guard / popup rejection below) and as the
+  // alternation target after a failed popup attempt.
+  const defaultMethod="popup";
   const last=readSigninMethod();
   const method=(last && last.method===defaultMethod) ? (defaultMethod==="redirect"?"popup":"redirect") : defaultMethod;
   if(method==="redirect"){ startRedirectSignIn(prov); return; }
@@ -2172,6 +2185,16 @@ if(auth) getRedirectResult(auth).then(res=>{ if(res && res.user){ clearSigninPen
 //     if sign-in completes later. The pending marker is cleared on the
 //     manual path so the banner cannot fire on every load forever — but the
 //     recorded METHOD is kept, so the next tap still alternates.
+// v44 — the watchdog banner must describe what actually failed. The old
+// single text blamed a popup lost in another tab; after a REDIRECT failure
+// that story is wrong (the browser DID return from Google, just without a
+// result — the per-tab sessionStorage event was gone). Two texts, chosen
+// by the recorded failed method; the English translations live in ERR_EN.
+const SIGNIN_POPUP_FAIL_MSG="لم يكتمل تسجيل الدخول: يبدو أن صفحة جوجل فُتحت في تبويب آخر فلم يصل تأكيد الدخول. اضغط «ابدأ مجاناً» مرة أخرى وأكمل الدخول في نفس التبويب.";
+const SIGNIN_REDIRECT_FAIL_MSG="لم يكتمل تسجيل الدخول: عاد المتصفح من جوجل دون تأكيد الدخول. اضغط «ابدأ مجاناً» مرة أخرى وسيتم الدخول عبر نافذة منبثقة.";
+function signinFailedMessage(method){
+  return method==="redirect" ? SIGNIN_REDIRECT_FAIL_MSG : SIGNIN_POPUP_FAIL_MSG;
+}
 function tryRecoverSignIn(markerTs){
   if(readSigninRecovered()===String(markerTs)) return false; // already recovered this attempt — never loop
   try{ localStorage.setItem(SIGNIN_RECOVERED_KEY, String(markerTs)); }catch(e){}
@@ -2199,13 +2222,13 @@ function tryRecoverSignIn(markerTs){
       // alternates to popup via googleSignIn's method rule.
       if((!last || last.method==="popup") && tryRecoverSignIn(started)) return;
       clearSigninPending(); clearSigninRecovered(); setSigninBusy(false);
-      showError("لم يكتمل تسجيل الدخول: يبدو أن صفحة جوجل فُتحت في تبويب آخر فلم يصل تأكيد الدخول. اضغط «ابدأ مجاناً» مرة أخرى وأكمل الدخول في نفس التبويب.");
+      showError(signinFailedMessage(last && last.method));
     }).catch(()=>{
       if(user || (auth && auth.currentUser)){ clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); return; }
       const last=readSigninMethod();
       if((!last || last.method==="popup") && tryRecoverSignIn(started)) return;
       clearSigninPending(); clearSigninRecovered(); setSigninBusy(false);
-      showError("لم يكتمل تسجيل الدخول: يبدو أن صفحة جوجل فُتحت في تبويب آخر فلم يصل تأكيد الدخول. اضغط «ابدأ مجاناً» مرة أخرى وأكمل الدخول في نفس التبويب.");
+      showError(signinFailedMessage(last && last.method));
     });
   }, 5000);
 })();
