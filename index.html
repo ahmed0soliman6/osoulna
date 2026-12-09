@@ -1064,7 +1064,7 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, where, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, where, onSnapshot, serverTimestamp, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCCsVnguR-XNC1fM_jnRizAPFyQNPH7uU4",
@@ -1730,15 +1730,23 @@ async function openSharedTree(id, requestedRole){
     if(isOwnerOf(tree, user)){ openTree(id, tree); return; }
     // v31 — redeem FIRST: read the member record AND the invite for the
     // requested role, then create or upgrade the member doc.
+    // v34 — blocklist: the owner removed this user (the remove handler
+    // records the uid on the tree doc), so act as if no invite existed
+    // at all — the invite is never even read, so neither redemption
+    // branch can run, and the "you have an invite" error text below
+    // never shows for a blocked user either.
+    const isBlocked = Array.isArray(tree.blockedUids) && tree.blockedUids.includes(user.uid);
     let role=null, hadInvite=false, memberRole=null, invToken=null;
     try{
       const m = await getDoc(doc(db,"members", id+"_"+user.uid));
       if(m.exists()){ memberRole=m.data().role; role=memberRole; }
     }catch(e){}
-    try{
-      const inv = await getDoc(doc(db,"invites", id+"_"+requestedRole));
-      if(inv.exists()){ hadInvite=true; invToken=inv.data().token||null; }
-    }catch(e){}
+    if(!isBlocked){
+      try{
+        const inv = await getDoc(doc(db,"invites", id+"_"+requestedRole));
+        if(inv.exists()){ hadInvite=true; invToken=inv.data().token||null; }
+      }catch(e){}
+    }
     if(memberRole==null && hadInvite){
       // First-time invitee: create the member record (ownerId from the
       // tree doc, which the v31 rules let an invitee read) and load as
@@ -2555,7 +2563,11 @@ function jumpTo(id){
 }
 // sharing: roles, invite links, public toggle, members (owner only; rules enforce)
 function shareRoleSelected(){ return (document.querySelector('input[name="shareRole"]:checked')||{}).value || "viewer"; }
-function shareLinkFor(role){ return `https://ahmed0soliman6.github.io/osoulna/?tree=${currentTree.id}&role=${role}`; }
+// v34 — the link follows the site the app is actually running on
+// (Ahmed 16:43: on osoulna.vercel.app the share link still showed the
+// GitHub Pages URL). location.pathname is /osoulna/ on Pages and / on
+// Vercel, so both hosts produce a working link to the same tree.
+function shareLinkFor(role){ return `${location.origin}${location.pathname}?tree=${currentTree.id}&role=${role}`; }
 function refreshShareLink(){ if(currentTree) $("shareLink").value = shareLinkFor(shareRoleSelected()); }
 async function ensureInvite(role){
   const token = Math.random().toString(36).slice(2,10) + Date.now().toString(36);
@@ -2709,7 +2721,8 @@ $("waCardShare").onclick=async()=>{
       }
     }
   }catch(e){ /* fall through to copy link */ }
-  const link=demoMode?"https://ahmed0soliman6.github.io/osoulna/":shareLinkFor("viewer");
+  // v34 — same as shareLinkFor: the demo card link follows the current host.
+  const link=demoMode?`${location.origin}${location.pathname}`:shareLinkFor("viewer");
   try{ await navigator.clipboard.writeText(link); const origShareBtn=btn.innerHTML; btn.textContent="تم نسخ الرابط ✓"; setTimeout(()=>{ btn.innerHTML=origShareBtn; },1500); }
   catch(e){ showError("انسخ الرابط يدوياً: "+link); }
 };
@@ -2768,8 +2781,18 @@ async function loadMembers(){
       return `<div class="member-card"><span class="member-ava" aria-hidden="true">${esc(initial)}</span><div class="member-id"><b>${esc(title)}</b>${(nm&&em)?`<div class="member-email" dir="ltr">${esc(em)}</div>`:""}${roleCtl}</div><button class="ghost" data-unmember="${esc(m.userId)}">إزالة</button></div>`;
     }).join("");
     box.querySelectorAll("[data-unmember]").forEach(b=>b.onclick=async()=>{
-      try{ await deleteDoc(doc(db,"members", currentTree.id+"_"+b.dataset.unmember)); loadMembers(); }
-      catch(e){ showError("تعذّر إزالة العضو: "+e.message); }
+      const removedUid=b.dataset.unmember;
+      try{ await deleteDoc(doc(db,"members", currentTree.id+"_"+removedUid)); }
+      catch(e){ showError("تعذّر إزالة العضو: "+e.message); return; }
+      loadMembers();
+      // v34 — blocklist (Ahmed's live test 16:42): deleting the member doc
+      // alone did NOT revoke access — the editor invite is per-role, not
+      // per-person, so reopening the link re-created the member doc.
+      // Record the uid on the tree doc; openSharedTree skips redemption
+      // for blocked uids. If this write fails the member is already gone,
+      // so say so plainly instead of silently pretending the block stuck.
+      try{ await updateDoc(doc(db,"trees",currentTree.id), {blockedUids: arrayUnion(removedUid)}); }
+      catch(e){ showError("تمت إزالة العضو، لكن تعذّر تسجيل الحظر — قد يتمكن من الدخول مجدداً عبر الرابط: "+e.message); }
     });
     box.querySelectorAll("[data-role-for]").forEach(sel=>sel.onchange=async()=>{
       const newRole=sel.value;
@@ -2785,7 +2808,12 @@ $("addMemberBtn").onclick=async()=>{
   // member's profile); the member fills them in on next sign-in (self-heal
   // below), so the card shows a name/email instead of a raw UID.
   try{ await setDoc(doc(db,"members", currentTree.id+"_"+uid), {treeId:currentTree.id, ownerId:currentTree.ownerId||user.uid, userId:uid, role, name:null, email:null, createdAt:serverTimestamp()}); $("newMemberUid").value=""; loadMembers(); }
-  catch(e){ showError("تعذّر إضافة العضو: "+e.message); }
+  catch(e){ showError("تعذّر إضافة العضو: "+e.message); return; }
+  // v34 — re-adding by UID lifts a previous block: the owner deliberately
+  // restored this member, so a later link open must be able to reach them
+  // again. The add above already succeeded; only the unblock can fail.
+  try{ await updateDoc(doc(db,"trees",currentTree.id), {blockedUids: arrayRemove(uid)}); }
+  catch(e){ showError("تمت إضافة العضو، لكن تعذّر رفع الحظر السابق: "+e.message); }
 };
 // redraw lines once webfonts settle (card heights change) and on resize
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ if(viewMode==="tree") drawLines(); });
