@@ -558,15 +558,32 @@ header#header #suggest{inset-inline-start:0;inset-inline-end:auto;width:min(300p
    .875rem/800. Adapted to the dark palette: lighter-navy fills + cyan/teal
    text + cyan side bar. Everything here is scoped under #drawer /
    .drawer-head, so the desktop top bar and the mobile header are untouched. */
-#drawer{width:280px;max-width:84vw;padding:12px 14px 16px}
+/* v29 — drawer tightened further (Ahmed asked twice to make it smaller;
+   phone re-test: still ~3/4 screen wide, tool rows tall with wide spacing).
+   Width 280 -> 260px (66.7% at 390px, 256px/80% at 320px via 80vw cap),
+   drawer padding 12/14/16 -> 10/12/14, tool rows 10px -> 8px padding,
+   14px -> 13px font, navpill gap 6 -> 4px, section margins tightened.
+   Dark navy colors + Sehtak format unchanged (v28). */
+#drawer{width:260px;max-width:80vw;padding:10px 12px 14px}
 .drawer-head{gap:6px}
 .drawer-head .drawer-brand h1{font-size:15px;font-weight:800;color:#dbe7f3;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .drawer-head .drawer-brand .sub{display:none}
-#drawer .drawer-head #langBtn{width:auto;min-width:52px;height:32px;padding:0 14px;border-radius:999px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+#drawer .drawer-head #langBtn{width:auto;min-width:48px;height:32px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
 #drawer .drawer-head #themeBtn{width:36px;height:36px}
-#drawer .navpill{gap:6px;padding:8px}
-#drawer .navpill .nav-item{padding:10px 14px;font-size:14px}
-#drawer .drawer-sec{color:#dbe7f3;font-size:14px;font-weight:800;margin:12px 2px 6px;padding-top:10px}
+#drawer .navpill{gap:4px;padding:6px}
+/* v29 — drawer rows are FLEX rows now. ROOT CAUSE of the «دليل الاستخدام»
+   icon/label overlap: the buttons were plain block buttons whose icon +
+   label were INLINE children with ZERO gap between them (the 20px svg sat
+   directly against the label text, only vertical-align:-4px positioning
+   it), so the icon visually touched/overlapped the adjacent glyph of the
+   longest tools label. As flex rows with an explicit 8px gap, a
+   non-shrinking icon and a min-width:0 label, the icon and text boxes can
+   never intersect, at 390px or 320px. Applies to every drawer row (tools,
+   «كل الأشجار», view pills); the head's EN pill keeps its own inline-flex
+   rule (higher specificity), and the login button is outside any navpill. */
+#drawer .navpill .nav-item{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:13px;white-space:nowrap}
+#drawer .navpill .nav-item .tb-lbl{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#drawer .drawer-sec{color:#dbe7f3;font-size:14px;font-weight:800;margin:10px 2px 4px;padding-top:8px}
 #drawer #allTreesBtn{justify-content:flex-start;font-weight:700}
 /* active nav row, Sehtak-style adapted to dark: teal-tint fill + cyan text
    + cyan side bar (Sehtak uses inset 3px 0, a bar on the row's left edge) */
@@ -574,8 +591,22 @@ header#header #suggest{inset-inline-start:0;inset-inline-end:auto;width:min(300p
 /* view options as a HORIZONTAL pill row (Sehtak's الكل/فيديوهات/مقالات row):
    three equal small pills; the active pill is filled (lighter navy + cyan) */
 #drawer #viewTabsWrap{flex-direction:row;background:transparent;border:0;padding:0;gap:6px}
-#drawer #viewTabsWrap .nav-item{flex:1;width:auto;padding:9px 4px;font-size:13px;text-align:center}
+#drawer #viewTabsWrap .nav-item{flex:1;width:auto;padding:8px 4px;font-size:13px;text-align:center;justify-content:center}
 #drawer #viewTabsWrap .nav-item.active{background:#1a2639;color:#2DD4BF;border-color:rgba(45,212,191,.35);border-inline-end:0;box-shadow:none;border-radius:999px}
+/* v29 — drawer tightened further (Ahmed asked twice to make it smaller;
+   phone re-test: still ~3/4 screen wide, tool rows tall with wide spacing).
+   Width 260px (66.7% at 390px; 80vw cap -> 256px at 320px), drawer padding
+   10/12/14, tool rows 8px padding / 13px font, navpill gap 4px, section
+   margins tightened. The narrower drawer also squeezes the head row
+   (brand + EN pill + theme + X): head gap 8->4px, brand gap 8->6px, head
+   logo 36->32px, EN pill min-width 52->48px (rule above) — head arithmetic
+   at 260px: content 236px, head total ~226px (logo 32 + gap 6 + h1 ~56 +
+   3x4 gaps + pill 48 + theme 36 + close 36), so «أصولنا» never truncates.
+   Dark navy colors + Sehtak format unchanged (v28). Desktop top bar and
+   mobile header untouched (everything scoped under #drawer). */
+#drawer .drawer-head{gap:4px;margin-bottom:6px}
+#drawer .drawer-head .drawer-brand{gap:6px}
+#drawer .drawer-head .drawer-brand img{width:32px;height:32px}
 /* v28 — share-modal member card (Ahmed 13:01): initial avatar + name/email
    + Arabic role badge; never a UID in the visible text */
 .member-card{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:16px;margin-bottom:8px;background:var(--card)}
