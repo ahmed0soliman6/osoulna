@@ -536,7 +536,17 @@ header#header.search-open #logoBox,
 header#header.search-open #headerSpacer,
 header#header.search-open #acctWrap,
 header#header.search-open #menuBtn{display:none}
-header#header.search-open .searchbox.expanded{width:min(300px,calc(100vw - 24px))}
+header#header.search-open .searchbox.expanded{width:min(300px,calc(100vw - 24px));max-width:min(300px,calc(100vw - 24px))}
+/* v27 — mobile search suggestions dropdown: it must fit inside the
+   viewport. ROOT CAUSE (found on Ahmed's phone): the base rule
+   `.searchbox.expanded{width:300px;max-width:60vw}` caps the search pill
+   at 60vw (234px at 390px) while #suggest is 300px wide and anchored to
+   the wrap's inline-end (left in RTL), so the dropdown stuck 54px past
+   the screen's right edge and the name was cut off. The max-width cap
+   above is now overridden too, and the dropdown is anchored to the wrap's
+   inline-start edge (right in RTL) and capped to the viewport, so its
+   right edge can never pass the screen edge even if the wrap is narrower. */
+header#header #suggest{inset-inline-start:0;inset-inline-end:auto;width:min(300px,calc(100vw - 24px));max-width:none}
 
 </style>
 </head>
@@ -1087,22 +1097,41 @@ function layoutNav(){
 mqDesktop.addEventListener("change",layoutNav);
 try{ layoutNav(); }catch(e){ console.error("layoutNav failed:", e); }
 
-// animated search: 50px circle expands to a 300px pill; collapses when empty + suggestions closed
+// animated search: 50px circle expands to a 300px pill; collapses (and
+// clears the query) when the user is done — picking a suggestion, tapping
+// outside, or blurring with the suggestions closed.
 const searchBox=$("searchBox"), searchInput=$("search");
 function expandSearch(){ searchBox.classList.add("expanded"); const h=searchBox.closest("header"); if(h) h.classList.add("search-open"); }
+// v27 — collapse back to the 36px circle and restore the hidden header
+// items (logo / avatar / hamburger); also clears the query, so a stale
+// query can never keep the pill stretched across the page (Ahmed's phone:
+// the field stayed stretched after the search was "closed").
+function collapseSearch(){
+  searchInput.value="";
+  const box=$("suggest"); if(box) box.style.display="none";
+  searchBox.classList.remove("expanded");
+  const h=searchBox.closest("header"); if(h) h.classList.remove("search-open");
+}
 function maybeCollapseSearch(){
   setTimeout(()=>{
     const box=$("suggest");
     const suggestOpen = box && box.style.display==="block";
-    if(!searchInput.value.trim() && !suggestOpen){
-      searchBox.classList.remove("expanded");
-      const h=searchBox.closest("header"); if(h) h.classList.remove("search-open");
-    }
+    // v27 — close whenever the suggestions are closed, even if the query
+    // is still in the input: the old "empty input" condition is what left
+    // the pill stretched after the user finished searching.
+    if(!suggestOpen) collapseSearch();
   }, 180);
 }
 searchBox.addEventListener("click", ()=>{ expandSearch(); searchInput.focus(); });
 searchInput.addEventListener("focus", expandSearch);
 searchInput.addEventListener("blur", maybeCollapseSearch);
+// v27 — tapping anywhere outside the search closes it completely
+// (dropdown + pill + query). Before this, tapping outside with an open
+// dropdown did nothing, so the search could only be "closed" by clearing
+// the text first.
+document.addEventListener("pointerdown", (e)=>{
+  if(e.target && e.target.closest && !e.target.closest("#searchWrap")) collapseSearch();
+});
 
 let user=null, trees=[], persons=[], currentTree=null, selectedId=null;
 // sharing roles (server-enforced by Firestore rules; the link alone grants nothing)
@@ -2228,7 +2257,12 @@ $("search").addEventListener("input", ()=>{
   box.innerHTML=hits.map(p=>`<div data-id="${p.id}">${esc(fullName(p))} — ${esc(years(p))}</div>`).join("");
   box.style.display="block";
   box.querySelectorAll("[data-id]").forEach(el=>el.onclick=()=>{
-    box.style.display="none"; jumpTo(el.dataset.id);
+    box.style.display="none";
+    // v27 — picking a suggestion closes the search completely (clear the
+    // query, collapse the pill back to the 36px circle); the old code left
+    // the stretched pill + query on screen after the jump.
+    collapseSearch();
+    jumpTo(el.dataset.id);
   });
 });
 function jumpTo(id){
