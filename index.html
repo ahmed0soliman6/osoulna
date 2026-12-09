@@ -60,20 +60,20 @@ html[dir="ltr"] #menuBtn{order:-1}
 #headerNav #drawerAuth{flex-direction:row;align-items:center}
 #headerNav #drawerAuth .nav-item{width:auto}
 #headerNav .drawer-user{max-width:160px}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.drawer-head .drawer-brand{display:flex;align-items:center;gap:8px;min-width:0}
+/* drawer head row: logo + brand, then language + theme, then close — all in ONE
+   row (v22: Ahmed asked for lang + theme up next to the logo). RTL order:
+   brand far right, EN, theme icon, X far left. */
+.drawer-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.drawer-head .drawer-brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
 .drawer-head .drawer-brand img{width:36px;height:36px;border-radius:10px;flex:none}
 .drawer-head .drawer-brand strong{font-size:18px}
+.drawer-head .navpill{background:none;border:0;padding:0;box-shadow:none}
+.drawer-head .navpill .nav-item{width:auto;padding:8px 14px;font-size:14px;text-align:center}
+.drawer-head #themeBtn{width:40px;height:40px;padding:0 !important}
+.drawer-head .popmenu{top:calc(100% + 8px)}
 .drawer-sec{color:var(--muted);font-size:13px;font-weight:700;margin:14px 2px 6px;border-top:1px solid var(--border);padding-top:12px}
 #drawerAuth{display:flex;flex-direction:column;gap:6px}
 #drawerAuth .nav-item{width:100%;padding:12px 20px;text-align:center}
-/* drawer top row: small language pill + icon-only theme button, compact */
-.drawer-toprow{display:flex;gap:8px;margin-bottom:4px;align-items:center}
-.drawer-toprow>*{flex:0 0 auto;min-width:0}
-.drawer-toprow .navpill{background:none;border:0;padding:0;box-shadow:none}
-.drawer-toprow .navpill .nav-item{width:auto;padding:8px 14px;font-size:14px;text-align:center}
-.drawer-toprow #themeBtn{width:40px;height:40px;padding:0 !important}
-.drawer-toprow .popmenu{inset-inline-end:auto;inset-inline-start:0;top:calc(100% + 8px)}
 #toolsWrap{margin-bottom:4px}
 .drawer-user{font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* "all trees" button in the side menu: full-width pill under the user block */
@@ -92,8 +92,22 @@ html[dir="ltr"] #menuBtn{order:-1}
 #drawer #themeBtn{background:#1a2639;color:#00d5ff;border-color:rgba(255,255,255,.12)}
 #drawer #drawerClose{background:#1a2639;color:#dbe7f3;border-color:rgba(255,255,255,.12)}
 #drawer #suggCount{background:#0D9488;color:#fff}
-/* top-row language pill in the drawer, same as the sidebar's: dark chip, cyan text */
-#drawer .drawer-toprow .navpill .nav-item{background:#1a2639;color:#00d5ff;border:1px solid rgba(255,255,255,.12);box-shadow:none}
+/* top-row language pill in the drawer head, same as the sidebar's: dark chip, cyan text */
+#drawer .drawer-head .navpill .nav-item{background:#1a2639;color:#00d5ff;border:1px solid rgba(255,255,255,.12);box-shadow:none}
+/* v22 — NO glow anywhere in the drawer: flat like night mode / the desktop
+   sidebar. The neumorphic var(--btnshadow) is near-white in light mode, so on
+   the dark navy drawer it read as a bright white halo around every button.
+   Every drawer button, pill and popup is shadow-free in BOTH themes. */
+#drawer .navpill .nav-item,#drawer .navpill .nav-item.active,#drawer .navpill .nav-item:active,
+#drawer #drawerAuth .nav-item,#drawer #themeBtn,#drawer #drawerClose{box-shadow:none}
+#drawer .popmenu{background:#131e2c;border-color:rgba(255,255,255,.12);box-shadow:none}
+#drawer .popmenu button{color:#dbe7f3}
+#drawer .popmenu button.active{background:#1a2639;color:#00d5ff}
+/* v22 — the theme icon inside the drawer's dark circle: cyan, clearly visible
+   (it used var(--accent), near-black in light mode, so it almost vanished). */
+#drawer #themeBtn #themeBtnIcon{color:#00d5ff}
+/* v22 — mobile header buttons flat too (same neumorphic glow as the drawer) */
+#menuBtn,#searchBox,#avatarBtn{box-shadow:none}
 /* view tabs: pill buttons; active tab is a solid accent pill, no animation */
 .navpill{display:flex;flex-direction:column;gap:8px;background:var(--card2);border:1px solid var(--border);border-radius:18px;padding:10px}
 .nav-item{position:relative;border-radius:50px;transition:background .3s,color .3s,box-shadow .2s}
@@ -195,6 +209,12 @@ html[data-theme="light"] .person .acts button,html[data-theme="light"] .calhead 
 header button{padding:8px 14px;font-size:14px}
 /* branches view */
 #branchesView .bcontrols{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;color:var(--muted);font-size:14px}
+/* v22: every control must shrink/wrap so the row can never run wider than the
+   screen on mobile (the «إظهار حتى الجيل» label was clipped at the right edge). */
+#branchesView .bcontrols label{flex:0 1 auto;min-width:0}
+#branchesView .bcontrols select{flex:1 1 140px;min-width:0;max-width:100%}
+#branchesView .bcontrols button{flex:0 0 auto;max-width:100%}
+#branchesView .brow .bname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #branchesView select{background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:50px;padding:8px 14px}
 .brow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
 .brow:hover{border-color:var(--teal)}
@@ -497,11 +517,10 @@ html{scroll-padding-top:76px}
 </aside>
 <div id="drawerBackdrop"></div>
 <aside id="drawer" aria-label="القائمة">
-  <div class="drawer-head">
+  <div class="drawer-head" id="drawerHead">
     <span class="drawer-brand"><img src="logo.svg" alt="شعار أصولنا"><strong>أصولنا</strong></span>
     <button class="ghost icon-btn" id="drawerClose" title="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
-  <div id="drawerTopRow" class="drawer-toprow"></div>
   <div id="drawerAuth"><div id="authArea"><button id="loginBtn" class="nav-item">تسجيل الدخول بجوجل</button></div></div>
   <div class="navpill" id="allTreesSlot"><button id="allTreesBtn" class="ghost nav-item" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> <span id="allTreesLabel">كل الأشجار</span></button></div>
   <div class="drawer-sec" id="viewTabsLabel">طريقة العرض</div>
@@ -959,8 +978,8 @@ function layoutNav(){
     hdr.insertBefore($("brandBox"),$("headerSpacer"));
     hdr.insertBefore($("acctWrap"),$("menuBtn"));
     hdr.insertBefore($("searchWrap"),$("acctWrap"));
-    $("drawerTopRow").append($("langWrap"),$("themeWrap"));
-    $("drawer").append($("drawerTopRow"),$("drawerAuth"),$("allTreesSlot"),$("viewTabsLabel"),$("viewTabsWrap"),$("toolsLabel"),$("toolsWrap"));
+    $("drawerHead").append($("langWrap"),$("themeWrap"),$("drawerClose"));
+    $("drawer").append($("drawerAuth"),$("allTreesSlot"),$("viewTabsLabel"),$("viewTabsWrap"),$("toolsLabel"),$("toolsWrap"));
     $("themeWrap").classList.add("in-drawer");
   }
 }
@@ -1207,6 +1226,7 @@ function openDemo(){
   $("demoBanner").style.display="flex";
   $("treeName").textContent="القاضي — شجرة نموذجية";
   $("allTreesLabel").textContent="الصفحة الرئيسية";
+  needFit=true;
   setView("tree");
   renderTree();
   applyRoleUI();
@@ -1269,7 +1289,7 @@ if(auth) onAuthStateChanged(auth, u=>{
 function renderTrees(){
   const el=$("treeList"); if(!el) return;
   if(!trees.length){ el.innerHTML="<p style='color:var(--muted)'>لا توجد أشجار بعد — أنشئ أول شجرة.</p>"; return; }
-  el.innerHTML = trees.map(t=>`<div class="tree-item"><div style="min-width:0;flex:1"><b>${esc(t.name||"شجرة")}</b><div style="color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:start">${t.ownerEmail||""}</div></div><button data-open="${t.id}" style="flex:none">فتح الشجرة</button></div>`).join("");
+  el.innerHTML = trees.map(t=>`<div class="tree-item" style="flex-direction:column;align-items:stretch"><div><b>${esc(t.name||"شجرة")}</b><div style="color:var(--muted);font-size:13px;direction:ltr;text-align:start;word-break:break-all">${t.ownerEmail||""}</div></div><button data-open="${t.id}" style="width:100%">فتح الشجرة</button></div>`).join("");
   el.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openTree(b.dataset.open));
 }
 $("createTreeBtn").onclick=async()=>{
@@ -1282,6 +1302,7 @@ $("createTreeBtn").onclick=async()=>{
 function openTree(id, treeDoc){
   currentTree = treeDoc || trees.find(t=>t.id===id); if(!currentTree) return;
   accessRole="owner";
+  needFit=true;
   try{ localStorage.setItem("osoulna_currentTree", id); localStorage.setItem("osoulna_currentRole", "owner"); }catch(e){}
   $("treeName").textContent = currentTree.name;
   $("treesView").style.display="none"; $("treeView").style.display="block"; $("landing").style.display="none";
@@ -1331,6 +1352,7 @@ async function openSharedTree(id, requestedRole){
     $("treesView").style.display="none"; $("treeView").style.display="block"; $("landing").style.display="none";
     if(unsubPersons) unsubPersons();
     unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap2=>onPersonsSnapshot(snap2), err=>{ if(!user) return; if(err.code==="permission-denied") showError("هذه الشجرة خاصة."); else showError("تعذر قراءة الأشخاص: "+err.message); });
+    needFit=true;
     applyRoleUI();
   } finally { openingId=null; }
 }
@@ -1510,6 +1532,31 @@ function drawLines(){
   svg.innerHTML=paths.join("");
 }
 function applyTransform(){ $("world").style.transform=`translate(${transform.x}px,${transform.y}px) scale(${transform.k})`; }
+// v22 — REAL fit-to-view: scale + center the whole tree inside the viewport, so
+// no card is cut off on open or on "عرض كامل". The old fit button used a fixed
+// {x:20,y:20,k:.85} transform that never fit narrow screens (cards ran off the
+// right edge on phones). Panning stays free, so every card stays reachable.
+let needFit=false;
+function fitView(){
+  const vp=$("viewport"); if(!vp) return false;
+  const vw=vp.clientWidth, vh=vp.clientHeight;
+  if(!vw||!vh||!persons.length) return false;
+  const pos=layoutPositions();
+  let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+  persons.forEach(p=>{
+    const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[p.id];
+    if(!pp) return;
+    const g=cardGeom(p,pos);
+    const w=g?g.w:168, h=g?g.h:156;
+    minX=Math.min(minX,pp.x); minY=Math.min(minY,pp.y);
+    maxX=Math.max(maxX,pp.x+w); maxY=Math.max(maxY,pp.y+h);
+  });
+  if(!isFinite(minX)) return false;
+  const k=Math.min(vw/(maxX-minX+48), vh/(maxY-minY+48), 1.1);
+  transform={x:(vw-(maxX-minX)*k)/2-minX*k, y:(vh-(maxY-minY)*k)/2-minY*k, k};
+  applyTransform();
+  return true;
+}
 function smoothWorld(){ const w=$("world"); w.classList.add("smooth"); clearTimeout(w._st); w._st=setTimeout(()=>w.classList.remove("smooth"),450); }
 function renderTree(){
   if(!currentTree) return;
@@ -1544,6 +1591,7 @@ function renderCanvas(gen){
   });
   drawLines();
   applyTransform();
+  if(needFit && fitView()) needFit=false;
 }
 function renderBranches(){
   const box=$("branchRows"); if(!box) return;
@@ -1650,7 +1698,7 @@ let panCtx=null, pinchCtx=null, lastTap={t:0,x:0,y:0};
 function vpos(e){ const r=$("viewport").getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; }
 function toggleZoomAt(p){
   smoothWorld();
-  if(transform.k>1.1){ transform={x:20,y:20,k:.85}; }
+  if(transform.k>1.1){ fitView(); }
   else{
     const k=1.4;
     const wx=(p.x-transform.x)/transform.k, wy=(p.y-transform.y)/transform.k;
@@ -1716,7 +1764,7 @@ $("viewport").addEventListener("pointercancel", vend);
 $("viewport").addEventListener("wheel", e=>{ e.preventDefault(); smoothWorld(); transform.k=Math.min(1.6,Math.max(.35,transform.k*(e.deltaY<0?1.1:0.9))); applyTransform(); }, {passive:false});
 $("zoomIn").onclick=()=>{ smoothWorld(); transform.k=Math.min(1.6,transform.k*1.2); applyTransform(); };
 $("zoomOut").onclick=()=>{ smoothWorld(); transform.k=Math.max(.35,transform.k/1.2); applyTransform(); };
-$("fitBtn").onclick=()=>{ smoothWorld(); transform={x:20,y:20,k:.85}; applyTransform(); };
+$("fitBtn").onclick=()=>{ smoothWorld(); fitView(); };
 $("layoutBtn").onclick=async()=>{
   if(!canEditPersons()) return;
   const pos=layoutPositions();
