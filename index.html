@@ -547,6 +547,44 @@ header#header.search-open .searchbox.expanded{width:min(300px,calc(100vw - 24px)
    inline-start edge (right in RTL) and capped to the viewport, so its
    right edge can never pass the screen edge even if the wrap is narrower. */
 header#header #suggest{inset-inline-start:0;inset-inline-end:auto;width:min(300px,calc(100vw - 24px));max-width:none}
+/* v28 — mobile drawer restyled like صحتك في دقيقة (Ahmed 13:00 EET):
+   Sehtak's FORMAT only — layout, icons, sizes. The COLORS stay the
+   current dark navy #0d1524 in BOTH themes (v21 decision STANDS; Ahmed's
+   13:04 correction: «بنفس الالوان الموجوده حاليا»). Measured from the live
+   Sehtak site (sehtak-fi-daqiqa.vercel.app, /assets/index-BXFej-S3.css +
+   index-BOoJdF7h.js): drawer 280px wide; .sehtak-pill radius 25px,
+   padding 10px 20px, font 12px bold; .sehtak-nav-link-active bg #2dd4bf24
+   + inset 3px 0 #0d9488 side bar; .sehtak-drawer-section-head font
+   .875rem/800. Adapted to the dark palette: lighter-navy fills + cyan/teal
+   text + cyan side bar. Everything here is scoped under #drawer /
+   .drawer-head, so the desktop top bar and the mobile header are untouched. */
+#drawer{width:280px;max-width:84vw;padding:12px 14px 16px}
+.drawer-head{gap:6px}
+.drawer-head .drawer-brand h1{font-size:15px;font-weight:800;color:#dbe7f3;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drawer-head .drawer-brand .sub{display:none}
+#drawer .drawer-head #langBtn{width:auto;min-width:52px;height:32px;padding:0 14px;border-radius:999px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+#drawer .drawer-head #themeBtn{width:36px;height:36px}
+#drawer .navpill{gap:6px;padding:8px}
+#drawer .navpill .nav-item{padding:10px 14px;font-size:14px}
+#drawer .drawer-sec{color:#dbe7f3;font-size:14px;font-weight:800;margin:12px 2px 6px;padding-top:10px}
+#drawer #allTreesBtn{justify-content:flex-start;font-weight:700}
+/* active nav row, Sehtak-style adapted to dark: teal-tint fill + cyan text
+   + cyan side bar (Sehtak uses inset 3px 0, a bar on the row's left edge) */
+#drawer .navpill .nav-item.active{background:rgba(45,212,191,.14);color:#2DD4BF;border-color:rgba(45,212,191,.35);border-inline-end:0;box-shadow:inset 3px 0 0 #00d5ff;border-radius:12px}
+/* view options as a HORIZONTAL pill row (Sehtak's الكل/فيديوهات/مقالات row):
+   three equal small pills; the active pill is filled (lighter navy + cyan) */
+#drawer #viewTabsWrap{flex-direction:row;background:transparent;border:0;padding:0;gap:6px}
+#drawer #viewTabsWrap .nav-item{flex:1;width:auto;padding:9px 4px;font-size:13px;text-align:center}
+#drawer #viewTabsWrap .nav-item.active{background:#1a2639;color:#2DD4BF;border-color:rgba(45,212,191,.35);border-inline-end:0;box-shadow:none;border-radius:999px}
+/* v28 — share-modal member card (Ahmed 13:01): initial avatar + name/email
+   + Arabic role badge; never a UID in the visible text */
+.member-card{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:16px;margin-bottom:8px;background:var(--card)}
+.member-ava{width:36px;height:36px;border-radius:50%;background:#0D9488;color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none}
+.member-id{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.member-id b{font-size:14px}
+.member-email{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.member-role{align-self:flex-start;font-size:11px;font-weight:700;color:#0D9488;background:rgba(13,148,136,.12);border:1px solid rgba(13,148,136,.3);padding:2px 8px;border-radius:999px}
+html[data-theme="dark"] .member-role{color:#2DD4BF;background:rgba(45,212,191,.14);border-color:rgba(45,212,191,.35)}
 
 </style>
 </head>
@@ -1078,12 +1116,13 @@ function layoutNav(){
     const hdr=$("header")||document.querySelector("header");
     if(!hdr) return;
     hdr.insertBefore($("logoBox"),$("headerSpacer"));
-    // v26 — the «أصولنا» wordmark is desktop-only now: the mobile header
-    // shows the logo image alone, so brandBox is parked inside #tbBrandSlot
-    // (hidden with the desktop top bar below 1024px) instead of the header.
-    // It stays in the document, so applyLang() still translates it, and the
-    // desktop branch above re-appends it to the top bar as before.
-    $("tbBrandSlot").append($("brandBox"));
+    // v28 — the «أصولنا» wordmark is BACK in the drawer head (Ahmed 13:00):
+    // the mobile header still shows the logo image alone, so brandBox moves
+    // into the drawer head's brand span (logo img + «أصولنا» text) instead
+    // of the header. It stays in the document, so applyLang() still
+    // translates it, and the desktop branch above re-appends it to the top
+    // bar as before.
+    $("drawerHead").querySelector(".drawer-brand").append($("brandBox"));
     hdr.insertBefore($("acctWrap"),$("menuBtn"));
     hdr.insertBefore($("searchWrap"),$("acctWrap"));
     $("drawerHead").append($("langWrap"),$("themeWrap"),$("drawerClose"));
@@ -1403,6 +1442,7 @@ if(auth) onAuthStateChanged(auth, u=>{
     if(demoMode) exitDemo(false);
     renderAvatar(); $("landing").style.display="none"; document.body.classList.remove("signed-out"); $("treesView").style.display="block";
     syncTopbar();
+    healMyMemberProfile();
     if(unsubTrees) unsubTrees();
     unsubTrees = onSnapshot(query(collection(db,"trees"), where("ownerId","==",u.uid)), snap=>{
       trees = snap.docs.map(d=>({id:d.id,...d.data()})); renderTrees();
@@ -1455,6 +1495,7 @@ function openTree(id, treeDoc){
   unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap=>onPersonsSnapshot(snap), err=>{ if(!user) return; if(err.code==="permission-denied") showError("تعذّر قراءة الأشخاص: رفض Firestore الوصول (permission-denied)."); else showError("تعذر قراءة الأشخاص: "+err.message); });
   applyRoleUI();
   syncTopbar();
+  healMyMemberProfile();
 }
 
 // Open a tree from a share link (?tree=<id>&role=<viewer|editor|contributor>, default viewer).
@@ -1482,7 +1523,9 @@ async function openSharedTree(id, requestedRole){
         const inv = await getDoc(doc(db,"invites", id+"_"+requestedRole));
         if(inv.exists()){
           hadInvite=true;
-          await setDoc(doc(db,"members", id+"_"+user.uid), {treeId:id, ownerId:tree.ownerId||null, userId:user.uid, role:requestedRole, token:inv.data().token||null, createdAt:serverTimestamp()});
+          // v28 — write the joining user's name/email too, so the members
+          // list can show them instead of a raw UID (Ahmed 13:01).
+          await setDoc(doc(db,"members", id+"_"+user.uid), {treeId:id, ownerId:tree.ownerId||null, userId:user.uid, role:requestedRole, name:user.displayName||null, email:user.email||null, token:inv.data().token||null, createdAt:serverTimestamp()});
           role = requestedRole;
         }
       }catch(e){ /* invite redemption needs the owner to add the member (rules) */ }
@@ -1502,6 +1545,7 @@ async function openSharedTree(id, requestedRole){
     needFit=true;
     applyRoleUI();
     syncTopbar();
+    healMyMemberProfile();
   } finally { openingId=null; }
 }
 
@@ -2435,6 +2479,31 @@ $("waCardShare").onclick=async()=>{
 };
 $("suggBtn").onclick=()=>{ renderSuggList(); $("suggModal").classList.add("open"); };
 $("closeSuggBtn").onclick=()=>$("suggModal").classList.remove("open");
+// v28 — self-heal my member profile (Ahmed 13:01): member docs created
+// before name/email were stored — or added by the owner, who never sees my
+// profile — show only a raw UID in the members list. On sign-in and on
+// tree open, fill in MY own member docs that are missing name or email
+// from my auth profile. Needs the v28 rules clause (a member may update
+// ONLY name/email on their own doc); until the rules are republished this
+// update is denied and the catch swallows it — the owner still sees the
+// UID until then. New joins show name/email immediately (written at
+// creation); an existing member's card fills in after they open the app
+// again.
+async function healMyMemberProfile(){
+  if(!user) return;
+  const nm=user.displayName||null, em=user.email||null;
+  if(!nm && !em) return;
+  try{
+    const snap=await getDocs(query(collection(db,"members"), where("userId","==",user.uid)));
+    for(const d of snap.docs){
+      const m=d.data()||{};
+      const patch={};
+      if(m.name==null && nm) patch.name=nm;
+      if(m.email==null && em) patch.email=em;
+      if(Object.keys(patch).length) await updateDoc(doc(db,"members", d.id), patch);
+    }
+  }catch(e){ /* not republished yet / offline — retry on next sign-in */ }
+}
 async function loadMembers(){
   const box=$("membersList"); if(!box || !currentTree || !user) return;
   box.innerHTML="<p style='color:var(--muted)'>جارٍ التحميل...</p>";
@@ -2442,7 +2511,19 @@ async function loadMembers(){
     const snap=await getDocs(query(collection(db,"members"), where("treeId","==",currentTree.id), where("ownerId","==",user.uid)));
     const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
     if(!rows.length){ box.innerHTML="<p style='color:var(--muted)'>لا يوجد أعضاء بعد — الأعضاء يظهرون هنا بعد إضافتهم.</p>"; return; }
-    box.innerHTML=rows.map(m=>`<div class="tree-item"><div><b style="direction:ltr;unicode-bidi:plaintext">${esc(m.userId)}</b><div style="color:var(--muted);font-size:13px">${esc(m.role||"")}</div></div><button class="ghost" data-unmember="${esc(m.userId)}">إزالة</button></div>`).join("");
+    // v28 — member card (Ahmed 13:01): initial-letter avatar, name (bold)
+    // + email (muted, smaller), Arabic role badge. Email alone if no name,
+    // name alone if no email, «عضو» if both are missing. The UID is NEVER
+    // rendered as visible text (it survives only in the invisible
+    // data-unmember attribute, which the remove button needs to delete
+    // the doc — the owner still adds members by UID in the input below).
+    box.innerHTML=rows.map(m=>{
+      const nm=String(m.name||"").trim(), em=String(m.email||"").trim();
+      const roleAr={viewer:"مشاهد", contributor:"مساهم", editor:"محرر"}[m.role]||"مشاهد";
+      const title=nm||em||"عضو";
+      const initial=(nm||em||"ع").charAt(0);
+      return `<div class="member-card"><span class="member-ava" aria-hidden="true">${esc(initial)}</span><div class="member-id"><b>${esc(title)}</b>${(nm&&em)?`<div class="member-email" dir="ltr">${esc(em)}</div>`:""}<span class="member-role">${roleAr}</span></div><button class="ghost" data-unmember="${esc(m.userId)}">إزالة</button></div>`;
+    }).join("");
     box.querySelectorAll("[data-unmember]").forEach(b=>b.onclick=async()=>{
       try{ await deleteDoc(doc(db,"members", currentTree.id+"_"+b.dataset.unmember)); loadMembers(); }
       catch(e){ showError("تعذّر إزالة العضو: "+e.message); }
@@ -2452,7 +2533,10 @@ async function loadMembers(){
 $("addMemberBtn").onclick=async()=>{
   const uid=$("newMemberUid").value.trim(); const role=$("newMemberRole").value;
   if(!uid){ alert("اكتب معرّف المستخدم UID"); return; }
-  try{ await setDoc(doc(db,"members", currentTree.id+"_"+uid), {treeId:currentTree.id, ownerId:currentTree.ownerId||user.uid, userId:uid, role, createdAt:serverTimestamp()}); $("newMemberUid").value=""; loadMembers(); }
+  // v28 — owner add: name/email are null here (the owner never sees the
+  // member's profile); the member fills them in on next sign-in (self-heal
+  // below), so the card shows a name/email instead of a raw UID.
+  try{ await setDoc(doc(db,"members", currentTree.id+"_"+uid), {treeId:currentTree.id, ownerId:currentTree.ownerId||user.uid, userId:uid, role, name:null, email:null, createdAt:serverTimestamp()}); $("newMemberUid").value=""; loadMembers(); }
   catch(e){ showError("تعذّر إضافة العضو: "+e.message); }
 };
 // redraw lines once webfonts settle (card heights change) and on resize
