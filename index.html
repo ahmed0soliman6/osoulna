@@ -59,35 +59,30 @@ html[dir="ltr"] #menuBtn{order:-1}
 #headerNav .navpill .nav-item{width:auto;padding:8px 14px;font-size:14px;text-align:center}
 #headerNav #drawerAuth{flex-direction:row;align-items:center}
 #headerNav #drawerAuth .nav-item{width:auto}
-#headerNav .drawer-user{max-width:160px}
 /* drawer head row: logo + brand, then language + theme, then close — all in ONE
    row (v22: Ahmed asked for lang + theme up next to the logo). RTL order:
    brand far right, EN, theme icon, X far left. */
 .drawer-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .drawer-head .drawer-brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
 .drawer-head .drawer-brand img{width:36px;height:36px;border-radius:10px;flex:none}
-.drawer-head .drawer-brand strong{font-size:18px}
 .drawer-head .navpill{background:none;border:0;padding:0;box-shadow:none}
 .drawer-head .navpill .nav-item{width:auto;padding:8px 14px;font-size:14px;text-align:center}
-.drawer-head #themeBtn{width:40px;height:40px;padding:0 !important}
+.drawer-head #themeBtn{width:36px;height:36px;padding:0 !important}
 .drawer-head .popmenu{top:calc(100% + 8px)}
 .drawer-sec{color:var(--muted);font-size:13px;font-weight:700;margin:14px 2px 6px;border-top:1px solid var(--border);padding-top:12px}
 #drawerAuth{display:flex;flex-direction:column;gap:6px}
 #drawerAuth .nav-item{width:100%;padding:12px 20px;text-align:center}
 #toolsWrap{margin-bottom:4px}
-.drawer-user{font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* "all trees" button in the side menu: full-width pill under the user block */
 #allTreesBtn{justify-content:center;font-weight:800}
 /* drawer is always dark navy #0d1524 in BOTH themes
    (not theme-dependent) — same background, text and cyan accent */
 #drawer{background:#0d1524;color:#dbe7f3;border-inline-end-color:rgba(255,255,255,.1)}
-#drawer .drawer-head strong{color:#fff}
 #drawer .drawer-sec{color:#8fa8b3;border-top-color:rgba(255,255,255,.1)}
 #drawer .navpill{background:transparent;border:0}
 #drawer .navpill .nav-item{background:transparent;color:#dbe7f3}
 #drawer .navpill .nav-item:hover{background:rgba(255,255,255,.05)}
 #drawer .navpill .nav-item.active{background:#1a2639;color:#2DD4BF;border-color:rgba(45,212,191,.35);border-inline-end:4px solid #00d5ff}
-#drawer .drawer-user{color:#fff}
 #drawer #drawerAuth .nav-item{background:#1a2639;color:#00d5ff;border-color:rgba(255,255,255,.12)}
 #drawer #themeBtn{background:#1a2639;color:#00d5ff;border-color:rgba(255,255,255,.12)}
 #drawer #drawerClose{background:#1a2639;color:#dbe7f3;border-color:rgba(255,255,255,.12)}
@@ -138,8 +133,6 @@ html[data-theme="dark"] .navpill .nav-item.active{background:rgba(13,148,136,.22
   .searchbox svg{margin-inline-start:11px}
   #acctMenu{max-width:calc(100vw - 70px)}
   .searchbox.expanded{width:min(300px,52vw)}
-  header.search-open .brand{display:none}
-  header.search-open .searchbox.expanded{width:min(300px,62vw)}
 }
 header{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--card);border-bottom:1px solid var(--border);box-shadow:var(--shadow);position:sticky;top:0;z-index:20;flex-wrap:nowrap}
 .logo{width:52px;height:52px;border-radius:14px;background:transparent;overflow:hidden;flex:none}
@@ -518,6 +511,32 @@ html[data-theme="light"] #panel,
 html[data-theme="light"] #panel :is(button, input, select, textarea),
 html[data-theme="light"] :is(#modal, #shareModal, #suggModal, #guideModal, #waCardModal) :is(.box, button, input, select, textarea, .datefield, .alive-row, .alive-toggle, .alive-knob, .roleopt, .swatch),
 html[data-theme="light"] .calpop :is(.calcard, button){box-shadow:none}
+/* v26 — mobile header + drawer: uniform small ~36px round buttons, slim
+   header, logo-only (no «أصولنا» wordmark) on mobile, and a search that
+   can never push the page sideways. Parent-scoped (header#header /
+   .drawer-head) so the desktop top bar — which borrows these same
+   elements — keeps its own 38px sizing untouched. Written without media
+   queries on purpose: the rules apply exactly when the elements sit in
+   the mobile header / drawer head, which is the same condition layoutNav
+   uses (the 1024px breakpoint). */
+header#header{padding:8px 12px;gap:8px}
+header#header #logoBox{width:36px;height:36px;border-radius:10px}
+header#header #brandBox{display:none}
+header#header #menuBtn,header#header #avatarBtn{width:36px;height:36px}
+header#header .searchbox{width:36px;height:36px}
+header#header .searchbox svg{width:20px;height:20px;margin-inline-start:8px}
+.drawer-head #drawerClose{width:36px;height:36px}
+.drawer-head #langBtn{width:36px;height:36px;padding:0;border-radius:50%;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+/* v26 FIX 4 — mobile search overflow: while the search is open on mobile,
+   only the search pill stays in the header row (logo / avatar / hamburger
+   are hidden); the pill is capped to the viewport width. The suggestions
+   dropdown is absolutely positioned inside .search-wrap, so hiding the
+   siblings cannot clip it. */
+header#header.search-open #logoBox,
+header#header.search-open #headerSpacer,
+header#header.search-open #acctWrap,
+header#header.search-open #menuBtn{display:none}
+header#header.search-open .searchbox.expanded{width:min(300px,calc(100vw - 24px))}
 
 </style>
 </head>
@@ -571,7 +590,7 @@ html[data-theme="light"] .calpop :is(.calcard, button){box-shadow:none}
 <div id="drawerBackdrop"></div>
 <aside id="drawer" aria-label="القائمة">
   <div class="drawer-head" id="drawerHead">
-    <span class="drawer-brand"><img src="logo.svg" alt="شعار أصولنا"><strong>أصولنا</strong></span>
+    <span class="drawer-brand"><img src="logo.svg" alt="شعار أصولنا"></span>
     <button class="ghost icon-btn" id="drawerClose" title="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
   <div id="drawerAuth"><div id="authArea"><button id="loginBtn" class="nav-item">تسجيل الدخول بجوجل</button></div></div>
@@ -1049,7 +1068,12 @@ function layoutNav(){
     const hdr=$("header")||document.querySelector("header");
     if(!hdr) return;
     hdr.insertBefore($("logoBox"),$("headerSpacer"));
-    hdr.insertBefore($("brandBox"),$("headerSpacer"));
+    // v26 — the «أصولنا» wordmark is desktop-only now: the mobile header
+    // shows the logo image alone, so brandBox is parked inside #tbBrandSlot
+    // (hidden with the desktop top bar below 1024px) instead of the header.
+    // It stays in the document, so applyLang() still translates it, and the
+    // desktop branch above re-appends it to the top bar as before.
+    $("tbBrandSlot").append($("brandBox"));
     hdr.insertBefore($("acctWrap"),$("menuBtn"));
     hdr.insertBefore($("searchWrap"),$("acctWrap"));
     $("drawerHead").append($("langWrap"),$("themeWrap"),$("drawerClose"));
@@ -1342,7 +1366,11 @@ if(auth) onAuthStateChanged(auth, u=>{
   user=u; clearError();
   if(u){
     clearSigninPending();
-    $("authArea").innerHTML = `<div class="drawer-user">${esc(u.displayName||u.email||"")}</div>` + ((u.displayName&&u.email)?`<div style="color:var(--muted);font-size:12px">${esc(u.email)}</div>`:"");
+    // v26 — the drawer no longer shows the user's name/email (Ahmed's
+    // request): identity lives in the header avatar + its account menu
+    // (name/email/sign-out there are untouched). Leave the drawer
+    // identity block empty when signed in.
+    $("authArea").innerHTML = "";
     if(demoMode) exitDemo(false);
     renderAvatar(); $("landing").style.display="none"; document.body.classList.remove("signed-out"); $("treesView").style.display="block";
     syncTopbar();
