@@ -32,8 +32,19 @@ html[data-theme="dark"] .halo{display:block}
 .searchbox:focus-within{border-color:var(--accent)}
 /* slide-in drawer */
 #drawerBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:44;display:none}
-#drawer{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:84vw;background:var(--card);border-inline-end:1px solid var(--border);box-shadow:var(--shadow);z-index:45;padding:14px 16px 20px;overflow:auto;transform:translateX(-105%);transition:transform .35s ease}
+#drawer{position:fixed;top:0;bottom:0;width:300px;max-width:84vw;background:var(--card);border-inline-end:1px solid var(--border);box-shadow:var(--shadow);z-index:45;padding:14px 16px 20px;overflow:auto;transition:transform .35s ease}
+/* drawer follows the language direction: right in Arabic, left in English */
+html[dir="rtl"] #drawer{right:0;left:auto;transform:translateX(105%)}
+html[dir="ltr"] #drawer{left:0;right:auto;transform:translateX(-105%)}
 #drawer.open{transform:translateX(0)}
+/* mobile header: hamburger sits on the drawer side (right in Arabic, left in English) */
+html[dir="rtl"] #logoBox{order:0}
+html[dir="rtl"] #brandBox{order:1}
+html[dir="rtl"] #menuBtn{order:2}
+html[dir="rtl"] #headerSpacer{order:3}
+html[dir="rtl"] #searchWrap{order:4}
+html[dir="rtl"] #acctWrap{order:5}
+html[dir="ltr"] #menuBtn{order:-1}
 /* drawer is mobile-only; on desktop the controls live inline in the header */
 @media (min-width:769px){#menuBtn{display:none}#drawer,#drawerBackdrop{display:none}}
 #headerNav{display:none;align-items:center;gap:8px;min-width:0}
@@ -47,20 +58,32 @@ html[data-theme="dark"] .halo{display:block}
 #headerNav .drawer-user{max-width:160px}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .drawer-sec{color:var(--muted);font-size:13px;font-weight:700;margin:14px 2px 6px;border-top:1px solid var(--border);padding-top:12px}
-#langThemeLabel{border-top:0;padding-top:0;margin-top:2px}
 #drawerAuth{display:flex;flex-direction:column;gap:6px}
 #drawerAuth .nav-item{width:100%;padding:12px 20px;text-align:center}
-/* drawer top row: language + theme side by side, both pill style */
-.drawer-toprow{display:flex;gap:8px;margin-bottom:4px}
-.drawer-toprow>*{flex:1;min-width:0}
+/* drawer top row: small language pill + icon-only theme button, compact */
+.drawer-toprow{display:flex;gap:8px;margin-bottom:4px;align-items:center}
+.drawer-toprow>*{flex:0 0 auto;min-width:0}
 .drawer-toprow .navpill{background:none;border:0;padding:0;box-shadow:none}
-.drawer-toprow .navpill .nav-item{width:100%;padding:12px 10px;text-align:center}
-.drawer-toprow #themeBtn{width:100%;height:auto;padding:12px 10px !important;font-size:15px}
-#themeBtn .theme-label{display:none}
-.drawer-toprow #themeBtn .theme-label{display:inline}
+.drawer-toprow .navpill .nav-item{width:auto;padding:8px 14px;font-size:14px;text-align:center}
+.drawer-toprow #themeBtn{width:40px;height:40px;padding:0 !important}
 .drawer-toprow .popmenu{inset-inline-end:auto;inset-inline-start:0;top:calc(100% + 8px)}
 #toolsWrap{margin-bottom:4px}
 .drawer-user{font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* "all trees" button in the side menu: full-width pill under the user block */
+#allTreesBtn{justify-content:center;font-weight:800}
+/* dark mode: mobile drawer uses the exact desktop-sidebar colours */
+html[data-theme="dark"] #drawer{background:#0d1524;color:#dbe7f3;border-inline-end-color:rgba(255,255,255,.1)}
+html[data-theme="dark"] #drawer .drawer-head strong{color:#fff}
+html[data-theme="dark"] #drawer .drawer-sec{color:#8fa8b3;border-top-color:rgba(255,255,255,.1)}
+html[data-theme="dark"] #drawer .navpill{background:transparent;border:0}
+html[data-theme="dark"] #drawer .navpill .nav-item{background:transparent;color:#dbe7f3}
+html[data-theme="dark"] #drawer .navpill .nav-item:hover{background:rgba(255,255,255,.05)}
+html[data-theme="dark"] #drawer .navpill .nav-item.active{background:#1a2639;color:#2DD4BF;border-color:rgba(45,212,191,.35);border-inline-end:4px solid #00d5ff}
+html[data-theme="dark"] #drawer .drawer-user{color:#fff}
+html[data-theme="dark"] #drawer #drawerAuth .nav-item{background:#1a2639;color:#00d5ff;border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] #drawer #themeBtn{background:#1a2639;color:#00d5ff;border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] #drawer #drawerClose{background:#1a2639;color:#dbe7f3;border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] #drawer #suggCount{background:#0D9488;color:#fff}
 /* view tabs: pill buttons; active tab is a solid accent pill, no animation */
 .navpill{display:flex;flex-direction:column;gap:8px;background:var(--card2);border:1px solid var(--border);border-radius:18px;padding:10px}
 .nav-item{position:relative;border-radius:50px;transition:background .3s,color .3s,box-shadow .2s}
@@ -87,6 +110,9 @@ html[data-theme="dark"] .navpill .nav-item.active{background:rgba(13,148,136,.22
   .logo{width:44px;height:44px}
   header .sub{display:none}
   h1{font-size:20px}
+  .searchbox{width:44px;height:44px}
+  .searchbox svg{margin-inline-start:11px}
+  #acctMenu{max-width:calc(100vw - 70px)}
   .searchbox.expanded{width:min(300px,52vw)}
   header.search-open .brand{display:none}
   header.search-open .searchbox.expanded{width:min(300px,62vw)}
@@ -128,6 +154,14 @@ html[data-theme="dark"] #viewport{background-image:radial-gradient(circle,rgba(0
 #world svg{position:absolute;top:0;left:0;width:4000px;height:2600px;pointer-events:none}
 .person{position:absolute;width:168px;background:var(--card);border:1.5px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:12px 10px 10px;text-align:center;cursor:grab;user-select:none}
 .person.selected{border-color:var(--gold);box-shadow:0 0 0 3px var(--goldsoft)}
+/* light mode: flat cards, no glow — thin black border like the header icon buttons.
+   Selected card keeps a 2px accent border + the gold ring; branch colour (initial
+   circle / connector lines / inline border) is untouched. Dark mode unchanged. */
+html[data-theme="light"] .stat{box-shadow:none;border:1px solid #1F2937}
+html[data-theme="light"] .person{box-shadow:none;border:1.5px solid #1F2937}
+html[data-theme="light"] .person.selected{border:2px solid var(--accent);box-shadow:0 0 0 3px var(--goldsoft)}
+html[data-theme="light"] #treesView{box-shadow:none;border:1px solid #1F2937}
+html[data-theme="light"] .tree-item{border:1px solid #1F2937;border-radius:14px;margin-bottom:8px}
 .person .init{width:46px;height:46px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;margin:0 auto 6px}
 .person.dead .init{background:var(--deadbg);color:var(--deadtext);border:1px solid var(--goldsoft)}
 .person .nm{font-weight:800;font-size:15px}
@@ -145,6 +179,8 @@ html[data-theme="light"] .avatar-btn{box-shadow:var(--btnshadow);border:1px soli
 html[data-theme="light"] .searchbox svg{color:#1F2937}
 html[data-theme="light"] .person .acts button,html[data-theme="light"] .calhead button{background:var(--btnbg);box-shadow:var(--btnshadow);color:#1F2937;border:1px solid rgba(31,41,55,.14)}
 .toolbar button{padding:8px 14px;font-size:14px}
+.toolbar #layoutBtn{white-space:nowrap}
+.toolbar #layoutBtn svg{width:18px;height:18px;vertical-align:-3px}
 header button{padding:8px 14px;font-size:14px}
 /* branches view */
 #branchesView .bcontrols{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;color:var(--muted);font-size:14px}
@@ -247,7 +283,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
 .popmenu button .tcheck{margin-inline-start:auto;visibility:hidden;font-weight:800}
 #themeMenu button svg{width:20px;height:20px;flex:none}
 .popmenu button.active .tcheck{visibility:visible}
-#acctMenu{width:270px}
+#acctMenu{width:270px;max-width:84vw}
 .avatar-btn{width:38px;height:38px;padding:0 !important;border-radius:50%;background:var(--teal);color:#fff;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;box-shadow:var(--btnshadow)}
 .avatar-btn img{width:100%;height:100%;object-fit:cover}
 #avatarInit{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
@@ -278,10 +314,12 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
 #sidebar .brand h1{font-size:20px;color:#fff}
 #sidebar .brand .sub{display:none}
 .sb-topbtns{display:flex;gap:8px;flex:none}
-#sidebar .sb-topbtns #themeBtn{width:44px;height:44px;background:#1a2639;color:#00d5ff;border:1px solid rgba(255,255,255,.12);box-shadow:none}
-#sidebar .sb-topbtns #themeBtn .theme-label{display:none}
+#sidebar .sb-topbtns #themeBtn{width:40px;height:40px;background:#1a2639;color:#00d5ff;border:1px solid rgba(255,255,255,.12);box-shadow:none}
+/* the sidebar is always dark navy, so the icon must use the sidebar's light
+   colour even when the page theme is light (var(--accent) is near-black then) */
+#sidebar .sb-topbtns #themeBtn #themeBtnIcon{color:#00d5ff}
 #sidebar .sb-topbtns .navpill{background:none;border:0;padding:0;box-shadow:none}
-#sidebar .sb-topbtns .navpill .nav-item{width:auto;padding:0 16px;height:44px;display:flex;align-items:center;justify-content:center;background:#1a2639;color:#00d5ff;border:1px solid rgba(255,255,255,.12);box-shadow:none}
+#sidebar .sb-topbtns .navpill .nav-item{width:auto;padding:0 12px;height:40px;font-size:14px;display:flex;align-items:center;justify-content:center;background:#1a2639;color:#00d5ff;border:1px solid rgba(255,255,255,.12);box-shadow:none}
 .sb-search{margin-top:16px}
 #sidebar .search-wrap{width:100%}
 #sidebar .searchbox{width:50px;background:#1a2639;border:1px solid rgba(255,255,255,.12);box-shadow:none}
@@ -296,7 +334,10 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
 #sidebar #drawerAuth{flex:1;min-width:0}
 #sidebar #drawerAuth .drawer-user{max-width:none;color:#fff}
 #sidebar #drawerAuth .nav-item{width:100%;background:#1a2639;color:#00d5ff;border:1px solid rgba(255,255,255,.12);box-shadow:none}
-#sidebar #acctMenu{width:264px}
+#sidebar #acctMenu{width:264px;max-width:84vw}
+/* sidebar menus anchor to the avatar's start side (right in Arabic, left in
+   English) so they extend into the sidebar, never past the screen edge */
+#sidebar #acctMenu,#sidebar #themeMenu{inset-inline-start:0;inset-inline-end:auto}
 .sb-sec{color:#8fa8b3;font-size:13px;font-weight:700;margin:18px 2px 8px}
 #sidebar .navpill{background:transparent;border:0;padding:0;box-shadow:none;display:flex;flex-direction:column;gap:6px}
 #sidebar .navpill .nav-item{width:100%;padding:12px 14px;text-align:start;background:transparent;color:#dbe7f3;border:1px solid transparent;border-radius:14px;box-shadow:none;display:flex;align-items:center;gap:10px;font-size:15px}
@@ -339,6 +380,8 @@ html{scroll-padding-top:76px}
 .lz-mini:active{box-shadow:var(--btnpress)}
 .lz-theme-ic{width:34px;height:34px;display:inline-flex;flex:none;color:var(--accent)}
 .lz-theme-ic svg{width:100%;height:100%;display:block}
+/* landing theme button is icon-only (words live only in its dropdown menu) */
+#lzThemeBtn{width:48px;height:48px;padding:0;justify-content:center}
 .lz-login{height:48px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;padding:0 18px;font-size:15px;font-weight:800;border-radius:50px;background:var(--btnbg);border:1px solid var(--border);color:var(--btntext);box-shadow:var(--btnshadow);cursor:pointer}
 .lz-login:active{box-shadow:var(--btnpress)}
 /* landing theme menu: same popmenu as the app sidebar menu (sun/moon/monitor options) */
@@ -416,7 +459,7 @@ html{scroll-padding-top:76px}
     </div>
   </div>
   <div class="theme-wrap" id="themeWrap">
-    <button class="ghost icon-btn nav-item" id="themeBtn" type="button" title="المظهر"><span id="themeBtnIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span class="theme-label" id="themeBtnLabel"></span></button>
+    <button class="ghost icon-btn nav-item" id="themeBtn" type="button" title="المظهر"><span id="themeBtnIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
     <div id="themeMenu" class="popmenu">
       <button type="button" data-theme-opt="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg> فاتح <span class="tcheck">✓</span></button>
       <button type="button" data-theme-opt="dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> داكن <span class="tcheck">✓</span></button>
@@ -447,9 +490,9 @@ html{scroll-padding-top:76px}
     <strong>القائمة</strong>
     <button class="ghost icon-btn" id="drawerClose" title="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
-  <div class="drawer-sec" id="langThemeLabel">اللغة والمظهر</div>
   <div id="drawerTopRow" class="drawer-toprow"></div>
   <div id="drawerAuth"><div id="authArea"><button id="loginBtn" class="nav-item">تسجيل الدخول بجوجل</button></div></div>
+  <div class="navpill" id="allTreesSlot"><button id="allTreesBtn" class="ghost nav-item" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> <span id="allTreesLabel">كل الأشجار</span></button></div>
   <div class="drawer-sec" id="viewTabsLabel">طريقة العرض</div>
   <div class="viewtabs navpill" id="viewTabsWrap">
     <button data-view="tree" class="active nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 7 10h3l-4 6h12l-4-6h3L12 3z"/><path d="M12 16v6"/></svg> الشجرة</button>
@@ -463,7 +506,6 @@ html{scroll-padding-top:76px}
     <button id="shareBtn" class="ghost nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> مشاركة</button>
     <button id="waCardBtn" class="ghost nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> بطاقة واتساب</button>
     <button id="suggBtn" class="ghost nav-item" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> الاقتراحات <span id="suggCount"></span></button>
-    <button id="layoutBtn" class="ghost nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg> ترتيب تلقائي</button>
     <button id="guideBtn" class="ghost nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> دليل الاستخدام</button>
   </div>
   <div class="navpill" id="langWrap">
@@ -484,7 +526,7 @@ html{scroll-padding-top:76px}
     <div id="demoBanner"><span data-i18n="demoBanner">⚠️ شجرة نموذجية للتجربة: أضف وعدّل واحذف كما تشاء، فلا شيء يُحفظ.</span><button type="button" data-signin data-i18n="demoStart">ابدأ شجرتك</button><button type="button" class="ghost" data-exit-demo data-i18n="demoClose">إغلاق التجربة</button></div>
     <div class="stats" id="stats"></div>
     <div class="toolbar">
-      <button id="backBtn" class="ghost">← كل الأشجار</button>
+      <button id="layoutBtn" class="ghost" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg> ترتيب تلقائي</button>
       <strong id="treeName"></strong>
       <button id="zoomIn" class="icon-btn">+</button><button id="zoomOut" class="icon-btn">−</button><button id="fitBtn" class="ghost">عرض كامل</button>
       <button id="addRootBtn" class="ghost">+ إضافة شخص</button>
@@ -514,7 +556,7 @@ html{scroll-padding-top:76px}
     <div class="lz-actions">
       <button type="button" class="lz-mini" id="lzLangBtn">EN</button>
       <span class="lz-theme-wrap">
-        <button type="button" class="lz-mini" id="lzThemeBtn" title="المظهر"><span class="lz-theme-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span> <span class="lz-theme-tx">النظام</span></button>
+        <button type="button" class="lz-mini" id="lzThemeBtn" title="المظهر"><span class="lz-theme-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
         <span id="lzThemeMenu" class="popmenu">
           <button type="button" data-theme-opt="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><span data-i18n="themeLight">فاتح</span> <span class="tcheck">✓</span></button>
           <button type="button" data-theme-opt="dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-i18n="themeDark">داكن</span> <span class="tcheck">✓</span></button>
@@ -829,7 +871,6 @@ function applyTheme(){
   const eff=effectiveTheme();
   document.documentElement.dataset.theme=eff;
   const ti=$("themeBtnIcon"); if(ti) ti.innerHTML = themeIconFor(themePref);
-  const tl=$("themeBtnLabel"); if(tl) tl.textContent = " " + (THEME_LABELS[lang][themePref] || "");
   document.querySelectorAll("#themeMenu [data-theme-opt]").forEach(b=>b.classList.toggle("active", b.dataset.themeOpt===themePref));
   document.querySelectorAll("#lzThemeMenu [data-theme-opt]").forEach(b=>b.classList.toggle("active", b.dataset.themeOpt===themePref));
   if(typeof syncLzThemeBtn==="function") syncLzThemeBtn();
@@ -896,6 +937,7 @@ function layoutNav(){
     $("sbTopBtns").append($("themeWrap"),$("langWrap"));
     $("sbSearchSlot").append($("searchWrap"));
     $("sbUserSlot").append($("acctWrap"),$("drawerAuth"));
+    $("sbUserSlot").after($("allTreesSlot"));
     $("sbViewsSlot").append($("viewTabsWrap"));
     $("sbToolsSlot").append($("toolsWrap"));
     $("themeWrap").classList.remove("in-drawer");
@@ -907,7 +949,7 @@ function layoutNav(){
     hdr.insertBefore($("acctWrap"),$("menuBtn"));
     hdr.insertBefore($("searchWrap"),$("acctWrap"));
     $("drawerTopRow").append($("langWrap"),$("themeWrap"));
-    $("drawer").append($("langThemeLabel"),$("drawerTopRow"),$("drawerAuth"),$("viewTabsLabel"),$("viewTabsWrap"),$("toolsLabel"),$("toolsWrap"));
+    $("drawer").append($("drawerTopRow"),$("drawerAuth"),$("allTreesSlot"),$("viewTabsLabel"),$("viewTabsWrap"),$("toolsLabel"),$("toolsWrap"));
     $("themeWrap").classList.add("in-drawer");
   }
 }
@@ -1115,11 +1157,12 @@ $("loginBtn") && document.addEventListener("click", e=>{
 
 
 // ---- landing page (signed-out) + demo tree (القاضي, in-memory only) ----
+// Landing theme button is icon-only (the words فاتح/داكن/النظام live only
+// inside the dropdown menu). The icon always shows the preference.
 function syncLzThemeBtn(){
   const b=$("lzThemeBtn"); if(!b) return;
-  const ic=b.querySelector(".lz-theme-ic"), tx=b.querySelector(".lz-theme-tx");
+  const ic=b.querySelector(".lz-theme-ic");
   if(ic) ic.innerHTML = themeIconFor(themePref);
-  if(tx) tx.textContent = THEME_LABELS[lang][themePref]||"";
   b.title = lang==="en" ? "Appearance" : "المظهر";
 }
 
@@ -1152,7 +1195,7 @@ function openDemo(){
   $("treeView").style.display="block";
   $("demoBanner").style.display="flex";
   $("treeName").textContent="القاضي — شجرة نموذجية";
-  $("backBtn").textContent="← الصفحة الرئيسية";
+  $("allTreesLabel").textContent="الصفحة الرئيسية";
   setView("tree");
   renderTree();
   applyRoleUI();
@@ -1163,7 +1206,7 @@ function exitDemo(showLanding){
   const b=$("demoBanner"); if(b) b.style.display="none";
   $("treeView").style.display="none";
   $("treesView").style.display="none";
-  $("backBtn").textContent="← كل الأشجار";
+  $("allTreesLabel").textContent="كل الأشجار";
   closePanel();
   if(showLanding){
     document.body.classList.add("signed-out");
@@ -1344,7 +1387,7 @@ async function rejectSuggestion(sg){
   try{ await updateDoc(doc(db,"suggestions",sg.id), {status:"rejected"}); }
   catch(e){ showError("تعذّر رفض الاقتراح: "+e.message); }
 }
-$("backBtn").onclick=()=>{ if(demoMode){ exitDemo(true); return; } currentTree=null; persons=[]; accessRole=null; if(unsubPersons){unsubPersons();unsubPersons=null;} if(unsubSugg){unsubSugg();unsubSugg=null;} suggestions=[]; try{ localStorage.removeItem("osoulna_currentTree"); localStorage.removeItem("osoulna_currentRole"); }catch(e){} $("treeView").style.display="none"; $("treesView").style.display="block"; closePanel(); };
+$("allTreesBtn").onclick=()=>{ if(demoMode){ exitDemo(true); return; } currentTree=null; persons=[]; accessRole=null; if(unsubPersons){unsubPersons();unsubPersons=null;} if(unsubSugg){unsubSugg();unsubSugg=null;} suggestions=[]; try{ localStorage.removeItem("osoulna_currentTree"); localStorage.removeItem("osoulna_currentRole"); }catch(e){} $("treeView").style.display="none"; $("treesView").style.display="block"; closePanel(); };
 
 // view-mode tabs
 function setView(mode){
