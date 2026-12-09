@@ -305,6 +305,36 @@ header button{padding:8px 14px;font-size:14px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
 .tree-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--border)}
+/* v36 — trees-list page, Juzurna-like LAYOUT in Osoulna's OWN theme
+   (Ahmed 17:08; standing correction: layout/approach only, NEVER
+   Juzurna's cream/beige colors — no #f7ead7 / #E8A33D / #14100d anywhere
+   here; every color below is an Osoulna theme var). Big title, stats
+   line, and cards with a real mini-tree preview (one dot row per
+   generation, built from the tree's actual persons — never fake numbers).
+   The old .tree-item row layout is replaced; .tree-item itself stays for
+   the suggestions list. */
+#treesView .trees-title{font-size:30px;font-weight:900;margin:4px 0 2px;line-height:1.2}
+#treesStats{color:var(--muted);font-size:14px;margin:0 0 16px}
+.tree-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.tree-card{position:relative;background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:var(--shadow)}
+.tree-card .mini-tree{padding:18px 16px 12px;background:var(--card2);border-bottom:1px solid var(--border);min-height:84px;display:flex;flex-direction:column;justify-content:center;gap:7px}
+.tree-card .mini-row{display:flex;justify-content:center;gap:5px}
+.tree-card .mini-dot{width:9px;height:9px;border-radius:50%;background:var(--muted);opacity:.55;flex:none}
+.tree-card .mini-dot.root{background:var(--gold);opacity:1}
+.tree-card .tc-body{padding:12px 14px 14px}
+.tree-card .tc-name-row{display:flex;align-items:center;gap:8px}
+.tree-card .tc-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px;font-weight:800}
+.tree-card .tc-name.can-rename{cursor:pointer}
+.tree-card .tc-menu-btn{flex:none;width:32px;height:32px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid transparent;box-shadow:none;color:var(--muted);font-size:15px}
+.tree-card .tc-menu-btn:hover{background:var(--card2);color:var(--text)}
+.tree-card .tc-menu-btn svg{width:18px;height:18px}
+.tree-card .tc-meta{color:var(--muted);font-size:13px;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tree-card .popmenu{top:46px;inset-inline-end:10px;width:180px}
+html[data-theme="light"] .tree-card{box-shadow:none;border-color:#1F2937}
+html[data-theme="light"] .tree-card .mini-tree{border-bottom-color:#1F2937}
+/* v36 — inline rename input (top bar, mobile header, list card): inherits
+   the name's font so the swap is invisible until you type. */
+.tree-rename-input{font:inherit;font-weight:inherit;color:inherit;background:var(--input);border:1px solid var(--accent);border-radius:8px;padding:2px 6px;min-width:0;max-width:100%}
 
 /* custom in-site date picker (Juzurna style) */
 .datefield{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px 16px;border:1px solid var(--border);border-radius:50px;background:var(--input);color:var(--text);box-shadow:var(--inputshadow);font-size:15px;font-weight:400;text-align:start}
@@ -370,14 +400,21 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
   .tb-brand .brand h1{font-size:20px}
   .tb-brand .brand .sub{display:none}
   .tb-tree{display:flex;align-items:center;gap:8px;min-width:0;font-weight:900;font-size:17px;color:var(--text);white-space:nowrap}
-  /* v25 — the tree-chip icon only: the old `.tb-tree svg` selector also
-     matched #topbar itself (syncTopbar puts class tb-tree on the bar),
-     so in tree view it accidentally sized EVERY topbar SVG to 22px and
-     masked the missing per-button sizing — in trees-list view (class
-     tb-trees) it did not apply, and the guide button's SVG fell back to
-     the browser default 300x150px, blowing the button to ~150px tall. */
-  #tbTreeSlot svg{width:22px;height:22px;color:var(--accent);flex:none}
+  /* v36 — the tree-view top bar shows [logo] [الرئيسية] [family name]
+     (Ahmed 17:08): a dedicated logo slot (tb-tree-only, so the trees-list
+     view still shows the brand in tbBrandSlot instead). The old tree-icon
+     chip is gone — the family name alone carries the tree, and the logo
+     carries the brand. The #tbTreeSlot svg rule from v25 died with the
+     icon; the name element keeps its id (tbTreeName) so existing code and
+     tests keep working. */
+  #tbLogoSlot{display:flex;align-items:center;flex:none}
+  #tbLogoSlot img{width:36px;height:36px;display:block}
   .tb-tree strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
+  /* v36 — rename affordance (owner only, see syncRenameAffordance):
+     a dashed underline on hover + pointer cursor, only when the class is
+     present; non-owners/editors never get the class. */
+  .tb-tree strong.can-rename{cursor:pointer}
+  .tb-tree strong.can-rename:hover{border-bottom:1px dashed var(--accent)}
   .tb-home{white-space:nowrap}
   .tb-center{flex:1;display:flex;justify-content:center;min-width:0}
   .tb-center .search-wrap{width:100%;max-width:340px;display:flex;justify-content:center}
@@ -505,10 +542,21 @@ html{scroll-padding-top:76px}
 .lz-mini,.lz-start{height:48px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;padding:0 18px;font-size:15px;font-weight:800;border-radius:50px;cursor:pointer}
 .lz-mini{background:var(--btnbg);border:1px solid var(--border);color:var(--btntext);box-shadow:var(--btnshadow)}
 .lz-mini:active{box-shadow:var(--btnpress)}
-.lz-theme-ic{width:34px;height:34px;display:inline-flex;flex:none;color:var(--accent)}
+.lz-theme-ic{width:20px;height:20px;display:inline-flex;flex:none;color:var(--accent)}
 .lz-theme-ic svg{width:100%;height:100%;display:block}
-/* landing theme button is icon-only (words live only in its dropdown menu) */
-#lzThemeBtn{width:48px;height:48px;padding:0;justify-content:center}
+/* v36 (F) — landing theme + language buttons are plain 32x32 circles now
+   (Ahmed 17:20 «غير شكلهم وخليه اسغر»), matching the signed-in top bar's
+   v33 treatment exactly: same per-theme background/border/shadow (light:
+   box-shadow none; dark: var(--btnshadow)), EN at 12px/800, moon icon
+   20px. Scoped to #lzLangBtn / #lzThemeBtn so the signed-in #themeBtn /
+   #langWrap, the drawer and the mobile header are untouched — those are
+   v33-approved 32px circles and stay exactly as they are. The theme
+   dropdown menu (#lzThemeMenu) is untouched and keeps working. The
+   «تسجيل الدخول» / «ابدأ مجاناً» 48px pills are untouched. */
+#lzThemeBtn{width:32px;height:32px;padding:0;border-radius:50%;font-size:12px;font-weight:800;background:var(--btnbg);border:1px solid var(--border);box-shadow:none;color:var(--btntext);justify-content:center}
+#lzLangBtn{width:32px;height:32px;padding:0;border-radius:50%;font-size:12px;font-weight:800;background:var(--btnbg);border:1px solid var(--border);box-shadow:none;color:var(--btntext)}
+#lzThemeBtn .lz-theme-ic{width:20px;height:20px}
+html[data-theme="dark"] #lzThemeBtn,html[data-theme="dark"] #lzLangBtn{box-shadow:var(--btnshadow)}
 .lz-login{height:48px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;padding:0 18px;font-size:15px;font-weight:800;border-radius:50px;background:var(--btnbg);border:1px solid var(--border);color:var(--btntext);box-shadow:var(--btnshadow);cursor:pointer}
 .lz-login:active{box-shadow:var(--btnpress)}
 /* landing theme menu: same popmenu as the app theme menu (sun/moon/monitor options) */
@@ -559,7 +607,10 @@ html{scroll-padding-top:76px}
   .lz-top{padding:10px 14px;gap:10px}
   .lz-login{display:none}
 }
-@media (max-width:560px){ .lz-mini,.lz-start{padding:0 14px;font-size:14px} .lz-theme-ic{width:30px;height:30px} }
+@media (max-width:560px){ .lz-mini,.lz-start{padding:0 14px;font-size:14px} }
+/* v36 (F) — the old 30px .lz-theme-ic rule at <=560px is gone: the landing
+   theme/language buttons are 32px circles at every width (the ID rules
+   above outrank .lz-mini's 48px height / 14px font anyway). */
 /* v23 — light mode: NO white glow anywhere in the signed-in app. Every
    card/button/input/panel is flat with a thin #1F2937 border, like dark mode.
    The selected person card keeps its 2px accent border + gold ring and the
@@ -589,6 +640,19 @@ header#header .searchbox{width:36px;height:36px}
 header#header .searchbox svg{width:20px;height:20px;margin-inline-start:8px}
 .drawer-head #drawerClose{width:36px;height:36px}
 .drawer-head #langBtn{width:36px;height:36px;padding:0;border-radius:50%;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+/* v36 — family name in the mobile header when a tree is open (Ahmed
+   17:10): it sits next to the logo and truncates with an ellipsis. Hidden
+   unless the header carries .has-tree (toggled by syncHdrTreeName), and
+   hidden while the search is open (same rule that hides the logo/avatar/
+   hamburger — the search pill needs the whole row). The header itself is
+   display:none on desktop, so no desktop rule is needed. Fit at 320px:
+   padding 24 + logo 36 + search 36 + avatar 36 + menu 36 + 5x8 gaps +
+   8px spacer min = 216, leaving 104px for the name; «القاضي» at 15px/800
+   is 51px (Cairo, measured with PIL). */
+#hdrTreeName{display:none;min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:800;color:var(--text)}
+header#header.has-tree #hdrTreeName{display:block}
+#hdrTreeName.can-rename{cursor:pointer}
+#hdrTreeName.can-rename:hover{border-bottom:1px dashed var(--accent)}
 /* v26 FIX 4 — mobile search overflow: while the search is open on mobile,
    only the search pill stays in the header row (logo / avatar / hamburger
    are hidden); the pill is capped to the viewport width. The suggestions
@@ -597,7 +661,8 @@ header#header .searchbox svg{width:20px;height:20px;margin-inline-start:8px}
 header#header.search-open #logoBox,
 header#header.search-open #headerSpacer,
 header#header.search-open #acctWrap,
-header#header.search-open #menuBtn{display:none}
+header#header.search-open #menuBtn,
+header#header.search-open #hdrTreeName{display:none}
 header#header.search-open .searchbox.expanded{width:min(300px,calc(100vw - 24px));max-width:min(300px,calc(100vw - 24px))}
 /* v27 — mobile search suggestions dropdown: it must fit inside the
    viewport. ROOT CAUSE (found on Ahmed's phone): the base rule
@@ -609,6 +674,26 @@ header#header.search-open .searchbox.expanded{width:min(300px,calc(100vw - 24px)
    inline-start edge (right in RTL) and capped to the viewport, so its
    right edge can never pass the screen edge even if the wrap is narrower. */
 header#header #suggest{inset-inline-start:0;inset-inline-end:auto;width:min(300px,calc(100vw - 24px));max-width:none}
+/* v36 — mobile toolbar cleanup (Ahmed 17:10, phone screenshot): the family
+   name leaves the toolbar row (it lives in the header now, see
+   #hdrTreeName), the +/− zoom buttons go away (they are duplicated in the
+   minimap controls, which keep working), and «ترتيب تلقائي» / «عرض كامل» /
+   «+ إضافة شخص» become ONE row of same-style pills. Fit at 320px
+   (Cairo 12px/700 measured with PIL/libraqm): layout 66.8 + icon 18 +
+   gap 4 + padding 12 + border 2 = 102.8; fit 57.2 + 12 + 2 = 71.2; add
+   78.2 + 12 + 2 = 92.2; + 2x6 gaps = 278.2 <= 284 (320 - 2x18 main
+   padding). flex-shrink + the .tb-lbl ellipsis are the safety net, so a
+   slightly wider label can only truncate, never break the row. Desktop is
+   untouched (this block is max-width:1023px only); undo stays where it
+   is (hidden in the top bar on mobile, exactly as before). */
+@media (max-width:1023px){
+  .toolbar{flex-wrap:nowrap;gap:6px}
+  .toolbar #treeName{display:none}
+  .toolbar #zoomIn,.toolbar #zoomOut{display:none}
+  .toolbar #layoutBtn,.toolbar #fitBtn,.toolbar #addRootBtn{flex:0 1 auto;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 6px;font-size:12px;white-space:nowrap}
+  .toolbar #layoutBtn svg{flex:none}
+  .toolbar #layoutBtn .tb-lbl,.toolbar #fitBtn .tb-lbl,.toolbar #addRootBtn .tb-lbl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
 /* v28 — mobile drawer restyled like صحتك في دقيقة (Ahmed 13:00 EET):
    Sehtak's FORMAT only — layout, icons, sizes. The COLORS stay the
    current dark navy #0d1524 in BOTH themes (v21 decision STANDS; Ahmed's
@@ -748,6 +833,7 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
 <div class="halo" aria-hidden="true"></div>
 <header id="header">
   <div class="logo" id="logoBox"><img src="logo.svg" alt="شعار أصولنا"></div>
+  <strong id="hdrTreeName" class="hdr-tree-name"></strong>
   <div class="brand" id="brandBox"><h1 data-i18n="title">أصولنا</h1><div class="sub" data-i18n="subtitle">منصة مفتوحة لشجرة العائلة</div></div>
   <div class="header-spacer" id="headerSpacer"></div>
   <div id="headerNav"></div>
@@ -783,8 +869,9 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
 <header id="topbar" class="tb-trees" aria-label="الشريط العلوي">
   <div class="tb-start" id="tbStart">
     <span class="tb-brand tb-list-only" id="tbBrandSlot"></span>
-    <span class="tb-tree tb-tree-only" id="tbTreeSlot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 7 10h3l-4 6h12l-4-6h3L12 3z"/><path d="M12 16v6"/></svg><strong id="tbTreeName"></strong></span>
+    <span class="tb-logo tb-tree-only" id="tbLogoSlot"><img src="logo.svg" alt="شعار أصولنا"></span>
     <button id="tbHomeBtn" class="ghost tb-tree-only tb-btn tb-home" type="button" title="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span class="tb-home-label">الرئيسية</span></button>
+    <span class="tb-tree tb-tree-only" id="tbTreeSlot"><strong id="tbTreeName"></strong></span>
   </div>
   <div class="tb-center tb-tree-only" id="tbSearchSlot"></div>
   <div class="tb-end" id="tbEnd">
@@ -823,20 +910,20 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
   <div id="errorBox"></div>
 
   <section id="treesView" class="card" style="display:none">
-    <h2 data-i18n="myTrees">أشجاري</h2>
-    <p style="color:var(--muted)">كل مستخدم ليه أشجاره الخاصة المعزولة عن غيره. اختر شجرة لفتحها، أو أنشئ شجرة جديدة.</p>
+    <h2 class="trees-title" data-i18n="myTrees">أشجار عائلتك</h2>
+    <p id="treesStats"></p>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="newTreeName" placeholder="اسم الشجرة، مثال: القاضي" style="flex:1;min-width:200px;padding:10px;border:1px solid var(--border);border-radius:50px;background:var(--input);color:var(--text)"><button id="createTreeBtn">+ إنشاء شجرة جديدة</button></div>
-    <div id="treeList" style="margin-top:12px"></div>
+    <div id="treeList" style="margin-top:16px"></div>
   </section>
 
   <section id="treeView" style="display:none">
     <div id="demoBanner"><span data-i18n="demoBanner">⚠️ شجرة نموذجية للتجربة: أضف وعدّل واحذف كما تشاء، فلا شيء يُحفظ.</span><button type="button" data-signin data-i18n="demoStart">ابدأ شجرتك</button><button type="button" class="ghost" data-exit-demo data-i18n="demoClose">إغلاق التجربة</button></div>
     <div class="stats" id="stats"></div>
     <div class="toolbar">
-      <button id="layoutBtn" class="ghost tb-btn tb-tree-only" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg> ترتيب تلقائي</button>
+      <button id="layoutBtn" class="ghost tb-btn tb-tree-only" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg> <span class="tb-lbl">ترتيب تلقائي</span></button>
       <strong id="treeName"></strong>
-      <button id="zoomIn" class="icon-btn">+</button><button id="zoomOut" class="icon-btn">−</button><button id="fitBtn" class="ghost">عرض كامل</button>
-      <button id="addRootBtn" class="ghost">+ إضافة شخص</button>
+      <button id="zoomIn" class="icon-btn">+</button><button id="zoomOut" class="icon-btn">−</button><button id="fitBtn" class="ghost"><span class="tb-lbl">عرض كامل</span></button>
+      <button id="addRootBtn" class="ghost"><span class="tb-lbl">+ إضافة شخص</span></button>
     </div>
     <div id="viewport"><div id="world"><svg id="lines" preserveAspectRatio="none"></svg><div id="cards"></div></div>
         <!-- v23 — React Flow-style view controls (bottom-left) + tree minimap (bottom-right) -->
@@ -918,8 +1005,8 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
         <g class="lz-lines" stroke-width="1.2" fill="none">
           <path d="M272 34 H308"/>
           <path d="M290 57 V87 M90 87 H500 M90 87 V117 M290 87 V117 M500 87 V117"/>
-          <path d="M290 163 V193 M200 193 H360 M200 193 V223 M280 193 V223 M360 193 V223"/>
-          <path d="M500 163 V193 M450 193 H540 M450 193 V223 M540 193 V223"/>
+          <path d="M290 163 V193 M68 193 H300 M68 193 V223 M184 193 V223 M300 193 V223"/>
+          <path d="M500 163 V193 M416 193 H532 M416 193 V223 M532 193 V223"/>
         </g>
         <g>
           <rect x="168" y="11" width="104" height="46" rx="12" class="lz-node"/><circle cx="184" cy="34" r="12.5" class="lz-node-ic"/><text x="184" y="34" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init1">ع</text><text x="234" y="30" class="lz-node-name" text-anchor="middle" data-i18n="name1">عبد الله</text><text x="234" y="46" class="lz-node-years" text-anchor="middle">1908–1979</text>
@@ -937,19 +1024,19 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
           <rect x="448" y="117" width="104" height="46" rx="12" class="lz-node"/><circle cx="464" cy="140" r="12.5" class="lz-node-ic"/><text x="464" y="140" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init5">ي</text><text x="514" y="136" class="lz-node-name" text-anchor="middle" data-i18n="name5">يوسف</text><text x="514" y="152" class="lz-node-years" text-anchor="middle">1945</text>
         </g>
         <g>
-          <rect x="148" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="164" cy="246" r="12.5" class="lz-node-ic"/><text x="164" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init6">س</text><text x="214" y="242" class="lz-node-name" text-anchor="middle" data-i18n="name6">سعاد</text><text x="214" y="258" class="lz-node-years" text-anchor="middle">1958</text>
+          <rect x="16" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="32" cy="246" r="12.5" class="lz-node-ic"/><text x="32" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init6">س</text><text x="82" y="242" class="lz-node-name" text-anchor="middle" data-i18n="name6">سعاد</text><text x="82" y="258" class="lz-node-years" text-anchor="middle">1958</text>
         </g>
         <g>
-          <rect x="228" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="244" cy="246" r="12.5" class="lz-node-ic"/><text x="244" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init7">أ</text><text x="294" y="242" class="lz-node-name" text-anchor="middle" data-i18n="name7">أحمد</text><text x="294" y="258" class="lz-node-years" text-anchor="middle">1961</text>
+          <rect x="132" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="148" cy="246" r="12.5" class="lz-node-ic"/><text x="148" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init7">أ</text><text x="198" y="242" class="lz-node-name" text-anchor="middle" data-i18n="name7">أحمد</text><text x="198" y="258" class="lz-node-years" text-anchor="middle">1961</text>
         </g>
         <g>
-          <rect x="308" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="324" cy="246" r="12.5" class="lz-node-ic"/><text x="324" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init8">ع</text><text x="374" y="242" class="lz-node-name" text-anchor="middle" data-i18n="name8">عمر</text><text x="374" y="258" class="lz-node-years" text-anchor="middle">1966</text>
+          <rect x="248" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="264" cy="246" r="12.5" class="lz-node-ic"/><text x="264" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init8">ع</text><text x="314" y="242" class="lz-node-name" text-anchor="middle" data-i18n="name8">عمر</text><text x="314" y="258" class="lz-node-years" text-anchor="middle">1966</text>
         </g>
         <g>
-          <rect x="398" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="414" cy="246" r="12.5" class="lz-node-ic"/><text x="414" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init9">خ</text><text x="464" y="242" class="lz-node-name" text-anchor="middle" data-i18n="name9">خالد</text><text x="464" y="258" class="lz-node-years" text-anchor="middle">1971</text>
+          <rect x="364" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="380" cy="246" r="12.5" class="lz-node-ic"/><text x="380" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init9">خ</text><text x="430" y="242" class="lz-node-name" text-anchor="middle" data-i18n="name9">خالد</text><text x="430" y="258" class="lz-node-years" text-anchor="middle">1971</text>
         </g>
         <g>
-          <rect x="488" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="504" cy="246" r="12.5" class="lz-node-ic"/><text x="504" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init10">م</text><text x="554" y="242" class="lz-node-name" text-anchor="middle" data-i18n="name10">مريم</text><text x="554" y="258" class="lz-node-years" text-anchor="middle">1975</text>
+          <rect x="480" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="496" cy="246" r="12.5" class="lz-node-ic"/><text x="496" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init10">م</text><text x="546" y="242" class="lz-node-name" text-anchor="middle" data-i18n="name10">مريم</text><text x="546" y="258" class="lz-node-years" text-anchor="middle">1975</text>
         </g>
       </svg>
       <div class="lz-card-foot">
@@ -1091,7 +1178,7 @@ function clearError(){ $("errorBox").style.display="none"; const lz=$("lzError")
 let lang = "ar";
 try{ const s=localStorage.getItem("osoulna_lang"); if(s==="en"||s==="ar") lang=s; }catch(e){}
 const I18N = {
-  ar:{title:"أصولنا",subtitle:"منصة مفتوحة لشجرة العائلة",myTrees:"أشجاري",search:"ابحث عن شخص...",
+  ar:{title:"أصولنا",subtitle:"منصة مفتوحة لشجرة العائلة",myTrees:"أشجار عائلتك",search:"ابحث عن شخص...",
     navHome:"الرئيسية",login:"تسجيل الدخول",startFree:"ابدأ مجاناً",
     themeLight:"فاتح",themeDark:"داكن",themeSystem:"النظام",
     heroA:'اصنع <span class="lz-acc">شجرة عائلتك</span><br>ووثّق <span class="lz-acc">نسبك</span>',
@@ -1108,7 +1195,7 @@ const I18N = {
     init1:"ع",init2:"ح",init3:"ف",init4:"م",init5:"ي",init6:"س",init7:"أ",init8:"ع",init9:"خ",init10:"م",
     demoBanner:"⚠️ شجرة نموذجية للتجربة: أضف وعدّل واحذف كما تشاء، فلا شيء يُحفظ.",demoStart:"ابدأ شجرتك",demoClose:"إغلاق التجربة",
     footer:"© 2026 أصولنا — منصة مفتوحة لشجرة العائلة"},
-  en:{title:"Osoulna",subtitle:"Open family tree platform",myTrees:"My trees",search:"Search for a person...",
+  en:{title:"Osoulna",subtitle:"Open family tree platform",myTrees:"Your family trees",search:"Search for a person...",
     navHome:"Home",login:"Sign in",startFree:"Start free",
     themeLight:"Light",themeDark:"Dark",themeSystem:"System",
     heroA:'Build your <span class="lz-acc">family tree</span><br>and document your <span class="lz-acc">lineage</span>',
@@ -1228,8 +1315,11 @@ document.addEventListener("click", e=>{
   if(lzWrap && !lzWrap.contains(e.target)){ const m=$("lzThemeMenu"); if(m) m.classList.remove("open"); }
   if(!$("acctWrap").contains(e.target)) closeAcctMenu();
   const ew=$("exportWrap"); if(ew && !ew.contains(e.target)) $("exportMenu").classList.remove("open");
+  // v36 — a click outside a tree-card ⋮ menu closes it (the ⋮ button
+  // itself stopPropagation, so this never fights its toggle).
+  if(!e.target.closest(".tree-card .popmenu") && !e.target.closest(".tc-menu-btn")) document.querySelectorAll("#treeList .popmenu.open").forEach(m=>m.classList.remove("open"));
 });
-document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ $("themeMenu").classList.remove("open"); const m=$("lzThemeMenu"); if(m) m.classList.remove("open"); closeAcctMenu(); $("exportMenu").classList.remove("open"); } });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ $("themeMenu").classList.remove("open"); const m=$("lzThemeMenu"); if(m) m.classList.remove("open"); closeAcctMenu(); $("exportMenu").classList.remove("open"); document.querySelectorAll("#treeList .popmenu.open").forEach(x=>x.classList.remove("open")); } });
 
 // drawer (menu)
 function openDrawer(){ $("drawer").classList.add("open"); $("drawerBackdrop").style.display="block"; }
@@ -1255,13 +1345,100 @@ syncLzThemeBtn();
 // v24 — desktop top bar state: the trees-list view shows the brand and hides
 // tree-only buttons; the tree view shows the tree name + tree tools.
 // (The toolbar tree name is hidden on desktop; the top bar carries it.)
+// v36 — one place that writes the family name everywhere it shows:
+// desktop top bar (with the demo suffix), mobile toolbar (hidden on
+// desktop), and the mobile header name (see syncHdrTreeName). Every name
+// assignment in the app goes through here so a rename can never leave a
+// stale copy behind.
+function setTreeName(name){
+  const tb=$("tbTreeName"); if(tb) tb.textContent = name + (demoMode ? " — شجرة نموذجية" : "");
+  const tn=$("treeName"); if(tn) tn.textContent = name;
+  const hn=$("hdrTreeName"); if(hn) hn.textContent = name;
+}
+// v36 — mobile header family name: the header carries .has-tree exactly
+// while a tree is open; the CSS shows #hdrTreeName only then (the header
+// itself is display:none on desktop, so no desktop rule is needed).
+function syncHdrTreeName(){
+  const hdr=$("header"); if(!hdr) return;
+  hdr.classList.toggle("has-tree", !!currentTree);
+  if(currentTree) setTreeName(currentTree.name);
+}
+// v36 — rename affordance: the clickable name (desktop top bar + mobile
+// header) gets the .can-rename class + tooltip only for the tree OWNER
+// and never in demo mode; editors/viewers/contributors see a plain name.
+function syncRenameAffordance(){
+  const can = !demoMode && !!user && !!currentTree && currentTree.ownerId===user.uid;
+  ["tbTreeName","hdrTreeName"].forEach(id=>{
+    const el=$(id); if(!el) return;
+    el.classList.toggle("can-rename", can);
+    if(can) el.title="اضغط لإعادة التسمية"; else el.removeAttribute("title");
+  });
+  document.querySelectorAll(".tc-name").forEach(el=>el.classList.toggle("can-rename", can));
+}
 function syncTopbar(){
   const tb=$("topbar"); if(!tb) return;
   const inTree=!!currentTree;
   tb.classList.toggle("tb-trees", !inTree);
   tb.classList.toggle("tb-tree", inTree);
-  if(inTree) $("tbTreeName").textContent = currentTree.name + (demoMode ? " — شجرة نموذجية" : "");
+  if(inTree) setTreeName(currentTree.name);
+  syncHdrTreeName();
+  syncRenameAffordance();
 }
+// v36 — rename the family/tree name (owner only, disabled in demo).
+// Clicking the name (desktop top bar, mobile header, or a list card)
+// swaps it for an inline input: Enter/blur saves via updateDoc on the
+// tree doc (the owner-only trees update rule enforces it server-side),
+// Escape cancels, an empty name is rejected and the old name stays. On
+// success currentTree.name, the trees-list entry and every visible
+// instance are updated; on failure an error is shown and the old name
+// stays. The input is created next to the name element and the name is
+// hidden while editing, so the layout never shifts.
+let renamingEl=null;
+function canRenameTree(tree){
+  return !demoMode && !!user && !!tree && tree.ownerId===user.uid;
+}
+function startTreeRename(anchorEl, tree){
+  if(!anchorEl || renamingEl) return false;
+  if(!canRenameTree(tree)) return false;
+  const oldName=tree.name;
+  const input=document.createElement("input");
+  input.type="text"; input.value=oldName; input.className="tree-rename-input";
+  input.setAttribute("aria-label","إعادة تسمية الشجرة");
+  input.style.width=Math.max(anchorEl.offsetWidth||120, 80)+"px";
+  let done=false;
+  const finish=(save)=>{
+    if(done) return; done=true;
+    const newName=input.value.trim();
+    input.remove(); anchorEl.style.display="";
+    renamingEl=null;
+    if(!save) return;
+    if(!newName){ showError("اسم الشجرة لا يمكن أن يكون فارغاً"); return; }
+    if(newName===oldName) return;
+    updateDoc(doc(db,"trees",tree.id),{name:newName}).then(()=>{
+      tree.name=newName;
+      if(currentTree && currentTree.id===tree.id) currentTree.name=newName;
+      const listed=trees.find(t=>t.id===tree.id); if(listed) listed.name=newName;
+      setTreeName(newName);
+      syncRenameAffordance();
+      if($("treesView").style.display!=="none") renderTrees();
+    }).catch(e=>{ showError("تعذّرت إعادة التسمية: "+(e&&e.message||e)); });
+  };
+  input.addEventListener("keydown",ev=>{
+    if(ev.key==="Enter"){ ev.preventDefault(); finish(true); }
+    else if(ev.key==="Escape"){ ev.preventDefault(); finish(false); }
+  });
+  input.addEventListener("blur",()=>finish(true));
+  anchorEl.style.display="none";
+  anchorEl.parentNode.insertBefore(input, anchorEl.nextSibling);
+  renamingEl=input;
+  input.focus(); input.select();
+  return true;
+}
+// v36 — the two header names open the same inline rename (owner only;
+// startTreeRename refuses non-owners and demo mode, so the handlers are
+// safe to attach unconditionally).
+$("tbTreeName").addEventListener("click",()=>{ if(currentTree) startTreeRename($("tbTreeName"), currentTree); });
+$("hdrTreeName").addEventListener("click",()=>{ if(currentTree) startTreeRename($("hdrTreeName"), currentTree); });
 // v24 — desktop (>=1024px): no sidebar — everything lives in the top bar
 // (Juzurna-style layout, Osoulna theme). Mobile (<1024px): slim header +
 // drawer, exactly as in v23.
@@ -1288,7 +1465,11 @@ function layoutNav(){
   } else {
     const hdr=$("header")||document.querySelector("header");
     if(!hdr) return;
-    hdr.insertBefore($("logoBox"),$("headerSpacer"));
+    // v36 — the logo goes back BEFORE the family name (#hdrTreeName),
+    // not before the spacer: insertBefore(logoBox, headerSpacer) would
+    // land it AFTER the name (the name sits between logo and spacer in
+    // the header), putting the name rightmost instead of the logo.
+    hdr.insertBefore($("logoBox"),$("hdrTreeName"));
     // v28 — the «أصولنا» wordmark is BACK in the drawer head (Ahmed 13:00):
     // the mobile header still shows the logo image alone, so brandBox moves
     // into the drawer head's brand span (logo img + «أصولنا» text) instead
@@ -1309,6 +1490,14 @@ function layoutNav(){
     document.querySelector(".toolbar").insertBefore($("layoutBtn"), $("treeName"));
     $("themeWrap").classList.add("in-drawer");
   }
+  // NOTE (v36): no syncTopbar() call here on purpose — layoutNav() runs
+  // once during module evaluation, BEFORE the `let user/trees/currentTree`
+  // declarations below, so syncTopbar would throw a TDZ ReferenceError
+  // (caught by the try/catch around the first call, but logged on every
+  // load). It is not needed either: the .has-tree class on the header is
+  // set by syncTopbar at every tree transition (openTree / openSharedTree
+  // / goHome / sign-in) and persists across resizes; the CSS shows or
+  // hides #hdrTreeName per breakpoint from that class.
 }
 mqDesktop.addEventListener("change",layoutNav);
 try{ layoutNav(); }catch(e){ console.error("layoutNav failed:", e); }
@@ -1674,11 +1863,151 @@ if(auth) onAuthStateChanged(auth, u=>{
   }
 });
 
+// v36 — trees-list helpers. genRowsFor is the same generation walk as
+// generations(), but parameterized so a card preview can be computed from
+// any person list (a tree's own persons); the preview is built from the
+// tree's REAL persons only — a tree with no persons loaded shows an empty
+// preview, never fake numbers.
+function genRowsFor(list){
+  const gen={}; const visit=(id,depth,seen)=>{ if(seen.has(id)) return; seen.add(id); gen[id]=Math.max(gen[id]??0,depth); list.filter(c=>c.fatherId===id||c.motherId===id).forEach(c=>visit(c.id,depth+1,seen)); };
+  list.filter(p=>!p.fatherId && !p.motherId).forEach(r=>visit(r.id,0,new Set()));
+  list.forEach(p=>{ if(gen[p.id]==null) gen[p.id]=0; });
+  const rows={}; Object.values(gen).forEach(g=>{ rows[g]=(rows[g]||0)+1; });
+  return Object.keys(rows).sort((a,b)=>a-b).map(k=>rows[k]);
+}
+function tsToDate(v){
+  if(!v) return null;
+  if(v instanceof Date) return v;
+  if(typeof v==="number") return new Date(v);
+  if(typeof v.toDate==="function"){ try{ return v.toDate(); }catch(e){ return null; } }
+  if(typeof v.seconds==="number") return new Date(v.seconds*1000);
+  return null;
+}
+function relDate(d){
+  if(!d || isNaN(d)) return null;
+  const en=(document.documentElement.lang||"ar").startsWith("en");
+  const days=Math.floor((Date.now()-d.getTime())/864e5);
+  if(days<=0) return en?"today":"اليوم";
+  if(days===1) return en?"yesterday":"أمس";
+  if(days<7) return en?days+" days ago":"منذ "+days+(days===2?" يومين":" أيام");
+  if(days<14) return en?"last week":"الأسبوع الماضي";
+  const w=Math.floor(days/7);
+  if(w<5) return en?w+" weeks ago":"منذ "+w+(w===2?" أسبوعين":" أسابيع");
+  return d.toLocaleDateString(en?"en-US":"ar-EG",{day:"numeric",month:"short",year:"numeric"});
+}
+function treesWord(n){
+  if(n===0) return "لا أشجار";
+  if(n===1) return "شجرة واحدة";
+  if(n===2) return "شجرتان";
+  if(n<=10) return n+" أشجار";
+  return n+" شجرة";
+}
+function personsWord(n){
+  if(n===0) return "لا أفراد";
+  if(n===1) return "فرد واحد";
+  if(n===2) return "فردان";
+  if(n<=10) return n+" أفراد";
+  return n+" فرداً";
+}
+function gensWord(n){
+  if(n===0) return "";
+  if(n===1) return "جيل واحد";
+  if(n===2) return "جيلان";
+  if(n<=10) return n+" أجيال";
+  return n+" جيلاً";
+}
+// v36 — per-tree preview cache {count, rows} from one one-shot persons
+// query per tree (a handful of trees only, so one query per tree is
+// acceptable). The card re-renders when its query returns. The live
+// persons snapshot keeps the open tree's entry fresh (see
+// onPersonsSnapshot); goHome drops the just-closed tree's entry so the
+// next visit re-reads it.
+const treePreviewCache={};
+async function loadTreePreview(t){
+  try{
+    const snap=await getDocs(query(collection(db,"persons"), where("treeId","==",t.id)));
+    const list=snap.docs.map(d=>({id:d.id, ...d.data()}));
+    treePreviewCache[t.id]={count:list.length, rows:genRowsFor(list)};
+  }catch(e){ treePreviewCache[t.id]={count:0, rows:[]}; }
+  if($("treesView").style.display!=="none") renderTrees();
+}
+// v36 — trees-list page, Juzurna-like layout in Osoulna's own theme
+// (Ahmed 17:08): big title + stats line («N شجرة · M فرداً» across the
+// user's own trees) + cards with a real mini-tree preview (one dot row
+// per generation, gold root dot), a meta line («N فرداً · M أجيال ·
+// حُدّثت …» — updatedAt, else createdAt, else no date part), and a ⋮
+// menu with «فتح الشجرة» + «إعادة تسمية» (owner only). NO delete-tree
+// action anywhere. The owner-email line is dropped from the card — it
+// crowded the new layout; it stays in the account menu. Clicking the
+// card opens the tree; clicking the name (owner) renames inline.
 function renderTrees(){
   const el=$("treeList"); if(!el) return;
-  if(!trees.length){ el.innerHTML="<p style='color:var(--muted)'>لا توجد أشجار بعد — أنشئ أول شجرة.</p>"; return; }
-  el.innerHTML = trees.map(t=>`<div class="tree-item" style="flex-direction:column;align-items:stretch"><div><b>${esc(t.name||"شجرة")}</b><div style="color:var(--muted);font-size:13px;direction:ltr;text-align:start;word-break:break-all">${t.ownerEmail||""}</div></div><button data-open="${t.id}" style="width:100%">فتح الشجرة</button></div>`).join("");
-  el.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openTree(b.dataset.open));
+  const stats=$("treesStats");
+  const q=($("newTreeName").value||"").trim();
+  const shown=q ? trees.filter(t=>(t.name||"").includes(q)) : trees.slice();
+  if(stats){
+    const totalPersons=trees.reduce((s,t)=>s+(treePreviewCache[t.id]?treePreviewCache[t.id].count:0),0);
+    stats.textContent=treesWord(trees.length)+" · "+personsWord(totalPersons);
+  }
+  if(!shown.length){
+    el.innerHTML = trees.length ? "<p style='color:var(--muted)'>لا توجد شجرة بهذا الاسم.</p>" : "<p style='color:var(--muted)'>لا توجد أشجار بعد — أنشئ أول شجرة.</p>";
+    return;
+  }
+  const en=(document.documentElement.lang||"ar").startsWith("en");
+  el.innerHTML = `<div class="tree-grid">` + shown.map(t=>{
+    const prev=treePreviewCache[t.id];
+    const rows=prev?prev.rows:[];
+    const count=prev?prev.count:0;
+    const gens=rows.length;
+    const d=tsToDate(t.updatedAt)||tsToDate(t.createdAt);
+    const parts=[personsWord(count)];
+    const gw=gensWord(gens); if(gw) parts.push(gw);
+    const rd=d?relDate(d):null;
+    if(rd) parts.push(en?"Updated "+rd:"حُدّثت "+rd);
+    const preview = rows.length
+      ? rows.map((n,gi)=>`<div class="mini-row">${Array.from({length:Math.min(n,10)},(_,i)=>`<span class="mini-dot${gi===0&&i===0?" root":""}"></span>`).join("")}</div>`).join("")
+      : `<div class="mini-row"><span class="mini-dot root"></span></div>`;
+    const canRename=canRenameTree(t);
+    return `<article class="tree-card" data-card="${t.id}">
+      <div class="mini-tree" aria-hidden="true">${preview}</div>
+      <div class="tc-body">
+        <div class="tc-name-row"><span class="tc-name${canRename?" can-rename":""}" data-name="${t.id}">${esc(t.name||"شجرة")}</span>
+        <button class="tc-menu-btn" type="button" data-menu="${t.id}" aria-label="خيارات الشجرة"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div>
+        <div class="tc-meta">${esc(parts.join(" · "))}</div>
+      </div>
+      <div class="popmenu" data-popmenu="${t.id}">
+        <button type="button" data-open="${t.id}">فتح الشجرة</button>
+        ${canRename?`<button type="button" data-rename="${t.id}">إعادة تسمية</button>`:""}
+      </div>
+    </article>`;
+  }).join("") + `</div>`;
+  el.querySelectorAll("[data-card]").forEach(card=>{
+    card.addEventListener("click",()=>openTree(card.dataset.card));
+  });
+  el.querySelectorAll("[data-menu]").forEach(btn=>{
+    btn.addEventListener("click",ev=>{
+      ev.stopPropagation();
+      const menu=el.querySelector(`[data-popmenu="${btn.dataset.menu}"]`);
+      const wasOpen=menu.classList.contains("open");
+      el.querySelectorAll(".popmenu.open").forEach(m=>m.classList.remove("open"));
+      if(!wasOpen) menu.classList.add("open");
+    });
+  });
+  el.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",ev=>{ ev.stopPropagation(); openTree(b.dataset.open); }));
+  el.querySelectorAll("[data-rename]").forEach(b=>b.addEventListener("click",ev=>{
+    ev.stopPropagation();
+    const t=trees.find(x=>x.id===b.dataset.rename); if(!t) return;
+    el.querySelectorAll(".popmenu.open").forEach(m=>m.classList.remove("open"));
+    const nameEl=el.querySelector(`[data-name="${t.id}"]`);
+    if(nameEl) startTreeRename(nameEl, t);
+  }));
+  el.querySelectorAll(".tc-name.can-rename").forEach(nameEl=>{
+    nameEl.addEventListener("click",ev=>{
+      ev.stopPropagation();
+      const t=trees.find(x=>x.id===nameEl.dataset.name); if(t) startTreeRename(nameEl, t);
+    });
+  });
+  shown.forEach(t=>{ if(!treePreviewCache[t.id]) loadTreePreview(t); });
 }
 $("createTreeBtn").onclick=async()=>{
   const name=$("newTreeName").value.trim(); if(!name){ alert("اكتب اسم الشجرة أولاً"); return; }
@@ -1686,6 +2015,9 @@ $("createTreeBtn").onclick=async()=>{
   try{ await addDoc(collection(db,"trees"), {name, ownerId:user.uid, ownerEmail:user.email||"", public:false, createdAt:serverTimestamp()}); $("newTreeName").value=""; }
   catch(e){ showError("تعذر إنشاء الشجرة: "+e.message); }
 };
+// v36 — the create input doubles as a live name filter (renders from the
+// preview cache only, so typing never refetches).
+$("newTreeName").addEventListener("input",()=>renderTrees());
 
 function openTree(id, treeDoc){
   currentTree = treeDoc || trees.find(t=>t.id===id); if(!currentTree) return;
@@ -1693,7 +2025,7 @@ function openTree(id, treeDoc){
   needFit=true;
   clearUndo();
   try{ localStorage.setItem("osoulna_currentTree", id); localStorage.setItem("osoulna_currentRole", "owner"); }catch(e){}
-  $("treeName").textContent = currentTree.name;
+  setTreeName(currentTree.name);
   $("treesView").style.display="none"; $("treeView").style.display="block"; $("landing").style.display="none";
   if(unsubPersons) unsubPersons();
   unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap=>onPersonsSnapshot(snap), err=>{ if(!user) return; if(err.code==="permission-denied") showError("تعذّر قراءة الأشخاص: رفض Firestore الوصول (permission-denied)."); else showError("تعذر قراءة الأشخاص: "+err.message); });
@@ -1787,7 +2119,7 @@ async function openSharedTree(id, requestedRole){
     accessRole=role; currentTree=tree;
     clearUndo();
     try{ localStorage.setItem("osoulna_currentTree", id); localStorage.setItem("osoulna_currentRole", role); }catch(e){}
-    $("treeName").textContent = tree.name;
+    setTreeName(tree.name);
     $("treesView").style.display="none"; $("treeView").style.display="block"; $("landing").style.display="none";
     if(unsubPersons) unsubPersons();
     unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap2=>onPersonsSnapshot(snap2), err=>{ if(!user) return; if(err.code==="permission-denied") showError("هذه الشجرة خاصة."); else showError("تعذر قراءة الأشخاص: "+err.message); });
@@ -1865,7 +2197,7 @@ async function rejectSuggestion(sg){
   try{ await updateDoc(doc(db,"suggestions",sg.id), {status:"rejected"}); }
   catch(e){ showError("تعذّر رفض الاقتراح: "+e.message); }
 }
-function goHome(){ if(demoMode){ exitDemo(true); return; } currentTree=null; persons=[]; accessRole=null; clearUndo(); if(unsubPersons){unsubPersons();unsubPersons=null;} if(unsubSugg){unsubSugg();unsubSugg=null;} suggestions=[]; try{ localStorage.removeItem("osoulna_currentTree"); localStorage.removeItem("osoulna_currentRole"); }catch(e){} $("treeView").style.display="none"; $("treesView").style.display="block"; closePanel(); syncTopbar(); }
+function goHome(){ if(demoMode){ exitDemo(true); return; } const closedId=currentTree?currentTree.id:null; currentTree=null; persons=[]; accessRole=null; clearUndo(); if(unsubPersons){unsubPersons();unsubPersons=null;} if(unsubSugg){unsubSugg();unsubSugg=null;} suggestions=[]; try{ localStorage.removeItem("osoulna_currentTree"); localStorage.removeItem("osoulna_currentRole"); }catch(e){} $("treeView").style.display="none"; $("treesView").style.display="block"; closePanel(); syncTopbar(); if(closedId) delete treePreviewCache[closedId]; renderTrees(); }
 $("allTreesBtn").onclick=goHome;
 $("tbHomeBtn").onclick=goHome;
 
@@ -2192,6 +2524,9 @@ function renderGenerations(){
 let uiBusy=false, pendingRender=false;
 function onPersonsSnapshot(snap){
   persons = snap.docs.map(d=>({id:d.id,...d.data()}));
+  // v36 — keep the open tree's list-preview entry fresh from the live
+  // snapshot, so the card shows the real counts when you go back home.
+  if(currentTree) treePreviewCache[currentTree.id]={count:persons.length, rows:genRowsFor(persons)};
   if(uiBusy){ pendingRender=true; return; }
   renderTree();
 }
