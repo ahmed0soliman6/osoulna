@@ -362,7 +362,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
    The sidebar element is gone; its slots are replaced by the topbar slots. */
 #topbar{display:none}
 @media (min-width:1024px){
-  #topbar{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--border);box-shadow:var(--shadow);position:sticky;top:0;z-index:20;flex-wrap:nowrap}
+  #topbar{display:flex;align-items:center;gap:10px;padding:6px 16px;background:var(--card);border-bottom:1px solid var(--border);box-shadow:var(--shadow);position:sticky;top:0;z-index:20;flex-wrap:nowrap}
   header#header{display:none}
   .tb-start{display:flex;align-items:center;gap:10px;min-width:0;flex:none}
   .tb-brand{display:flex;align-items:center;gap:10px;min-width:0}
@@ -386,8 +386,13 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
      `#topbar.search-open .tb-start{display:none}` rule hid the tree name
      and «الرئيسية» whenever the search opened — both are gone on desktop.
      Mobile (<1024px) keeps the animated circle→pill exactly as before. */
-  #topbar .searchbox{width:100%;max-width:340px;cursor:text}
+  #topbar .searchbox{width:100%;max-width:340px;cursor:text;height:38px}
   #topbar .searchbox input{opacity:1;pointer-events:auto}
+  /* v33 — the desktop searchbox was the tallest top-bar element (50px),
+     so the bar was 70px tall in tree view even with 6px padding. At 38px
+     it matches the buttons; the suggest dropdown sits 8px below it again
+     (38 + 8 = 46px; the old 58px was 50 + 8). */
+  #topbar #suggest{top:46px}
   .tb-end{display:flex;align-items:center;gap:6px;flex:none}
   #topbar .tb-btn{padding:8px 12px;font-size:13px;white-space:nowrap;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
   /* v25 FIX 1 — every topbar button's icon has an explicit size, so no
@@ -401,7 +406,18 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
      (38px) and the share button are untouched. */
   #topbar #themeBtn{width:32px;height:32px}
   #topbar #themeBtnIcon{width:20px;height:20px}
-  #topbar #langWrap .nav-item{width:auto;padding:0 10px;height:32px;font-size:12px}
+  /* v33 — EN loses its box and becomes a plain 32px circle exactly like
+     the theme toggle (Ahmed 2026-12-09 16:02): #langWrap is a .navpill
+     container (18px radius, border, 10px padding) — that box is what sat
+     behind the EN button, while #themeWrap is bare. Neutralize the wrapper
+     (top-bar only; the drawer keeps its own treatment) and restyle the
+     button with the theme toggle's exact treatment: 32px circle, same
+     background/border/shadow per theme (light: box-shadow none like the
+     .icon-btn rule; dark: var(--btnshadow) like the base button rule),
+     same text color (var(--btntext) == var(--accent) in both themes). */
+  #topbar #langWrap{background:transparent;border:0;box-shadow:none;padding:0;gap:0}
+  #topbar #langWrap .nav-item{width:32px;height:32px;padding:0;border-radius:50%;font-size:12px;font-weight:800;background:var(--btnbg);border:1px solid var(--border);box-shadow:none;color:var(--btntext);display:inline-flex;align-items:center;justify-content:center}
+  html[data-theme="dark"] #topbar #langWrap .nav-item{box-shadow:var(--btnshadow)}
   #topbar .tb-share{background:var(--accent);color:#fff;border-color:var(--accent)}
   html[data-theme="dark"] #topbar .tb-share{color:#0d1524}
   #topbar #acctMenu,#topbar #themeMenu,#topbar #exportMenu{max-width:84vw}
@@ -452,7 +468,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
    crushing. Guide + undo + home become icon-only here (title tooltips
    keep their names); every label returns at >=1361px. */
 @media (min-width:1024px) and (max-width:1360px){
-  #topbar{gap:8px;padding:10px 12px}
+  #topbar{gap:8px;padding:6px 12px}
   .tb-center .search-wrap{max-width:220px}
   #topbar .searchbox{max-width:220px}
   #topbar .tb-btn{padding:8px 9px;font-size:12px}
@@ -1253,7 +1269,12 @@ function layoutNav(){
     // 2026-12-09 15:25), next to «عرض كامل» / «+ إضافة شخص»; the top bar
     // no longer carries them. Handlers, role-gating and disabled states
     // are untouched — only the placement moves.
-    $("tbEnd").append($("langWrap"),$("themeWrap"),$("guideBtn"),$("suggBtn"),$("exportWrap"),$("shareBtn"),$("acctWrap"));
+    // v33 — theme + language sit next to the avatar at the far-left end
+    // (Ahmed 2026-12-09 16:02): in RTL the last DOM child is the leftmost,
+    // so acctWrap stays last (far left) with themeWrap then langWrap just
+    // before it — visually avatar, theme, EN, then share/export/... The
+    // mobile branch still restores them into the drawer head, unchanged.
+    $("tbEnd").append($("guideBtn"),$("suggBtn"),$("exportWrap"),$("shareBtn"),$("langWrap"),$("themeWrap"),$("acctWrap"));
     $("exportMenu").append($("exportBtn"),$("printBtn"));
     const tb=document.querySelector(".toolbar");
     tb.insertBefore($("viewTabsWrap"), tb.firstChild);
