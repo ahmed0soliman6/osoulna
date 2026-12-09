@@ -320,9 +320,9 @@ header button{padding:8px 14px;font-size:14px}
 .relrow .rinit{width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:none}
 .relrow .rname{font-weight:800;font-size:14px}
 .relrow .rrel{margin-inline-start:auto;color:var(--muted);font-size:12px}
-#modal,#shareModal,#suggModal,#guideModal,#waCardModal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
-#modal.open,#shareModal.open,#suggModal.open,#guideModal.open,#waCardModal.open{display:flex}
-#modal .box,#shareModal .box,#suggModal .box,#guideModal .box,#waCardModal .box{background:var(--card);border:1px solid var(--border);border-radius:32px;box-shadow:var(--shadow);padding:22px;width:520px;max-width:96vw;max-height:92vh;overflow:auto}
+#modal,#shareModal,#suggModal,#guideModal,#waCardModal,#confirmModal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
+#modal.open,#shareModal.open,#suggModal.open,#guideModal.open,#waCardModal.open,#confirmModal.open{display:flex}
+#modal .box,#shareModal .box,#suggModal .box,#guideModal .box,#waCardModal .box,#confirmModal .box{background:var(--card);border:1px solid var(--border);border-radius:32px;box-shadow:var(--shadow);padding:22px;width:520px;max-width:96vw;max-height:92vh;overflow:auto}
 /* v38 — the add/edit person form (#modal ONLY) is top-anchored and slides
    down from the top every time it opens (Ahmed 18:54 — on his phone it read
    as appearing from the bottom). The other modals (share/suggestions/guide/
@@ -595,7 +595,12 @@ html[data-theme="dark"] .osl-pill-btn:hover{box-shadow:10px 10px 20px rgba(0,0,0
      (see test-desktop-v32.mjs arithmetic). */
 }
 @media print{#viewport{height:auto;overflow:visible}header,.toolbar,#drawer,#drawerBackdrop,#panel,#branchesView,#generationsView,footer{display:none}}
+/* v40 — the landing is hidden until auth resolves, so a signed-in user
+   never sees it flash on reload before the last tree restores (live test).
+   JS shows it explicitly in the signed-out auth branch and in exitDemo;
+   every signed-in path sets display:none. */
 /* ---- signed-out gating: no app chrome before sign-in ---- */
+#landing{display:none}
 body.signed-out{background:var(--bg)}
 body.signed-out header{display:none !important}
 body.signed-out #drawer,body.signed-out #drawerBackdrop{display:none !important}
@@ -704,7 +709,7 @@ html[data-theme="light"] main :is(button, input, select, textarea, .card, .stat,
 html[data-theme="light"] main :is(#viewport, #treesView, #newTreeName),
 html[data-theme="light"] #panel,
 html[data-theme="light"] #panel :is(button, input, select, textarea),
-html[data-theme="light"] :is(#modal, #shareModal, #suggModal, #guideModal, #waCardModal) :is(.box, button, input, select, textarea, .datefield, .alive-row, .alive-toggle, .alive-knob, .roleopt, .swatch),
+html[data-theme="light"] :is(#modal, #shareModal, #suggModal, #guideModal, #waCardModal, #confirmModal) :is(.box, button, input, select, textarea, .datefield, .alive-row, .alive-toggle, .alive-knob, .roleopt, .swatch),
 html[data-theme="light"] .calpop :is(.calcard, button){box-shadow:none}
 /* v26 — mobile header + drawer: uniform small ~36px round buttons, slim
    header, logo-only (no «أصولنا» wordmark) on mobile, and a search that
@@ -1058,7 +1063,7 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
 
 </main>
 
-<div id="landing" style="display:block">
+<div id="landing" style="display:none">
   <div class="lz-top">
     <div class="lz-brand"><img src="logo.svg" alt="شعار أصولنا"><span data-i18n="title">أصولنا</span></div>
     <nav class="lz-nav">
@@ -1179,6 +1184,18 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
     <label>قصة الحياة</label><textarea id="fStory" placeholder="أضف قصة حياة أو ملاحظات هنا..."></textarea>
     <div style="display:flex;gap:8px;margin-top:14px"><button type="submit" id="savePersonBtn">حفظ</button><button type="button" id="cancelForm" class="ghost">إلغاء</button></div>
   </form>
+</div></div>
+
+<!-- v40 — in-app confirm dialog (replaces native confirm() for deleting a
+     person). Native confirm() is auto-dismissed by browser automation
+     (returns false without showing), so «حذف» silently did nothing in the
+     live full test (5 clicks, no dialog, no delete, no error) — and it is
+     untestable in the harness. This modal works identically in real
+     browsers and in automation. -->
+<div id="confirmModal"><div class="box">
+  <h2 id="confirmTitle">تأكيد الحذف</h2>
+  <p id="confirmMsg" style="color:var(--text);margin:10px 0 0"></p>
+  <div style="display:flex;gap:8px;margin-top:14px"><button type="button" id="confirmOk" class="danger">تأكيد الحذف</button><button type="button" id="confirmCancel" class="ghost">إلغاء</button></div>
 </div></div>
 
 <div id="calPop" class="calpop">
@@ -1433,7 +1450,7 @@ document.addEventListener("click", e=>{
   // itself stopPropagation, so this never fights its toggle).
   if(!e.target.closest(".tree-card .popmenu") && !e.target.closest(".tc-menu-btn")) document.querySelectorAll("#treeList .popmenu.open").forEach(m=>m.classList.remove("open"));
 });
-document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ $("themeMenu").classList.remove("open"); const m=$("lzThemeMenu"); if(m) m.classList.remove("open"); closeAcctMenu(); $("exportMenu").classList.remove("open"); document.querySelectorAll("#treeList .popmenu.open").forEach(x=>x.classList.remove("open")); } });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ if($("confirmModal") && $("confirmModal").classList.contains("open")) closeConfirm(false); $("themeMenu").classList.remove("open"); const m=$("lzThemeMenu"); if(m) m.classList.remove("open"); closeAcctMenu(); $("exportMenu").classList.remove("open"); document.querySelectorAll("#treeList .popmenu.open").forEach(x=>x.classList.remove("open")); } });
 
 // drawer (menu)
 function openDrawer(){ $("drawer").classList.add("open"); $("drawerBackdrop").style.display="block"; }
@@ -1707,12 +1724,17 @@ const linkRoleParam=["viewer","editor","contributor"].includes(linkParams.get("r
 function isOwnerOf(tree, u){ return !!(u && tree && tree.ownerId===u.uid); }
 function canEditPersons(){ return accessRole==="owner" || accessRole==="editor"; }
 let transform={x:20,y:20,k:1};
-// v23 — big zoom-out: manual zoom floor 0.05 (a 75-person tree fits on a phone), ceiling 3. fitView may go to 0.01 so any tree always fits.
+// v23 — big zoom-out: ceiling 3. fitView may go to 0.01 so any tree always
+// fits. v40 — the manual zoom-OUT floor is ZOOM_FIT_MIN (0.01), the same
+// floor fitView uses: the old ZOOM_MIN (0.05) floor made − silently do
+// nothing after a fit had taken k below 0.05, so the bottom-left − looked
+// dead in the live test while the top-bar + worked. ZOOM_MIN is still used
+// by pinch (it may start below the floor); zoom-in still stops at ZOOM_MAX.
 const ZOOM_MIN=0.05, ZOOM_MAX=3, ZOOM_FIT_MIN=0.01;
-function zoomStep(factor){ // factor>1 zoom in, <1 zoom out; below the floor (set by fit) zoom-out does nothing, zoom-in scales smoothly
-  if(factor<1 && transform.k<=ZOOM_MIN) return;
+function zoomStep(factor){ // factor>1 zoom in, <1 zoom out; below the floor zoom-out does nothing, zoom-in scales smoothly
+  if(factor<1 && transform.k<=ZOOM_FIT_MIN) return;
   let nk=transform.k*factor;
-  if(factor<1 && nk<ZOOM_MIN) nk=ZOOM_MIN;
+  if(factor<1 && nk<ZOOM_FIT_MIN) nk=ZOOM_FIT_MIN;
   if(factor>1 && nk>ZOOM_MAX) nk=ZOOM_MAX;
   transform.k=nk;
 }
@@ -2343,7 +2365,7 @@ async function approveSuggestion(sg){
       const base={...sg.data, treeId:sg.treeId, x:null, y:null, updatedAt:serverTimestamp()};
       const ref=await addDoc(collection(db,"persons"), base);
       if(sg.relation==="father" && sg.targetId){ await updateDoc(doc(db,"persons",sg.targetId), {fatherId:ref.id}); }
-      if(sg.relation==="spouse" && sg.targetId){ await updateDoc(doc(db,"persons",sg.targetId), {spouseId:ref.id}); }
+      if(sg.relation==="spouse" && sg.targetId){ await updateDoc(doc(db,"persons",sg.targetId), {spouseId:ref.id}); await retroLinkSpouseChildren(sg.targetId, ref.id, sg.data.gender); }
     } else if(sg.type==="edit" && sg.personId){
       const d={...sg.data}; delete d.fatherId; delete d.motherId; delete d.spouseId;
       await updateDoc(doc(db,"persons",sg.personId), {...d, updatedAt:serverTimestamp()});
@@ -2690,7 +2712,15 @@ function onPersonsSnapshot(snap){
   // snapshot, so the card shows the real counts when you go back home.
   if(currentTree) treePreviewCache[currentTree.id]={count:persons.length, rows:genRowsFor(persons)};
   if(uiBusy){ pendingRender=true; return; }
-  renderTree();
+  // v40 — if the detail panel is open, re-render it from the fresh data
+  // (selectPerson re-renders the tree too, so no double render): without
+  // this, an edit saved while the panel was open left the OLD values on
+  // screen until the panel was closed and reopened (live test). If the
+  // open person is gone (deleted elsewhere), close the panel instead.
+  if(selectedId && $("panel").classList.contains("open")){
+    if(persons.some(p=>p.id===selectedId)) selectPerson(selectedId);
+    else closePanel();
+  } else renderTree();
 }
 // drag + pan
 let dragCtx=null;
@@ -2935,7 +2965,7 @@ function selectPerson(id){
     ${bcPanel?`<div class="row"><b>لون الفرع:</b> <span class="bswatch" style="background:${esc(bcPanel)}"></span>${esc(branchColorName(bcPanel))}</div>`:""}
     <h3>قصة الحياة</h3><p class="story">${esc(p.story||"لم تتم إضافة قصة حياة بعد")}</p>
     <h3>الأقارب</h3>
-    ${relRow(father,"الوالد")}${relRow(mother,"الوالدة")}${relRow(spouse,"الزوج/الزوجة")}${kids.map(k=>relRow(k,"ابن")).join("")||""}
+    ${relRow(father,"الوالد")}${relRow(mother,"الوالدة")}${relRow(spouse,"الزوج/الزوجة")}${kids.map(k=>relRow(k,k.gender==="أنثى"?"ابنة":"ابن")).join("")||""}
     ${!father && !mother && !spouse && !kids.length ? `<p style="color:var(--muted)">لا يوجد أقارب مسجلون بعد.</p>` : ""}
     ${(canEditPersons() || accessRole==="contributor") ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
       <button data-f="child">+ إضافة ابن</button><button data-f="father" class="ghost">+ إضافة أب</button><button data-f="spouse" class="ghost">+ إضافة زوج/زوجة</button>
@@ -2986,7 +3016,13 @@ $("personForm").onsubmit=async e=>{
       if(formMode==="spouse" && formTarget){ np.spouseId=formTarget.id; }
       persons.push(np);
       if(formMode==="father" && formTarget){ formTarget.fatherId=np.id; }
-      if(formMode==="spouse" && formTarget){ formTarget.spouseId=np.id; }
+      if(formMode==="spouse" && formTarget){
+        formTarget.spouseId=np.id;
+        // v40 — link the new spouse as the other parent of the partner's
+        // existing children whose other-parent slot is empty (demo: in-memory).
+        const female=np.gender==="أنثى";
+        persons.forEach(q=>{ if(q.fatherId!==formTarget.id && q.motherId!==formTarget.id) return; if(female && !q.motherId) q.motherId=np.id; if(!female && !q.fatherId) q.fatherId=np.id; });
+      }
     }
     $("modal").classList.remove("open"); closePanel(); renderTree();
     return;
@@ -3017,14 +3053,45 @@ $("personForm").onsubmit=async e=>{
       if(formMode==="spouse" && formTarget){ base.spouseId=formTarget.id; }
       const ref=await addDoc(collection(db,"persons"), base);
       if(formMode==="father" && formTarget){ await updateDoc(doc(db,"persons",formTarget.id), {fatherId:ref.id}); }
-      if(formMode==="spouse" && formTarget){ await updateDoc(doc(db,"persons",formTarget.id), {spouseId:ref.id}); }
+      if(formMode==="spouse" && formTarget){ await updateDoc(doc(db,"persons",formTarget.id), {spouseId:ref.id}); await retroLinkSpouseChildren(formTarget.id, ref.id, data.gender); }
     }
     $("modal").classList.remove("open");
   }catch(err){ showError("تعذر الحفظ: "+err.message); }
 };
+// v40 — in-app confirm dialog (see the #confirmModal markup): returns a
+// promise that resolves true on «تأكيد الحذف», false on «إلغاء», backdrop
+// click, or Escape. Replaces native confirm(), which browser automation
+// auto-dismisses (delete silently did nothing in the live full test).
+let confirmResolve=null;
+function askConfirm(msg){
+  return new Promise(res=>{
+    confirmResolve=res;
+    $("confirmMsg").textContent=msg;
+    $("confirmModal").classList.add("open");
+  });
+}
+function closeConfirm(v){ $("confirmModal").classList.remove("open"); if(confirmResolve){ const r=confirmResolve; confirmResolve=null; r(v); } }
+$("confirmOk").onclick=()=>closeConfirm(true);
+$("confirmCancel").onclick=()=>closeConfirm(false);
+$("confirmModal").onclick=e=>{ if(e.target===$("confirmModal")) closeConfirm(false); };
+// v40 — when a spouse is added, link them as the other parent of the
+// partner's existing children whose other-parent slot is still empty
+// (mother slot for a female spouse, father slot for a male spouse).
+// The add-child flow links both parents only if the spouse exists AT ADD
+// TIME, so children added before the spouse existed kept a single parent
+// and the panel showed one parent for them (live test: عمر showed سليم
+// only, while مصطفى showed both). Existing parents are never overwritten.
+async function retroLinkSpouseChildren(partnerId, spouseId, spouseGender){
+  const female = spouseGender==="أنثى";
+  for(const q of persons){
+    if(q.fatherId!==partnerId && q.motherId!==partnerId) continue;
+    if(female && !q.motherId){ await updateDoc(doc(db,"persons",q.id), {motherId:spouseId}); }
+    if(!female && !q.fatherId){ await updateDoc(doc(db,"persons",q.id), {fatherId:spouseId}); }
+  }
+}
 async function deletePerson(p){
   if(!canEditPersons()){ showError("ليس لديك صلاحية الحذف على هذه الشجرة."); return; }
-  if(!confirm("هل أنت متأكد من حذف «"+fullName(p)+"»؟")) return;
+  if(!(await askConfirm("هل أنت متأكد من حذف «"+fullName(p)+"»؟"))) return;
   if(demoMode){
     persons=persons.filter(x=>x.id!==p.id);
     persons.forEach(q=>{ if(q.fatherId===p.id) q.fatherId=null; if(q.motherId===p.id) q.motherId=null; if(q.spouseId===p.id) q.spouseId=null; });
@@ -3054,6 +3121,19 @@ $("search").addEventListener("input", ()=>{
     collapseSearch();
     jumpTo(el.dataset.id);
   });
+});
+// v40 — Enter jumps to the first suggestion exactly like clicking it
+// (live test: Enter alone did nothing, only a click worked). There is no
+// separate keyboard-highlight state, so Enter takes the first visible hit;
+// with no hits it does nothing. Escape / × / outside-tap are unchanged.
+searchInput.addEventListener("keydown", (e)=>{
+  if(e.key!=="Enter") return;
+  const first=$("suggest").querySelector("[data-id]");
+  if(!first) return;
+  e.preventDefault();
+  $("suggest").style.display="none";
+  collapseSearch();
+  jumpTo(first.dataset.id);
 });
 function jumpTo(id){
   const p=persons.find(x=>x.id===id); if(!p) return;
