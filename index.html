@@ -607,6 +607,65 @@ header#header #suggest{inset-inline-start:0;inset-inline-end:auto;width:min(300p
 #drawer .drawer-head{gap:4px;margin-bottom:6px}
 #drawer .drawer-head .drawer-brand{gap:6px}
 #drawer .drawer-head .drawer-brand img{width:32px;height:32px}
+/* v30 — (1) view pills fit + (2) tools genuinely compact (Ahmed's phone
+   re-test of v29, 13:25 EET).
+   ROOT CAUSE (1): the three view pills' min-content widths sum to 243.4px
+   but the drawer content is only 236px (260 - 2x12 padding; 232px at a
+   320px viewport). Pill min-content = border 2 + padding 8 + icon 20 +
+   gap 8 + label (Cairo 13px bold, measured with the real font:
+   الشجرة 41.4 / الفروع 36.5 / الأجيال 39.5) = 79.4 + 74.5 + 77.5 +
+   2x6 gaps = 243.4 > 236, so the last pill (الأجيال, at the drawer's left
+   edge in RTL) is cut by ~7px (11px at 320px). flex:1 cannot help:
+   min-width:auto floors each pill at its min-content — the v29 harness
+   never computed the min-content sum, so it missed this. Fix: icon
+   20->16, font 13->12, pill padding 8px 4px -> 6px 4px, wrap gap 6->4;
+   worst-case total (all labels at weight 800: 39.4/34.7/37.7) =
+   73.4+68.7+71.7 + 2x4 = 221.8 <= 232 (10px margin at 320px, 14px at
+   390px). Labels are also wrapped in .tb-lbl spans with min-width:0 +
+   ellipsis as a safety net, so the row can never overflow again.
+   ROOT CAUSE (2): the "103px/row" was a UNIT ERROR, not a CSS bug.
+   Ahmed's screenshots are 921px wide for a ~390px CSS viewport (x2.36),
+   so the tester's "620px" is screenshot pixels = ~263 CSS px — exactly
+   the computed toolsWrap total (6 rows x 38 + 5x4 gaps + 12 padding =
+   260px). Audit of every height rule confirms it: no min-height
+   anywhere, .ghost sets only bg/color, base button padding is overridden
+   by the (1,2,0) drawer rule, line-height is normal (~18px < 20px icon),
+   icon 20px, wrap/nowrap. The jsdom harness was RIGHT about ~38px rows.
+   The drawer still READS as loose because at 2.36x each 38px row renders
+   ~90 screenshot px and the tools section fills ~1/3 of the screen, so
+   the rows are tightened further anyway: padding 8->6px, font 13->12px,
+   icon 20->18px, navpill gap 4->3px, container padding 6->4px, section
+   heading tightened. New row = 6+6 + max(18, ~16) + 2 = 32px; toolsWrap
+   total = 6x32 + 5x3 + 8 = 215px (was 260px). Dark navy colors + Sehtak
+   format unchanged; desktop top bar and mobile header untouched
+   (everything scoped under #drawer). */
+#drawer .navpill{gap:3px;padding:4px}
+#drawer .navpill .nav-item{padding:6px 10px;font-size:12px}
+#drawer .navpill .nav-item svg{width:18px;height:18px}
+#drawer .drawer-sec{font-size:13px;margin:8px 2px 3px;padding-top:6px}
+#drawer #viewTabsWrap{gap:4px}
+#drawer #viewTabsWrap .nav-item{flex:1;min-width:0;padding:6px 4px;font-size:12px;justify-content:center}
+#drawer #viewTabsWrap .nav-item svg{width:16px;height:16px}
+/* v30 — mobile search opens like a normal search field (Ahmed 13:28 EET:
+   «وزر البحث بيفتح بطريقه مختلفه صلحه»; phone diagnostic 13:28-13:30).
+   The input was pointer-events:none + opacity:0 while collapsed, so every
+   tap landed on the .searchbox toggle instead — the diagnostic's "covered
+   input". The lens svg can never intercept a tap now, and the input is a
+   direct tap target in the mobile header (the toggle still forwards focus
+   as well). The × close button is visible from the moment the search
+   opens, even with an empty query (before, only the native search-cancel
+   × appeared, and only once text was typed); it collapses the search
+   completely and restores the header. Escape now closes fully: with text
+   it clears the query + suggestions only; with an empty query (or a
+   second Escape) it collapses. Header items stay hidden while the search
+   is open (the v26 overflow fix is untouched). Desktop top-bar search is
+   always open by design: the × never shows there and Escape never
+   collapses it — everything here is scoped under header#header. */
+header#header .searchbox input{pointer-events:auto}
+header#header .searchbox svg{pointer-events:none}
+#searchCloseBtn{display:none;flex:none;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--muted);box-shadow:none;padding:0;margin:0;cursor:pointer;align-items:center;justify-content:center}
+#searchBox #searchCloseBtn svg{width:18px;height:18px;flex:none;margin:0}
+header#header .searchbox.expanded #searchCloseBtn{display:inline-flex}
 /* v28 — share-modal member card (Ahmed 13:01): initial avatar + name/email
    + Arabic role badge; never a UID in the visible text */
 .member-card{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:16px;margin-bottom:8px;background:var(--card)}
@@ -630,6 +689,7 @@ html[data-theme="dark"] .member-role{color:#2DD4BF;background:rgba(45,212,191,.1
     <div class="searchbox" id="searchBox">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
       <input type="search" id="search" placeholder="ابحث عن شخص..." autocomplete="off">
+      <button type="button" id="searchCloseBtn" class="search-close" title="إغلاق البحث" aria-label="إغلاق البحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
     <div id="suggest"></div>
   </div>
@@ -676,9 +736,9 @@ html[data-theme="dark"] .member-role{color:#2DD4BF;background:rgba(45,212,191,.1
   <div class="navpill" id="allTreesSlot"><button id="allTreesBtn" class="ghost nav-item" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> <span id="allTreesLabel">كل الأشجار</span></button></div>
   <div class="drawer-sec" id="viewTabsLabel">طريقة العرض</div>
   <div class="viewtabs navpill" id="viewTabsWrap">
-    <button data-view="tree" class="active nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 7 10h3l-4 6h12l-4-6h3L12 3z"/><path d="M12 16v6"/></svg> الشجرة</button>
-    <button data-view="branches" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> الفروع</button>
-    <button data-view="generations" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg> الأجيال</button>
+    <button data-view="tree" class="active nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 7 10h3l-4 6h12l-4-6h3L12 3z"/><path d="M12 16v6"/></svg><span class="tb-lbl">الشجرة</span></button>
+    <button data-view="branches" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span class="tb-lbl">الفروع</span></button>
+    <button data-view="generations" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span class="tb-lbl">الأجيال</span></button>
   </div>
   <div class="drawer-sec" id="toolsLabel">الأدوات</div>
   <div class="navpill" id="toolsWrap">
@@ -1171,7 +1231,9 @@ try{ layoutNav(); }catch(e){ console.error("layoutNav failed:", e); }
 // clears the query) when the user is done — picking a suggestion, tapping
 // outside, or blurring with the suggestions closed.
 const searchBox=$("searchBox"), searchInput=$("search");
-function expandSearch(){ searchBox.classList.add("expanded"); const h=searchBox.closest("header"); if(h) h.classList.add("search-open"); }
+let searchGen=0; // v30 — open generation: expandSearch bumps it, so a blur
+// timer scheduled by an old close can tell a fresh re-open apart.
+function expandSearch(){ searchGen++; searchBox.classList.add("expanded"); const h=searchBox.closest("header"); if(h) h.classList.add("search-open"); }
 // v27 — collapse back to the 36px circle and restore the hidden header
 // items (logo / avatar / hamburger); also clears the query, so a stale
 // query can never keep the pill stretched across the page (Ahmed's phone:
@@ -1183,7 +1245,12 @@ function collapseSearch(){
   const h=searchBox.closest("header"); if(h) h.classList.remove("search-open");
 }
 function maybeCollapseSearch(){
+  const g=searchGen;
   setTimeout(()=>{
+    // v30 — if the search was re-opened after this blur was scheduled
+    // (e.g. the user tapped the circle right after closing it), the
+    // generation has moved on: do NOT collapse the fresh open.
+    if(g!==searchGen) return;
     const box=$("suggest");
     const suggestOpen = box && box.style.display==="block";
     // v27 — close whenever the suggestions are closed, even if the query
@@ -1195,6 +1262,22 @@ function maybeCollapseSearch(){
 searchBox.addEventListener("click", ()=>{ expandSearch(); searchInput.focus(); });
 searchInput.addEventListener("focus", expandSearch);
 searchInput.addEventListener("blur", maybeCollapseSearch);
+// v30 — mobile search close button: always visible while the search is
+// open (even with an empty query). Collapses the search completely and
+// restores the header; stopPropagation so the searchBox click handler
+// cannot re-expand it right after the collapse.
+$("searchCloseBtn").addEventListener("click", (e)=>{ e.stopPropagation(); collapseSearch(); searchInput.blur(); });
+// v30 — Escape closes the mobile search fully: with text, the first
+// Escape clears the query + suggestions only; with an empty query (or a
+// second Escape) it collapses the search and restores the header. The
+// desktop top-bar search is always open by design and is untouched.
+document.addEventListener("keydown", (e)=>{
+  if(e.key!=="Escape") return;
+  const h=searchBox.closest("header");
+  if(!h || h.id!=="header" || !searchBox.classList.contains("expanded")) return;
+  if(searchInput.value){ searchInput.value=""; const box=$("suggest"); if(box) box.style.display="none"; }
+  else collapseSearch();
+});
 // v27 — tapping anywhere outside the search closes it completely
 // (dropdown + pill + query). Before this, tapping outside with an open
 // dropdown did nothing, so the search could only be "closed" by clearing
