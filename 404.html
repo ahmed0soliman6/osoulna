@@ -4,6 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>أصولنا — شجرة العائلة</title>
+<script>
+/* v43 (A) — base-aware asset URLs. The app is served at / on Vercel but
+   under /osoulna/ on GitHub Pages, and named routes live under
+   /tree|branches|generation/… A plain relative src="logo.svg" resolves
+   to /tree/logo.svg there (Vercel answers with the app HTML, Pages 404s),
+   so the logo showed a broken-image icon on every named URL (proven by
+   curl 2026-12-09: /logo.svg 200/4,649 vs /tree/logo.svg 200/278,340 HTML
+   on Vercel, 404/278,340 HTML on Pages). This inline script runs BEFORE
+   the favicon link and every <img>, so it inserts <base> pointing at the
+   app base (/osoulna/ on Pages, / on Vercel) derived from
+   location.pathname; all relative asset refs (logo, favicon) then resolve
+   against the app base on every route, both hosts. In-page anchors
+   (#lzHero) are unaffected in practice: the landing hero anchor resolves
+   to the app root, which is the landing itself. */
+(function(){var p=location.pathname;var b=p.indexOf("/osoulna/")===0?"/osoulna/":"/";var e=document.createElement("base");e.href=b;document.head.prepend(e);})();
+</script>
 <link rel="icon" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,6 +49,16 @@ html[data-theme="dark"] .halo{display:block}
 .searchbox{display:flex;align-items:center;width:32px;height:32px;border-radius:25px;background:var(--btnbg);border:1px solid var(--border);box-shadow:var(--btnshadow);overflow:hidden;transition:width .4s ease-in-out,box-shadow .3s,border-color .3s;cursor:pointer;flex:none}
 .searchbox svg{flex:none;width:16px;height:16px;margin-inline-start:8px;color:var(--muted)}
 .searchbox input{flex:1;min-width:0;border:0;background:transparent;box-shadow:none;padding:0 8px;color:var(--text);font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s ease}
+/* v43 (B) — the collapsed pill is 32px but its hidden input still carried
+   padding:0 8px, so the flex line was 24 (icon + 8px margin) + 6 (gap) +
+   16 (input padding) = 46px inside a 32px box; with justify-content:center
+   (from .osl-pill-btn) the overflowing line centered, shifting the
+   magnifier ~7px off-center. Zero the input's padding while collapsed:
+   flex:1 + min-width:0 lets it grow to the 2px slack, so the icon lands
+   exactly at 16px. The expanded state keeps its 8px padding (this rule
+   only matches :not(.expanded)). Sibling circles (theme, EN) have no
+   hidden input, so they were already centered — untouched. */
+.searchbox:not(.expanded) input{padding:0}
 .searchbox.expanded{width:300px;max-width:60vw}
 .searchbox.expanded input{opacity:1;pointer-events:auto}
 .searchbox:focus-within{border-color:var(--accent)}
@@ -1998,14 +2024,22 @@ function branchColorOf(p, seen){
 }
 function branchColorName(c){ const f=BRANCH_COLORS.find(x=>x.value===c); return f?f.name:"—"; }
 
-// Sign-in strategy (v16): popup FIRST on every screen, including mobile.
-// The old assumption "popup is blocked on mobile" was never actually proven
-// — before v14 the buttons were dead because the module died at startup
-// (missing header id), so popup was never truly tested on Ahmed's phone.
-// With a popup the main tab stays open and listens for the auth result, so
-// the confirmation cannot get lost the way a redirect event can when Google
-// opens in another tab/app. Redirect is only the fallback when the popup
-// cannot be used at all.
+// Sign-in strategy (v43 SUPERSEDES v16's "popup FIRST on every screen"):
+// v16's popup-first was proven wrong on real mobile Chrome 2026-12-09: a
+// brand-new user on phone Chrome tapped «ابدأ مجاناً» on the plain home
+// page, completed Google's flow, and STILL got the watchdog banner — then
+// retried the same tap and failed identically. Both mechanisms lose the
+// result across tabs on Android Chrome (popup: postMessage to an opener
+// that may be discarded; redirect: pending event in per-tab
+// sessionStorage), and the retry repeated popup-first every time, so the
+// same broken path ran twice. v43: (1) touch devices use REDIRECT first —
+// a same-tab navigation to Google and back, no popup window to lose, and
+// the return URL is the page URL, so a tree link + ?role= survives;
+// desktop keeps popup-first (proven working). (2) Every attempt records
+// its method; a tap after a failed attempt uses the OTHER mechanism, so a
+// retry never repeats the path that just failed. (3) The watchdog (below)
+// re-checks getRedirectResult + auth.currentUser and auto-recovers via
+// the other mechanism, once per attempt.
 function setSigninBusy(busy){
   document.querySelectorAll("[data-signin]").forEach(b=>{ b.disabled = busy; });
 }
@@ -2020,25 +2054,68 @@ const SIGNIN_PENDING_KEY="osoulna_signin_pending";
 function markSigninPending(){ try{ localStorage.setItem(SIGNIN_PENDING_KEY, String(Date.now())); }catch(e){} }
 function clearSigninPending(){ try{ localStorage.removeItem(SIGNIN_PENDING_KEY); }catch(e){} }
 function readSigninPending(){ try{ const v=localStorage.getItem(SIGNIN_PENDING_KEY); return v?parseInt(v,10):0; }catch(e){ return 0; } }
+// v43 (D) — which mechanism the last sign-in attempt used, with its time.
+// The retry rule reads this: a tap after a failed attempt must use the
+// OTHER mechanism, never the one that just failed. Stored as
+// "popup|<ms>" or "redirect|<ms>"; only a FRESH record (<15 min) counts,
+// so a stale failure never forces the alternate path forever.
+const SIGNIN_METHOD_KEY="osoulna_signin_method";
+const SIGNIN_RECOVERED_KEY="osoulna_signin_recovered";
+function recordSigninMethod(m){ try{ localStorage.setItem(SIGNIN_METHOD_KEY, m+"|"+String(Date.now())); }catch(e){} }
+function readSigninMethod(){ try{ const v=localStorage.getItem(SIGNIN_METHOD_KEY); if(!v) return null; const p=v.split("|"); if(p.length!==2) return null; const ts=parseInt(p[1],10); if(!ts || Date.now()-ts>15*60*1000) return null; return {method:p[0], ts}; }catch(e){ return null; } }
+function clearSigninMethod(){ try{ localStorage.removeItem(SIGNIN_METHOD_KEY); }catch(e){} }
+function readSigninRecovered(){ try{ return localStorage.getItem(SIGNIN_RECOVERED_KEY)||""; }catch(e){ return ""; } }
+function clearSigninRecovered(){ try{ localStorage.removeItem(SIGNIN_RECOVERED_KEY); }catch(e){} }
+// v43 (D) — touch = phone/tablet (also the phone in-app browser, which is
+// a single WebView with no tabs to lose the result in, so redirect is
+// equally safe there). Evaluated at sign-in time, not at load. NOTE: the
+// 'ontouchstart' in window check is deliberately NOT used — jsdom defines
+// it on every window (so it would be true even on desktop), and real
+// touch devices are already caught by maxTouchPoints + coarse pointer.
+function isTouchSignIn(){
+  try{
+    if(typeof navigator!=="undefined" && navigator.maxTouchPoints>0) return true;
+    if(typeof window!=="undefined" && window.matchMedia && window.matchMedia("(pointer: coarse)").matches) return true;
+  }catch(e){}
+  return false;
+}
+// v43 (D) — the single redirect-sign-in path, used by the touch-primary
+// flow, by the popup fallback, and by the watchdog recovery. Records the
+// method and sets the cross-tab marker first so the watchdog can recover
+// if the return lands in another tab.
+function startRedirectSignIn(prov){
+  recordSigninMethod("redirect");
+  markSigninPending();
+  signInWithRedirect(auth, prov).catch(err=>{
+    setSigninBusy(false);
+    if(err.code==="auth/operation-not-allowed"||err.code==="auth/unauthorized-domain") showError("تسجيل جوجل غير مفعّل: فعّل Google في Firebase Authentication > Sign-in method، وأضف نطاق GitHub Pages في Authorized domains.");
+    else showError("تعذّر تسجيل الدخول بجوجل: " + err.message + " (" + err.code + ")");
+  });
+}
 function googleSignIn(){
   const prov=new GoogleAuthProvider();
   setSigninBusy(true);
+  // v43 (D) — pick the mechanism. Default: redirect on touch, popup on
+  // desktop. But a tap after a FAILED attempt must use the OTHER mechanism
+  // than the one that just failed — repeating the identical path is what
+  // the 2026-12-09 retry did, and it failed identically. The last failed
+  // method is only trusted while fresh (<15 min, see readSigninMethod).
+  const defaultMethod=isTouchSignIn()?"redirect":"popup";
+  const last=readSigninMethod();
+  const method=(last && last.method===defaultMethod) ? (defaultMethod==="redirect"?"popup":"redirect") : defaultMethod;
+  if(method==="redirect"){ startRedirectSignIn(prov); return; }
   let settled=false, popupTimer=null;
   // Redirect fallback: used only when the popup cannot be used at all.
   // No error is shown for the fallback itself — an error appears only if
-  // the redirect ALSO fails (see its catch below).
+  // the redirect ALSO fails (see startRedirectSignIn's catch).
   function fallbackToRedirect(){
     if(settled) return; settled=true;
     if(popupTimer){ clearTimeout(popupTimer); popupTimer=null; }
-    markSigninPending();
-    signInWithRedirect(auth, prov).catch(err=>{
-      setSigninBusy(false);
-      if(err.code==="auth/operation-not-allowed"||err.code==="auth/unauthorized-domain") showError("تسجيل جوجل غير مفعّل: فعّل Google في Firebase Authentication > Sign-in method، وأضف نطاق GitHub Pages في Authorized domains.");
-      else showError("تعذر تسجيل الدخول بجوجل: " + err.message + " (" + err.code + ")");
-    });
+    startRedirectSignIn(prov);
   }
   let popupPromise;
   try{
+    recordSigninMethod("popup");
     popupPromise=signInWithPopup(auth, prov);
   }catch(err){
     fallbackToRedirect();
@@ -2053,7 +2130,7 @@ function googleSignIn(){
     if(settled) return; settled=true;
     if(popupTimer){ clearTimeout(popupTimer); popupTimer=null; }
     setSigninBusy(false);
-    if(res && res.user) clearSigninPending();
+    if(res && res.user){ clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); }
     // onAuthStateChanged switches the UI to the signed-in app.
   }).catch(()=>{
     // ANY popup failure (blocked, closed by user, cancelled, network, …)
@@ -2064,26 +2141,72 @@ function googleSignIn(){
 }
 // handle the return from a redirect sign-in (mobile): onAuthStateChanged below
 // picks the user up, but surface redirect errors instead of failing silently.
-if(auth) getRedirectResult(auth).then(res=>{ if(res && res.user) clearSigninPending(); }).catch(err=>{
+if(auth) getRedirectResult(auth).then(res=>{ if(res && res.user){ clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); } }).catch(err=>{
   setSigninBusy(false);
   if(err && err.code && err.code!=="auth/no-auth-event"){
     if(err.code==="auth/operation-not-allowed"||err.code==="auth/unauthorized-domain") showError("تسجيل جوجل غير مفعّل: فعّل Google في Firebase Authentication > Sign-in method، وأضف نطاق GitHub Pages في Authorized domains.");
     else showError("تعذر تسجيل الدخول بجوجل: " + err.message + " (" + err.code + ")");
   }
 });
-// Watchdog for a LOST redirect: if a redirect sign-in was started (marker set)
-// but we are still signed out after auth settles, the redirect result never
-// arrived in this tab — say so visibly instead of leaving the user on the
-// landing page wondering. The UI switch itself stays driven ONLY by
-// onAuthStateChanged below; this only shows an error. The message clears
-// itself via clearError() if sign-in completes later.
+// Watchdog for a LOST redirect (v43 SUPERSEDES the v15 message-only
+// watchdog): if a redirect sign-in was started (marker set) but we are
+// still signed out after auth settles, the redirect result never arrived
+// in this tab. The v15 watchdog only TOLD the user to tap again — and the
+// retry ran the same popup-first path and failed identically (2026-12-09:
+// a brand-new user on phone Chrome, home page, completed Google's flow
+// twice, banner every time). v43 RECOVERS instead of narrating:
+//  1. re-check getRedirectResult (it may have landed late) AND
+//     auth.currentUser (the SDK's ground truth — if Google signed the user
+//     in but onAuthStateChanged hasn't fired yet, sign-in IS complete);
+//  2. if still signed out, re-initiate via the OTHER mechanism than the
+//     one that just failed — exactly ONCE per attempt (guarded by
+//     osoulna_signin_recovered, which records the marker timestamp already
+//     recovered; a genuinely new attempt gets a new marker, so the guard
+//     can never loop and never blocks a new sign-in). An automatic
+//     re-initiation needs no user gesture only for a REDIRECT (a navigation);
+//     a popup opened without a gesture would be blocked, so when the failed
+//     method was redirect the watchdog does NOT auto re-navigate — it shows
+//     the manual message and the NEXT tap alternates to popup (googleSignIn
+//     reads the recorded method). The UI switch itself stays driven ONLY by
+//     onAuthStateChanged; the manual message clears itself via clearError()
+//     if sign-in completes later. The pending marker is cleared on the
+//     manual path so the banner cannot fire on every load forever — but the
+//     recorded METHOD is kept, so the next tap still alternates.
+function tryRecoverSignIn(markerTs){
+  if(readSigninRecovered()===String(markerTs)) return false; // already recovered this attempt — never loop
+  try{ localStorage.setItem(SIGNIN_RECOVERED_KEY, String(markerTs)); }catch(e){}
+  const prov=new GoogleAuthProvider();
+  try{ startRedirectSignIn(prov); }catch(e){ return false; }
+  return true;
+}
 (function watchPendingSignIn(){
   const started=readSigninPending(); if(!started) return;
-  if(Date.now()-started > 15*60*1000){ clearSigninPending(); return; }
+  if(Date.now()-started > 15*60*1000){ clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); return; }
   setTimeout(()=>{
-    if(user){ clearSigninPending(); return; }
-    clearSigninPending(); setSigninBusy(false);
-    showError("لم يكتمل تسجيل الدخول: يبدو أن صفحة جوجل فُتحت في تبويب آخر فلم يصل تأكيد الدخول. اضغط «ابدأ مجاناً» مرة أخرى وأكمل الدخول في نفس التبويب.");
+    // Signed in already (listener may lag the SDK)? Then we are done.
+    if(user || (auth && auth.currentUser)){ clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); return; }
+    // The redirect result may have landed late — check once first.
+    const p=auth ? getRedirectResult(auth) : Promise.resolve(null);
+    p.then(res=>{
+      if(res && res.user){ clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); return; }
+      if(user || (auth && auth.currentUser)){ clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); return; }
+      const last=readSigninMethod();
+      // Auto-recover ONLY when the failed path was the popup (or unknown):
+      // the recovery is a redirect — a DIFFERENT mechanism, and a
+      // navigation needs no user gesture. When the failed path was already
+      // a redirect, auto re-navigating would repeat the identical failing
+      // path, so fall through to the manual message; the next tap then
+      // alternates to popup via googleSignIn's method rule.
+      if((!last || last.method==="popup") && tryRecoverSignIn(started)) return;
+      clearSigninPending(); clearSigninRecovered(); setSigninBusy(false);
+      showError("لم يكتمل تسجيل الدخول: يبدو أن صفحة جوجل فُتحت في تبويب آخر فلم يصل تأكيد الدخول. اضغط «ابدأ مجاناً» مرة أخرى وأكمل الدخول في نفس التبويب.");
+    }).catch(()=>{
+      if(user || (auth && auth.currentUser)){ clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); return; }
+      const last=readSigninMethod();
+      if((!last || last.method==="popup") && tryRecoverSignIn(started)) return;
+      clearSigninPending(); clearSigninRecovered(); setSigninBusy(false);
+      showError("لم يكتمل تسجيل الدخول: يبدو أن صفحة جوجل فُتحت في تبويب آخر فلم يصل تأكيد الدخول. اضغط «ابدأ مجاناً» مرة أخرى وأكمل الدخول في نفس التبويب.");
+    });
   }, 5000);
 })();
 $("loginBtn") && document.addEventListener("click", e=>{
@@ -2155,9 +2278,10 @@ function exitDemo(showLanding){
 
 let unsubTrees=null, unsubPersons=null, unsubSugg=null;
 if(auth) onAuthStateChanged(auth, u=>{
+  const wasSignedIn=!!user; // v43 (C) — a real sign-out vs a first load
   user=u; clearError();
   if(u){
-    clearSigninPending();
+    clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); // v43 (D) — a completed sign-in clears every sign-in marker
     // v26 — the drawer no longer shows the user's name/email (Ahmed's
     // request): identity lives in the header avatar + its account menu
     // (name/email/sign-out there are untouched). Leave the drawer
@@ -2222,7 +2346,19 @@ if(auth) onAuthStateChanged(auth, u=>{
     // v41 — signed out: a demo route (/tree/<slug>-demo) opens the
     // in-memory demo tree with no sign-in; any other named route or a
     // ?tree= link asks for Google sign-in (same message as before).
-    if(namedRoute.kind==="view" && namedRoute.treeId==="demo") openDemo();
+    // v43 (C) — SIGN-OUT GOES HOME: when this is a real sign-out
+    // (wasSignedIn) the address bar must leave /tree/<slug>-<id> and show
+    // the home page, with no per-tree sign-in message. The saved-tree keys
+    // (osoulna_currentTree / osoulna_currentRole) are KEPT — goHome() is
+    // NOT called because it clears them — so the next sign-in still
+    // restores the last tree exactly as before (a ?tree= link reopens via
+    // the signed-in branch; a named route restores via the saved keys on
+    // reload). Only an initial signed-out load (never signed in this
+    // session) keeps the old behavior, so a share link still explains
+    // itself. The demo branch also respects wasSignedIn: a sign-out never
+    // reopens the demo.
+    if(namedRoute.kind==="view" && namedRoute.treeId==="demo" && !wasSignedIn) openDemo();
+    else if(wasSignedIn) syncListUrl(true);
     else if(linkTreeId || namedRoute.kind==="view") showError("سجّل دخولك بجوجل لفتح هذه الشجرة.");
   }
 });
