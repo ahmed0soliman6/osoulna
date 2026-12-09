@@ -32,15 +32,19 @@ html[data-theme="dark"] .halo{display:block}
 .searchbox:focus-within{border-color:var(--accent)}
 /* slide-in drawer */
 #drawerBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:44;display:none}
-#drawer{position:fixed;top:0;bottom:0;width:300px;max-width:84vw;background:var(--card);border-inline-end:1px solid var(--border);box-shadow:var(--shadow);z-index:45;padding:14px 16px 20px;overflow:auto;transition:transform .35s ease}
+#drawer{position:fixed;top:0;bottom:0;width:300px;max-width:84vw;background:#0d1524;color:#dbe7f3;border-inline-end:1px solid rgba(255,255,255,.1);box-shadow:none;z-index:45;padding:14px 16px 20px;overflow:auto;transition:transform .35s ease}
 /* drawer follows the language direction: right in Arabic, left in English */
 html[dir="rtl"] #drawer{right:0;left:auto;transform:translateX(105%)}
 html[dir="ltr"] #drawer{left:0;right:auto;transform:translateX(-105%)}
 #drawer.open{transform:translateX(0)}
-/* mobile header: hamburger sits on the drawer side (right in Arabic, left in English) */
+/* CRITICAL: the directional hidden rules above are (0,1,1,1) and beat
+   #drawer.open (0,1,1,0) — without these (0,1,2,1) open rules the drawer
+   stays off-canvas forever (v19 regression, found on Ahmed's phone). */
+html[dir="rtl"] #drawer.open,html[dir="ltr"] #drawer.open{transform:translateX(0)}
+/* mobile header: hamburger is FIRST (far right in Arabic, far left in English) */
 html[dir="rtl"] #logoBox{order:0}
 html[dir="rtl"] #brandBox{order:1}
-html[dir="rtl"] #menuBtn{order:2}
+html[dir="rtl"] #menuBtn{order:-1}
 html[dir="rtl"] #headerSpacer{order:3}
 html[dir="rtl"] #searchWrap{order:4}
 html[dir="rtl"] #acctWrap{order:5}
@@ -57,6 +61,9 @@ html[dir="ltr"] #menuBtn{order:-1}
 #headerNav #drawerAuth .nav-item{width:auto}
 #headerNav .drawer-user{max-width:160px}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.drawer-head .drawer-brand{display:flex;align-items:center;gap:8px;min-width:0}
+.drawer-head .drawer-brand img{width:36px;height:36px;border-radius:10px;flex:none}
+.drawer-head .drawer-brand strong{font-size:18px}
 .drawer-sec{color:var(--muted);font-size:13px;font-weight:700;margin:14px 2px 6px;border-top:1px solid var(--border);padding-top:12px}
 #drawerAuth{display:flex;flex-direction:column;gap:6px}
 #drawerAuth .nav-item{width:100%;padding:12px 20px;text-align:center}
@@ -71,19 +78,22 @@ html[dir="ltr"] #menuBtn{order:-1}
 .drawer-user{font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* "all trees" button in the side menu: full-width pill under the user block */
 #allTreesBtn{justify-content:center;font-weight:800}
-/* dark mode: mobile drawer uses the exact desktop-sidebar colours */
-html[data-theme="dark"] #drawer{background:#0d1524;color:#dbe7f3;border-inline-end-color:rgba(255,255,255,.1)}
-html[data-theme="dark"] #drawer .drawer-head strong{color:#fff}
-html[data-theme="dark"] #drawer .drawer-sec{color:#8fa8b3;border-top-color:rgba(255,255,255,.1)}
-html[data-theme="dark"] #drawer .navpill{background:transparent;border:0}
-html[data-theme="dark"] #drawer .navpill .nav-item{background:transparent;color:#dbe7f3}
-html[data-theme="dark"] #drawer .navpill .nav-item:hover{background:rgba(255,255,255,.05)}
-html[data-theme="dark"] #drawer .navpill .nav-item.active{background:#1a2639;color:#2DD4BF;border-color:rgba(45,212,191,.35);border-inline-end:4px solid #00d5ff}
-html[data-theme="dark"] #drawer .drawer-user{color:#fff}
-html[data-theme="dark"] #drawer #drawerAuth .nav-item{background:#1a2639;color:#00d5ff;border-color:rgba(255,255,255,.12)}
-html[data-theme="dark"] #drawer #themeBtn{background:#1a2639;color:#00d5ff;border-color:rgba(255,255,255,.12)}
-html[data-theme="dark"] #drawer #drawerClose{background:#1a2639;color:#dbe7f3;border-color:rgba(255,255,255,.12)}
-html[data-theme="dark"] #drawer #suggCount{background:#0D9488;color:#fff}
+/* drawer always looks like the desktop sidebar: dark navy in BOTH themes
+   (not theme-dependent) — same background, text and cyan accent as #sidebar */
+#drawer{background:#0d1524;color:#dbe7f3;border-inline-end-color:rgba(255,255,255,.1)}
+#drawer .drawer-head strong{color:#fff}
+#drawer .drawer-sec{color:#8fa8b3;border-top-color:rgba(255,255,255,.1)}
+#drawer .navpill{background:transparent;border:0}
+#drawer .navpill .nav-item{background:transparent;color:#dbe7f3}
+#drawer .navpill .nav-item:hover{background:rgba(255,255,255,.05)}
+#drawer .navpill .nav-item.active{background:#1a2639;color:#2DD4BF;border-color:rgba(45,212,191,.35);border-inline-end:4px solid #00d5ff}
+#drawer .drawer-user{color:#fff}
+#drawer #drawerAuth .nav-item{background:#1a2639;color:#00d5ff;border-color:rgba(255,255,255,.12)}
+#drawer #themeBtn{background:#1a2639;color:#00d5ff;border-color:rgba(255,255,255,.12)}
+#drawer #drawerClose{background:#1a2639;color:#dbe7f3;border-color:rgba(255,255,255,.12)}
+#drawer #suggCount{background:#0D9488;color:#fff}
+/* top-row language pill in the drawer, same as the sidebar's: dark chip, cyan text */
+#drawer .drawer-toprow .navpill .nav-item{background:#1a2639;color:#00d5ff;border:1px solid rgba(255,255,255,.12);box-shadow:none}
 /* view tabs: pill buttons; active tab is a solid accent pill, no animation */
 .navpill{display:flex;flex-direction:column;gap:8px;background:var(--card2);border:1px solid var(--border);border-radius:18px;padding:10px}
 .nav-item{position:relative;border-radius:50px;transition:background .3s,color .3s,box-shadow .2s}
@@ -248,7 +258,7 @@ header button{padding:8px 14px;font-size:14px}
 #modal textarea{min-height:90px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
-.tree-item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid var(--border)}
+.tree-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--border)}
 
 /* custom in-site date picker (Juzurna style) */
 .datefield{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px 16px;border:1px solid var(--border);border-radius:50px;background:var(--input);color:var(--text);box-shadow:var(--inputshadow);font-size:15px;font-weight:400;text-align:start}
@@ -393,7 +403,7 @@ html{scroll-padding-top:76px}
 .lz-start:active{box-shadow:var(--btnpress)}
 .lz-error{max-width:1200px;margin:16px auto 0;padding:12px 18px;background:var(--errbg);border:1px solid var(--errborder);color:var(--errtext);border-radius:14px}
 .lz-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;max-width:1200px;margin:0 auto;padding:72px 28px 40px;align-items:center;scroll-margin-top:76px}
-.lz-hero h1{font-size:clamp(36px,4.6vw,58px);line-height:1.25;font-weight:900;margin:0 0 18px;color:var(--text)}
+.lz-hero h1{font-size:clamp(36px,4.6vw,58px);line-height:1.45;font-weight:900;margin:0 0 18px;color:var(--text)}
 .lz-hero h1::after{content:"";display:block;width:120px;height:4px;border-radius:4px;background:var(--accent);margin-top:14px}
 .lz-acc{color:var(--accent)}
 .lz-lead{font-size:18px;line-height:1.9;color:var(--muted);margin:0 0 20px}
@@ -488,7 +498,7 @@ html{scroll-padding-top:76px}
 <div id="drawerBackdrop"></div>
 <aside id="drawer" aria-label="القائمة">
   <div class="drawer-head">
-    <strong>القائمة</strong>
+    <span class="drawer-brand"><img src="logo.svg" alt="شعار أصولنا"><strong>أصولنا</strong></span>
     <button class="ghost icon-btn" id="drawerClose" title="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
   <div id="drawerTopRow" class="drawer-toprow"></div>
@@ -935,7 +945,7 @@ const mqDesktop=window.matchMedia("(min-width:769px)");
 function layoutNav(){
   if(mqDesktop.matches){
     $("sbBrandSlot").append($("logoBox"),$("brandBox"));
-    $("sbTopBtns").append($("themeWrap"),$("langWrap"));
+    $("sbTopBtns").append($("langWrap"),$("themeWrap"));
     $("sbSearchSlot").append($("searchWrap"));
     $("sbUserSlot").append($("acctWrap"),$("drawerAuth"));
     $("sbUserSlot").after($("allTreesSlot"));
@@ -1259,7 +1269,7 @@ if(auth) onAuthStateChanged(auth, u=>{
 function renderTrees(){
   const el=$("treeList"); if(!el) return;
   if(!trees.length){ el.innerHTML="<p style='color:var(--muted)'>لا توجد أشجار بعد — أنشئ أول شجرة.</p>"; return; }
-  el.innerHTML = trees.map(t=>`<div class="tree-item"><div><b>${esc(t.name||"شجرة")}</b><div style="color:var(--muted);font-size:13px">${t.ownerEmail||""}</div></div><button data-open="${t.id}">فتح الشجرة</button></div>`).join("");
+  el.innerHTML = trees.map(t=>`<div class="tree-item"><div style="min-width:0;flex:1"><b>${esc(t.name||"شجرة")}</b><div style="color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:start">${t.ownerEmail||""}</div></div><button data-open="${t.id}" style="flex:none">فتح الشجرة</button></div>`).join("");
   el.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openTree(b.dataset.open));
 }
 $("createTreeBtn").onclick=async()=>{
