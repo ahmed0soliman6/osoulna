@@ -323,6 +323,24 @@ header button{padding:8px 14px;font-size:14px}
 #modal,#shareModal,#suggModal,#guideModal,#waCardModal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
 #modal.open,#shareModal.open,#suggModal.open,#guideModal.open,#waCardModal.open{display:flex}
 #modal .box,#shareModal .box,#suggModal .box,#guideModal .box,#waCardModal .box{background:var(--card);border:1px solid var(--border);border-radius:32px;box-shadow:var(--shadow);padding:22px;width:520px;max-width:96vw;max-height:92vh;overflow:auto}
+/* v38 — the add/edit person form (#modal ONLY) is top-anchored and slides
+   down from the top every time it opens (Ahmed 18:54 — on his phone it read
+   as appearing from the bottom). The other modals (share/suggestions/guide/
+   WhatsApp card) stay centered. The box keeps max-height:92vh so a tall
+   form scrolls inside. */
+#modal{align-items:flex-start;padding-top:16px}
+@keyframes modalSlideDown{from{transform:translateY(-12px);opacity:0}to{transform:translateY(0);opacity:1}}
+#modal.open .box{animation:modalSlideDown .2s ease}
+/* v38 — person form type slightly smaller, scoped to #modal .box only
+   (not site-wide). Pre-v38: title 24px (h2 browser default), labels and
+   inputs/textarea 16px (inherited), .datefield 15px, .alive-label 17px.
+   Post-v38: title 22px, labels/inputs/textarea 15px, .datefield 14px,
+   .alive-label 15px. */
+#modal .box h2{font-size:22px}
+#modal .box label{font-size:15px}
+#modal .box input,#modal .box select,#modal .box textarea{font-size:15px}
+#modal .box .datefield{font-size:14px}
+#modal .box .alive-label{font-size:15px}
 .roleopt{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;cursor:pointer;margin-bottom:8px}
 #shareModal .roleopt input[type=radio]{-webkit-appearance:none;appearance:none;width:22px !important;height:22px !important;border-radius:50%;border:2px solid var(--muted);background:var(--card);flex:none;margin-top:2px;padding:0 !important;cursor:pointer;box-shadow:none}
 #shareModal .roleopt input[type=radio]:checked{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px var(--card)}
@@ -1136,8 +1154,8 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
     <label>الجنس</label>
     <div style="display:flex;gap:8px"><button type="button" id="gMale" class="ghost">♂ ذكر</button><button type="button" id="gFemale" class="ghost">♀ أنثى</button></div>
     <div><label>تاريخ الميلاد</label><button type="button" class="datefield" id="fBirthField"><span id="fBirthLabel">اختر التاريخ</span><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span></button><input type="hidden" id="fBirthVal"></div>
-    <div><label>تاريخ الوفاة</label><button type="button" class="datefield" id="fDeathField"><span id="fDeathLabel">اختر التاريخ</span><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span></button><input type="hidden" id="fDeathVal"></div>
     <div class="alive-row"><span class="alive-label">على قيد الحياة</span><button type="button" id="fAliveToggle" class="alive-toggle on" role="switch" aria-checked="true" aria-label="على قيد الحياة"><span class="alive-knob"></span></button><input type="checkbox" id="fAlive" checked style="display:none"></div>
+    <div><label>تاريخ الوفاة</label><button type="button" class="datefield" id="fDeathField"><span id="fDeathLabel">اختر التاريخ</span><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span></button><input type="hidden" id="fDeathVal"></div>
     <label>لون الفرع</label>
     <div id="branchColors" class="swatches"></div>
     <label>رقم الجوال</label><input id="fPhone" type="tel" dir="ltr">
@@ -1941,7 +1959,11 @@ if(auth) onAuthStateChanged(auth, u=>{
           openSharedTree(linkTreeId, linkRoleParam);
         } else if(saved && (!currentTree || currentTree.id!==saved)){
           if(trees.some(t=>t.id===saved)) openTree(saved);
-          else openSharedTree(saved, savedRole);
+          // v38 — the saved-tree restore is SILENT: a stale saved id must
+          // fall back to the list without the private-tree banner and
+          // clear the saved id (openSharedTree's silent path). An explicit
+          // share link (?tree=) above keeps showing its error.
+          else openSharedTree(saved, savedRole, true);
         }
       }catch(e){}
     }, err=>{ if(!user) return; if(err.code==="permission-denied") showError("تعذّر تحميل الأشجار: رفض Firestore الوصول. تأكد من نشر قواعد أصولنا في Firebase Console ومن تسجيل الدخول بحسابك."); else showError("تعذر قراءة الأشجار من Firestore: "+err.message); });
@@ -2120,6 +2142,7 @@ function openTree(id, treeDoc){
   accessRole="owner";
   needFit=true;
   clearUndo();
+  clearError(); // v38 — a successful open clears any stale banner (e.g. from a failed sign-in restore)
   try{ localStorage.setItem("osoulna_currentTree", id); localStorage.setItem("osoulna_currentRole", "owner"); }catch(e){}
   setTreeName(currentTree.name);
   $("treesView").style.display="none"; $("treeView").style.display="block"; $("landing").style.display="none";
@@ -2133,6 +2156,18 @@ function openTree(id, treeDoc){
 // v31 — role ranks + Arabic labels (shared by invite redemption + member cards)
 const ROLE_RANK={viewer:1, contributor:2, editor:3};
 const ROLE_AR={viewer:"مشاهد", contributor:"مساهم", editor:"محرر"};
+// v38 — silent fallback for an AUTOMATIC sign-in restore: the saved tree id
+// (localStorage osoulna_currentTree) is stale (deleted / never shared with
+// this user / an old test id). Never show the «هذه الشجرة خاصة.» banner for
+// it — drop the stale saved id so the failed restore does not repeat at
+// every sign-in, and show the trees list. If the failed tree is the one
+// currently open (persons-listener denial), close it to the list; if
+// another tree is open, leave it alone.
+function silentRestoreFail(id){
+  try{ localStorage.removeItem("osoulna_currentTree"); localStorage.removeItem("osoulna_currentRole"); }catch(e){}
+  if(currentTree && currentTree.id===id) goHome();
+  clearError();
+}
 // Open a tree from a share link (?tree=<id>&role=<viewer|editor|contributor>, default viewer).
 // The role comes ONLY from the members record (or public=viewer); the link role is the
 // requested invite role and is redeemed only if an owner-created invite exists for it.
@@ -2149,16 +2184,19 @@ const ROLE_AR={viewer:"مشاهد", contributor:"مساهم", editor:"محرر"}
 // UPGRADE it when the link role outranks the saved role (viewer <
 // contributor < editor); a lower-role link NEVER downgrades a higher saved
 // role; (3) only then load the tree + persons under the (possibly new) role.
-async function openSharedTree(id, requestedRole){
+async function openSharedTree(id, requestedRole, silent){
   requestedRole = requestedRole || "viewer";
   if(openingId===id || (currentTree && currentTree.id===id)) return;
   if(!user){ showError("سجّل دخولك بجوجل لفتح هذه الشجرة."); return; }
   openingId=id;
+  // v38 — fail() routes every failure below: a silent restore falls back
+  // quietly (silentRestoreFail), an explicit share link shows its error.
+  const fail = (msg) => { if(silent) silentRestoreFail(id); else showError(msg); };
   try{
     let snap;
     try{ snap = await getDoc(doc(db,"trees",id)); }
-    catch(e){ if(e.code==="permission-denied") showError("هذه الشجرة خاصة."); else showError("تعذّر فتح الشجرة: "+e.message); return; }
-    if(!snap.exists()){ showError("الشجرة غير موجودة."); return; }
+    catch(e){ if(e.code==="permission-denied") fail("هذه الشجرة خاصة."); else fail("تعذّر فتح الشجرة: "+e.message); return; }
+    if(!snap.exists()){ fail("الشجرة غير موجودة."); return; }
     const tree={id:snap.id, ...snap.data()};
     if(isOwnerOf(tree, user)){ openTree(id, tree); return; }
     // v31 — redeem FIRST: read the member record AND the invite for the
@@ -2209,16 +2247,23 @@ async function openSharedTree(id, requestedRole){
     // role — the upgrade can only happen with a real invite token.
     if(!role && tree.public===true) role="viewer";
     if(!role){
-      showError(hadInvite ? "هذه الشجرة خاصة — لديك دعوة، لكن يحتاج المالك إضافتك من قائمة الأعضاء في نافذة المشاركة." : "هذه الشجرة خاصة.");
+      fail(hadInvite ? "هذه الشجرة خاصة — لديك دعوة، لكن يحتاج المالك إضافتك من قائمة الأعضاء في نافذة المشاركة." : "هذه الشجرة خاصة.");
       return;
     }
     accessRole=role; currentTree=tree;
     clearUndo();
+    clearError(); // v38 — a successful open clears any stale banner
     try{ localStorage.setItem("osoulna_currentTree", id); localStorage.setItem("osoulna_currentRole", role); }catch(e){}
     setTreeName(tree.name);
     $("treesView").style.display="none"; $("treeView").style.display="block"; $("landing").style.display="none";
     if(unsubPersons) unsubPersons();
-    unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap2=>onPersonsSnapshot(snap2), err=>{ if(!user) return; if(err.code==="permission-denied") showError("هذه الشجرة خاصة."); else showError("تعذر قراءة الأشخاص: "+err.message); });
+    // v38 — restorePending is true only until the first persons snapshot
+    // arrives: a persons-listener denial during a silent restore falls
+    // back to the list (silentRestoreFail) instead of showing the banner.
+    // Once the first snapshot lands, the restore has succeeded, so a later
+    // listener error shows the normal error.
+    let restorePending = !!silent;
+    unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap2=>{ restorePending=false; onPersonsSnapshot(snap2); }, err=>{ if(!user) return; if(restorePending){ restorePending=false; silentRestoreFail(id); return; } if(err.code==="permission-denied") showError("هذه الشجرة خاصة."); else showError("تعذر قراءة الأشخاص: "+err.message); });
     needFit=true;
     applyRoleUI();
     syncTopbar();
