@@ -355,7 +355,9 @@ header button{padding:8px 14px;font-size:14px}
 #newTreeName{box-shadow:var(--inputshadow)}
 #modal textarea{min-height:90px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
+/* v39 — the plain signed-in-app footer was deleted (Ahmed 19:04), so its
+   footer{...} rule goes with it. The landing .lz-footer keeps its own
+   rule; the print-media footer rule and the signed-out rule are untouched. */
 .tree-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--border)}
 /* v36 — trees-list page, Juzurna-like LAYOUT in Osoulna's OWN theme
    (Ahmed 17:08; standing correction: layout/approach only, NEVER
@@ -773,9 +775,24 @@ header#header #suggest{inset-inline-start:0;inset-inline-end:auto;width:min(300p
   .toolbar{flex-wrap:nowrap;gap:6px}
   .toolbar #treeName{display:none}
   .toolbar #zoomIn,.toolbar #zoomOut{display:none}
-  .toolbar #layoutBtn,.toolbar #fitBtn,.toolbar #addRootBtn{flex:0 1 auto;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 6px;font-size:12px;white-space:nowrap}
+  .toolbar #layoutBtn,.toolbar #fitBtn,.toolbar #addRootBtn,.toolbar #undoBtn{flex:0 1 auto;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 6px;font-size:12px;white-space:nowrap}
   .toolbar #layoutBtn svg{flex:none}
   .toolbar #layoutBtn .tb-lbl,.toolbar #fitBtn .tb-lbl,.toolbar #addRootBtn .tb-lbl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* v39 — mobile undo is icon-only (Ahmed 19:03). The «تراجع» label does
+     not fit in the one-row toolbar: measured with real Cairo 12px/700
+     (PIL/libraqm, same method as v36) the 4-pill content width is
+     layout 102.8 + fit 71.2 + add 92.2 + undo-with-label 63.3 + 3x6 gaps
+     = 347.5, and even icon-only undo (18 + 12 + 2 = 32) totals 316.2
+     against 284 available at 320px (320 - 2x18 main padding) — a 32.2
+     deficit, so NO 4th pill can fit at 320px without shrinking the
+     other three (forbidden). Icon-only DOES fit at 360px (316.2 <= 324)
+     and at Ahmed's 390px phone (316.2 <= 354); at 320px the existing
+     flex-shrink + ellipsis on the three labeled pills absorbs the
+     32.2 without wrapping or overflow, and the undo button itself
+     never shrinks (flex:0 0 auto) so its 18px icon is never clipped.
+     The label stays on desktop; title="تراجع" stays everywhere. */
+  .toolbar #undoBtn{flex:0 0 auto}
+  .toolbar #undoBtn .tb-lbl{display:none}
 }
 /* v28 — mobile drawer restyled like صحتك في دقيقة (Ahmed 13:00 EET):
    Sehtak's FORMAT only — layout, icons, sizes. The COLORS stay the
@@ -1248,8 +1265,8 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
   <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button type="button" id="guideDemoBtn" class="ghost">جرّب شجرة نموذجية</button><button type="button" id="closeGuideBtn" class="ghost">إغلاق</button></div>
 </div></div>
 
-<footer>أصولنا — منصة مفتوحة لشجرة العائلة · Firebase + Google · إصدار تجريبي للاختبار على GitHub Pages</footer>
-
+<!-- v39 — the plain signed-in-app footer lived here (Ahmed 19:04); the
+     element is deleted, the landing .lz-footer above is untouched. -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -1591,10 +1608,14 @@ function layoutNav(){
     $("drawer").append($("drawerAuth"),$("allTreesSlot"),$("viewTabsLabel"),$("viewTabsWrap"),$("toolsLabel"),$("toolsWrap"));
     // v24 — restore the buttons the desktop top bar borrowed
     $("toolsWrap").append($("exportBtn"),$("printBtn"),$("shareBtn"),$("waCardBtn"),$("suggBtn"),$("guideBtn"));
-    // v32 — restore the buttons the desktop toolbar borrowed: undo back
-    // into the top bar (hidden on mobile, exactly as before v32),
-    // auto-layout back before the tree name.
-    $("tbEnd").prepend($("undoBtn"));
+    // v39 — undo stays in the toolbar on mobile too (Ahmed 2026-12-09
+    // 19:03: «أضف زر تراجع بجوار إضافة شخص»): it is appended after
+    // «+ إضافة شخص», next to it in the one-row toolbar, icon-only on
+    // mobile (see the CSS below). v39 SUPERSEDES the v32 note that put
+    // undo back into tbEnd (hidden on mobile). append() is idempotent
+    // across repeated layoutNav calls — the button just stays last.
+    // Auto-layout back before the tree name, as before.
+    document.querySelector(".toolbar").append($("undoBtn"));
     document.querySelector(".toolbar").insertBefore($("layoutBtn"), $("treeName"));
     $("themeWrap").classList.add("in-drawer");
   }
