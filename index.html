@@ -374,15 +374,31 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
   .tb-brand .brand h1{font-size:20px}
   .tb-brand .brand .sub{display:none}
   .tb-tree{display:flex;align-items:center;gap:8px;min-width:0;font-weight:900;font-size:17px;color:var(--text);white-space:nowrap}
-  .tb-tree svg{width:22px;height:22px;color:var(--accent);flex:none}
+  /* v25 — the tree-chip icon only: the old `.tb-tree svg` selector also
+     matched #topbar itself (syncTopbar puts class tb-tree on the bar),
+     so in tree view it accidentally sized EVERY topbar SVG to 22px and
+     masked the missing per-button sizing — in trees-list view (class
+     tb-trees) it did not apply, and the guide button's SVG fell back to
+     the browser default 300x150px, blowing the button to ~150px tall. */
+  #tbTreeSlot svg{width:22px;height:22px;color:var(--accent);flex:none}
   .tb-tree strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
   .tb-home{white-space:nowrap}
   .tb-center{flex:1;display:flex;justify-content:center;min-width:0}
   .tb-center .search-wrap{width:100%;max-width:340px;display:flex;justify-content:center}
-  #topbar .searchbox.expanded{width:100%;max-width:340px}
-  #topbar.search-open .tb-start{display:none}
+  /* v25 FIX 2 — desktop search is ALWAYS visible (Juzurna): a full input,
+     never a collapsed lens. The old `.expanded` rule + the
+     `#topbar.search-open .tb-start{display:none}` rule hid the tree name
+     and «الرئيسية» whenever the search opened — both are gone on desktop.
+     Mobile (<1024px) keeps the animated circle→pill exactly as before. */
+  #topbar .searchbox{width:100%;max-width:340px;cursor:text}
+  #topbar .searchbox input{opacity:1;pointer-events:auto}
   .tb-end{display:flex;align-items:center;gap:6px;flex:none}
-  #topbar .tb-btn{padding:8px 12px;font-size:13px;white-space:nowrap}
+  #topbar .tb-btn{padding:8px 12px;font-size:13px;white-space:nowrap;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  /* v25 FIX 1 — every topbar button's icon has an explicit size, so no
+     button can ever blow up from an unconstrained SVG again (the guide
+     button's SVG used to fall back to the 300x150px browser default in
+     the trees-list view). Same 38px height as the theme/avatar buttons. */
+  #topbar .tb-btn svg{width:18px;height:18px;flex:none}
   #topbar #themeBtn #themeBtnIcon{color:var(--accent)}
   #topbar #langWrap .nav-item{width:auto;padding:0 12px;height:38px;font-size:13px}
   #topbar .tb-share{background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -394,6 +410,19 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
   .toolbar #viewTabsWrap{flex-direction:row;background:transparent;border:0;padding:0;gap:6px;box-shadow:none}
   .toolbar #viewTabsWrap .nav-item{width:auto;padding:8px 14px;font-size:13px}
   .tb-export-wrap{position:relative;flex:none}
+}
+/* v25 FIX 2 — narrow desktop (1024–1360px): tighten the top bar so the
+   always-visible search still fits at 1024px without clipping or
+   crushing. Guide + undo + home become icon-only here (title tooltips
+   keep their names); every label returns at >=1361px. */
+@media (min-width:1024px) and (max-width:1360px){
+  #topbar{gap:8px;padding:10px 12px}
+  .tb-center .search-wrap{max-width:220px}
+  #topbar .searchbox{max-width:220px}
+  #topbar .tb-btn{padding:8px 9px;font-size:12px}
+  .tb-end{gap:4px}
+  .tb-tree strong{max-width:120px}
+  #topbar #guideBtn .tb-lbl,#topbar #undoBtn .tb-lbl,#topbar #tbHomeBtn .tb-home-label{display:none}
 }
 @media print{#viewport{height:auto;overflow:visible}header,.toolbar,#drawer,#drawerBackdrop,#panel,#branchesView,#generationsView,footer{display:none}}
 /* ---- signed-out gating: no app chrome before sign-in ---- */
@@ -531,11 +560,11 @@ html[data-theme="light"] .calpop :is(.calcard, button){box-shadow:none}
   <div class="tb-start" id="tbStart">
     <span class="tb-brand tb-list-only" id="tbBrandSlot"></span>
     <span class="tb-tree tb-tree-only" id="tbTreeSlot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 7 10h3l-4 6h12l-4-6h3L12 3z"/><path d="M12 16v6"/></svg><strong id="tbTreeName"></strong></span>
-    <button id="tbHomeBtn" class="ghost tb-tree-only tb-btn tb-home" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> الرئيسية</button>
+    <button id="tbHomeBtn" class="ghost tb-tree-only tb-btn tb-home" type="button" title="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span class="tb-home-label">الرئيسية</span></button>
   </div>
   <div class="tb-center tb-tree-only" id="tbSearchSlot"></div>
   <div class="tb-end" id="tbEnd">
-    <button id="undoBtn" class="ghost tb-tree-only tb-btn" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg> تراجع</button>
+    <button id="undoBtn" class="ghost tb-tree-only tb-btn" type="button" title="تراجع" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg><span class="tb-lbl">تراجع</span></button>
     <span class="tb-export-wrap tb-tree-only" id="exportWrap"><button id="exportMenuBtn" class="ghost tb-btn" type="button">تصدير <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px;vertical-align:-2px"><polyline points="6 9 12 15 18 9"/></svg></button><span id="exportMenu" class="popmenu"></span></span>
   </div>
 </header>
@@ -559,8 +588,8 @@ html[data-theme="light"] .calpop :is(.calcard, button){box-shadow:none}
     <button id="printBtn" class="ghost nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> طباعة</button>
     <button id="shareBtn" class="ghost nav-item tb-btn tb-tree-only tb-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> مشاركة</button>
     <button id="waCardBtn" class="ghost nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> بطاقة واتساب</button>
-    <button id="suggBtn" class="ghost nav-item tb-btn tb-tree-only" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> الاقتراحات <span id="suggCount"></span></button>
-    <button id="guideBtn" class="ghost nav-item tb-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> دليل الاستخدام</button>
+    <button id="suggBtn" class="ghost nav-item tb-btn tb-tree-only" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg><span class="tb-lbl">المراجعة</span> <span id="suggCount"></span></button>
+    <button id="guideBtn" class="ghost nav-item tb-btn" title="دليل الاستخدام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="tb-lbl">دليل الاستخدام</span></button>
   </div>
   <div class="navpill" id="langWrap">
     <button class="ghost nav-item" id="langBtn">EN</button>
