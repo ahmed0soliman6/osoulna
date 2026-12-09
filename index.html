@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#E0E5EC;--bg-grad:#E0E5EC;--bg2:#E0E5EC;--card:#E0E5EC;--card2:#E0E5EC;--input:#E0E5EC;--teal:#1F2937;--teal2:#111827;--accent:#1F2937;--gold:#b45309;--goldsoft:#e8a33d;--statnum:#1F2937;--text:#4A5568;--muted:#8FA0B5;--border:rgba(31,41,55,.14);--shadow:8px 8px 16px #C8CCD1,-8px -8px 16px #EDF1F5;--btnshadow:8px 8px 16px #C8CCD1,-8px -8px 16px #EDF1F5;--btnpress:inset 6px 6px 12px #C8CCD1,inset -6px -6px 12px #EDF1F5;--inputshadow:inset 8px 8px 16px #C8CCD1,inset -8px -8px 16px #EDF1F5;--btnbg:#E0E5EC;--btntext:#1F2937;--danger:#E53E3E;--deadbg:#fef3c7;--deadtext:#b45309;--errbg:#E0E5EC;--errtext:#E53E3E;--errborder:#E53E3E;--alive-on:#48BB78;--alive-off:#cbd5e1;--sweep:rgba(255,255,255,.2)}
-html[data-theme="dark"]{--bg:#050912;--bg-grad:radial-gradient(circle at center,#202a38 0%,#111827 45%,#050912 100%);--bg2:#0d1524;--card:#131e2c;--card2:#131e2c;--input:rgba(5,15,25,.8);--teal:#00d5ff;--teal2:#00ffff;--accent:#00ffff;--gold:#e8a33d;--goldsoft:#e8a33d;--statnum:#eafcff;--text:#e6f4f1;--muted:#8fa8b3;--border:rgba(255,255,255,.08);--shadow:8px 8px 16px rgba(0,0,0,.6),-8px -8px 16px rgba(255,255,255,.06);--btnshadow:8px 8px 16px rgba(0,0,0,.6),-8px -8px 16px rgba(255,255,255,.06);--btnpress:inset 6px 6px 12px rgba(0,0,0,.6),inset -6px -6px 12px rgba(255,255,255,.05);--btnbg:#131e2c;--btntext:#00ffff;--inputshadow:inset 6px 6px 14px rgba(0,0,0,.55),inset -6px -6px 14px rgba(255,255,255,.03);--deadbg:#2a2118;--deadtext:#e8a33d;--errbg:#3a1414;--errtext:#fca5a5;--errborder:#7f1d1d;--nav-glow1:#00eaff;--nav-glow2:#ffffff;--nav-softglow:0 0 16px rgba(0,234,255,.45);--alive-on:#00d5ff;--alive-off:#334155;--sweep:rgba(255,255,255,.15)}
+:root{--bg:#E0E5EC;--bg-grad:#E0E5EC;--bg2:#E0E5EC;--card:#E0E5EC;--card2:#E0E5EC;--input:#E0E5EC;--teal:#1F2937;--teal2:#111827;--accent:#1F2937;--gold:#b45309;--goldsoft:#e8a33d;--statnum:#1F2937;--text:#4A5568;--muted:#8FA0B5;--border:rgba(31,41,55,.14);--shadow:8px 8px 16px #C8CCD1,-8px -8px 16px #EDF1F5;--btnshadow:8px 8px 16px #C8CCD1,-8px -8px 16px #EDF1F5;--btnpress:inset 6px 6px 12px #C8CCD1,inset -6px -6px 12px #EDF1F5;--inputshadow:inset 8px 8px 16px #C8CCD1,inset -8px -8px 16px #EDF1F5;--btnbg:#E0E5EC;--btntext:#1F2937;--danger:#E53E3E;--deadbg:#fef3c7;--deadtext:#b45309;--errbg:#E0E5EC;--errtext:#E53E3E;--errborder:#E53E3E;--alive-on:#48BB78;--alive-off:#cbd5e1;--sweep:rgba(255,255,255,.2);--nav-wipe-a:#1F2937;--nav-wipe-b:#374151}
+html[data-theme="dark"]{--bg:#050912;--bg-grad:radial-gradient(circle at center,#202a38 0%,#111827 45%,#050912 100%);--bg2:#0d1524;--card:#131e2c;--card2:#131e2c;--input:rgba(5,15,25,.8);--teal:#00d5ff;--teal2:#00ffff;--accent:#00ffff;--gold:#e8a33d;--goldsoft:#e8a33d;--statnum:#eafcff;--text:#e6f4f1;--muted:#8fa8b3;--border:rgba(255,255,255,.08);--shadow:8px 8px 16px rgba(0,0,0,.6),-8px -8px 16px rgba(255,255,255,.06);--btnshadow:8px 8px 16px rgba(0,0,0,.6),-8px -8px 16px rgba(255,255,255,.06);--btnpress:inset 6px 6px 12px rgba(0,0,0,.6),inset -6px -6px 12px rgba(255,255,255,.05);--btnbg:#131e2c;--btntext:#00ffff;--inputshadow:inset 6px 6px 14px rgba(0,0,0,.55),inset -6px -6px 14px rgba(255,255,255,.03);--deadbg:#2a2118;--deadtext:#e8a33d;--errbg:#3a1414;--errtext:#fca5a5;--errborder:#7f1d1d;--nav-glow1:#00eaff;--nav-glow2:#ffffff;--nav-softglow:0 0 16px rgba(0,234,255,.45);--alive-on:#00d5ff;--alive-off:#334155;--sweep:rgba(255,255,255,.15);--nav-wipe-a:#06b6d4;--nav-wipe-b:#3b82f6}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Cairo',system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg-grad,var(--bg));background-attachment:fixed;color:var(--text)}
 .halo{position:fixed;top:6%;left:50%;transform:translateX(-50%);width:72vw;height:52vh;border-radius:50%;background:rgba(0,255,255,.15);filter:blur(30px);pointer-events:none;z-index:0;display:none;animation:haloPulse 6s ease-in-out infinite}
@@ -159,10 +159,13 @@ main{max-width:1200px;margin:0 auto;padding:18px;position:relative;z-index:1}
 #suggest{position:absolute;top:58px;inset-inline-end:0;width:300px;max-width:80vw;z-index:30;background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);display:none;max-height:240px;overflow:auto}
 #suggest div{padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--border)}
 #suggest div:hover{background:var(--card2)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:12px 8px;text-align:center}
-.stat b{display:block;font-size:26px;color:var(--statnum);line-height:1.2;font-weight:800}
-.stat span{color:var(--muted);font-size:13px}
+/* v32 — compact stat tiles (Ahmed 2026-12-09 15:25): smaller number/label,
+   tighter padding, less height. The component is shared with mobile, which
+   only gets tighter, never larger; the desktop row is capped below. */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:8px 6px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--statnum);line-height:1.2;font-weight:800}
+.stat span{color:var(--muted);font-size:12px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .viewtabs{display:flex;flex-direction:column;gap:8px}
 #viewport{position:relative;height:62vh;overflow:hidden;background:var(--bg2);background-image:radial-gradient(circle,rgba(31,41,55,.12) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--border);border-radius:32px;touch-action:none;box-shadow:var(--shadow)}
@@ -228,7 +231,7 @@ html[data-theme="light"] .searchbox svg{color:#1F2937}
 html[data-theme="light"] .person .acts button,html[data-theme="light"] .calhead button{background:var(--btnbg);box-shadow:none;color:#1F2937;border:1px solid rgba(31,41,55,.14)}
 .toolbar button{padding:8px 14px;font-size:14px}
 .toolbar #layoutBtn{white-space:nowrap}
-.toolbar #layoutBtn svg{width:18px;height:18px;vertical-align:-3px}
+.toolbar #layoutBtn svg,.toolbar #undoBtn svg{width:18px;height:18px;vertical-align:-3px}
 header button{padding:8px 14px;font-size:14px}
 /* branches view */
 #branchesView .bcontrols{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;color:var(--muted);font-size:14px}
@@ -393,15 +396,55 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
      the trees-list view). Same 38px height as the theme/avatar buttons. */
   #topbar .tb-btn svg{width:18px;height:18px;flex:none}
   #topbar #themeBtn #themeBtnIcon{color:var(--accent)}
-  #topbar #langWrap .nav-item{width:auto;padding:0 12px;height:38px;font-size:13px}
+  /* v32 — compact theme + language controls in the desktop top bar (Ahmed
+     2026-12-09 15:25): 38px → 32px, icon 30px → 20px. The avatar button
+     (38px) and the share button are untouched. */
+  #topbar #themeBtn{width:32px;height:32px}
+  #topbar #themeBtnIcon{width:20px;height:20px}
+  #topbar #langWrap .nav-item{width:auto;padding:0 10px;height:32px;font-size:12px}
   #topbar .tb-share{background:var(--accent);color:#fff;border-color:var(--accent)}
   html[data-theme="dark"] #topbar .tb-share{color:#0d1524}
   #topbar #acctMenu,#topbar #themeMenu,#topbar #exportMenu{max-width:84vw}
+  /* v32 — Nilesh "CSS Navigation dropdown menu" style, adapted to Osoulna
+     (demo: nileshmhatre.com/sourcecode/css-navigation-dropdown-menu.html).
+     The demo is a dark glass pill nav (LTR): pill links (radius 40px), a
+     cyan→blue gradient wipe on hover (::before scaleX(0→1)), a centered
+     2px underline growing to 60% (::after), and glass dropdowns (blur
+     18px, radius 18px, 0 20px 40px shadow, 16px rotated-square arrow,
+     item hover = +10px indent + translucent bg + accent text).
+     Adaptation: RTL (wipe originates from the right edge; the hover indent
+     uses padding-inline-start), Osoulna theme vars (light = near-black
+     wipe, dark = the demo's cyan→blue), applied to the top bar's text
+     buttons and its existing dropdown menus only. The bar itself stays
+     full-width + sticky; the share button (already accent-filled) and the
+     avatar are excluded; no new menus are added. */
+  #topbar .tb-btn:not(.tb-share){position:relative;overflow:hidden;isolation:isolate}
+  #topbar .tb-btn:not(.tb-share)::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--nav-wipe-a),var(--nav-wipe-b));transform:scaleX(0);transform-origin:right;transition:transform .4s;z-index:-1;border-radius:inherit}
+  #topbar .tb-btn:not(.tb-share):hover::before{transform:scaleX(1)}
+  #topbar .tb-btn:not(.tb-share):hover{color:#fff}
+  html[data-theme="dark"] #topbar .tb-btn:not(.tb-share):hover{color:#0d1524}
+  #topbar .tb-btn:not(.tb-share)::after{content:"";position:absolute;left:50%;bottom:6px;width:0;height:2px;background:currentColor;transform:translateX(-50%);transition:width .4s;pointer-events:none}
+  #topbar .tb-btn:not(.tb-share):hover::after{width:60%}
+  /* Nilesh dropdown treatment for the top bar's existing menus (export /
+     account / theme): 18px radius, glass blur, deep shadow, 16px
+     rotated-square arrow, item dividers, hover indent + accent text. */
+  #topbar .popmenu{border-radius:18px;background:rgba(224,229,236,.92);backdrop-filter:blur(18px);box-shadow:0 20px 40px rgba(31,41,55,.25)}
+  html[data-theme="dark"] #topbar .popmenu{background:rgba(19,30,44,.92);box-shadow:0 20px 40px rgba(0,0,0,.35)}
+  #topbar .popmenu::before{content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%) rotate(45deg);width:16px;height:16px;background:rgba(224,229,236,.92);border-top:1px solid var(--border);border-left:1px solid var(--border)}
+  html[data-theme="dark"] #topbar .popmenu::before{background:rgba(19,30,44,.92)}
+  #topbar .popmenu button{border-bottom:1px solid var(--border);transition:padding .35s,background .35s,color .35s}
+  #topbar .popmenu button:last-child{border-bottom:0}
+  #topbar .popmenu button:hover{padding-inline-start:22px;background:rgba(31,41,55,.07);color:var(--accent)}
+  html[data-theme="dark"] #topbar .popmenu button:hover{background:rgba(255,255,255,.08)}
   #topbar.tb-trees .tb-tree-only{display:none}
   #topbar.tb-tree .tb-list-only{display:none}
   .toolbar #treeName{display:none}
   .toolbar #viewTabsWrap{flex-direction:row;background:transparent;border:0;padding:0;gap:6px;box-shadow:none}
   .toolbar #viewTabsWrap .nav-item{width:auto;padding:8px 14px;font-size:13px}
+  /* v32 — desktop stat row capped + centered (Ahmed 15:25): at 1920px the
+     four tiles were ~460px wide each; capped at 680px they are ~164px each
+     and read as a small compact row instead of a full-width band. */
+  .stats{max-width:680px;margin:0 auto 12px}
   .tb-export-wrap{position:relative;flex:none}
 }
 /* v25 FIX 2 — narrow desktop (1024–1360px): tighten the top bar so the
@@ -415,7 +458,10 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
   #topbar .tb-btn{padding:8px 9px;font-size:12px}
   .tb-end{gap:4px}
   .tb-tree strong{max-width:120px}
-  #topbar #guideBtn .tb-lbl,#topbar #undoBtn .tb-lbl,#topbar #tbHomeBtn .tb-home-label{display:none}
+  #topbar #guideBtn .tb-lbl,#topbar #tbHomeBtn .tb-home-label{display:none}
+  /* v32 — the undo label-hide is gone with the button: undo now lives in
+     the toolbar, and the toolbar fits at 1024px with both labels shown
+     (see test-desktop-v32.mjs arithmetic). */
 }
 @media print{#viewport{height:auto;overflow:visible}header,.toolbar,#drawer,#drawerBackdrop,#panel,#branchesView,#generationsView,footer{display:none}}
 /* ---- signed-out gating: no app chrome before sign-in ---- */
@@ -1203,9 +1249,15 @@ function layoutNav(){
   if(mqDesktop.matches){
     $("tbBrandSlot").append($("logoBox"),$("brandBox"));
     $("tbSearchSlot").append($("searchWrap"));
-    $("tbEnd").append($("langWrap"),$("themeWrap"),$("guideBtn"),$("suggBtn"),$("undoBtn"),$("layoutBtn"),$("exportWrap"),$("shareBtn"),$("acctWrap"));
+    // v32 — undo + auto-layout live in the toolbar row on desktop (Ahmed
+    // 2026-12-09 15:25), next to «عرض كامل» / «+ إضافة شخص»; the top bar
+    // no longer carries them. Handlers, role-gating and disabled states
+    // are untouched — only the placement moves.
+    $("tbEnd").append($("langWrap"),$("themeWrap"),$("guideBtn"),$("suggBtn"),$("exportWrap"),$("shareBtn"),$("acctWrap"));
     $("exportMenu").append($("exportBtn"),$("printBtn"));
-    document.querySelector(".toolbar").insertBefore($("viewTabsWrap"), document.querySelector(".toolbar").firstChild);
+    const tb=document.querySelector(".toolbar");
+    tb.insertBefore($("viewTabsWrap"), tb.firstChild);
+    tb.append($("undoBtn"),$("layoutBtn"));
     $("themeWrap").classList.remove("in-drawer");
   } else {
     const hdr=$("header")||document.querySelector("header");
@@ -1224,6 +1276,10 @@ function layoutNav(){
     $("drawer").append($("drawerAuth"),$("allTreesSlot"),$("viewTabsLabel"),$("viewTabsWrap"),$("toolsLabel"),$("toolsWrap"));
     // v24 — restore the buttons the desktop top bar borrowed
     $("toolsWrap").append($("exportBtn"),$("printBtn"),$("shareBtn"),$("waCardBtn"),$("suggBtn"),$("guideBtn"));
+    // v32 — restore the buttons the desktop toolbar borrowed: undo back
+    // into the top bar (hidden on mobile, exactly as before v32),
+    // auto-layout back before the tree name.
+    $("tbEnd").prepend($("undoBtn"));
     document.querySelector(".toolbar").insertBefore($("layoutBtn"), $("treeName"));
     $("themeWrap").classList.add("in-drawer");
   }
