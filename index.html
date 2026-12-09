@@ -24,8 +24,14 @@ html[data-theme="dark"] .halo{display:block}
 .header-spacer{flex:1;min-width:8px}
 /* animated expanding search: 50px circle -> 300px pill */
 .search-wrap{position:relative;flex:none}
-.searchbox{display:flex;align-items:center;width:50px;height:50px;border-radius:999px;background:var(--input);border:1px solid var(--border);box-shadow:var(--inputshadow);overflow:hidden;transition:width .4s ease-in-out,box-shadow .3s,border-color .3s;cursor:pointer;flex:none}
-.searchbox svg{flex:none;width:22px;height:22px;margin-inline-start:13px;color:var(--muted)}
+/* v37 — the search button is a Sehtak pill now (Ahmed 17:58–18:00): 32px,
+   radius 25px, raised neumorphic shadow (same treatment as the theme /
+   language pills, .osl-pill-btn below) — NOT the old recessed 50px
+   circle with an inset shadow. The input + × stay hidden until the pill
+   expands (32px -> 300px); on desktop it expands in place, on mobile
+   it becomes a fixed box under the header (see header#header rules). */
+.searchbox{display:flex;align-items:center;width:32px;height:32px;border-radius:25px;background:var(--btnbg);border:1px solid var(--border);box-shadow:var(--btnshadow);overflow:hidden;transition:width .4s ease-in-out,box-shadow .3s,border-color .3s;cursor:pointer;flex:none}
+.searchbox svg{flex:none;width:16px;height:16px;margin-inline-start:8px;color:var(--muted)}
 .searchbox input{flex:1;min-width:0;border:0;background:transparent;box-shadow:none;padding:0 8px;color:var(--text);font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s ease}
 .searchbox.expanded{width:300px;max-width:60vw}
 .searchbox.expanded input{opacity:1;pointer-events:auto}
@@ -46,7 +52,10 @@ html[dir="rtl"] #logoBox{order:0}
 html[dir="rtl"] #brandBox{order:1}
 html[dir="rtl"] #menuBtn{order:-1}
 html[dir="rtl"] #headerSpacer{order:3}
-html[dir="rtl"] #searchWrap{order:4}
+/* v37 — the order rule is header-scoped now: on desktop the search pill
+   lives in #tbEnd and its DOM position (between share and lang) sets the
+   order; a stray order:4 here used to push it leftmost in the top bar. */
+html[dir="rtl"] header#header #searchWrap{order:4}
 html[dir="rtl"] #acctWrap{order:5}
 html[dir="ltr"] #menuBtn{order:-1}
 /* drawer is mobile-only; on desktop the controls live in the top bar */
@@ -66,8 +75,14 @@ html[dir="ltr"] #menuBtn{order:-1}
 .drawer-head .drawer-brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
 .drawer-head .drawer-brand img{width:36px;height:36px;border-radius:10px;flex:none}
 .drawer-head .navpill{background:none;border:0;padding:0;box-shadow:none}
-.drawer-head .navpill .nav-item{width:auto;padding:8px 14px;font-size:14px;text-align:center}
-.drawer-head #themeBtn{width:36px;height:36px;padding:0 !important}
+/* v37 — the drawer-head EN is the unified Sehtak pill now (Ahmed
+   17:58–18:00): 32px tall, radius 25px, EN 12px/800, min-width 48px.
+   SUPERSEDES the v28 999px pill (padding 8px 14px, font 14px) and the
+   v26 36px circle rule. Colors stay the drawer's dark chip (#1a2639 /
+   cyan text, see the #drawer rule below); the raised dark shadow lives
+   there too. */
+.drawer-head .navpill .nav-item{height:32px;min-width:48px;padding:0 14px;font-size:12px;font-weight:800;border-radius:25px;text-align:center}
+.drawer-head #themeBtn{width:32px;height:32px;padding:0 !important;border-radius:25px}
 .drawer-head .popmenu{top:calc(100% + 8px)}
 .drawer-sec{color:var(--muted);font-size:13px;font-weight:700;margin:14px 2px 6px;border-top:1px solid var(--border);padding-top:12px}
 #drawerAuth{display:flex;flex-direction:column;gap:6px}
@@ -84,25 +99,44 @@ html[dir="ltr"] #menuBtn{order:-1}
 #drawer .navpill .nav-item:hover{background:rgba(255,255,255,.05)}
 #drawer .navpill .nav-item.active{background:#1a2639;color:#2DD4BF;border-color:rgba(45,212,191,.35);border-inline-end:4px solid #00d5ff}
 #drawer #drawerAuth .nav-item{background:#1a2639;color:#00d5ff;border-color:rgba(255,255,255,.12)}
-#drawer #themeBtn{background:#1a2639;color:#00d5ff;border-color:rgba(255,255,255,.12)}
+/* v37 — the drawer theme button is the unified Sehtak pill (Ahmed
+   17:58–18:00): same 32px / radius 25px as everywhere else, drawer
+   colors (#1a2639 / cyan), and the RAISED dark-navy shadow (the v22
+   box-shadow:none was for the light neumorphic halo — the dark shadow
+   below is not a white halo). Hover lifts, active presses in, like the
+   shared .osl-pill-btn treatment. */
+#drawer #themeBtn{background:#1a2639;color:#00d5ff;border-color:rgba(255,255,255,.12);box-shadow:8px 8px 16px rgba(0,0,0,.6),-8px -8px 16px rgba(255,255,255,.06)}
+#drawer #themeBtn:hover{box-shadow:10px 10px 20px rgba(0,0,0,.7),-10px -10px 20px rgba(255,255,255,.08);transform:translateY(-2px)}
+#drawer #themeBtn:active{box-shadow:inset 6px 6px 12px rgba(0,0,0,.6),inset -6px -6px 12px rgba(255,255,255,.05);transform:translateY(2px)}
 #drawer #drawerClose{background:#1a2639;color:#dbe7f3;border-color:rgba(255,255,255,.12)}
 #drawer #suggCount{background:#0D9488;color:#fff}
-/* top-row language pill in the drawer head: dark chip, cyan text */
-#drawer .drawer-head .navpill .nav-item{background:#1a2639;color:#00d5ff;border:1px solid rgba(255,255,255,.12);box-shadow:none}
+/* top-row language pill in the drawer head: dark chip, cyan text, and
+   the unified pill's raised dark shadow (v37 — SUPERSEDES the old
+   box-shadow:none here: the drawer EN is a Sehtak pill now, not flat).
+   Hover lifts, active presses in, like the shared treatment. */
+#drawer .drawer-head .navpill .nav-item{background:#1a2639;color:#00d5ff;border:1px solid rgba(255,255,255,.12);box-shadow:8px 8px 16px rgba(0,0,0,.6),-8px -8px 16px rgba(255,255,255,.06)}
+#drawer .drawer-head .navpill .nav-item:hover{box-shadow:10px 10px 20px rgba(0,0,0,.7),-10px -10px 20px rgba(255,255,255,.08);transform:translateY(-2px)}
+#drawer .drawer-head .navpill .nav-item:active{box-shadow:inset 6px 6px 12px rgba(0,0,0,.6),inset -6px -6px 12px rgba(255,255,255,.05);transform:translateY(2px)}
 /* v22 — NO glow anywhere in the drawer: flat like night mode / the desktop
    sidebar. The neumorphic var(--btnshadow) is near-white in light mode, so on
    the dark navy drawer it read as a bright white halo around every button.
    Every drawer button, pill and popup is shadow-free in BOTH themes. */
 #drawer .navpill .nav-item,#drawer .navpill .nav-item.active,#drawer .navpill .nav-item:active,
-#drawer #drawerAuth .nav-item,#drawer #themeBtn,#drawer #drawerClose{box-shadow:none}
+#drawer #drawerAuth .nav-item,#drawer #drawerClose{box-shadow:none}
+/* v37 — #drawer #themeBtn left this flat list on purpose: the drawer
+   theme button is a Sehtak pill now, with the raised dark shadow from
+   its own rule above. The drawer-head EN keeps its raised shadow too:
+   its (1,3,0) rule above beats this blanket's (1,2,0). */
 #drawer .popmenu{background:#131e2c;border-color:rgba(255,255,255,.12);box-shadow:none}
 #drawer .popmenu button{color:#dbe7f3}
 #drawer .popmenu button.active{background:#1a2639;color:#00d5ff}
 /* v22 — the theme icon inside the drawer's dark circle: cyan, clearly visible
    (it used var(--accent), near-black in light mode, so it almost vanished). */
 #drawer #themeBtn #themeBtnIcon{color:#00d5ff}
-/* v22 — mobile header buttons flat too (same neumorphic glow as the drawer) */
-#menuBtn,#searchBox,#avatarBtn{box-shadow:none}
+/* v22 — mobile header buttons flat too (same neumorphic glow as the drawer).
+   v37 — #searchBox left this flat list: the search button is a Sehtak
+   pill now, with the raised shadow from its own rule. */
+#menuBtn,#avatarBtn{box-shadow:none}
 /* view tabs: pill buttons; active tab is a solid accent pill, no animation */
 .navpill{display:flex;flex-direction:column;gap:8px;background:var(--card2);border:1px solid var(--border);border-radius:18px;padding:10px}
 .nav-item{position:relative;border-radius:50px;transition:background .3s,color .3s,box-shadow .2s}
@@ -222,7 +256,7 @@ html[data-theme="light"] .tree-item{border:1px solid #1F2937;border-radius:14px;
 .person .acts button{width:30px;height:30px;padding:0;font-size:14px;display:inline-flex;align-items:center;justify-content:center;line-height:1;background:var(--btnbg);color:var(--btntext);border:1px solid var(--border);box-shadow:var(--btnshadow)}
 .person .acts button:active{box-shadow:var(--btnpress)}
 .icon-btn{width:38px;height:38px;padding:0 !important;font-size:18px;display:inline-flex;align-items:center;justify-content:center;line-height:1;flex:none}
-#themeBtnIcon{width:30px;height:30px;display:inline-flex;flex:none;color:var(--accent)}
+#themeBtnIcon{width:16px;height:16px;display:inline-flex;flex:none;color:var(--accent)}
 #themeBtnIcon svg{width:100%;height:100%;display:block}
 /* light mode: icon buttons flat (no raised shadow), black icons, thin outline */
 html[data-theme="light"] .icon-btn{background:var(--btnbg);box-shadow:none;color:#1F2937;border:1px solid rgba(31,41,55,.14)}
@@ -364,6 +398,21 @@ html[data-theme="light"] .tree-card .mini-tree{border-bottom-color:#1F2937}
 /* theme menu + account menu (Juzurna-style dropdowns) */
 .theme-wrap,.acct-wrap{position:relative;flex:none}
 .popmenu{position:absolute;top:54px;inset-inline-end:0;width:190px;background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:6px;z-index:60;display:none}
+/* v37 — ONE shared pill for the theme / language / search buttons
+   (Ahmed 17:58–18:00, Sehtak header screenshot): Sehtak's GEOMETRY and
+   raised-shadow TREATMENT, Osoulna's own colors (never Sehtak's mint /
+   teal). 32px tall, radius 25px, EN 12px/800, icons 16px; hover lifts
+   (-2px + bigger shadow), active presses in (inset shadow + 2px). The
+   class marks the button in EVERY placement (landing header, desktop
+   top bar, drawer head, mobile search) so phone and computer match
+   exactly; per-placement id rules restate the same values where older,
+   more specific rules would otherwise win the cascade. */
+.osl-pill-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 14px;border-radius:25px;font-size:12px;font-weight:800;line-height:1;color:var(--btntext);background:var(--btnbg);border:1px solid var(--border);box-shadow:var(--btnshadow);cursor:pointer;flex:none;transition:box-shadow .2s ease,transform .2s ease}
+.osl-pill-btn:hover{box-shadow:10px 10px 20px #C8CCD1,-10px -10px 20px #EDF1F5;transform:translateY(-2px)}
+html[data-theme="dark"] .osl-pill-btn:hover{box-shadow:10px 10px 20px rgba(0,0,0,.7),-10px -10px 20px rgba(255,255,255,.08);transform:translateY(-2px)}
+.osl-pill-btn:active{box-shadow:var(--btnpress);transform:translateY(2px)}
+.osl-pill-btn.osl-ic{width:32px;padding:0}
+.osl-pill-btn svg{width:16px;height:16px;flex:none}
 .popmenu.open{display:block}
 .popmenu button{display:flex;align-items:center;gap:10px;width:100%;background:none;color:var(--text);border:0;border-radius:12px;padding:11px 12px;font-size:15px;box-shadow:none;text-align:start}
 .popmenu button.active{background:var(--card2);color:var(--accent);font-weight:800}
@@ -417,20 +466,27 @@ html[data-theme="light"] .tree-card .mini-tree{border-bottom-color:#1F2937}
   .tb-tree strong.can-rename:hover{border-bottom:1px dashed var(--accent)}
   .tb-home{white-space:nowrap}
   .tb-center{flex:1;display:flex;justify-content:center;min-width:0}
-  .tb-center .search-wrap{width:100%;max-width:340px;display:flex;justify-content:center}
-  /* v25 FIX 2 — desktop search is ALWAYS visible (Juzurna): a full input,
-     never a collapsed lens. The old `.expanded` rule + the
-     `#topbar.search-open .tb-start{display:none}` rule hid the tree name
-     and «الرئيسية» whenever the search opened — both are gone on desktop.
-     Mobile (<1024px) keeps the animated circle→pill exactly as before. */
-  #topbar .searchbox{width:100%;max-width:340px;cursor:text;height:38px}
-  #topbar .searchbox input{opacity:1;pointer-events:auto}
-  /* v33 — the desktop searchbox was the tallest top-bar element (50px),
-     so the bar was 70px tall in tree view even with 6px padding. At 38px
-     it matches the buttons; the suggest dropdown sits 8px below it again
-     (38 + 8 = 46px; the old 58px was 50 + 8). */
-  #topbar #suggest{top:46px}
-  .tb-end{display:flex;align-items:center;gap:6px;flex:none}
+  /* v37 — desktop search is a 32px Sehtak pill now (Ahmed 17:58–18:00),
+     sitting in tb-end next to theme/lang (see layoutNav) so the three
+     pills are one row with 8px gaps, exactly like Sehtak's header.
+     SUPERSEDES v25 FIX 2 (always-visible wide input) and the v33 38px
+     height: the collapsed pill is 32px; on click it expands IN PLACE to
+     300px (the empty tb-center spacer shrinks to absorb it, so nothing
+     else moves) and the × shows; the suggestions dropdown sits 8px
+     below the pill (32 + 8 = 40px). The old `.tb-center .search-wrap`
+     slot rule is gone with the move. */
+  /* v37 — the desktop expanded width needs an id-scoped rule: the base
+     `.searchbox.expanded{width:300px}` (0,2,0) ties with the shared
+     `.osl-pill-btn.osl-ic{width:32px}` (0,2,0) and LOSES (it comes
+     earlier in the file), so without this the pill would stay 32px wide
+     when clicked and the input would never show. The compact tier's
+     `#topbar .searchbox{max-width:220px}` still caps it at 220px
+     (max-width always constrains width), and at >=1361px the base 60vw
+     cap leaves the full 300px. */
+  #topbar .searchbox.expanded{width:300px}
+  #topbar .searchbox.expanded #searchCloseBtn{display:inline-flex}
+  #topbar #suggest{top:40px}
+  .tb-end{display:flex;align-items:center;gap:8px;flex:none}
   #topbar .tb-btn{padding:8px 12px;font-size:13px;white-space:nowrap;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
   /* v25 FIX 1 — every topbar button's icon has an explicit size, so no
      button can ever blow up from an unconstrained SVG again (the guide
@@ -438,23 +494,24 @@ html[data-theme="light"] .tree-card .mini-tree{border-bottom-color:#1F2937}
      the trees-list view). Same 38px height as the theme/avatar buttons. */
   #topbar .tb-btn svg{width:18px;height:18px;flex:none}
   #topbar #themeBtn #themeBtnIcon{color:var(--accent)}
-  /* v32 — compact theme + language controls in the desktop top bar (Ahmed
-     2026-12-09 15:25): 38px → 32px, icon 30px → 20px. The avatar button
-     (38px) and the share button are untouched. */
-  #topbar #themeBtn{width:32px;height:32px}
-  #topbar #themeBtnIcon{width:20px;height:20px}
-  /* v33 — EN loses its box and becomes a plain 32px circle exactly like
-     the theme toggle (Ahmed 2026-12-09 16:02): #langWrap is a .navpill
-     container (18px radius, border, 10px padding) — that box is what sat
-     behind the EN button, while #themeWrap is bare. Neutralize the wrapper
-     (top-bar only; the drawer keeps its own treatment) and restyle the
-     button with the theme toggle's exact treatment: 32px circle, same
-     background/border/shadow per theme (light: box-shadow none like the
-     .icon-btn rule; dark: var(--btnshadow) like the base button rule),
-     same text color (var(--btntext) == var(--accent) in both themes). */
+  /* v37 — theme + language are the unified Sehtak pills now (Ahmed
+     17:58–18:00): 32px tall, radius 25px, EN 12px/800, moon 16px, raised
+     neumorphic shadow in BOTH themes (the light .icon-btn box-shadow:none
+     is skipped — #themeBtn loses the icon-btn class in the markup; the
+     shared .osl-pill-btn class carries the treatment, and these id rules
+     restate it because they are more specific). SUPERSEDES the v32 20px
+     icon + the v33 32px CIRCLE (radius 50%) treatment. The wrapper boxes
+     are still neutralized (top-bar only; the drawer keeps its own). */
+  #topbar #themeBtn{width:32px;height:32px;padding:0;border-radius:25px;background:var(--btnbg);border:1px solid var(--border);box-shadow:var(--btnshadow)}
+  #topbar #themeBtn:hover{box-shadow:10px 10px 20px #C8CCD1,-10px -10px 20px #EDF1F5;transform:translateY(-2px)}
+  html[data-theme="dark"] #topbar #themeBtn:hover{box-shadow:10px 10px 20px rgba(0,0,0,.7),-10px -10px 20px rgba(255,255,255,.08);transform:translateY(-2px)}
+  #topbar #themeBtn:active{box-shadow:var(--btnpress);transform:translateY(2px)}
+  #topbar #themeBtnIcon{width:16px;height:16px}
   #topbar #langWrap{background:transparent;border:0;box-shadow:none;padding:0;gap:0}
-  #topbar #langWrap .nav-item{width:32px;height:32px;padding:0;border-radius:50%;font-size:12px;font-weight:800;background:var(--btnbg);border:1px solid var(--border);box-shadow:none;color:var(--btntext);display:inline-flex;align-items:center;justify-content:center}
-  html[data-theme="dark"] #topbar #langWrap .nav-item{box-shadow:var(--btnshadow)}
+  #topbar #langWrap .nav-item{height:32px;min-width:48px;padding:0 14px;border-radius:25px;font-size:12px;font-weight:800;background:var(--btnbg);border:1px solid var(--border);box-shadow:var(--btnshadow);color:var(--btntext);display:inline-flex;align-items:center;justify-content:center}
+  #topbar #langWrap .nav-item:hover{box-shadow:10px 10px 20px #C8CCD1,-10px -10px 20px #EDF1F5;transform:translateY(-2px)}
+  html[data-theme="dark"] #topbar #langWrap .nav-item:hover{box-shadow:10px 10px 20px rgba(0,0,0,.7),-10px -10px 20px rgba(255,255,255,.08);transform:translateY(-2px)}
+  #topbar #langWrap .nav-item:active{box-shadow:var(--btnpress);transform:translateY(2px)}
   #topbar .tb-share{background:var(--accent);color:#fff;border-color:var(--accent)}
   html[data-theme="dark"] #topbar .tb-share{color:#0d1524}
   #topbar #acctMenu,#topbar #themeMenu,#topbar #exportMenu{max-width:84vw}
@@ -500,13 +557,14 @@ html[data-theme="light"] .tree-card .mini-tree{border-bottom-color:#1F2937}
   .stats{max-width:680px;margin:0 auto 12px}
   .tb-export-wrap{position:relative;flex:none}
 }
-/* v25 FIX 2 — narrow desktop (1024–1360px): tighten the top bar so the
-   always-visible search still fits at 1024px without clipping or
-   crushing. Guide + undo + home become icon-only here (title tooltips
-   keep their names); every label returns at >=1361px. */
+/* v25 FIX 2 — narrow desktop (1024–1360px): tighten the top bar so it
+   still fits at 1024px without clipping or crushing. Guide + undo + home
+   become icon-only here (title tooltips keep their names); every label
+   returns at >=1361px. v37: the expanded search pill is capped at 220px
+   here (300px elsewhere); the old `.tb-center .search-wrap` cap died
+   with the wide searchbox. */
 @media (min-width:1024px) and (max-width:1360px){
   #topbar{gap:8px;padding:6px 12px}
-  .tb-center .search-wrap{max-width:220px}
   #topbar .searchbox{max-width:220px}
   #topbar .tb-btn{padding:8px 9px;font-size:12px}
   .tb-end{gap:4px}
@@ -538,25 +596,29 @@ html{scroll-padding-top:76px}
 .lz-nav{display:flex;gap:26px;justify-self:center}
 .lz-nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:15px}
 .lz-nav a:hover{color:var(--text)}
-.lz-actions{display:flex;align-items:center;gap:10px;flex:none}
+.lz-actions{display:flex;align-items:center;gap:8px;flex:none}
 .lz-mini,.lz-start{height:48px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;padding:0 18px;font-size:15px;font-weight:800;border-radius:50px;cursor:pointer}
 .lz-mini{background:var(--btnbg);border:1px solid var(--border);color:var(--btntext);box-shadow:var(--btnshadow)}
 .lz-mini:active{box-shadow:var(--btnpress)}
 .lz-theme-ic{width:20px;height:20px;display:inline-flex;flex:none;color:var(--accent)}
 .lz-theme-ic svg{width:100%;height:100%;display:block}
-/* v36 (F) — landing theme + language buttons are plain 32x32 circles now
-   (Ahmed 17:20 «غير شكلهم وخليه اسغر»), matching the signed-in top bar's
-   v33 treatment exactly: same per-theme background/border/shadow (light:
-   box-shadow none; dark: var(--btnshadow)), EN at 12px/800, moon icon
-   20px. Scoped to #lzLangBtn / #lzThemeBtn so the signed-in #themeBtn /
-   #langWrap, the drawer and the mobile header are untouched — those are
-   v33-approved 32px circles and stay exactly as they are. The theme
-   dropdown menu (#lzThemeMenu) is untouched and keeps working. The
-   «تسجيل الدخول» / «ابدأ مجاناً» 48px pills are untouched. */
-#lzThemeBtn{width:32px;height:32px;padding:0;border-radius:50%;font-size:12px;font-weight:800;background:var(--btnbg);border:1px solid var(--border);box-shadow:none;color:var(--btntext);justify-content:center}
-#lzLangBtn{width:32px;height:32px;padding:0;border-radius:50%;font-size:12px;font-weight:800;background:var(--btnbg);border:1px solid var(--border);box-shadow:none;color:var(--btntext)}
-#lzThemeBtn .lz-theme-ic{width:20px;height:20px}
-html[data-theme="dark"] #lzThemeBtn,html[data-theme="dark"] #lzLangBtn{box-shadow:var(--btnshadow)}
+/* v37 — landing theme + language buttons are the unified Sehtak pills
+   now (Ahmed 17:58–18:00, Sehtak header screenshot): 32px tall, radius
+   25px, EN 12px/800, moon 16px, raised neumorphic shadow in BOTH themes,
+   hover lift / active inset — the shared .osl-pill-btn treatment.
+   v37 SUPERSEDES v36 (F) (the plain 32x32 circles: radius 50%, light
+   box-shadow none) entirely — the circles are gone. Scoped to
+   #lzLangBtn / #lzThemeBtn; the signed-in #themeBtn / #langWrap, the
+   drawer and the mobile header get the same pill from their own rules,
+   so all placements match exactly. The theme dropdown menu (#lzThemeMenu)
+   is untouched and keeps working. The «تسجيل الدخول» / «ابدأ مجاناً»
+   48px pills are untouched. */
+#lzThemeBtn{width:32px;height:32px;padding:0;border-radius:25px;font-size:12px;font-weight:800;background:var(--btnbg);border:1px solid var(--border);box-shadow:var(--btnshadow);color:var(--btntext);justify-content:center}
+#lzLangBtn{height:32px;min-width:48px;padding:0 14px;border-radius:25px;font-size:12px;font-weight:800;background:var(--btnbg);border:1px solid var(--border);box-shadow:var(--btnshadow);color:var(--btntext)}
+#lzThemeBtn:hover,#lzLangBtn:hover{box-shadow:10px 10px 20px #C8CCD1,-10px -10px 20px #EDF1F5;transform:translateY(-2px)}
+html[data-theme="dark"] #lzThemeBtn:hover,html[data-theme="dark"] #lzLangBtn:hover{box-shadow:10px 10px 20px rgba(0,0,0,.7),-10px -10px 20px rgba(255,255,255,.08);transform:translateY(-2px)}
+#lzThemeBtn:active,#lzLangBtn:active{box-shadow:var(--btnpress);transform:translateY(2px)}
+#lzThemeBtn .lz-theme-ic{width:16px;height:16px}
 .lz-login{height:48px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;padding:0 18px;font-size:15px;font-weight:800;border-radius:50px;background:var(--btnbg);border:1px solid var(--border);color:var(--btntext);box-shadow:var(--btnshadow);cursor:pointer}
 .lz-login:active{box-shadow:var(--btnpress)}
 /* landing theme menu: same popmenu as the app theme menu (sun/moon/monitor options) */
@@ -636,34 +698,37 @@ header#header{padding:8px 12px;gap:8px}
 header#header #logoBox{width:36px;height:36px;border-radius:10px}
 header#header #brandBox{display:none}
 header#header #menuBtn,header#header #avatarBtn{width:36px;height:36px}
-header#header .searchbox{width:36px;height:36px}
-header#header .searchbox svg{width:20px;height:20px;margin-inline-start:8px}
+header#header .searchbox{width:32px;height:32px}
+header#header .searchbox svg{width:16px;height:16px;margin-inline-start:8px}
 .drawer-head #drawerClose{width:36px;height:36px}
 .drawer-head #langBtn{width:36px;height:36px;padding:0;border-radius:50%;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
 /* v36 — family name in the mobile header when a tree is open (Ahmed
    17:10): it sits next to the logo and truncates with an ellipsis. Hidden
    unless the header carries .has-tree (toggled by syncHdrTreeName), and
-   hidden while the search is open (same rule that hides the logo/avatar/
-   hamburger — the search pill needs the whole row). The header itself is
-   display:none on desktop, so no desktop rule is needed. Fit at 320px:
-   padding 24 + logo 36 + search 36 + avatar 36 + menu 36 + 5x8 gaps +
-   8px spacer min = 216, leaving 104px for the name; «القاضي» at 15px/800
-   is 51px (Cairo, measured with PIL). */
+   — v37 — it STAYS VISIBLE while the search is open (Ahmed 18:00: the
+   search opens a small box below the header, so the header content stays
+   put). The header itself is display:none on desktop, so no desktop rule
+   is needed. Fit at 320px: padding 24 + logo 36 + search 32 + avatar 36
+   + menu 36 + 5x8 gaps + 8px spacer min = 212, leaving 108px for the
+   name; «القاضي» at 15px/800 is 51px (Cairo, measured with PIL). */
 #hdrTreeName{display:none;min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:800;color:var(--text)}
 header#header.has-tree #hdrTreeName{display:block}
 #hdrTreeName.can-rename{cursor:pointer}
 #hdrTreeName.can-rename:hover{border-bottom:1px dashed var(--accent)}
-/* v26 FIX 4 — mobile search overflow: while the search is open on mobile,
-   only the search pill stays in the header row (logo / avatar / hamburger
-   are hidden); the pill is capped to the viewport width. The suggestions
-   dropdown is absolutely positioned inside .search-wrap, so hiding the
-   siblings cannot clip it. */
-header#header.search-open #logoBox,
-header#header.search-open #headerSpacer,
-header#header.search-open #acctWrap,
-header#header.search-open #menuBtn,
-header#header.search-open #hdrTreeName{display:none}
-header#header.search-open .searchbox.expanded{width:min(300px,calc(100vw - 24px));max-width:min(300px,calc(100vw - 24px))}
+/* v37 — mobile search opens a SMALL BOX under the header (Ahmed 18:00
+   «عند الضغط عليه يفتح صندوق صغير وتظل الامحتوى ظاهر فى الهيدر»), the
+   Sehtak pattern. The expanded pill leaves the header row and becomes a
+   fixed box (top 60px = 52px header + 8px gap, left 12px, width
+   min(300px, 100vw-24px), 36px tall) overlaying the canvas; the
+   suggestions dropdown hangs fixed below it (top 104px = 60 + 36 + 8,
+   same width), its v27 wrap-anchor rule overridden while open. The
+   header content — logo, family name, avatar, hamburger, theme, lang —
+   is NEVER hidden while the search is open.
+   v37 SUPERSEDES v26 FIX 4 (the `header#header.search-open` rule that
+   hid logo / spacer / avatar / menu / family name while searching) and
+   the v27 suggestion fit rule below is kept only for the closed state. */
+header#header.search-open .searchbox.expanded{position:fixed;top:60px;left:12px;width:min(300px,calc(100vw - 24px));max-width:min(300px,calc(100vw - 24px));height:36px;z-index:40}
+header#header.search-open #suggest{position:fixed;top:104px;left:12px;inset-inline-start:auto;inset-inline-end:auto;width:min(300px,calc(100vw - 24px));max-width:min(300px,calc(100vw - 24px))}
 /* v27 — mobile search suggestions dropdown: it must fit inside the
    viewport. ROOT CAUSE (found on Ahmed's phone): the base rule
    `.searchbox.expanded{width:300px;max-width:60vw}` caps the search pill
@@ -715,8 +780,12 @@ header#header #suggest{inset-inline-start:0;inset-inline-end:auto;width:min(300p
 .drawer-head{gap:6px}
 .drawer-head .drawer-brand h1{font-size:15px;font-weight:800;color:#dbe7f3;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .drawer-head .drawer-brand .sub{display:none}
-#drawer .drawer-head #langBtn{width:auto;min-width:48px;height:32px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
-#drawer .drawer-head #themeBtn{width:36px;height:36px}
+#drawer .drawer-head #langBtn{width:auto;min-width:48px;height:32px;padding:0 14px;border-radius:25px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+#drawer .drawer-head #themeBtn{width:32px;height:32px}
+/* v37 — the two rules above are the unified Sehtak pill values (Ahmed
+   17:58–18:00): theme 32x32, EN 32px tall / radius 25px / 12px-800 /
+   padding 0 14px. (Radius 999px and 25px render identically on a 32px
+   button, but the file now says one value everywhere.) */
 #drawer .navpill{gap:4px;padding:6px}
 /* v29 — drawer rows are FLEX rows now. ROOT CAUSE of the «دليل الاستخدام»
    icon/label overlap: the buttons were plain block buttons whose icon +
@@ -802,16 +871,18 @@ header#header #suggest{inset-inline-start:0;inset-inline-end:auto;width:min(300p
    as well). The × close button is visible from the moment the search
    opens, even with an empty query (before, only the native search-cancel
    × appeared, and only once text was typed); it collapses the search
-   completely and restores the header. Escape now closes fully: with text
-   it clears the query + suggestions only; with an empty query (or a
-   second Escape) it collapses. Header items stay hidden while the search
-   is open (the v26 overflow fix is untouched). Desktop top-bar search is
-   always open by design: the × never shows there and Escape never
-   collapses it — everything here is scoped under header#header. */
+   completely. Escape now closes fully: with text it clears the query +
+   suggestions only; with an empty query (or a second Escape) it
+   collapses. v37 SUPERSEDES the last two sentences: header items are
+   NEVER hidden while the search is open (the v26 hide-on-search behavior
+   is gone — the search opens a small fixed box under the header instead),
+   and the desktop top-bar search is a pill now too, not always open — the
+   × shows there and Escape collapses it; everything here applies to both
+   headers. */
 header#header .searchbox input{pointer-events:auto}
 header#header .searchbox svg{pointer-events:none}
-#searchCloseBtn{display:none;flex:none;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--muted);box-shadow:none;padding:0;margin:0;cursor:pointer;align-items:center;justify-content:center}
-#searchBox #searchCloseBtn svg{width:18px;height:18px;flex:none;margin:0}
+#searchCloseBtn{display:none;flex:none;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--muted);box-shadow:none;padding:0;margin:0;cursor:pointer;align-items:center;justify-content:center}
+#searchBox #searchCloseBtn svg{width:16px;height:16px;flex:none;margin:0}
 header#header .searchbox.expanded #searchCloseBtn{display:inline-flex}
 /* v28 — share-modal member card (Ahmed 13:01): initial avatar + name/email
    + Arabic role badge; never a UID in the visible text */
@@ -837,8 +908,8 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
   <div class="brand" id="brandBox"><h1 data-i18n="title">أصولنا</h1><div class="sub" data-i18n="subtitle">منصة مفتوحة لشجرة العائلة</div></div>
   <div class="header-spacer" id="headerSpacer"></div>
   <div id="headerNav"></div>
-  <div class="search-wrap" id="searchWrap">
-    <div class="searchbox" id="searchBox">
+  <div class="search-wrap tb-tree-only" id="searchWrap">
+    <div class="searchbox osl-pill-btn osl-ic" id="searchBox">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
       <input type="search" id="search" placeholder="ابحث عن شخص..." autocomplete="off">
       <button type="button" id="searchCloseBtn" class="search-close" title="إغلاق البحث" aria-label="إغلاق البحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
@@ -854,7 +925,7 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
     </div>
   </div>
   <div class="theme-wrap" id="themeWrap">
-    <button class="ghost icon-btn nav-item" id="themeBtn" type="button" title="المظهر"><span id="themeBtnIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
+    <button class="ghost nav-item osl-pill-btn osl-ic" id="themeBtn" type="button" title="المظهر"><span id="themeBtnIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
     <div id="themeMenu" class="popmenu">
       <button type="button" data-theme-opt="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg> فاتح <span class="tcheck">✓</span></button>
       <button type="button" data-theme-opt="dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> داكن <span class="tcheck">✓</span></button>
@@ -903,7 +974,7 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
     <button id="guideBtn" class="ghost nav-item tb-btn" title="دليل الاستخدام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="tb-lbl">دليل الاستخدام</span></button>
   </div>
   <div class="navpill" id="langWrap">
-    <button class="ghost nav-item" id="langBtn">EN</button>
+    <button class="ghost nav-item osl-pill-btn" id="langBtn">EN</button>
   </div>
 </aside>
 <main>
@@ -959,9 +1030,9 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
       <a href="#lzHero" data-i18n="navHome">الرئيسية</a>
     </nav>
     <div class="lz-actions">
-      <button type="button" class="lz-mini" id="lzLangBtn">EN</button>
+      <button type="button" class="lz-mini osl-pill-btn" id="lzLangBtn">EN</button>
       <span class="lz-theme-wrap">
-        <button type="button" class="lz-mini" id="lzThemeBtn" title="المظهر"><span class="lz-theme-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
+        <button type="button" class="lz-mini osl-pill-btn osl-ic" id="lzThemeBtn" title="المظهر"><span class="lz-theme-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
         <span id="lzThemeMenu" class="popmenu">
           <button type="button" data-theme-opt="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><span data-i18n="themeLight">فاتح</span> <span class="tcheck">✓</span></button>
           <button type="button" data-theme-opt="dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-i18n="themeDark">داكن</span> <span class="tcheck">✓</span></button>
@@ -1101,16 +1172,24 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
     <label class="roleopt"><input type="radio" name="shareRole" value="contributor"> <span><b>مساهم</b> — يقترح إضافات وتعديلات يوافق عليها المالك قبل أن تظهر</span></label>
   </div>
   <label>رابط المشاركة</label>
-  <div style="display:flex;gap:8px"><input id="shareLink" readonly dir="ltr" style="flex:1"><button type="button" id="copyLinkBtn">نسخ الرابط</button></div>
+  <!-- v37 (E) — the share link is deletable per role (Ahmed 18:02):
+       «حذف الرابط» sits next to «نسخ الرابط» and deletes the invite for
+       the CURRENTLY SELECTED role only (confirm first). It is hidden
+       while no invite exists for that role; copying after a delete
+       re-creates the link (ensureInvite), so copy IS the "create a new
+       link" path. Deleting stops NEW joins only — member docs and the
+       public toggle are untouched. -->
+  <div style="display:flex;gap:8px"><input id="shareLink" readonly dir="ltr" style="flex:1"><button type="button" id="copyLinkBtn">نسخ الرابط</button><button type="button" id="deleteLinkBtn" class="ghost" style="display:none">حذف الرابط</button></div>
   <label class="inline" style="align-items:center;gap:8px;margin-top:14px"><input type="checkbox" id="sharePublic" style="width:auto"> شجرة عامة — أي مسجّل دخول يقدر يشوفها (مشاهد فقط)</label>
   <h3 style="margin:16px 0 8px">الأعضاء</h3>
   <div id="membersList"></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-    <input id="newMemberUid" placeholder="معرّف المستخدم UID" style="flex:1;min-width:160px" dir="ltr">
-    <select id="newMemberRole" style="width:auto"><option value="viewer">مشاهد</option><option value="editor">محرر</option><option value="contributor">مساهم</option></select>
-    <button type="button" id="addMemberBtn" class="ghost">إضافة عضو</button>
-  </div>
-  <p style="color:var(--muted);font-size:13px">أدخل معرّف المستخدم (UID) الخاص بالشخص لمنحه دور محرر أو مساهم.</p>
+  <!-- v37 (D) — the add-by-UID row is GONE (Ahmed 18:02 «احذف معرّف
+       المستخدم (UID) لماذا لم تحذفها ف التحديث الى قلت له من قبل»): the
+       UID input + role select + «إضافة عضو» button + hint were removed
+       entirely. The v35 «محظورون» re-invite button is the only way to
+       bring a removed person back, and role links are the only way to
+       add anyone new. The earlier «شيل UID» (00:25) removed only the
+       header UID display; this removes the last UID field in the app. -->
   <div id="blockedSection" style="display:none">
     <h3 style="margin:16px 0 8px">محظورون</h3>
     <p style="color:var(--muted);font-size:13px;margin:0 0 8px">أعضاء أزلتهم من الشجرة — أرسل لأيٍّ منهم رابطاً جديداً لإعادته، من دون كتابة UID.</p>
@@ -1446,7 +1525,17 @@ const mqDesktop=window.matchMedia("(min-width:1024px)");
 function layoutNav(){
   if(mqDesktop.matches){
     $("tbBrandSlot").append($("logoBox"),$("brandBox"));
-    $("tbSearchSlot").append($("searchWrap"));
+    // v37 — the search pill lives in tb-end now, next to theme/lang
+    // (Ahmed 17:58–18:00, Sehtak header): the three pills are one row
+    // with 8px gaps. In RTL the DOM order below reads right→left as
+    // guide, sugg, export, share, SEARCH, lang, theme, acct — visually
+    // avatar, theme, EN, search, share… (left→right), exactly like
+    // Sehtak's EN / moon / search row. The old #tbSearchSlot (tb-center)
+    // stays as an empty spacer so the bar keeps its balance; it is
+    // tb-tree-only, and the searchWrap itself now carries tb-tree-only
+    // too, so the pill hides in the trees-list view via the existing
+    // `#topbar.tb-trees .tb-tree-only` rule. v37 SUPERSEDES the v25
+    // tb-center always-visible searchbox placement.
     // v32 — undo + auto-layout live in the toolbar row on desktop (Ahmed
     // 2026-12-09 15:25), next to «عرض كامل» / «+ إضافة شخص»; the top bar
     // no longer carries them. Handlers, role-gating and disabled states
@@ -1457,6 +1546,7 @@ function layoutNav(){
     // before it — visually avatar, theme, EN, then share/export/... The
     // mobile branch still restores them into the drawer head, unchanged.
     $("tbEnd").append($("guideBtn"),$("suggBtn"),$("exportWrap"),$("shareBtn"),$("langWrap"),$("themeWrap"),$("acctWrap"));
+    $("tbEnd").insertBefore($("searchWrap"),$("langWrap"));
     $("exportMenu").append($("exportBtn"),$("printBtn"));
     const tb=document.querySelector(".toolbar");
     tb.insertBefore($("viewTabsWrap"), tb.firstChild);
@@ -1502,17 +1592,21 @@ function layoutNav(){
 mqDesktop.addEventListener("change",layoutNav);
 try{ layoutNav(); }catch(e){ console.error("layoutNav failed:", e); }
 
-// animated search: 50px circle expands to a 300px pill; collapses (and
-// clears the query) when the user is done — picking a suggestion, tapping
-// outside, or blurring with the suggestions closed.
+// v37 — animated search (Ahmed 17:58–18:00, Sehtak pattern): a 32px pill
+// expands to a small box (300px desktop in place, fixed under the header
+// on mobile); collapses (and clears the query) when the user is done —
+// picking a suggestion, tapping outside, or blurring with the suggestions
+// closed. The header items are NEVER hidden while it is open.
 const searchBox=$("searchBox"), searchInput=$("search");
 let searchGen=0; // v30 — open generation: expandSearch bumps it, so a blur
 // timer scheduled by an old close can tell a fresh re-open apart.
 function expandSearch(){ searchGen++; searchBox.classList.add("expanded"); const h=searchBox.closest("header"); if(h) h.classList.add("search-open"); }
-// v27 — collapse back to the 36px circle and restore the hidden header
-// items (logo / avatar / hamburger); also clears the query, so a stale
-// query can never keep the pill stretched across the page (Ahmed's phone:
-// the field stayed stretched after the search was "closed").
+// v27 — collapse back to the 32px pill (v37: was the 36px circle); also
+// clears the query, so a stale query can never keep the pill stretched
+// across the page (Ahmed's phone: the field stayed stretched after the
+// search was "closed"). v37 — the header items were never hidden: the
+// v26 hide-on-search behavior is gone (see the v37 note in the mobile
+// header CSS), so there is nothing to restore here.
 function collapseSearch(){
   searchInput.value="";
   const box=$("suggest"); if(box) box.style.display="none";
@@ -1537,19 +1631,21 @@ function maybeCollapseSearch(){
 searchBox.addEventListener("click", ()=>{ expandSearch(); searchInput.focus(); });
 searchInput.addEventListener("focus", expandSearch);
 searchInput.addEventListener("blur", maybeCollapseSearch);
-// v30 — mobile search close button: always visible while the search is
-// open (even with an empty query). Collapses the search completely and
-// restores the header; stopPropagation so the searchBox click handler
-// cannot re-expand it right after the collapse.
+// v30 — search close button: always visible while the search is open
+// (even with an empty query). Collapses the search completely;
+// stopPropagation so the searchBox click handler cannot re-expand it
+// right after the collapse. v37 — the × shows on desktop too now (the
+// desktop search is a pill, not always open).
 $("searchCloseBtn").addEventListener("click", (e)=>{ e.stopPropagation(); collapseSearch(); searchInput.blur(); });
-// v30 — Escape closes the mobile search fully: with text, the first
-// Escape clears the query + suggestions only; with an empty query (or a
-// second Escape) it collapses the search and restores the header. The
-// desktop top-bar search is always open by design and is untouched.
+// v30 — Escape closes the search fully: with text, the first Escape
+// clears the query + suggestions only; with an empty query (or a second
+// Escape) it collapses the search. v37 — this works on BOTH headers now:
+// the desktop top-bar search is a pill too (it used to be always open by
+// design and Escape never collapsed it — v37 SUPERSEDES that).
 document.addEventListener("keydown", (e)=>{
   if(e.key!=="Escape") return;
   const h=searchBox.closest("header");
-  if(!h || h.id!=="header" || !searchBox.classList.contains("expanded")) return;
+  if(!h || !searchBox.classList.contains("expanded")) return;
   if(searchInput.value){ searchInput.value=""; const box=$("suggest"); if(box) box.style.display="none"; }
   else collapseSearch();
 });
@@ -2908,7 +3004,35 @@ function shareRoleSelected(){ return (document.querySelector('input[name="shareR
 // GitHub Pages URL). location.pathname is /osoulna/ on Pages and / on
 // Vercel, so both hosts produce a working link to the same tree.
 function shareLinkFor(role){ return `${location.origin}${location.pathname}?tree=${currentTree.id}&role=${role}`; }
-function refreshShareLink(){ if(currentTree) $("shareLink").value = shareLinkFor(shareRoleSelected()); }
+// v37 (E) — refreshShareLink is async now: the modal shows the link +
+// «حذف الرابط» only while an invite exists for the selected role; after
+// a delete it shows the no-link state (empty value + placeholder) and
+// hides the delete button. Deleting stops NEW joins only — member docs
+// and the public toggle are untouched. The generation counter drops a
+// slow getDoc from an older role selection so it cannot overwrite the
+// state of the current one. On a read failure the link stays visible so
+// the owner can still copy it, but the delete button stays hidden.
+let shareLinkGen = 0;
+async function refreshShareLink(){
+  if(!currentTree) return;
+  const gen = ++shareLinkGen;
+  const role = shareRoleSelected();
+  let exists = false, readOk = false;
+  try{ exists = (await getDoc(doc(db,"invites", currentTree.id+"_"+role))).exists(); readOk = true; }
+  catch(e){ /* keep the link visible; hide delete (below) */ }
+  if(gen !== shareLinkGen) return;
+  const input = $("shareLink"), del = $("deleteLinkBtn");
+  if(exists){
+    input.value = shareLinkFor(role);
+    input.placeholder = "";
+    del.style.display = "";
+  } else {
+    input.value = "";
+    input.placeholder = "لا يوجد رابط لهذا الدور — انسخ لإنشاء رابط جديد";
+    del.style.display = "none";
+  }
+  if(!readOk) del.style.display = "none";
+}
 async function ensureInvite(role){
   const token = Math.random().toString(36).slice(2,10) + Date.now().toString(36);
   try{
@@ -2931,10 +3055,26 @@ syncRoleSel();
 $("copyLinkBtn").onclick=async()=>{
   const role=shareRoleSelected();
   await ensureInvite(role);
-  refreshShareLink();
+  // v37 (E) — await the refresh: the copy AFTER a delete re-creates the
+  // link (ensureInvite above), and the value must be read only once the
+  // no-link state has flipped back to the link. Never copy an empty value.
+  await refreshShareLink();
   const link=$("shareLink").value;
+  if(!link){ showError("تعذّر إنشاء الرابط"); return; }
   try{ await navigator.clipboard.writeText(link); $("copyLinkBtn").textContent="تم النسخ ✓"; setTimeout(()=>{ $("copyLinkBtn").textContent="نسخ الرابط"; },1500); }
   catch(e){ $("shareLink").select(); document.execCommand("copy"); }
+};
+// v37 (E) — delete the invite for the SELECTED role only (Ahmed 18:02).
+// Owner-only: the v33 rules already allow invite delete by the owner
+// (`allow update, delete: if isSignedIn() && isOwner(resource.data.treeId)`),
+// NO rules change. Confirm first: the link stops working for NEW joiners;
+// current members keep their access and the public toggle is untouched.
+$("deleteLinkBtn").onclick=async()=>{
+  const role=shareRoleSelected();
+  if(!window.confirm("سيتوقف هذا الرابط عن العمل ولن يستطيع أي شخص جديد الانضمام به. الأعضاء الحاليون لن يتأثروا، وإعداد «شجرة عامة» لن يتغير. هل تريد حذف الرابط؟")) return;
+  try{ await deleteDoc(doc(db,"invites", currentTree.id+"_"+role)); }
+  catch(e){ showError("تعذّر حذف الرابط: "+e.message); return; }
+  await refreshShareLink();
 };
 $("sharePublic").onchange=async e=>{
   try{ await updateDoc(doc(db,"trees",currentTree.id), {public:e.target.checked}); currentTree.public=e.target.checked; }
@@ -3106,7 +3246,9 @@ async function loadMembers(){
     // name alone if no email, «عضو» if both are missing. The UID is NEVER
     // rendered as visible text (it survives only in the invisible
     // data-unmember attribute, which the remove button needs to delete
-    // the doc — the owner still adds members by UID in the input below).
+    // the doc). v37 (D): the owner no longer adds members by UID — the
+    // add-by-UID UI is gone; members join by role link and are re-invited
+    // from the «محظورون» section.
     box.innerHTML=rows.map(m=>{
       const nm=String(m.name||"").trim(), em=String(m.email||"").trim();
       const roleAr=ROLE_AR[m.role]||"مشاهد";
@@ -3190,7 +3332,10 @@ async function reinviteBlocked(uid, btn){
   // (b) make sure the invite for the selected role exists (same as the
   // copy-link flow — ensureInvite creates it only if missing).
   await ensureInvite(role);
-  refreshShareLink();
+  // v37 (E) — await the refresh so the link is in the field before it
+  // is read (the no-link state must flip first when the invite was just
+  // created).
+  await refreshShareLink();
   const link=$("shareLink").value;
   // (c) copy with the same feedback as نسخ الرابط («تم النسخ ✓» for
   // ~1.5s) and the same select()+execCommand fallback.
@@ -3204,20 +3349,14 @@ async function reinviteBlocked(uid, btn){
   // (d) refresh both lists so the row disappears.
   loadMembers(); loadBlocked();
 }
-$("addMemberBtn").onclick=async()=>{
-  const uid=$("newMemberUid").value.trim(); const role=$("newMemberRole").value;
-  if(!uid){ alert("اكتب معرّف المستخدم UID"); return; }
-  // v28 — owner add: name/email are null here (the owner never sees the
-  // member's profile); the member fills them in on next sign-in (self-heal
-  // below), so the card shows a name/email instead of a raw UID.
-  try{ await setDoc(doc(db,"members", currentTree.id+"_"+uid), {treeId:currentTree.id, ownerId:currentTree.ownerId||user.uid, userId:uid, role, name:null, email:null, createdAt:serverTimestamp()}); $("newMemberUid").value=""; loadMembers(); }
-  catch(e){ showError("تعذّر إضافة العضو: "+e.message); return; }
-  // v34 — re-adding by UID lifts a previous block: the owner deliberately
-  // restored this member, so a later link open must be able to reach them
-  // again. The add above already succeeded; only the unblock can fail.
-  try{ await updateDoc(doc(db,"trees",currentTree.id), {blockedUids: arrayRemove(uid)}); }
-  catch(e){ showError("تمت إضافة العضو، لكن تعذّر رفع الحظر السابق: "+e.message); }
-};
+// v37 (D) — the add-by-UID handler is GONE with its UI (Ahmed 18:02):
+// the whole add-by-UID onclick assignment was deleted. It was only
+// used by the removed UID input + role select + button — nothing else
+// called it (ensureInvite / reinviteBlocked / healMyMemberProfile /
+// loadMembers do not depend on it). The v35 «محظورون» re-invite is the
+// only way to bring a removed person back; role links are the only way
+// to add anyone new. (The v34 "re-add by UID lifts the block" path died
+// with it on purpose.)
 // redraw lines once webfonts settle (card heights change) and on resize
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ if(viewMode==="tree") drawLines(); });
 window.addEventListener("resize", ()=>{ if(viewMode==="tree") drawLines(); });
