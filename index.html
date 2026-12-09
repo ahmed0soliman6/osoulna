@@ -1024,6 +1024,11 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
     <button type="button" id="addMemberBtn" class="ghost">إضافة عضو</button>
   </div>
   <p style="color:var(--muted);font-size:13px">أدخل معرّف المستخدم (UID) الخاص بالشخص لمنحه دور محرر أو مساهم.</p>
+  <div id="blockedSection" style="display:none">
+    <h3 style="margin:16px 0 8px">محظورون</h3>
+    <p style="color:var(--muted);font-size:13px;margin:0 0 8px">أعضاء أزلتهم من الشجرة — أرسل لأيٍّ منهم رابطاً جديداً لإعادته، من دون كتابة UID.</p>
+    <div id="blockedList"></div>
+  </div>
   <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button type="button" id="waCardBtnShare" class="ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> بطاقة واتساب</button><button type="button" id="closeShareBtn" class="ghost">إغلاق</button></div>
 </div></div>
 
@@ -1064,7 +1069,7 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, where, onSnapshot, serverTimestamp, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, where, onSnapshot, serverTimestamp, arrayUnion, arrayRemove, deleteField } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCCsVnguR-XNC1fM_jnRizAPFyQNPH7uU4",
@@ -2583,6 +2588,7 @@ $("shareBtn").onclick=()=>{
   $("sharePublic").checked = !!currentTree.public;
   $("shareModal").classList.add("open");
   loadMembers();
+  loadBlocked();
 };
 function syncRoleSel(){ document.querySelectorAll("#shareRoles .roleopt").forEach(l=>l.classList.toggle("sel", !!l.querySelector("input:checked"))); }
 document.querySelectorAll('input[name="shareRole"]').forEach(r=>r.addEventListener("change", ()=>{ syncRoleSel(); refreshShareLink(); }));
@@ -2782,6 +2788,11 @@ async function loadMembers(){
     }).join("");
     box.querySelectorAll("[data-unmember]").forEach(b=>b.onclick=async()=>{
       const removedUid=b.dataset.unmember;
+      // v35 — the display record for the blocked row comes from the loaded
+      // member record (never from DOM text): name/email, or nulls if both
+      // are missing — the row still renders (truncated uid fallback).
+      const rec=rows.find(r=>r.userId===removedUid);
+      const bName=rec?(rec.name||null):null, bEmail=rec?(rec.email||null):null;
       try{ await deleteDoc(doc(db,"members", currentTree.id+"_"+removedUid)); }
       catch(e){ showError("تعذّر إزالة العضو: "+e.message); return; }
       loadMembers();
@@ -2791,8 +2802,11 @@ async function loadMembers(){
       // Record the uid on the tree doc; openSharedTree skips redemption
       // for blocked uids. If this write fails the member is already gone,
       // so say so plainly instead of silently pretending the block stuck.
-      try{ await updateDoc(doc(db,"trees",currentTree.id), {blockedUids: arrayUnion(removedUid)}); }
+      // v35 — blockedInfo rides in the SAME updateDoc: {uid:{name,email}}
+      // so the «محظورون» section can show the person by name/email.
+      try{ await updateDoc(doc(db,"trees",currentTree.id), {blockedUids: arrayUnion(removedUid), ["blockedInfo."+removedUid]: {name:bName, email:bEmail}}); }
       catch(e){ showError("تمت إزالة العضو، لكن تعذّر تسجيل الحظر — قد يتمكن من الدخول مجدداً عبر الرابط: "+e.message); }
+      loadBlocked();
     });
     box.querySelectorAll("[data-role-for]").forEach(sel=>sel.onchange=async()=>{
       const newRole=sel.value;
@@ -2800,6 +2814,60 @@ async function loadMembers(){
       catch(e){ showError("تعذّر تغيير الدور: "+e.message); loadMembers(); }
     });
   }catch(e){ box.innerHTML="<p style='color:var(--muted)'>تعذّر تحميل الأعضاء.</p>"; }
+}
+// v35 — blocked list (Ahmed 16:58: typing a UID to re-add someone is too
+// hard; he prefers sending a link again). The share modal lists blocked
+// people by name/email with a one-tap «إرسال رابط جديد» button — no UID
+// typing anywhere in this flow. The list is re-read from the tree doc
+// every time the modal opens (called next to loadMembers) and after every
+// removal / re-invite, so it is always fresh. blockedInfo is DISPLAY-ONLY;
+// enforcement stays on blockedUids (v34 rules). A uid with no info entry
+// (blocked under v34, or an info write that failed) still renders, with a
+// truncated uid as its title — never a crash, never a missing row.
+async function loadBlocked(){
+  const sec=$("blockedSection"), box=$("blockedList");
+  if(!sec || !box || !currentTree || !user) return;
+  try{
+    const snap=await getDoc(doc(db,"trees",currentTree.id));
+    const data=snap.exists()?snap.data():{};
+    const uids=Array.isArray(data.blockedUids)?data.blockedUids:[];
+    const info=data.blockedInfo||{};
+    currentTree.blockedUids=uids; currentTree.blockedInfo=info;
+    if(!uids.length){ sec.style.display="none"; box.innerHTML=""; return; }
+    sec.style.display="";
+    box.innerHTML=uids.map(uid=>{
+      const inf=info[uid]||{};
+      const nm=String(inf.name||"").trim(), em=String(inf.email||"").trim();
+      const title=nm||em||(String(uid).slice(0,8)+"…");
+      const initial=(nm||em||"ع").charAt(0);
+      return `<div class="member-card blocked-row"><span class="member-ava" aria-hidden="true">${esc(initial)}</span><div class="member-id"><b>${esc(title)}</b>${(nm&&em)?`<div class="member-email" dir="ltr">${esc(em)}</div>`:""}</div><button type="button" class="ghost" data-reinvite="${esc(uid)}">إرسال رابط جديد</button></div>`;
+    }).join("");
+    box.querySelectorAll("[data-reinvite]").forEach(btn=>btn.onclick=()=>reinviteBlocked(btn.dataset.reinvite, btn));
+  }catch(e){ sec.style.display="none"; box.innerHTML=""; }
+}
+async function reinviteBlocked(uid, btn){
+  const role=shareRoleSelected();
+  // (a) lift the block FIRST — if this fails, do NOT copy a link that
+  // cannot work. The unblock and the info cleanup go in one update.
+  try{
+    await updateDoc(doc(db,"trees",currentTree.id), {blockedUids: arrayRemove(uid), ["blockedInfo."+uid]: deleteField()});
+  }catch(e){ showError("تعذّر إلغاء الحظر: "+e.message); return; }
+  // (b) make sure the invite for the selected role exists (same as the
+  // copy-link flow — ensureInvite creates it only if missing).
+  await ensureInvite(role);
+  refreshShareLink();
+  const link=$("shareLink").value;
+  // (c) copy with the same feedback as نسخ الرابط («تم النسخ ✓» for
+  // ~1.5s) and the same select()+execCommand fallback.
+  const orig=btn.textContent;
+  const done=()=>{ btn.textContent="تم النسخ ✓"; setTimeout(()=>{ btn.textContent=orig; },1500); };
+  try{ await navigator.clipboard.writeText(link); done(); }
+  catch(e){
+    try{ $("shareLink").select(); document.execCommand("copy"); done(); }
+    catch(e2){ showError("تعذّر نسخ الرابط: "+e2.message); }
+  }
+  // (d) refresh both lists so the row disappears.
+  loadMembers(); loadBlocked();
 }
 $("addMemberBtn").onclick=async()=>{
   const uid=$("newMemberUid").value.trim(); const role=$("newMemberRole").value;
