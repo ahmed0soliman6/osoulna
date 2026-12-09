@@ -751,9 +751,21 @@ header#header.has-tree #hdrTreeName{display:block}
    is NEVER hidden while the search is open.
    v37 SUPERSEDES v26 FIX 4 (the `header#header.search-open` rule that
    hid logo / spacer / avatar / menu / family name while searching) and
-   the v27 suggestion fit rule below is kept only for the closed state. */
+   the v27 suggestion fit rule below is kept only for the closed state.
+   v41 (A) — the #suggest rule below used to read
+   `left:12px;inset-inline-start:auto;inset-inline-end:auto`: in RTL
+   `inset-inline-end` IS `left`, so the later `inset-inline-end:auto`
+   overrode `left:12px` back to `auto` (probe: computed left was `auto`),
+   and the dropdown fell back to its static position by the collapsed
+   wrap — off the left edge of the phone, names cut («منى الـ», «مريم»,
+   Ahmed 19:43). The rule now uses physical `left:12px;right:auto`
+   (declared AFTER any logical property, so nothing overrides them);
+   `right:auto` still cancels the v27 rule's `inset-inline-start:0`
+   (right:0 in RTL). The pill rule above never had the bug (no logical
+   properties in it), which is why the pill sat correctly at left:12px
+   while the dropdown did not. */
 header#header.search-open .searchbox.expanded{position:fixed;top:60px;left:12px;width:min(300px,calc(100vw - 24px));max-width:min(300px,calc(100vw - 24px));height:36px;z-index:40}
-header#header.search-open #suggest{position:fixed;top:104px;left:12px;inset-inline-start:auto;inset-inline-end:auto;width:min(300px,calc(100vw - 24px));max-width:min(300px,calc(100vw - 24px))}
+header#header.search-open #suggest{position:fixed;top:104px;left:12px;right:auto;width:min(300px,calc(100vw - 24px));max-width:min(300px,calc(100vw - 24px))}
 /* v27 — mobile search suggestions dropdown: it must fit inside the
    viewport. ROOT CAUSE (found on Ahmed's phone): the base rule
    `.searchbox.expanded{width:300px;max-width:60vw}` caps the search pill
@@ -922,6 +934,15 @@ header#header #suggest{inset-inline-start:0;inset-inline-end:auto;width:min(300p
 header#header .searchbox input{pointer-events:auto}
 header#header .searchbox svg{pointer-events:none}
 #searchCloseBtn{display:none;flex:none;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--muted);box-shadow:none;padding:0;margin:0;cursor:pointer;align-items:center;justify-content:center}
+/* v41 (A) — the search input is type="search", so Android Chrome/WebKit
+   renders its OWN native × cancel button inside the input whenever text
+   is present — next to the custom #searchCloseBtn that is the second ×
+   Ahmed saw (19:43 screenshot, query «من»). Hide the native cancel
+   button (and the old Edge clear button); the input keeps type="search"
+   (search keyboard + semantics) and exactly ONE × remains: the custom
+   close button. */
+#search::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+#search::-ms-clear{display:none}
 #searchBox #searchCloseBtn svg{width:16px;height:16px;flex:none;margin:0}
 header#header .searchbox.expanded #searchCloseBtn{display:inline-flex}
 /* v28 — share-modal member card (Ahmed 13:01): initial avatar + name/email
@@ -1545,6 +1566,9 @@ function startTreeRename(anchorEl, tree){
     if(!save) return;
     if(!newName){ showError("اسم الشجرة لا يمكن أن يكون فارغاً"); return; }
     if(newName===oldName) return;
+    // v41 — renaming updates ONLY the name: the URL slug is fixed at
+    // creation («اسم ثابت») and never changes, so the tree's links stay
+    // valid after a rename. Do not add slug here.
     updateDoc(doc(db,"trees",tree.id),{name:newName}).then(()=>{
       tree.name=newName;
       if(currentTree && currentTree.id===tree.id) currentTree.name=newName;
@@ -1721,6 +1745,14 @@ let openingId=null;
 const linkParams=new URLSearchParams(location.search);
 const linkTreeId=linkParams.get("tree");
 const linkRoleParam=["viewer","editor","contributor"].includes(linkParams.get("role")) ? linkParams.get("role") : "viewer";
+// v41 — named-URL route parsed at load (see the v41 routing block before
+// openSharedTree): /tree/<slug>-<fullId>, /branches/..., /generation/...,
+// bare /tree, /branches, /generation, /trees, / and unknown paths.
+// parseRoute is a hoisted function declaration, so calling it here is safe.
+const namedRoute=parseRoute();
+// The trees listener may fire many times (live updates); the load-time
+// route is handled exactly once, on the first fire (when trees[] is set).
+let namedRouteHandled=false;
 function isOwnerOf(tree, u){ return !!(u && tree && tree.ownerId===u.uid); }
 function canEditPersons(){ return accessRole==="owner" || accessRole==="editor"; }
 let transform={x:20,y:20,k:1};
@@ -1992,6 +2024,12 @@ if(auth) onAuthStateChanged(auth, u=>{
     if(unsubTrees) unsubTrees();
     unsubTrees = onSnapshot(query(collection(db,"trees"), where("ownerId","==",u.uid)), snap=>{
       trees = snap.docs.map(d=>({id:d.id,...d.data()})); renderTrees();
+      // v41 — load-time routing, handled exactly once (first snapshot):
+      // a legacy ?tree= link wins (v31 order kept); then a named route
+      // (/tree|branches|generation/<slug>-<fullId> or bare); then the
+      // saved-tree restore (v38 silent). A named view sets pendingView
+      // BEFORE the restore opens the tree, so the view survives the open.
+      if(!namedRouteHandled){ namedRouteHandled=true;
       try{
         const saved=localStorage.getItem("osoulna_currentTree"); const savedRole=localStorage.getItem("osoulna_currentRole")||"viewer";
         // v31 — a share link in the URL ALWAYS wins over the saved tree:
@@ -2000,8 +2038,22 @@ if(auth) onAuthStateChanged(auth, u=>{
         // right after sign-in was silently ignored.
         if(linkTreeId && (!currentTree || currentTree.id!==linkTreeId)){
           openSharedTree(linkTreeId, linkRoleParam);
+        } else if(namedRoute.kind==="view" && namedRoute.treeId){
+          // Signed-in + demo route: the demo is a showcase for visitors;
+          // a signed-in user lands on their trees list instead (and the
+          // address bar is corrected to it).
+          if(namedRoute.treeId==="demo"){ syncListUrl(true); }
+          else { pendingView=namedRoute.view; openNamedTree(namedRoute.treeId, linkRoleParam); }
+        } else if(namedRoute.kind==="view"){
+          // Bare /tree, /branches, /generation: the saved tree's view.
+          pendingView=namedRoute.view;
+          if(saved && (!currentTree || currentTree.id!==saved)){
+            if(trees.some(t=>t.id===saved)) openTree(saved,null,{viaLoad:true});
+            else openSharedTree(saved, savedRole, true);
+          } else if(currentTree){ applyPendingView(); syncTreeUrl(viewMode,true); }
+          else pendingView=null;
         } else if(saved && (!currentTree || currentTree.id!==saved)){
-          if(trees.some(t=>t.id===saved)) openTree(saved);
+          if(trees.some(t=>t.id===saved)) openTree(saved,null,{viaLoad:true});
           // v38 — the saved-tree restore is SILENT: a stale saved id must
           // fall back to the list without the private-tree banner and
           // clear the saved id (openSharedTree's silent path). An explicit
@@ -2009,6 +2061,7 @@ if(auth) onAuthStateChanged(auth, u=>{
           else openSharedTree(saved, savedRole, true);
         }
       }catch(e){}
+      }
     }, err=>{ if(!user) return; if(err.code==="permission-denied") showError("تعذّر تحميل الأشجار: رفض Firestore الوصول. تأكد من نشر قواعد أصولنا في Firebase Console ومن تسجيل الدخول بحسابك."); else showError("تعذر قراءة الأشجار من Firestore: "+err.message); });
     if(linkTreeId && (!currentTree || currentTree.id!==linkTreeId)) openSharedTree(linkTreeId, linkRoleParam);
   } else {
@@ -2020,7 +2073,11 @@ if(auth) onAuthStateChanged(auth, u=>{
     if(unsubPersons){ unsubPersons(); unsubPersons=null; }
     if(unsubSugg){ unsubSugg(); unsubSugg=null; } suggestions=[];
     clearError();
-    if(linkTreeId) showError("سجّل دخولك بجوجل لفتح هذه الشجرة.");
+    // v41 — signed out: a demo route (/tree/<slug>-demo) opens the
+    // in-memory demo tree with no sign-in; any other named route or a
+    // ?tree= link asks for Google sign-in (same message as before).
+    if(namedRoute.kind==="view" && namedRoute.treeId==="demo") openDemo();
+    else if(linkTreeId || namedRoute.kind==="view") showError("سجّل دخولك بجوجل لفتح هذه الشجرة.");
   }
 });
 
@@ -2173,19 +2230,29 @@ function renderTrees(){
 $("createTreeBtn").onclick=async()=>{
   const name=$("newTreeName").value.trim(); if(!name){ alert("اكتب اسم الشجرة أولاً"); return; }
   if(!user){ alert("سجّل دخولك أولاً"); return; }
-  try{ await addDoc(collection(db,"trees"), {name, ownerId:user.uid, ownerEmail:user.email||"", public:false, createdAt:serverTimestamp()}); $("newTreeName").value=""; }
+  try{ await addDoc(collection(db,"trees"), {name, slug:slugifyName(name), ownerId:user.uid, ownerEmail:user.email||"", public:false, createdAt:serverTimestamp()}); $("newTreeName").value=""; }
   catch(e){ showError("تعذر إنشاء الشجرة: "+e.message); }
 };
 // v36 — the create input doubles as a live name filter (renders from the
 // preview cache only, so typing never refetches).
 $("newTreeName").addEventListener("input",()=>renderTrees());
 
-function openTree(id, treeDoc){
+function openTree(id, treeDoc, opts){
   currentTree = treeDoc || trees.find(t=>t.id===id); if(!currentTree) return;
   accessRole="owner";
   needFit=true;
   clearUndo();
   clearError(); // v38 — a successful open clears any stale banner (e.g. from a failed sign-in restore)
+  // v41 — named URLs: a tree's slug is fixed at creation; trees created
+  // before v41 have none — the OWNER writes it once here, on first open
+  // (single-field updateDoc, owner-only by the v34 rules; no rules
+  // change). A failed write is swallowed: the URL is computed from the
+  // name anyway, so the link still works.
+  if(!currentTree.slug){
+    const s=slugifyName(currentTree.name);
+    currentTree.slug=s;
+    updateDoc(doc(db,"trees",id),{slug:s}).catch(()=>{});
+  }
   try{ localStorage.setItem("osoulna_currentTree", id); localStorage.setItem("osoulna_currentRole", "owner"); }catch(e){}
   setTreeName(currentTree.name);
   $("treesView").style.display="none"; $("treeView").style.display="block"; $("landing").style.display="none";
@@ -2194,6 +2261,12 @@ function openTree(id, treeDoc){
   applyRoleUI();
   syncTopbar();
   healMyMemberProfile();
+  // v41 — opening a tree (re)starts in the tree view, then applies any
+  // view the URL asked for; the address bar follows. viaLoad (sign-in
+  // restore) replaces the current entry instead of pushing a new one.
+  setView("tree",{fromRoute:true});
+  applyPendingView();
+  syncTreeUrl(viewMode, !!(opts && opts.viaLoad));
 }
 
 // v31 — role ranks + Arabic labels (shared by invite redemption + member cards)
@@ -2211,6 +2284,139 @@ function silentRestoreFail(id){
   if(currentTree && currentTree.id===id) goHome();
   clearError();
 }
+// v41 — NAMED URLs (Ahmed 19:43 «روابط فرعية ومميزه للصفحات — صفحة
+// الفروع ب اسم والاجيال ب اسم... وعند عمل شجره تبقا ب إسم وكل مستخدم لدية
+// شجره تاخذ اسم ثابت»).
+//   Canonical URLs: /tree/<slug>-<fullId>, /branches/<slug>-<fullId>,
+//   /generation/<slug>-<fullId> — <slug> is a URL-safe slug of the tree
+//   NAME (Arabic kept, percent-encoded in the address bar; never
+//   transliterated), <fullId> is the FULL Firestore tree doc id (20-char
+//   auto-id). The slug is human-readable only; resolution is by the full
+//   id carried in the URL. Bare /tree, /branches, /generation (no slug)
+//   open the current/saved tree's corresponding view. /trees and / are
+//   the trees list. Unknown paths fall back to the list (never an error
+//   page). The demo tree's marker is the literal suffix "-demo"
+//   (/tree/<slug>-demo).
+//   The slug is FIXED at creation and NEVER changes on rename («اسم ثابت»):
+//   trees created before v41 get their slug written once by the OWNER on
+//   first open (single-field updateDoc, owner-only by the v34 rules).
+//   NO RULES CHANGE: the slug is written through the existing owner-only
+//   create/update rules, and the full id in the URL resolves through the
+//   existing getDoc path for EVERY role — owner, member, first-time
+//   invitee (the tree read while an invite exists + the invite doc get +
+//   the member-doc create are all allowed by the v31/v34 rules), and
+//   public viewer — exactly like the legacy ?tree=<fullId>&role=<role>
+//   link. That is the v41 fix for the gap the first build found: the
+//   first build carried only the first 6 chars of the id, which a
+//   first-time invitee to a private tree could not resolve (they own
+//   nothing, have no member doc yet, and the tree is not public, so no
+//   listable read mapped the prefix to the full id) and their named link
+//   showed the private-tree error. Carrying the full id closes the gap
+//   with zero new infrastructure and zero rules change.
+// Deployment base: GitHub Pages serves the app under /osoulna, Vercel
+// under /. siteBase() detects it from the current pathname, so the same
+// file produces working named URLs on both hosts.
+function siteBase(){ const p=location.pathname; return (p==="/osoulna"||p.startsWith("/osoulna/")) ? "/osoulna" : ""; }
+function slugifyName(name){
+  let s=String(name||"").trim().toLowerCase();
+  s=s.replace(/[\s_]+/g,"-");
+  s=s.replace(/[^\p{L}\p{N}-]+/gu,"");
+  s=s.replace(/-+/g,"-").replace(/^-+|-+$/g,"");
+  return s||"tree";
+}
+function treeSlugOf(tree){ return tree&&tree.slug ? tree.slug : slugifyName(tree?tree.name:""); }
+function treePathFor(tree, view){
+  const seg=view==="branches"?"branches":view==="generations"?"generation":"tree";
+  return `${siteBase()}/${seg}/${encodeURIComponent(treeSlugOf(tree))}-${tree.id}`;
+}
+function currentRoleParam(){
+  const r=new URLSearchParams(location.search).get("role");
+  return ["viewer","editor","contributor"].includes(r) ? r : null;
+}
+function treeUrlFor(tree, view, role){
+  const u=`${location.origin}${treePathFor(tree, view||"tree")}`;
+  return role ? `${u}?role=${role}` : u;
+}
+function parseRoute(){
+  const base=siteBase();
+  let p=location.pathname;
+  if(base && p.startsWith(base)) p=p.slice(base.length)||"/";
+  const seg=p.split("/").filter(Boolean);
+  if(!seg.length) return {kind:"list"};
+  // NOTE: the URL segment is "generation" (singular, Ahmed's example
+  // https://osoulna.vercel.app/generation) but the app's internal view
+  // mode is "generations" (plural — the viewtab data-view and setView).
+  // parseRoute maps segment→mode; treePathFor maps mode→segment.
+  const viewMap={tree:"tree",branches:"branches",generation:"generations"};
+  const view=viewMap[seg[0]];
+  if(!view) return {kind:"list"};
+  if(seg.length<2) return {kind:"view", view, treeId:null};
+  const m=String(seg[1]).match(/^(.*)-(demo|[A-Za-z0-9]{20})$/);
+  if(!m) return {kind:"view", view, treeId:null};
+  let slug=""; try{ slug=decodeURIComponent(m[1]); }catch(e){ slug=m[1]; }
+  return {kind:"view", view, treeId:m[2], slug};
+}
+// The view a URL asked for, applied once a tree opens (setView refuses
+// with no tree open, so the request waits here instead of being lost).
+let pendingView=null;
+function applyPendingView(){
+  if(pendingView && currentTree){ const v=pendingView; pendingView=null; setView(v,{fromRoute:true}); }
+}
+function syncTreeUrl(view, replace){
+  if(!currentTree || demoMode) return;
+  const role=currentRoleParam();
+  const url=treePathFor(currentTree, view||viewMode)+(role?`?role=${role}`:"");
+  try{ if(replace) history.replaceState(null,"",url); else history.pushState(null,"",url); }catch(e){}
+}
+function syncListUrl(replace){
+  const url=siteBase()+"/";
+  try{ if(replace) history.replaceState(null,"",url); else history.pushState(null,"",url); }catch(e){}
+}
+// Open a tree from a named URL (/tree/<slug>-<fullId> etc.). The demo
+// marker "-demo" opens the in-memory demo tree (no sign-in needed). Any
+// other id is the FULL Firestore doc id, so openSharedTree resolves it
+// through the existing getDoc path for every role — owner, member,
+// first-time invitee (the invite doc is read and the member doc created),
+// or public viewer — exactly like the legacy ?tree=<fullId> link. That
+// is the v41 fix for the private-tree invitee gap: no prefix resolution,
+// no rules change. An unopenable explicit link shows the same
+// private-tree error as a ?tree= link the user cannot open.
+async function openNamedTree(treeId, role){
+  if(treeId==="demo"){ openDemo(); return; }
+  if(!user){ showError("سجّل دخولك بجوجل لفتح هذه الشجرة."); return; }
+  openSharedTree(treeId, role||linkRoleParam);
+}
+// Route the CURRENT location (load-time routing in the auth handler calls
+// this indirectly through its own restore block; this is the popstate
+// handler — back/forward — and the shared helper for bare routes). Never
+// pushes history: the URL is already where the user navigated to; opens
+// replaceState their canonical form once loaded.
+async function routeFromLocation(){
+  const lp=new URLSearchParams(location.search);
+  const tid=lp.get("tree");
+  const role=["viewer","editor","contributor"].includes(lp.get("role"))?lp.get("role"):"viewer";
+  if(tid){ if(!currentTree||currentTree.id!==tid) openSharedTree(tid, role); return; }
+  const r=parseRoute();
+  if(r.kind==="list"){ if(currentTree) goHome(true); return; }
+  if(r.treeId){
+    if(r.treeId==="demo"){ openDemo(); return; }
+    if(currentTree && currentTree.id===r.treeId){
+      pendingView=null; setView(r.view,{fromRoute:true}); syncTreeUrl(r.view,true); return;
+    }
+    pendingView=r.view; openNamedTree(r.treeId, role); return;
+  }
+  // Bare /tree, /branches, /generation: the current tree's view, else the
+  // saved tree's view, else the list.
+  if(currentTree){ pendingView=null; setView(r.view,{fromRoute:true}); syncTreeUrl(r.view,true); return; }
+  pendingView=r.view;
+  try{
+    const saved=localStorage.getItem("osoulna_currentTree"); const savedRole=localStorage.getItem("osoulna_currentRole")||"viewer";
+    if(saved){ if(trees.some(t=>t.id===saved)) openTree(saved,null,{viaLoad:true}); else openSharedTree(saved,savedRole,true); }
+    else pendingView=null;
+  }catch(e){ pendingView=null; }
+}
+window.addEventListener("popstate", ()=>{ routeFromLocation(); });
+
 // Open a tree from a share link (?tree=<id>&role=<viewer|editor|contributor>, default viewer).
 // The role comes ONLY from the members record (or public=viewer); the link role is the
 // requested invite role and is redeemed only if an owner-created invite exists for it.
@@ -2241,7 +2447,7 @@ async function openSharedTree(id, requestedRole, silent){
     catch(e){ if(e.code==="permission-denied") fail("هذه الشجرة خاصة."); else fail("تعذّر فتح الشجرة: "+e.message); return; }
     if(!snap.exists()){ fail("الشجرة غير موجودة."); return; }
     const tree={id:snap.id, ...snap.data()};
-    if(isOwnerOf(tree, user)){ openTree(id, tree); return; }
+    if(isOwnerOf(tree, user)){ openTree(id, tree, {viaLoad:true}); return; }
     // v31 — redeem FIRST: read the member record AND the invite for the
     // requested role, then create or upgrade the member doc.
     // v34 — blocklist: the owner removed this user (the remove handler
@@ -2311,6 +2517,13 @@ async function openSharedTree(id, requestedRole, silent){
     applyRoleUI();
     syncTopbar();
     healMyMemberProfile();
+    // v41 — same view/URL treatment as openTree: start in the tree view,
+    // apply any view the URL asked for, then canonicalize the address bar
+    // to the named URL (replaceState — a link open is not a new history
+    // entry; a legacy ?tree= link migrates to its named form here).
+    setView("tree",{fromRoute:true});
+    applyPendingView();
+    syncTreeUrl(viewMode, true);
   } finally { openingId=null; }
 }
 
@@ -2381,13 +2594,14 @@ async function rejectSuggestion(sg){
   try{ await updateDoc(doc(db,"suggestions",sg.id), {status:"rejected"}); }
   catch(e){ showError("تعذّر رفض الاقتراح: "+e.message); }
 }
-function goHome(){ if(demoMode){ exitDemo(true); return; } const closedId=currentTree?currentTree.id:null; currentTree=null; persons=[]; accessRole=null; clearUndo(); if(unsubPersons){unsubPersons();unsubPersons=null;} if(unsubSugg){unsubSugg();unsubSugg=null;} suggestions=[]; try{ localStorage.removeItem("osoulna_currentTree"); localStorage.removeItem("osoulna_currentRole"); }catch(e){} $("treeView").style.display="none"; $("treesView").style.display="block"; closePanel(); syncTopbar(); if(closedId) delete treePreviewCache[closedId]; renderTrees(); }
-$("allTreesBtn").onclick=goHome;
-$("tbHomeBtn").onclick=goHome;
+function goHome(fromRoute){ if(demoMode){ exitDemo(true); if(fromRoute!==true) syncListUrl(false); return; } const closedId=currentTree?currentTree.id:null; currentTree=null; persons=[]; accessRole=null; clearUndo(); pendingView=null; if(unsubPersons){unsubPersons();unsubPersons=null;} if(unsubSugg){unsubSugg();unsubSugg=null;} suggestions=[]; try{ localStorage.removeItem("osoulna_currentTree"); localStorage.removeItem("osoulna_currentRole"); }catch(e){} $("treeView").style.display="none"; $("treesView").style.display="block"; closePanel(); syncTopbar(); if(closedId) delete treePreviewCache[closedId]; renderTrees(); if(fromRoute!==true) syncListUrl(false); }
+$("allTreesBtn").onclick=()=>goHome();
+$("tbHomeBtn").onclick=()=>goHome();
 
 // view-mode tabs
-function setView(mode){
+function setView(mode, opts){
   if(!currentTree){ closeDrawer(); return; }
+  const prev=viewMode;
   viewMode=mode;
   document.querySelectorAll(".viewtabs button").forEach(b=>b.classList.toggle("active", b.dataset.view===mode));
   $("viewport").style.display = mode==="tree"?"block":"none";
@@ -2396,6 +2610,12 @@ function setView(mode){
   $("treeHint").style.display = mode==="tree"?"block":"none";
   if(mode==="branches") renderBranches();
   if(mode==="generations") renderGenerations();
+  // v41 — switching views is navigation: the URL follows (pushState) so
+  // back/forward works and the address bar always shows a shareable named
+  // link. Calls flagged fromRoute (initial routing, popstate, pending-view
+  // application, search jump targets) already sit on the right URL and
+  // must not push a duplicate entry; same-mode calls never push either.
+  if(!opts || !opts.fromRoute){ if(prev!==mode) syncTreeUrl(mode,false); }
 }
 document.querySelectorAll(".viewtabs button").forEach(b=>b.onclick=()=>{ setView(b.dataset.view); closeDrawer(); });
 $("expandAllBtn").onclick=()=>{ collapsedIds.clear(); renderBranches(); };
@@ -3149,7 +3369,11 @@ function shareRoleSelected(){ return (document.querySelector('input[name="shareR
 // (Ahmed 16:43: on osoulna.vercel.app the share link still showed the
 // GitHub Pages URL). location.pathname is /osoulna/ on Pages and / on
 // Vercel, so both hosts produce a working link to the same tree.
-function shareLinkFor(role){ return `${location.origin}${location.pathname}?tree=${currentTree.id}&role=${role}`; }
+// v41 — share links are NAMED now: /tree/<slug>-<fullId>?role=<role>
+// (the slug is fixed at creation, so the link stays stable across
+// renames; the role param still drives invite redemption exactly as the
+// old ?tree= links did).
+function shareLinkFor(role){ return treeUrlFor(currentTree, "tree", role); }
 // v37 (E) — refreshShareLink is async now: the modal shows the link +
 // «حذف الرابط» only while an invite exists for the selected role; after
 // a delete it shows the no-link state (empty value + placeholder) and
@@ -3349,7 +3573,9 @@ $("waCardShare").onclick=async()=>{
     }
   }catch(e){ /* fall through to copy link */ }
   // v34 — same as shareLinkFor: the demo card link follows the current host.
-  const link=demoMode?`${location.origin}${location.pathname}`:shareLinkFor("viewer");
+  // v41 — the demo card links to the named demo URL (/tree/<slug>-demo),
+  // which opens the in-memory demo tree for anyone, signed in or not.
+  const link=demoMode?`${location.origin}${siteBase()}/tree/${encodeURIComponent(slugifyName((currentTree&&currentTree.name)||"القاضي"))}-demo`:shareLinkFor("viewer");
   try{ await navigator.clipboard.writeText(link); const origShareBtn=btn.innerHTML; btn.textContent="تم نسخ الرابط ✓"; setTimeout(()=>{ btn.innerHTML=origShareBtn; },1500); }
   catch(e){ showError("انسخ الرابط يدوياً: "+link); }
 };
