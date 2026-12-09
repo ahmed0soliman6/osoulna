@@ -49,10 +49,10 @@ html[dir="rtl"] #headerSpacer{order:3}
 html[dir="rtl"] #searchWrap{order:4}
 html[dir="rtl"] #acctWrap{order:5}
 html[dir="ltr"] #menuBtn{order:-1}
-/* drawer is mobile-only; on desktop the controls live inline in the header */
-@media (min-width:769px){#menuBtn{display:none}#drawer,#drawerBackdrop{display:none}}
+/* drawer is mobile-only; on desktop the controls live in the top bar */
+@media (min-width:1024px){#menuBtn{display:none}#drawer,#drawerBackdrop{display:none}}
 #headerNav{display:none;align-items:center;gap:8px;min-width:0}
-@media (min-width:769px){#headerNav{display:flex}}
+@media (min-width:1024px){#headerNav{display:flex}}
 #headerNav .drawer-sec{display:none}
 #headerNav .navpill{flex-direction:row;background:none;border:0;padding:0;box-shadow:none}
 #headerNav .viewtabs{flex-direction:row}
@@ -78,8 +78,8 @@ html[dir="ltr"] #menuBtn{order:-1}
 .drawer-user{font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* "all trees" button in the side menu: full-width pill under the user block */
 #allTreesBtn{justify-content:center;font-weight:800}
-/* drawer always looks like the desktop sidebar: dark navy in BOTH themes
-   (not theme-dependent) — same background, text and cyan accent as #sidebar */
+/* drawer is always dark navy #0d1524 in BOTH themes
+   (not theme-dependent) — same background, text and cyan accent */
 #drawer{background:#0d1524;color:#dbe7f3;border-inline-end-color:rgba(255,255,255,.1)}
 #drawer .drawer-head strong{color:#fff}
 #drawer .drawer-sec{color:#8fa8b3;border-top-color:rgba(255,255,255,.1)}
@@ -92,7 +92,7 @@ html[dir="ltr"] #menuBtn{order:-1}
 #drawer #themeBtn{background:#1a2639;color:#00d5ff;border-color:rgba(255,255,255,.12)}
 #drawer #drawerClose{background:#1a2639;color:#dbe7f3;border-color:rgba(255,255,255,.12)}
 #drawer #suggCount{background:#0D9488;color:#fff}
-/* top-row language pill in the drawer head, same as the sidebar's: dark chip, cyan text */
+/* top-row language pill in the drawer head: dark chip, cyan text */
 #drawer .drawer-head .navpill .nav-item{background:#1a2639;color:#00d5ff;border:1px solid rgba(255,255,255,.12);box-shadow:none}
 /* v22 — NO glow anywhere in the drawer: flat like night mode / the desktop
    sidebar. The neumorphic var(--btnshadow) is near-white in light mode, so on
@@ -196,6 +196,16 @@ html[data-theme="dark"] #viewport{background-image:radial-gradient(circle,rgba(0
   #flowCtl{left:8px}
   #minimap{right:8px}
 }
+/* v24 — light mode: the minimap + view controls are LIGHT (white surface,
+   dark icons, thin #1F2937 border) instead of dark navy/black, like the
+   rest of the flat light-mode app. Dark mode keeps the v23 dark panels.
+   The viewport rect uses a darker teal so it stays visible on white. */
+html[data-theme="light"] #flowCtl{background:#fff;border:1px solid #1F2937}
+html[data-theme="light"] #flowCtl button{color:#1F2937;border-bottom-color:rgba(31,41,55,.12)}
+html[data-theme="light"] #flowCtl button:hover{background:#E0E5EC;color:#0D9488}
+html[data-theme="light"] #minimap{background:#fff;border:1px solid #1F2937}
+html[data-theme="light"] #mmToggle{background:#fff;color:#0D9488;border:1px solid rgba(31,41,55,.14)}
+html[data-theme="light"] #mmView{stroke:#0D9488;fill:rgba(13,148,136,.10)}
 .person{position:absolute;width:168px;background:var(--card);border:1.5px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:12px 10px 10px;text-align:center;cursor:grab;user-select:none}
 .person.selected{border-color:var(--gold);box-shadow:0 0 0 3px var(--goldsoft)}
 /* light mode: flat cards, no glow — thin black border like the header icon buttons.
@@ -351,65 +361,47 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:16px}
 .alive-toggle .alive-knob{position:absolute;top:4px;inset-inline-start:4px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .25s ease}
 .alive-toggle.on{background:var(--alive-on)}
 .alive-toggle.on .alive-knob{transform:translateX(-28px)}
-/* persistent desktop sidebar (Soli Medical style): dark navy, RTL start side,
-   stays dark navy in both light and dark modes; content follows the theme */
-#sidebar{display:none}
-@media (min-width:769px){
-  header{display:none}
-  body{padding-inline-start:300px}
-  #sidebar{display:flex;flex-direction:column;position:fixed;inset-inline-start:0;top:0;bottom:0;width:300px;background:#0d1524;color:#dbe7f3;z-index:30;padding:16px 14px;overflow-y:auto}
+/* v24 — desktop top bar (Juzurna-style layout, Osoulna theme): replaces the
+   sidebar on desktop (>=1024px). The mobile header + drawer are untouched.
+   The sidebar element is gone; its slots are replaced by the topbar slots. */
+#topbar{display:none}
+@media (min-width:1024px){
+  #topbar{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--border);box-shadow:var(--shadow);position:sticky;top:0;z-index:20;flex-wrap:nowrap}
+  header#header{display:none}
+  .tb-start{display:flex;align-items:center;gap:10px;min-width:0;flex:none}
+  .tb-brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .tb-brand .logo{width:40px;height:40px}
+  .tb-brand .brand h1{font-size:20px}
+  .tb-brand .brand .sub{display:none}
+  .tb-tree{display:flex;align-items:center;gap:8px;min-width:0;font-weight:900;font-size:17px;color:var(--text);white-space:nowrap}
+  .tb-tree svg{width:22px;height:22px;color:var(--accent);flex:none}
+  .tb-tree strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
+  .tb-home{white-space:nowrap}
+  .tb-center{flex:1;display:flex;justify-content:center;min-width:0}
+  .tb-center .search-wrap{width:100%;max-width:340px;display:flex;justify-content:center}
+  #topbar .searchbox.expanded{width:100%;max-width:340px}
+  #topbar.search-open .tb-start{display:none}
+  .tb-end{display:flex;align-items:center;gap:6px;flex:none}
+  #topbar .tb-btn{padding:8px 12px;font-size:13px;white-space:nowrap}
+  #topbar #themeBtn #themeBtnIcon{color:var(--accent)}
+  #topbar #langWrap .nav-item{width:auto;padding:0 12px;height:38px;font-size:13px}
+  #topbar .tb-share{background:var(--accent);color:#fff;border-color:var(--accent)}
+  html[data-theme="dark"] #topbar .tb-share{color:#0d1524}
+  #topbar #acctMenu,#topbar #themeMenu,#topbar #exportMenu{max-width:84vw}
+  #topbar.tb-trees .tb-tree-only{display:none}
+  #topbar.tb-tree .tb-list-only{display:none}
+  .toolbar #treeName{display:none}
+  .toolbar #viewTabsWrap{flex-direction:row;background:transparent;border:0;padding:0;gap:6px;box-shadow:none}
+  .toolbar #viewTabsWrap .nav-item{width:auto;padding:8px 14px;font-size:13px}
+  .tb-export-wrap{position:relative;flex:none}
 }
-.sb-top{display:flex;align-items:center;gap:10px}
-.sb-brand{flex:1;min-width:0;display:flex;align-items:center;gap:10px}
-#sidebar .logo{width:44px;height:44px}
-#sidebar .brand h1{font-size:20px;color:#fff}
-#sidebar .brand .sub{display:none}
-.sb-topbtns{display:flex;gap:8px;flex:none}
-#sidebar .sb-topbtns #themeBtn{width:40px;height:40px;background:#1a2639;color:#00d5ff;border:1px solid rgba(255,255,255,.12);box-shadow:none}
-/* the sidebar is always dark navy, so the icon must use the sidebar's light
-   colour even when the page theme is light (var(--accent) is near-black then) */
-#sidebar .sb-topbtns #themeBtn #themeBtnIcon{color:#00d5ff}
-#sidebar .sb-topbtns .navpill{background:none;border:0;padding:0;box-shadow:none}
-#sidebar .sb-topbtns .navpill .nav-item{width:auto;padding:0 12px;height:40px;font-size:14px;display:flex;align-items:center;justify-content:center;background:#1a2639;color:#00d5ff;border:1px solid rgba(255,255,255,.12);box-shadow:none}
-.sb-search{margin-top:16px}
-#sidebar .search-wrap{width:100%}
-#sidebar .searchbox{width:50px;background:#1a2639;border:1px solid rgba(255,255,255,.12);box-shadow:none}
-#sidebar .searchbox.expanded{width:100%;max-width:none}
-#sidebar .searchbox svg{color:#8fa8b3}
-#sidebar .searchbox input{color:#e6f4f1}
-#sidebar .searchbox:focus-within{border-color:#00d5ff}
-#sidebar #suggest{width:100%;max-width:none;background:#131e2c;border-color:rgba(255,255,255,.12)}
-#sidebar #suggest div{color:#dbe7f3;border-bottom-color:rgba(255,255,255,.08)}
-#sidebar #suggest div:hover{background:#1a2639}
-.sb-user{display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:#111c2e}
-#sidebar #drawerAuth{flex:1;min-width:0}
-#sidebar #drawerAuth .drawer-user{max-width:none;color:#fff}
-#sidebar #drawerAuth .nav-item{width:100%;background:#1a2639;color:#00d5ff;border:1px solid rgba(255,255,255,.12);box-shadow:none}
-#sidebar #acctMenu{width:264px;max-width:84vw}
-/* sidebar menus anchor to the avatar's start side (right in Arabic, left in
-   English) so they extend into the sidebar, never past the screen edge */
-#sidebar #acctMenu,#sidebar #themeMenu{inset-inline-start:0;inset-inline-end:auto}
-.sb-sec{color:#8fa8b3;font-size:13px;font-weight:700;margin:18px 2px 8px}
-#sidebar .navpill{background:transparent;border:0;padding:0;box-shadow:none;display:flex;flex-direction:column;gap:6px}
-#sidebar .navpill .nav-item{width:100%;padding:12px 14px;text-align:start;background:transparent;color:#dbe7f3;border:1px solid transparent;border-radius:14px;box-shadow:none;display:flex;align-items:center;gap:10px;font-size:15px}
-#sidebar .navpill .nav-item:hover{background:rgba(255,255,255,.05)}
-#sidebar .navpill .nav-item:active{box-shadow:none}
-#sidebar .navpill .nav-item.active{background:#1a2639;color:#2DD4BF;border-color:rgba(45,212,191,.35);border-inline-start:1px solid transparent;border-inline-end:4px solid #00d5ff;box-shadow:none;font-weight:800}
-#sidebar #suggCount{background:#0D9488;color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;margin-inline-start:auto;font-weight:800}
-.sb-bottom{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.1)}
-.sb-status{display:flex;align-items:center;gap:8px;color:#8fa8b3;font-size:13px;margin-bottom:10px}
-.sb-status .dot{width:9px;height:9px;border-radius:50%;background:#64748b;flex:none}
-.sb-logout{width:100%;background:transparent;border:1px solid rgba(239,68,68,.6);color:#f87171;border-radius:12px;padding:11px;font-size:15px;box-shadow:none;font-weight:700}
-.sb-logout:active{box-shadow:none}
-@media print{#viewport{height:auto;overflow:visible}header,#sidebar,.toolbar,#drawer,#drawerBackdrop,#panel,#branchesView,#generationsView,footer{display:none}}
+@media print{#viewport{height:auto;overflow:visible}header,.toolbar,#drawer,#drawerBackdrop,#panel,#branchesView,#generationsView,footer{display:none}}
 /* ---- signed-out gating: no app chrome before sign-in ---- */
 body.signed-out{background:var(--bg)}
 body.signed-out header{display:none !important}
-body.signed-out #sidebar{display:none !important}
 body.signed-out #drawer,body.signed-out #drawerBackdrop{display:none !important}
 body.signed-out main{display:none}
 body.signed-out footer:not(.lz-footer){display:none}
-@media (min-width:769px){ body.signed-out{padding-inline-start:0 !important} }
 /* ---- demo banner (in-memory demo tree) ---- */
 #demoBanner{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:#fef3c7;border:1px solid #e8a33d;color:#7c4a03;border-radius:16px;padding:10px 14px;margin-bottom:12px;font-weight:700}
 html[data-theme="dark"] #demoBanner{background:#2a2118;border-color:#e8a33d;color:#fcd34d}
@@ -435,7 +427,7 @@ html{scroll-padding-top:76px}
 #lzThemeBtn{width:48px;height:48px;padding:0;justify-content:center}
 .lz-login{height:48px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;padding:0 18px;font-size:15px;font-weight:800;border-radius:50px;background:var(--btnbg);border:1px solid var(--border);color:var(--btntext);box-shadow:var(--btnshadow);cursor:pointer}
 .lz-login:active{box-shadow:var(--btnpress)}
-/* landing theme menu: same popmenu as the app sidebar menu (sun/moon/monitor options) */
+/* landing theme menu: same popmenu as the app theme menu (sun/moon/monitor options) */
 .lz-theme-wrap{position:relative;flex:none}
 #lzThemeMenu{top:calc(100% + 8px)}
 #lzThemeMenu button svg{width:20px;height:20px;flex:none}
@@ -532,22 +524,21 @@ html[data-theme="light"] .calpop :is(.calcard, button){box-shadow:none}
   </div>
   <button class="ghost icon-btn nav-item" id="menuBtn" title="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
 </header>
-<aside id="sidebar" aria-label="القائمة الجانبية">
-  <div class="sb-top">
-    <div class="sb-brand" id="sbBrandSlot"></div>
-    <div class="sb-topbtns" id="sbTopBtns"></div>
+<!-- v24 — desktop top bar (Juzurna-style layout, Osoulna theme): replaces the
+     sidebar on desktop (>=1024px). Hidden on mobile; the mobile header +
+     drawer live in #header / #drawer. Filled by layoutNav() on desktop. -->
+<header id="topbar" class="tb-trees" aria-label="الشريط العلوي">
+  <div class="tb-start" id="tbStart">
+    <span class="tb-brand tb-list-only" id="tbBrandSlot"></span>
+    <span class="tb-tree tb-tree-only" id="tbTreeSlot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 7 10h3l-4 6h12l-4-6h3L12 3z"/><path d="M12 16v6"/></svg><strong id="tbTreeName"></strong></span>
+    <button id="tbHomeBtn" class="ghost tb-tree-only tb-btn tb-home" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> الرئيسية</button>
   </div>
-  <div class="sb-search" id="sbSearchSlot"></div>
-  <div class="sb-user" id="sbUserSlot"></div>
-  <div class="sb-sec">طريقة العرض</div>
-  <div id="sbViewsSlot"></div>
-  <div class="sb-sec">الأدوات</div>
-  <div id="sbToolsSlot"></div>
-  <div class="sb-bottom">
-    <div class="sb-status"><span class="dot" id="sbStatusDot"></span><span id="sbStatusText">غير مسجل</span></div>
-    <button id="logoutBtn3" class="sb-logout" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> تسجيل الخروج</button>
+  <div class="tb-center tb-tree-only" id="tbSearchSlot"></div>
+  <div class="tb-end" id="tbEnd">
+    <button id="undoBtn" class="ghost tb-tree-only tb-btn" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg> تراجع</button>
+    <span class="tb-export-wrap tb-tree-only" id="exportWrap"><button id="exportMenuBtn" class="ghost tb-btn" type="button">تصدير <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px;vertical-align:-2px"><polyline points="6 9 12 15 18 9"/></svg></button><span id="exportMenu" class="popmenu"></span></span>
   </div>
-</aside>
+</header>
 <div id="drawerBackdrop"></div>
 <aside id="drawer" aria-label="القائمة">
   <div class="drawer-head" id="drawerHead">
@@ -566,10 +557,10 @@ html[data-theme="light"] .calpop :is(.calcard, button){box-shadow:none}
   <div class="navpill" id="toolsWrap">
     <button id="exportBtn" class="ghost nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> تصدير JSON</button>
     <button id="printBtn" class="ghost nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> طباعة</button>
-    <button id="shareBtn" class="ghost nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> مشاركة</button>
+    <button id="shareBtn" class="ghost nav-item tb-btn tb-tree-only tb-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> مشاركة</button>
     <button id="waCardBtn" class="ghost nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> بطاقة واتساب</button>
-    <button id="suggBtn" class="ghost nav-item" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> الاقتراحات <span id="suggCount"></span></button>
-    <button id="guideBtn" class="ghost nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> دليل الاستخدام</button>
+    <button id="suggBtn" class="ghost nav-item tb-btn tb-tree-only" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg> الاقتراحات <span id="suggCount"></span></button>
+    <button id="guideBtn" class="ghost nav-item tb-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> دليل الاستخدام</button>
   </div>
   <div class="navpill" id="langWrap">
     <button class="ghost nav-item" id="langBtn">EN</button>
@@ -589,7 +580,7 @@ html[data-theme="light"] .calpop :is(.calcard, button){box-shadow:none}
     <div id="demoBanner"><span data-i18n="demoBanner">⚠️ شجرة نموذجية للتجربة: أضف وعدّل واحذف كما تشاء، فلا شيء يُحفظ.</span><button type="button" data-signin data-i18n="demoStart">ابدأ شجرتك</button><button type="button" class="ghost" data-exit-demo data-i18n="demoClose">إغلاق التجربة</button></div>
     <div class="stats" id="stats"></div>
     <div class="toolbar">
-      <button id="layoutBtn" class="ghost" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg> ترتيب تلقائي</button>
+      <button id="layoutBtn" class="ghost tb-btn tb-tree-only" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg> ترتيب تلقائي</button>
       <strong id="treeName"></strong>
       <button id="zoomIn" class="icon-btn">+</button><button id="zoomOut" class="icon-btn">−</button><button id="fitBtn" class="ghost">عرض كامل</button>
       <button id="addRootBtn" class="ghost">+ إضافة شخص</button>
@@ -807,12 +798,12 @@ html[data-theme="light"] .calpop :is(.calcard, button){box-shadow:none}
   • أنشئ شجرتك من «أشجاري» ثم افتحها.<br>
   • أضف الأشخاص من زر «+ إضافة شخص» أو من بطاقة أي شخص (ابن / أب / زوج).<br>
   • اسحب أي بطاقة لتحريكها — مكانها بيتحفظ تلقائيًا.<br>
-  • بدّل طريقة العرض بين الشجرة والفروع والأجيال من القائمة الجانبية.<br>
+  • بدّل طريقة العرض بين الشجرة والفروع والأجيال من شريط الأدوات (أو القائمة على الهاتف).<br>
   • اختر لون فرع لأي شخص من نموذج الإضافة — كل أبنائه ياخدوا نفس اللون.<br>
   • شارك شجرتك من «مشاركة» واختار دور الرابط: مشاهد أو محرر أو مساهم.<br>
   • صدّر نسخة احتياطية من شجرتك بصيغة JSON من «تصدير JSON».
   </p>
-  <div style="display:flex;gap:8px;margin-top:14px"><button type="button" id="closeGuideBtn" class="ghost">إغلاق</button></div>
+  <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button type="button" id="guideDemoBtn" class="ghost">جرّب شجرة نموذجية</button><button type="button" id="closeGuideBtn" class="ghost">إغلاق</button></div>
 </div></div>
 
 <footer>أصولنا — منصة مفتوحة لشجرة العائلة · Firebase + Google · إصدار تجريبي للاختبار على GitHub Pages</footer>
@@ -949,7 +940,7 @@ function applyTheme(){
   document.querySelectorAll("#lzThemeMenu [data-theme-opt]").forEach(b=>b.classList.toggle("active", b.dataset.themeOpt===themePref));
   if(typeof syncLzThemeBtn==="function") syncLzThemeBtn();
 }
-function setThemePref(p){ themePref=p; try{ localStorage.setItem("osoulna_theme", p); }catch(e){} applyTheme(); }
+function setThemePref(p){ themePref=p; try{ localStorage.setItem("osoulna_theme", p); }catch(e){} applyTheme(); updateMinimap(); /* v24 — redraw minimap dots/rect in the new theme */ }
 themeMQ.addEventListener("change", ()=>{ if(themePref==="system") applyTheme(); });
 $("themeBtn").onclick=e=>{ e.stopPropagation(); closeAcctMenu(); $("themeMenu").classList.toggle("open"); };
 document.querySelectorAll("#themeMenu [data-theme-opt]").forEach(b=>b.onclick=()=>{ setThemePref(b.dataset.themeOpt); $("themeMenu").classList.remove("open"); });
@@ -978,8 +969,9 @@ document.addEventListener("click", e=>{
   const lzWrap=document.querySelector(".lz-theme-wrap");
   if(lzWrap && !lzWrap.contains(e.target)){ const m=$("lzThemeMenu"); if(m) m.classList.remove("open"); }
   if(!$("acctWrap").contains(e.target)) closeAcctMenu();
+  const ew=$("exportWrap"); if(ew && !ew.contains(e.target)) $("exportMenu").classList.remove("open");
 });
-document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ $("themeMenu").classList.remove("open"); const m=$("lzThemeMenu"); if(m) m.classList.remove("open"); closeAcctMenu(); } });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ $("themeMenu").classList.remove("open"); const m=$("lzThemeMenu"); if(m) m.classList.remove("open"); closeAcctMenu(); $("exportMenu").classList.remove("open"); } });
 
 // drawer (menu)
 function openDrawer(){ $("drawer").classList.add("open"); $("drawerBackdrop").style.display="block"; }
@@ -1002,18 +994,27 @@ $("lzLangBtn") && ($("lzLangBtn").onclick=()=>{ setLang(lang==="ar"?"en":"ar"); 
 $("lzThemeBtn") && ($("lzThemeBtn").onclick=e=>{ e.stopPropagation(); $("lzThemeMenu").classList.toggle("open"); });
 document.querySelectorAll("#lzThemeMenu [data-theme-opt]").forEach(b=>b.onclick=e=>{ e.stopPropagation(); setThemePref(b.dataset.themeOpt); $("lzThemeMenu").classList.remove("open"); syncLzThemeBtn(); });
 syncLzThemeBtn();
-// desktop: everything lives in the fixed dark sidebar (Soli Medical style);
-// mobile: slim header + far-left drawer, as before
-const mqDesktop=window.matchMedia("(min-width:769px)");
+// v24 — desktop top bar state: the trees-list view shows the brand and hides
+// tree-only buttons; the tree view shows the tree name + tree tools.
+// (The toolbar tree name is hidden on desktop; the top bar carries it.)
+function syncTopbar(){
+  const tb=$("topbar"); if(!tb) return;
+  const inTree=!!currentTree;
+  tb.classList.toggle("tb-trees", !inTree);
+  tb.classList.toggle("tb-tree", inTree);
+  if(inTree) $("tbTreeName").textContent = currentTree.name + (demoMode ? " — شجرة نموذجية" : "");
+}
+// v24 — desktop (>=1024px): no sidebar — everything lives in the top bar
+// (Juzurna-style layout, Osoulna theme). Mobile (<1024px): slim header +
+// drawer, exactly as in v23.
+const mqDesktop=window.matchMedia("(min-width:1024px)");
 function layoutNav(){
   if(mqDesktop.matches){
-    $("sbBrandSlot").append($("logoBox"),$("brandBox"));
-    $("sbTopBtns").append($("langWrap"),$("themeWrap"));
-    $("sbSearchSlot").append($("searchWrap"));
-    $("sbUserSlot").append($("acctWrap"),$("drawerAuth"));
-    $("sbUserSlot").after($("allTreesSlot"));
-    $("sbViewsSlot").append($("viewTabsWrap"));
-    $("sbToolsSlot").append($("toolsWrap"));
+    $("tbBrandSlot").append($("logoBox"),$("brandBox"));
+    $("tbSearchSlot").append($("searchWrap"));
+    $("tbEnd").append($("langWrap"),$("themeWrap"),$("guideBtn"),$("suggBtn"),$("undoBtn"),$("layoutBtn"),$("exportWrap"),$("shareBtn"),$("acctWrap"));
+    $("exportMenu").append($("exportBtn"),$("printBtn"));
+    document.querySelector(".toolbar").insertBefore($("viewTabsWrap"), document.querySelector(".toolbar").firstChild);
     $("themeWrap").classList.remove("in-drawer");
   } else {
     const hdr=$("header")||document.querySelector("header");
@@ -1024,6 +1025,9 @@ function layoutNav(){
     hdr.insertBefore($("searchWrap"),$("acctWrap"));
     $("drawerHead").append($("langWrap"),$("themeWrap"),$("drawerClose"));
     $("drawer").append($("drawerAuth"),$("allTreesSlot"),$("viewTabsLabel"),$("viewTabsWrap"),$("toolsLabel"),$("toolsWrap"));
+    // v24 — restore the buttons the desktop top bar borrowed
+    $("toolsWrap").append($("exportBtn"),$("printBtn"),$("shareBtn"),$("waCardBtn"),$("suggBtn"),$("guideBtn"));
+    document.querySelector(".toolbar").insertBefore($("layoutBtn"), $("treeName"));
     $("themeWrap").classList.add("in-drawer");
   }
 }
@@ -1032,14 +1036,14 @@ try{ layoutNav(); }catch(e){ console.error("layoutNav failed:", e); }
 
 // animated search: 50px circle expands to a 300px pill; collapses when empty + suggestions closed
 const searchBox=$("searchBox"), searchInput=$("search");
-function expandSearch(){ searchBox.classList.add("expanded"); document.querySelector("header").classList.add("search-open"); }
+function expandSearch(){ searchBox.classList.add("expanded"); const h=searchBox.closest("header"); if(h) h.classList.add("search-open"); }
 function maybeCollapseSearch(){
   setTimeout(()=>{
     const box=$("suggest");
     const suggestOpen = box && box.style.display==="block";
     if(!searchInput.value.trim() && !suggestOpen){
       searchBox.classList.remove("expanded");
-      document.querySelector("header").classList.remove("search-open");
+      const h=searchBox.closest("header"); if(h) h.classList.remove("search-open");
     }
   }, 180);
 }
@@ -1287,9 +1291,11 @@ function openDemo(){
   renderTree();
   applyRoleUI();
   closeDrawer();
+  clearUndo();
+  syncTopbar();
 }
 function exitDemo(showLanding){
-  demoMode=false; currentTree=null; persons=[]; accessRole=null; selectedId=null;
+  demoMode=false; currentTree=null; persons=[]; accessRole=null; selectedId=null; clearUndo();
   const b=$("demoBanner"); if(b) b.style.display="none";
   $("treeView").style.display="none";
   $("treesView").style.display="none";
@@ -1299,6 +1305,7 @@ function exitDemo(showLanding){
     document.body.classList.add("signed-out");
     $("landing").style.display="block";
   }
+  syncTopbar();
 }
 
 let unsubTrees=null, unsubPersons=null, unsubSugg=null;
@@ -1309,9 +1316,7 @@ if(auth) onAuthStateChanged(auth, u=>{
     $("authArea").innerHTML = `<div class="drawer-user">${esc(u.displayName||u.email||"")}</div>` + ((u.displayName&&u.email)?`<div style="color:var(--muted);font-size:12px">${esc(u.email)}</div>`:"");
     if(demoMode) exitDemo(false);
     renderAvatar(); $("landing").style.display="none"; document.body.classList.remove("signed-out"); $("treesView").style.display="block";
-    const sb3=$("logoutBtn3"); if(sb3) sb3.style.display="";
-    const sbt=$("sbStatusText"); if(sbt) sbt.textContent="متصل";
-    const sbd=$("sbStatusDot"); if(sbd) sbd.style.background="#48BB78";
+    syncTopbar();
     if(unsubTrees) unsubTrees();
     unsubTrees = onSnapshot(query(collection(db,"trees"), where("ownerId","==",u.uid)), snap=>{
       trees = snap.docs.map(d=>({id:d.id,...d.data()})); renderTrees();
@@ -1330,10 +1335,7 @@ if(auth) onAuthStateChanged(auth, u=>{
     $("authArea").innerHTML = `<button id="loginBtn" class="nav-item">تسجيل الدخول بجوجل</button>`;
     if(demoMode) exitDemo(true);
     $("landing").style.display="block"; document.body.classList.add("signed-out"); $("treesView").style.display="none"; $("treeView").style.display="none";
-    renderAvatar(); trees=[]; persons=[]; currentTree=null; accessRole=null;
-    const sb3b=$("logoutBtn3"); if(sb3b) sb3b.style.display="none";
-    const sbtb=$("sbStatusText"); if(sbtb) sbtb.textContent="غير مسجل";
-    const sbdb=$("sbStatusDot"); if(sbdb) sbdb.style.background="#64748b";
+    renderAvatar(); trees=[]; persons=[]; currentTree=null; accessRole=null; clearUndo();
     if(unsubTrees){ unsubTrees(); unsubTrees=null; }
     if(unsubPersons){ unsubPersons(); unsubPersons=null; }
     if(unsubSugg){ unsubSugg(); unsubSugg=null; } suggestions=[];
@@ -1359,12 +1361,14 @@ function openTree(id, treeDoc){
   currentTree = treeDoc || trees.find(t=>t.id===id); if(!currentTree) return;
   accessRole="owner";
   needFit=true;
+  clearUndo();
   try{ localStorage.setItem("osoulna_currentTree", id); localStorage.setItem("osoulna_currentRole", "owner"); }catch(e){}
   $("treeName").textContent = currentTree.name;
   $("treesView").style.display="none"; $("treeView").style.display="block"; $("landing").style.display="none";
   if(unsubPersons) unsubPersons();
   unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap=>onPersonsSnapshot(snap), err=>{ if(!user) return; if(err.code==="permission-denied") showError("تعذّر قراءة الأشخاص: رفض Firestore الوصول (permission-denied)."); else showError("تعذر قراءة الأشخاص: "+err.message); });
   applyRoleUI();
+  syncTopbar();
 }
 
 // Open a tree from a share link (?tree=<id>&role=<viewer|editor|contributor>, default viewer).
@@ -1403,6 +1407,7 @@ async function openSharedTree(id, requestedRole){
       return;
     }
     accessRole=role; currentTree=tree;
+    clearUndo();
     try{ localStorage.setItem("osoulna_currentTree", id); localStorage.setItem("osoulna_currentRole", role); }catch(e){}
     $("treeName").textContent = tree.name;
     $("treesView").style.display="none"; $("treeView").style.display="block"; $("landing").style.display="none";
@@ -1410,11 +1415,16 @@ async function openSharedTree(id, requestedRole){
     unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap2=>onPersonsSnapshot(snap2), err=>{ if(!user) return; if(err.code==="permission-denied") showError("هذه الشجرة خاصة."); else showError("تعذر قراءة الأشخاص: "+err.message); });
     needFit=true;
     applyRoleUI();
+    syncTopbar();
   } finally { openingId=null; }
 }
 
 function applyRoleUI(){
   $("exportBtn").style.display=""; $("printBtn").style.display="";
+  // v24 — undo follows the same edit rights as auto-layout (demo: shown,
+  // in-memory undo works there); the export menu button hides in demo mode
+  $("undoBtn").style.display = (demoMode || accessRole==="owner" || accessRole==="editor") ? "" : "none";
+  $("exportWrap").style.display = demoMode ? "none" : "";
   if(demoMode){
     $("shareBtn").style.display="none"; $("suggBtn").style.display="none";
     $("exportBtn").style.display="none"; $("printBtn").style.display="none";
@@ -1476,7 +1486,9 @@ async function rejectSuggestion(sg){
   try{ await updateDoc(doc(db,"suggestions",sg.id), {status:"rejected"}); }
   catch(e){ showError("تعذّر رفض الاقتراح: "+e.message); }
 }
-$("allTreesBtn").onclick=()=>{ if(demoMode){ exitDemo(true); return; } currentTree=null; persons=[]; accessRole=null; if(unsubPersons){unsubPersons();unsubPersons=null;} if(unsubSugg){unsubSugg();unsubSugg=null;} suggestions=[]; try{ localStorage.removeItem("osoulna_currentTree"); localStorage.removeItem("osoulna_currentRole"); }catch(e){} $("treeView").style.display="none"; $("treesView").style.display="block"; closePanel(); };
+function goHome(){ if(demoMode){ exitDemo(true); return; } currentTree=null; persons=[]; accessRole=null; clearUndo(); if(unsubPersons){unsubPersons();unsubPersons=null;} if(unsubSugg){unsubSugg();unsubSugg=null;} suggestions=[]; try{ localStorage.removeItem("osoulna_currentTree"); localStorage.removeItem("osoulna_currentRole"); }catch(e){} $("treeView").style.display="none"; $("treesView").style.display="block"; closePanel(); syncTopbar(); }
+$("allTreesBtn").onclick=goHome;
+$("tbHomeBtn").onclick=goHome;
 
 // view-mode tabs
 function setView(mode){
@@ -1641,7 +1653,7 @@ function updateMinimap(){
     const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[p.id]; if(!pp) return "";
     const g=cardGeom(p,pos); const w=g?g.w:168, h=g?g.h:156;
     const x=ox+pp.x*s, y=oy+pp.y*s, dw=Math.max(3,w*s), dh=Math.max(3,h*s);
-    const fill=branchColorOf(p)||"#dbe7f3";
+    const fill=branchColorOf(p)||(document.documentElement.dataset.theme==="light"?"#4A5568":"#dbe7f3"); // v24 — default dot must read on the white light-mode minimap
     return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${dw.toFixed(1)}" height="${dh.toFixed(1)}" rx="1.5" fill="${esc(fill)}"/>`;
   }).join("");
   const vp=$("viewport"); if(!vp) return;
@@ -1819,10 +1831,43 @@ function familyGroup(rootId){
   walk(rootId);
   return out;
 }
+// v24 — undo for position changes (group drag + auto-layout). Snapshots are
+// taken BEFORE the change; undo restores the positions AND persists them
+// (demo mode: in-memory only, nothing is saved). Small stack, max 10.
+const undoStack=[];
+function snapshotPositions(){
+  // v24 — snapshot the RENDERED positions (element style), not raw p.x/p.y:
+  // demo persons have x/y null, so raw values would snapshot as null and
+  // undo would restore "nullpx". Same fallback as the auto-layout glide.
+  const s={}; const pos=layoutPositions(); const cards=$("cards");
+  persons.forEach(p=>{
+    const el=cards ? cards.querySelector(`[data-id="${p.id}"]`) : null;
+    if(el){
+      const x=parseFloat(el.style.left), y=parseFloat(el.style.top);
+      s[p.id]={x:isNaN(x)?(p.x??pos[p.id]?.x??0):x, y:isNaN(y)?(p.y??pos[p.id]?.y??0):y};
+    } else s[p.id]={x:(p.x??pos[p.id]?.x??0), y:(p.y??pos[p.id]?.y??0)};
+  });
+  return s;
+}
+function pushUndo(snap){ undoStack.push(snap||snapshotPositions()); if(undoStack.length>10) undoStack.shift(); syncUndoBtn(); }
+function clearUndo(){ undoStack.length=0; syncUndoBtn(); }
+function syncUndoBtn(){ const b=$("undoBtn"); if(!b) return; b.disabled=undoStack.length===0; }
+async function doUndo(){
+  const snap=undoStack.pop(); if(!snap){ syncUndoBtn(); return; }
+  persons.forEach(p=>{ const s=snap[p.id]; if(!s) return; p.x=s.x; p.y=s.y; const el=document.querySelector(`#cards .person[data-id="${p.id}"]`); if(el){ el.style.left=s.x+"px"; el.style.top=s.y+"px"; } });
+  drawLines(); updateMinimap();
+  if(!demoMode){
+    try{ await Promise.all(persons.map(p=>{ const s=snap[p.id]; if(!s) return Promise.resolve(); return updateDoc(doc(db,"persons",p.id), {x:Math.round(s.x), y:Math.round(s.y), updatedAt:serverTimestamp()}); })); }
+    catch(e){ showError("تعذر التراجع: "+e.message); }
+  }
+  syncUndoBtn();
+}
+$("undoBtn").onclick=()=>doUndo();
 function startDrag(e,p,pp){
   e.stopPropagation();
   $("cards").classList.remove("smooth"); $("world").classList.remove("smooth");
   const startX=e.clientX, startY=e.clientY, ox=pp.x, oy=pp.y; let moved=false;
+  const preDragSnap=snapshotPositions(); // v24 — undo restores these positions
   const el=e.currentTarget;
   const editable=canEditPersons();
   uiBusy=true; pendingRender=false;
@@ -1852,10 +1897,14 @@ function startDrag(e,p,pp){
     if(dragTarget){ members.forEach(({m,el:sEl,sx,sy})=>{ const nx=dragTarget.x+(sx-ox), ny=dragTarget.y+(sy-oy); if(sEl){ sEl.style.left=nx+"px"; sEl.style.top=ny+"px"; } m.x=nx; m.y=ny; }); dragTarget=null; drawLines(); }
     uiBusy=false;
     if(!moved){ selectPerson(p.id); }
-    else if(editable && !demoMode){
-      // v23 — persist the new position of EVERY moved person, not just the dragged one
-      Promise.all(members.map(({m})=>updateDoc(doc(db,"persons",m.id), {x:Math.round(m.x), y:Math.round(m.y), updatedAt:serverTimestamp()})))
-        .catch(err=>showError("تعذر حفظ مكان البطاقة: "+err.message));
+    else if(editable){
+      // v24 — undo snapshot (taken at drag start) + persist the new position
+      // of EVERY moved person, not just the dragged one
+      pushUndo(preDragSnap);
+      if(!demoMode){
+        Promise.all(members.map(({m})=>updateDoc(doc(db,"persons",m.id), {x:Math.round(m.x), y:Math.round(m.y), updatedAt:serverTimestamp()})))
+          .catch(err=>showError("تعذر حفظ مكان البطاقة: "+err.message));
+      }
     }
     dragCtx=null;
     if(pendingRender){ pendingRender=false; renderTree(); }
@@ -1940,6 +1989,7 @@ $("zoomOut").onclick=doZoomOut;
 $("fitBtn").onclick=doFit;
 $("layoutBtn").onclick=async()=>{
   if(!canEditPersons()) return;
+  pushUndo(); // v24 — undo restores the positions before auto-layout
   const pos=layoutPositions();
   const cards=$("cards");
   const from={};
@@ -1977,9 +2027,11 @@ $("exportBtn").onclick=()=>{
   const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=(currentTree?.name||"tree")+".json"; a.click();
 };
 $("printBtn").onclick=()=>window.print();
+// v24 — export menu in the desktop top bar (JSON + print live in the menu)
+$("exportMenuBtn").onclick=e=>{ e.stopPropagation(); $("exportMenu").classList.toggle("open"); };
 $("guideBtn").onclick=()=>$("guideModal").classList.add("open");
+$("guideDemoBtn").onclick=()=>{ $("guideModal").classList.remove("open"); openDemo(); }; // v24 — demo entry while signed in (in-memory only)
 $("closeGuideBtn").onclick=()=>$("guideModal").classList.remove("open");
-$("logoutBtn3").onclick=()=>signOut(auth);
 
 function selectPerson(id){
   selectedId=id; renderTree();
