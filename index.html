@@ -675,6 +675,10 @@ header#header .searchbox.expanded #searchCloseBtn{display:inline-flex}
 .member-email{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .member-role{align-self:flex-start;font-size:11px;font-weight:700;color:#0D9488;background:rgba(13,148,136,.12);border:1px solid rgba(13,148,136,.3);padding:2px 8px;border-radius:999px}
 html[data-theme="dark"] .member-role{color:#2DD4BF;background:rgba(45,212,191,.14);border-color:rgba(45,212,191,.35)}
+/* v31 — owner-only role dropdown on member cards: same pill look as the
+   static badge, so the card layout does not change */
+.member-role-sel{align-self:flex-start;font-size:11px;font-weight:700;color:#0D9488;background:rgba(13,148,136,.12);border:1px solid rgba(13,148,136,.3);padding:2px 6px;border-radius:999px;font-family:inherit;cursor:pointer}
+html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,191,.14);border-color:rgba(45,212,191,.35)}
 
 </style>
 </head>
@@ -1562,11 +1566,15 @@ if(auth) onAuthStateChanged(auth, u=>{
       trees = snap.docs.map(d=>({id:d.id,...d.data()})); renderTrees();
       try{
         const saved=localStorage.getItem("osoulna_currentTree"); const savedRole=localStorage.getItem("osoulna_currentRole")||"viewer";
-        if(saved && (!currentTree || currentTree.id!==saved)){
+        // v31 — a share link in the URL ALWAYS wins over the saved tree:
+        // the old order opened the saved tree (with its saved role) first
+        // and never reached the invite branch, so an editor link opened
+        // right after sign-in was silently ignored.
+        if(linkTreeId && (!currentTree || currentTree.id!==linkTreeId)){
+          openSharedTree(linkTreeId, linkRoleParam);
+        } else if(saved && (!currentTree || currentTree.id!==saved)){
           if(trees.some(t=>t.id===saved)) openTree(saved);
           else openSharedTree(saved, savedRole);
-        } else if(linkTreeId && (!currentTree || currentTree.id!==linkTreeId)){
-          openSharedTree(linkTreeId, linkRoleParam);
         }
       }catch(e){}
     }, err=>{ if(!user) return; if(err.code==="permission-denied") showError("تعذّر تحميل الأشجار: رفض Firestore الوصول. تأكد من نشر قواعد أصولنا في Firebase Console ومن تسجيل الدخول بحسابك."); else showError("تعذر قراءة الأشجار من Firestore: "+err.message); });
@@ -1612,9 +1620,25 @@ function openTree(id, treeDoc){
   healMyMemberProfile();
 }
 
+// v31 — role ranks + Arabic labels (shared by invite redemption + member cards)
+const ROLE_RANK={viewer:1, contributor:2, editor:3};
+const ROLE_AR={viewer:"مشاهد", contributor:"مساهم", editor:"محرر"};
 // Open a tree from a share link (?tree=<id>&role=<viewer|editor|contributor>, default viewer).
 // The role comes ONLY from the members record (or public=viewer); the link role is the
 // requested invite role and is redeemed only if an owner-created invite exists for it.
+// v31 — invite redemption (Ahmed's editor-link fix): the invite link's role
+// ALWAYS wins over a saved member role. The old flow read the member record
+// first and skipped redemption entirely when one existed, so anyone who had
+// opened a tree once as a viewer stayed a viewer forever, and a later editor
+// link was silently ignored. And the tree was read before the invite was
+// checked, so a first-time invitee on a private tree got "هذه الشجرة خاصة."
+// before the invite was even read. New order: (1) read the tree — the v31
+// rules allow a tree read while ANY invite exists for it, so an invitee can
+// reach the tree doc (and its ownerId) before becoming a member; (2) redeem
+// the link invite BEFORE the tree loads: create the member record, or
+// UPGRADE it when the link role outranks the saved role (viewer <
+// contributor < editor); a lower-role link NEVER downgrades a higher saved
+// role; (3) only then load the tree + persons under the (possibly new) role.
 async function openSharedTree(id, requestedRole){
   requestedRole = requestedRole || "viewer";
   if(openingId===id || (currentTree && currentTree.id===id)) return;
@@ -1627,23 +1651,44 @@ async function openSharedTree(id, requestedRole){
     if(!snap.exists()){ showError("الشجرة غير موجودة."); return; }
     const tree={id:snap.id, ...snap.data()};
     if(isOwnerOf(tree, user)){ openTree(id, tree); return; }
-    let role=null, hadInvite=false;
+    // v31 — redeem FIRST: read the member record AND the invite for the
+    // requested role, then create or upgrade the member doc.
+    let role=null, hadInvite=false, memberRole=null, invToken=null;
     try{
       const m = await getDoc(doc(db,"members", id+"_"+user.uid));
-      if(m.exists()) role = m.data().role;
+      if(m.exists()){ memberRole=m.data().role; role=memberRole; }
     }catch(e){}
-    if(!role){
+    try{
+      const inv = await getDoc(doc(db,"invites", id+"_"+requestedRole));
+      if(inv.exists()){ hadInvite=true; invToken=inv.data().token||null; }
+    }catch(e){}
+    if(memberRole==null && hadInvite){
+      // First-time invitee: create the member record (ownerId from the
+      // tree doc, which the v31 rules let an invitee read) and load as
+      // the invited role — no "private tree" dead-end. Needs the v31
+      // rules (tree read while an invite exists); with the old rules
+      // this still fails at the tree read above, as before.
       try{
-        const inv = await getDoc(doc(db,"invites", id+"_"+requestedRole));
-        if(inv.exists()){
-          hadInvite=true;
-          // v28 — write the joining user's name/email too, so the members
-          // list can show them instead of a raw UID (Ahmed 13:01).
-          await setDoc(doc(db,"members", id+"_"+user.uid), {treeId:id, ownerId:tree.ownerId||null, userId:user.uid, role:requestedRole, name:user.displayName||null, email:user.email||null, token:inv.data().token||null, createdAt:serverTimestamp()});
-          role = requestedRole;
-        }
+        // v28 — write the joining user's name/email too, so the members
+        // list can show them instead of a raw UID (Ahmed 13:01).
+        await setDoc(doc(db,"members", id+"_"+user.uid), {treeId:id, ownerId:tree.ownerId||null, userId:user.uid, role:requestedRole, name:user.displayName||null, email:user.email||null, token:invToken, createdAt:serverTimestamp()});
+        role = requestedRole;
       }catch(e){ /* invite redemption needs the owner to add the member (rules) */ }
+    } else if(memberRole!=null && hadInvite && (ROLE_RANK[requestedRole]||0) > (ROLE_RANK[memberRole]||0)){
+      // Existing member with a LOWER role opens a HIGHER-role link:
+      // upgrade the member doc (role + token). The v31 rules allow a
+      // member to update only role/token on their own doc when the token
+      // matches the invite doc for the new role; until the rules are
+      // republished this update is denied and the old role is kept.
+      try{
+        await updateDoc(doc(db,"members", id+"_"+user.uid), {role:requestedRole, token:invToken});
+        role = requestedRole;
+      }catch(e){ /* upgrade denied — keep the old role */ }
     }
+    // NOTE: a lower-role link never downgrades (an editor opening a
+    // viewer link stays an editor), and a higher-role link with no invite
+    // doc for it (the owner never created one) simply keeps the existing
+    // role — the upgrade can only happen with a real invite token.
     if(!role && tree.public===true) role="viewer";
     if(!role){
       showError(hadInvite ? "هذه الشجرة خاصة — لديك دعوة، لكن يحتاج المالك إضافتك من قائمة الأعضاء في نافذة المشاركة." : "هذه الشجرة خاصة.");
@@ -2633,14 +2678,26 @@ async function loadMembers(){
     // the doc — the owner still adds members by UID in the input below).
     box.innerHTML=rows.map(m=>{
       const nm=String(m.name||"").trim(), em=String(m.email||"").trim();
-      const roleAr={viewer:"مشاهد", contributor:"مساهم", editor:"محرر"}[m.role]||"مشاهد";
+      const roleAr=ROLE_AR[m.role]||"مشاهد";
       const title=nm||em||"عضو";
       const initial=(nm||em||"ع").charAt(0);
-      return `<div class="member-card"><span class="member-ava" aria-hidden="true">${esc(initial)}</span><div class="member-id"><b>${esc(title)}</b>${(nm&&em)?`<div class="member-email" dir="ltr">${esc(em)}</div>`:""}<span class="member-role">${roleAr}</span></div><button class="ghost" data-unmember="${esc(m.userId)}">إزالة</button></div>`;
+      // v31 — role dropdown (owner only; the share modal is owner-only
+      // and the rules enforce owner-only member updates): the owner can
+      // change a member's role right from the card. Non-owners see the
+      // static badge, never the dropdown.
+      const roleCtl = accessRole==="owner"
+        ? `<select class="member-role-sel" data-role-for="${esc(m.userId)}" aria-label="دور العضو">${["viewer","contributor","editor"].map(r=>`<option value="${r}"${r===m.role?" selected":""}>${ROLE_AR[r]}</option>`).join("")}</select>`
+        : `<span class="member-role">${roleAr}</span>`;
+      return `<div class="member-card"><span class="member-ava" aria-hidden="true">${esc(initial)}</span><div class="member-id"><b>${esc(title)}</b>${(nm&&em)?`<div class="member-email" dir="ltr">${esc(em)}</div>`:""}${roleCtl}</div><button class="ghost" data-unmember="${esc(m.userId)}">إزالة</button></div>`;
     }).join("");
     box.querySelectorAll("[data-unmember]").forEach(b=>b.onclick=async()=>{
       try{ await deleteDoc(doc(db,"members", currentTree.id+"_"+b.dataset.unmember)); loadMembers(); }
       catch(e){ showError("تعذّر إزالة العضو: "+e.message); }
+    });
+    box.querySelectorAll("[data-role-for]").forEach(sel=>sel.onchange=async()=>{
+      const newRole=sel.value;
+      try{ await updateDoc(doc(db,"members", currentTree.id+"_"+sel.dataset.roleFor), {role:newRole}); loadMembers(); }
+      catch(e){ showError("تعذّر تغيير الدور: "+e.message); loadMembers(); }
     });
   }catch(e){ box.innerHTML="<p style='color:var(--muted)'>تعذّر تحميل الأعضاء.</p>"; }
 }
