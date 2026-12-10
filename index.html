@@ -1524,6 +1524,9 @@ const ERR_EN = {
   "تسجيل جوجل غير مفعّل: فعّل Google في Firebase Authentication > Sign-in method، وأضف نطاق GitHub Pages في Authorized domains.":"Google sign-in is not enabled: enable Google in Firebase Authentication > Sign-in method, and add the GitHub Pages domain in Authorized domains.",
   "لم يكتمل تسجيل الدخول: يبدو أن صفحة جوجل فُتحت في تبويب آخر فلم يصل تأكيد الدخول. اضغط «ابدأ مجاناً» مرة أخرى وأكمل الدخول في نفس التبويب.":"Sign-in did not complete: it looks like the Google page opened in another tab, so the sign-in confirmation never arrived. Tap “Start free” again and complete the sign-in in the same tab.",
   "لم يكتمل تسجيل الدخول: عاد المتصفح من جوجل دون تأكيد الدخول. اضغط «ابدأ مجاناً» مرة أخرى وسيتم الدخول عبر نافذة منبثقة.":"Sign-in did not complete: the browser returned from Google without a sign-in confirmation. Tap “Start free” again and sign-in will use a popup window.",
+  "أغلقت نافذة تسجيل الدخول قبل إكماله. اضغط «ابدأ مجاناً» مرة أخرى لإعادة المحاولة.":"You closed the sign-in window before finishing. Tap “Start free” again to retry.",
+  "لم يكتمل تسجيل الدخول: أكملت الدخول في جوجل لكن تأكيد الدخول لم يصل إلى الموقع. اضغط «ابدأ مجاناً» مرة أخرى لإعادة المحاولة.":"Sign-in did not complete: you finished signing in with Google, but the confirmation never reached the site. Tap “Start free” again to retry.",
+  "تعذّر إكمال تسجيل الدخول. اضغط «ابدأ مجاناً» مرة أخرى لإعادة المحاولة.":"Could not complete the sign-in. Tap “Start free” again to retry.",
   "سجّل دخولك بجوجل لفتح هذه الشجرة.":"Sign in with Google to open this tree.",
   "هذه الشجرة خاصة.":"This tree is private.",
   "الشجرة غير موجودة.":"This tree does not exist.",
@@ -2102,8 +2105,15 @@ function startRedirectSignIn(prov){
     else showError("تعذّر تسجيل الدخول بجوجل: " + err.message + " (" + err.code + ")");
   });
 }
+// v45 — one counter for all sign-in attempts: a stale attempt's late
+// error/timer must never fight a newer attempt (a double-tap starts a
+// second popup and Firebase cancels the first with
+// auth/cancelled-popup-request; without this guard the first attempt's
+// catch would redirect while the second popup is still in flight).
+let signinAttemptSeq=0;
 function googleSignIn(){
   const prov=new GoogleAuthProvider();
+  const mySeq=++signinAttemptSeq;
   setSigninBusy(true);
   // v44 SUPERSEDES v43 — popup-first on EVERY screen again (v16 behavior).
   // v43 made redirect primary on touch; on Ahmed's phone Chrome the
@@ -2113,48 +2123,157 @@ function googleSignIn(){
   // to fail once to get in. Redirect stays only as the fallback after a
   // failed popup (60s hang guard / popup rejection below) and as the
   // alternation target after a failed popup attempt.
+  // v45 — the popup IS called synchronously inside the tap handler
+  // (delegated [data-signin] click → googleSignIn → signInWithPopup, no
+  // await in between), so Chrome still treats it as a user gesture and
+  // the blocker has no reason to kill it on that ground — pinned by the
+  // v45 harness (the call count is already 1 the moment .click()
+  // returns). What differs per device is the RETURN leg, not the call:
+  // on the Samsung phone (Chrome, 2026-12-10) Google opens, the user
+  // signs in and taps «متابعة», but the result never reaches the app —
+  // the popup opened as a new tab / Custom Tab and the postMessage back
+  // to the opener never arrives. Xiaomi+Chrome and Xiaomi+Brave work, so
+  // this is a per-device/profile return-leg break, not a broken call.
   const defaultMethod="popup";
   const last=readSigninMethod();
   const method=(last && last.method===defaultMethod) ? (defaultMethod==="redirect"?"popup":"redirect") : defaultMethod;
   if(method==="redirect"){ startRedirectSignIn(prov); return; }
-  let settled=false, popupTimer=null;
+  let settled=false, popupTimer=null, returnCheckTimer=null;
+  function disarmReturnCheck(){
+    if(returnCheckTimer){ clearTimeout(returnCheckTimer); returnCheckTimer=null; }
+    document.removeEventListener("visibilitychange", onReturnVisible);
+    window.removeEventListener("focus", onReturnVisible);
+  }
   // Redirect fallback: used only when the popup cannot be used at all.
   // No error is shown for the fallback itself — an error appears only if
   // the redirect ALSO fails (see startRedirectSignIn's catch).
   function fallbackToRedirect(){
     if(settled) return; settled=true;
     if(popupTimer){ clearTimeout(popupTimer); popupTimer=null; }
+    disarmReturnCheck();
     startRedirectSignIn(prov);
+  }
+  // v45 — per-code popup error handling. v44 swallowed EVERY popup error
+  // into the same redirect fallback, which was wrong in three ways:
+  // (1) a user who CLOSED the popup on purpose was navigated to Google
+  // by redirect without asking — and the redirect then failed the same
+  // way on a return-leg-broken device, ending in the generic banner;
+  // (2) a config error (unauthorized-domain) was hidden behind the
+  // redirect instead of named; (3) a cancelled-popup-request means a
+  // newer popup superseded this one (e.g. double-tap) — the seq guard
+  // above already returns for that case, and a lone cancellation falls
+  // through to the plain retry handling below.
+  function handlePopupError(err){
+    if(settled) return;
+    if(mySeq!==signinAttemptSeq) return; // a newer attempt owns the flow now
+    const code=err && err.code;
+    if(code==="auth/popup-blocked"){ fallbackToRedirect(); return; } // blocked → the other mechanism
+    // auth/cancelled-popup-request: a newer popup superseded this one
+    // (e.g. double-tap). The seq guard above already returns in that
+    // case; this line names the code explicitly so the per-code handling
+    // is complete in code, not only in comments. A lone cancellation
+    // falls through to the plain retry handling below.
+    if(code==="auth/cancelled-popup-request" && mySeq!==signinAttemptSeq) return;
+    settled=true;
+    if(popupTimer){ clearTimeout(popupTimer); popupTimer=null; }
+    disarmReturnCheck();
+    setSigninBusy(false);
+    if(code==="auth/popup-closed-by-user"){
+      // Deliberate close: no redirect, no stuck marker, and the method
+      // record is cleared so the next tap retries the popup (the working
+      // mechanism) instead of being forced to redirect by alternation.
+      clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); clearSigninReturned();
+      showError(SIGNIN_CLOSED_MSG);
+      return;
+    }
+    if(code==="auth/operation-not-allowed"||code==="auth/unauthorized-domain"){
+      clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); clearSigninReturned();
+      showError(SIGNIN_CONFIG_MSG);
+      return;
+    }
+    clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); clearSigninReturned();
+    showError(SIGNIN_RETRY_MSG);
+  }
+  // v45 — return-leg check (the Samsung-Chrome case): while a popup is
+  // pending, the app tab may become visible again because the user
+  // finished in the Google tab and tapped «متابعة» — but the popup
+  // promise never settles, because the result postMessage never arrives.
+  // On return, re-check auth state BEFORE declaring failure: give a late
+  // postMessage a short grace window, then re-check auth.currentUser +
+  // getRedirectResult. If there is still no user, the return leg is lost
+  // — say so plainly (Google opened fine, so "another tab" would be a
+  // lie) and let the next tap alternate to the other mechanism. A late
+  // popup completion still signs the user in through onAuthStateChanged
+  // (which clears the banner via clearError), so a false positive here
+  // is self-healing.
+  function onReturnVisible(){
+    if(settled) return;
+    if(mySeq!==signinAttemptSeq) return;
+    if(document.hidden) return;
+    document.removeEventListener("visibilitychange", onReturnVisible);
+    window.removeEventListener("focus", onReturnVisible);
+    returnCheckTimer=setTimeout(()=>{
+      returnCheckTimer=null;
+      if(settled) return;
+      if(mySeq!==signinAttemptSeq) return;
+      if(user || (auth && auth.currentUser)) return; // late completion arrived
+      const p=auth ? getRedirectResult(auth) : Promise.resolve(null);
+      const declareLost=()=>{
+        if(settled) return;
+        if(mySeq!==signinAttemptSeq) return;
+        if(user || (auth && auth.currentUser)) return;
+        // Record the observed return against this attempt's marker so
+        // the watchdog names this cause if it later shows a message.
+        try{ localStorage.setItem(SIGNIN_RETURNED_KEY, String(readSigninPending()||Date.now())); }catch(e){}
+        settled=true;
+        if(popupTimer){ clearTimeout(popupTimer); popupTimer=null; }
+        setSigninBusy(false);
+        showError(SIGNIN_RETURN_LOST_MSG);
+      };
+      p.then(res=>{ if(res && res.user) return; declareLost(); }).catch(()=>{ declareLost(); });
+    }, 1500);
+  }
+  function armReturnCheck(){
+    document.addEventListener("visibilitychange", onReturnVisible);
+    window.addEventListener("focus", onReturnVisible);
   }
   let popupPromise;
   try{
     recordSigninMethod("popup");
+    // v45 — the popup path never set the pending marker, so a hung popup
+    // left no trace for the load-time watchdog: a reload after a hung
+    // popup failed silently instead of recovering. The marker is set
+    // here and cleared on every terminal path (success, close, config,
+    // retry) and by the auth-state handler on sign-in, so it can only
+    // survive a genuinely hung/failed attempt.
+    markSigninPending();
     popupPromise=signInWithPopup(auth, prov);
   }catch(err){
-    fallbackToRedirect();
+    handlePopupError(err);
     return;
   }
+  armReturnCheck();
   // Guard against a hung popup: on some phones the popup opens in another
   // tab and its promise never settles. After 60s, abandon it and fall back
   // to redirect. The SDK does not expose the popup window handle, so the
-  // redirect navigation itself supersedes the stale popup.
-  popupTimer=setTimeout(()=>{ fallbackToRedirect(); }, 60000);
+  // redirect navigation itself supersedes the stale popup. (The return
+  // check above normally catches a lost return much sooner — when the tab
+  // becomes visible again — so this stays only as the backstop.)
+  popupTimer=setTimeout(()=>{ if(mySeq!==signinAttemptSeq) return; fallbackToRedirect(); }, 60000);
   popupPromise.then(res=>{
     if(settled) return; settled=true;
     if(popupTimer){ clearTimeout(popupTimer); popupTimer=null; }
+    disarmReturnCheck();
     setSigninBusy(false);
-    if(res && res.user){ clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); }
+    if(res && res.user){ clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); clearSigninReturned(); }
     // onAuthStateChanged switches the UI to the signed-in app.
-  }).catch(()=>{
-    // ANY popup failure (blocked, closed by user, cancelled, network, …)
-    // falls back to redirect; an error is shown only if redirect fails too.
-    if(settled) return;
-    fallbackToRedirect();
+  }).catch((err)=>{
+    handlePopupError(err);
   });
 }
 // handle the return from a redirect sign-in (mobile): onAuthStateChanged below
 // picks the user up, but surface redirect errors instead of failing silently.
-if(auth) getRedirectResult(auth).then(res=>{ if(res && res.user){ clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); } }).catch(err=>{
+if(auth) getRedirectResult(auth).then(res=>{ if(res && res.user){ clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); clearSigninReturned(); } }).catch(err=>{
   setSigninBusy(false);
   if(err && err.code && err.code!=="auth/no-auth-event"){
     if(err.code==="auth/operation-not-allowed"||err.code==="auth/unauthorized-domain") showError("تسجيل جوجل غير مفعّل: فعّل Google في Firebase Authentication > Sign-in method، وأضف نطاق GitHub Pages في Authorized domains.");
@@ -2192,8 +2311,31 @@ if(auth) getRedirectResult(auth).then(res=>{ if(res && res.user){ clearSigninPen
 // by the recorded failed method; the English translations live in ERR_EN.
 const SIGNIN_POPUP_FAIL_MSG="لم يكتمل تسجيل الدخول: يبدو أن صفحة جوجل فُتحت في تبويب آخر فلم يصل تأكيد الدخول. اضغط «ابدأ مجاناً» مرة أخرى وأكمل الدخول في نفس التبويب.";
 const SIGNIN_REDIRECT_FAIL_MSG="لم يكتمل تسجيل الدخول: عاد المتصفح من جوجل دون تأكيد الدخول. اضغط «ابدأ مجاناً» مرة أخرى وسيتم الدخول عبر نافذة منبثقة.";
-function signinFailedMessage(method){
-  return method==="redirect" ? SIGNIN_REDIRECT_FAIL_MSG : SIGNIN_POPUP_FAIL_MSG;
+// v45 — the banner text names the SPECIFIC cause now (Ahmed 2026-12-10:
+// on the Samsung phone the user completes Google and taps «متابعة», but
+// the result never reaches the app — the old popup text blamed "another
+// tab" although Google opened fine, and the redirect text did not fit a
+// popup return either). CLOSED: the user closed the popup on purpose.
+// RETURN_LOST: Google was completed but no Firebase user arrived.
+// RETRY: any other popup failure — plain retry, no blame.
+// CONFIG: Google sign-in disabled / domain not authorized (same text the
+// redirect catch already showed).
+const SIGNIN_CLOSED_MSG="أغلقت نافذة تسجيل الدخول قبل إكماله. اضغط «ابدأ مجاناً» مرة أخرى لإعادة المحاولة.";
+const SIGNIN_RETURN_LOST_MSG="لم يكتمل تسجيل الدخول: أكملت الدخول في جوجل لكن تأكيد الدخول لم يصل إلى الموقع. اضغط «ابدأ مجاناً» مرة أخرى لإعادة المحاولة.";
+const SIGNIN_RETRY_MSG="تعذّر إكمال تسجيل الدخول. اضغط «ابدأ مجاناً» مرة أخرى لإعادة المحاولة.";
+const SIGNIN_CONFIG_MSG="تسجيل جوجل غير مفعّل: فعّل Google في Firebase Authentication > Sign-in method، وأضف نطاق GitHub Pages في Authorized domains.";
+// v45 — whether the app tab became visible again while a popup sign-in
+// was pending (the return leg was observed). Stored against the attempt's
+// marker timestamp so the watchdog can name the cause: a fresh marker +
+// a popup method + a recorded return means Google was opened and the tab
+// came back, but no Firebase user exists.
+const SIGNIN_RETURNED_KEY="osoulna_signin_returned";
+function readSigninReturned(){ try{ return localStorage.getItem(SIGNIN_RETURNED_KEY)||""; }catch(e){ return ""; } }
+function clearSigninReturned(){ try{ localStorage.removeItem(SIGNIN_RETURNED_KEY); }catch(e){} }
+function signinFailedMessage(method, returned){
+  if(method==="redirect") return SIGNIN_REDIRECT_FAIL_MSG;
+  if(returned) return SIGNIN_RETURN_LOST_MSG;
+  return SIGNIN_POPUP_FAIL_MSG;
 }
 function tryRecoverSignIn(markerTs){
   if(readSigninRecovered()===String(markerTs)) return false; // already recovered this attempt — never loop
@@ -2211,8 +2353,8 @@ function tryRecoverSignIn(markerTs){
     // The redirect result may have landed late — check once first.
     const p=auth ? getRedirectResult(auth) : Promise.resolve(null);
     p.then(res=>{
-      if(res && res.user){ clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); return; }
-      if(user || (auth && auth.currentUser)){ clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); return; }
+      if(res && res.user){ clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); clearSigninReturned(); return; }
+      if(user || (auth && auth.currentUser)){ clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); clearSigninReturned(); return; }
       const last=readSigninMethod();
       // Auto-recover ONLY when the failed path was the popup (or unknown):
       // the recovery is a redirect — a DIFFERENT mechanism, and a
@@ -2221,14 +2363,19 @@ function tryRecoverSignIn(markerTs){
       // path, so fall through to the manual message; the next tap then
       // alternates to popup via googleSignIn's method rule.
       if((!last || last.method==="popup") && tryRecoverSignIn(started)) return;
-      clearSigninPending(); clearSigninRecovered(); setSigninBusy(false);
-      showError(signinFailedMessage(last && last.method));
+      // v45 — name the cause: if the app tab came back from Google with
+      // no user (return observed for this attempt), the banner says so
+      // instead of blaming "another tab". Read BEFORE the clears below.
+      const returned=readSigninReturned()===String(started);
+      clearSigninPending(); clearSigninRecovered(); clearSigninReturned(); setSigninBusy(false);
+      showError(signinFailedMessage(last && last.method, returned));
     }).catch(()=>{
-      if(user || (auth && auth.currentUser)){ clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); return; }
+      if(user || (auth && auth.currentUser)){ clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); clearSigninReturned(); return; }
       const last=readSigninMethod();
       if((!last || last.method==="popup") && tryRecoverSignIn(started)) return;
-      clearSigninPending(); clearSigninRecovered(); setSigninBusy(false);
-      showError(signinFailedMessage(last && last.method));
+      const returned=readSigninReturned()===String(started);
+      clearSigninPending(); clearSigninRecovered(); clearSigninReturned(); setSigninBusy(false);
+      showError(signinFailedMessage(last && last.method, returned));
     });
   }, 5000);
 })();
@@ -2304,7 +2451,7 @@ if(auth) onAuthStateChanged(auth, u=>{
   const wasSignedIn=!!user; // v43 (C) — a real sign-out vs a first load
   user=u; clearError();
   if(u){
-    clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); // v43 (D) — a completed sign-in clears every sign-in marker
+    clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); clearSigninReturned(); // v43 (D) — a completed sign-in clears every sign-in marker
     // v26 — the drawer no longer shows the user's name/email (Ahmed's
     // request): identity lives in the header avatar + its account menu
     // (name/email/sign-out there are untouched). Leave the drawer
@@ -2879,6 +3026,7 @@ function renderSuggList(){
 async function approveSuggestion(sg){
   if(!sg) return;
   try{
+    pushUndo(); // v45 — approving a suggestion mutates persons (add/edit/delete); snapshot first so undo restores the prior state
     if(sg.type==="add"){
       const base={...sg.data, treeId:sg.treeId, x:null, y:null, updatedAt:serverTimestamp()};
       const ref=await addDoc(collection(db,"persons"), base);
@@ -3262,34 +3410,54 @@ function familyGroup(rootId){
   walk(rootId);
   return out;
 }
-// v24 — undo for position changes (group drag + auto-layout). Snapshots are
-// taken BEFORE the change; undo restores the positions AND persists them
-// (demo mode: in-memory only, nothing is saved). Small stack, max 10.
+// v45 — undo for EVERY person mutation, not just positions (Ahmed
+// 2026-12-10 06:59: he DELETED a name, tapped the toolbar undo, and the
+// name did NOT come back). v24's undo snapshotted POSITIONS only, and
+// only drag + auto-layout pushed one — add/edit/delete never did, so
+// undo could not restore a deleted person at all. Snapshots are now the
+// FULL persons array (one shallow copy per person — every person field
+// is a primitive), taken BEFORE the mutation; undo restores the whole
+// prior state and persists the diff to Firestore (setDoc for restored
+// persons, updateDoc for changed ones, deleteDoc for persons added after
+// the snapshot), the same persist-then-render pattern as the v24
+// position restore. Add → undo removes the added person (correct undo
+// behavior — there is NO redo). Approving a suggestion is a person
+// mutation too (add/edit/delete), so it snapshots as well. Demo mode:
+// in-memory only, nothing is saved. Small stack, max 10 (unchanged).
 const undoStack=[];
-function snapshotPositions(){
-  // v24 — snapshot the RENDERED positions (element style), not raw p.x/p.y:
-  // demo persons have x/y null, so raw values would snapshot as null and
-  // undo would restore "nullpx". Same fallback as the auto-layout glide.
-  const s={}; const pos=layoutPositions(); const cards=$("cards");
-  persons.forEach(p=>{
-    const el=cards ? cards.querySelector(`[data-id="${p.id}"]`) : null;
-    if(el){
-      const x=parseFloat(el.style.left), y=parseFloat(el.style.top);
-      s[p.id]={x:isNaN(x)?(p.x??pos[p.id]?.x??0):x, y:isNaN(y)?(p.y??pos[p.id]?.y??0):y};
-    } else s[p.id]={x:(p.x??pos[p.id]?.x??0), y:(p.y??pos[p.id]?.y??0)};
-  });
-  return s;
-}
-function pushUndo(snap){ undoStack.push(snap||snapshotPositions()); if(undoStack.length>10) undoStack.shift(); syncUndoBtn(); }
+function snapshotPersons(){ return persons.map(p=>({...p})); }
+// Firestore doc data for one person: everything EXCEPT the local id
+// (the doc id IS the id — writing it as a field would let it override
+// d.id on the next snapshot read), plus the write timestamp.
+function personDocData(p){ const {id, ...d}=p; return {...d, updatedAt:serverTimestamp()}; }
+function pushUndo(snap){ undoStack.push(snap||snapshotPersons()); if(undoStack.length>10) undoStack.shift(); syncUndoBtn(); }
 function clearUndo(){ undoStack.length=0; syncUndoBtn(); }
 function syncUndoBtn(){ const b=$("undoBtn"); if(!b) return; b.disabled=undoStack.length===0; }
 async function doUndo(){
   const snap=undoStack.pop(); if(!snap){ syncUndoBtn(); return; }
-  persons.forEach(p=>{ const s=snap[p.id]; if(!s) return; p.x=s.x; p.y=s.y; const el=document.querySelector(`#cards .person[data-id="${p.id}"]`); if(el){ el.style.left=s.x+"px"; el.style.top=s.y+"px"; } });
-  drawLines(); updateMinimap();
+  const prev=persons;
+  const prevById={}; prev.forEach(p=>prevById[p.id]=p);
+  const snapById={}; snap.forEach(p=>snapById[p.id]=p);
+  persons=snap.map(p=>({...p}));
+  renderTree();
+  updateMinimap();
+  // If the detail panel was open, re-render it from the restored state
+  // (or close it if its person is gone again) — same rule as the live
+  // snapshot handler (v40).
+  if(selectedId){
+    if(persons.some(p=>p.id===selectedId)) selectPerson(selectedId);
+    else closePanel();
+  }
   if(!demoMode){
-    try{ await Promise.all(persons.map(p=>{ const s=snap[p.id]; if(!s) return Promise.resolve(); return updateDoc(doc(db,"persons",p.id), {x:Math.round(s.x), y:Math.round(s.y), updatedAt:serverTimestamp()}); })); }
-    catch(e){ showError("تعذر التراجع: "+e.message); }
+    try{
+      const ops=[];
+      for(const sp of persons){
+        if(!prevById[sp.id]) ops.push(setDoc(doc(db,"persons",sp.id), personDocData(sp)));
+        else ops.push(updateDoc(doc(db,"persons",sp.id), personDocData(sp)));
+      }
+      for(const cp of prev){ if(!snapById[cp.id]) ops.push(deleteDoc(doc(db,"persons",cp.id))); }
+      await Promise.all(ops);
+    }catch(e){ showError("تعذر التراجع: "+e.message); }
   }
   syncUndoBtn();
 }
@@ -3298,7 +3466,7 @@ function startDrag(e,p,pp){
   e.stopPropagation();
   $("cards").classList.remove("smooth"); $("world").classList.remove("smooth");
   const startX=e.clientX, startY=e.clientY, ox=pp.x, oy=pp.y; let moved=false;
-  const preDragSnap=snapshotPositions(); // v24 — undo restores these positions
+  const preDragSnap=snapshotPersons(); // v45 — full-state snapshot (positions + everything), taken at drag start
   const el=e.currentTarget;
   const editable=canEditPersons();
   uiBusy=true; pendingRender=false;
@@ -3543,6 +3711,7 @@ $("personForm").onsubmit=async e=>{
   const data={ firstName:$("fFirst").value.trim(), familyName:$("fFamily").value.trim(), gender:genderSel, birthDate:getDateValue("birth"), deathDate:$("fAlive").checked?null:getDateValue("death"), branchColor:branchColorSel, alive:$("fAlive").checked, phone:$("fPhone").value.trim(), story:$("fStory").value.trim(), updatedAt:serverTimestamp() };
   if(!data.firstName){ alert("الاسم الأول مطلوب"); return; }
   if(demoMode){
+    pushUndo(); // v45 — snapshot BEFORE the demo mutation (add/edit), so undo restores the prior state in-memory
     const {updatedAt, ...dd}=data;
     if(formMode==="edit" && formTarget){ Object.assign(formTarget, dd); }
     else{
@@ -3580,6 +3749,7 @@ $("personForm").onsubmit=async e=>{
     return;
   }
   if(!canEditPersons()){ showError("ليس لديك صلاحية التعديل على هذه الشجرة."); return; }
+  pushUndo(); // v45 — snapshot BEFORE the save (add/edit + the father/spouse link updates + retroLink below), so undo restores the prior state
   try{
     if(formMode==="edit" && formTarget){ await updateDoc(doc(db,"persons",formTarget.id), data); }
     else{
@@ -3630,6 +3800,7 @@ async function retroLinkSpouseChildren(partnerId, spouseId, spouseGender){
 async function deletePerson(p){
   if(!canEditPersons()){ showError("ليس لديك صلاحية الحذف على هذه الشجرة."); return; }
   if(!(await askConfirm("هل أنت متأكد من حذف «"+fullName(p)+"»؟"))) return;
+  pushUndo(); // v45 — snapshot BEFORE the delete (and the link-nulling below), so undo restores the deleted person with all its fields
   if(demoMode){
     persons=persons.filter(x=>x.id!==p.id);
     persons.forEach(q=>{ if(q.fatherId===p.id) q.fatherId=null; if(q.motherId===p.id) q.motherId=null; if(q.spouseId===p.id) q.spouseId=null; });
