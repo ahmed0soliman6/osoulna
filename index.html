@@ -228,8 +228,8 @@ main{max-width:1200px;margin:0 auto;padding:18px;position:relative;z-index:1}
 .stat span{color:var(--muted);font-size:12px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .viewtabs{display:flex;flex-direction:column;gap:8px}
-#viewport{position:relative;height:62vh;overflow:hidden;background:var(--bg2);background-image:radial-gradient(circle,rgba(31,41,55,.12) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--border);border-radius:32px;touch-action:none;box-shadow:var(--shadow)}
-html[data-theme="dark"] #viewport{background-image:radial-gradient(circle,rgba(0,255,255,.08) 1px,transparent 1px)}
+#viewport{position:relative;height:62vh;overflow:hidden;background:var(--bg2);background-image:radial-gradient(circle,rgba(31,41,55,.08) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--border);border-radius:32px;touch-action:none;box-shadow:var(--shadow)}
+html[data-theme="dark"] #viewport{background-image:radial-gradient(circle,rgba(0,255,255,.06) 1px,transparent 1px)}
 #world{position:absolute;top:0;left:0;transform-origin:0 0;width:30000px;height:30000px}
 #world svg{position:absolute;top:0;left:0;width:30000px;height:30000px;pointer-events:none;overflow:visible}
 /* v23 — minimap (bottom-right) + view controls (bottom-left), dark in both themes, like the reference */
@@ -269,18 +269,23 @@ html[data-theme="light"] #mmView{stroke:#0D9488;fill:rgba(13,148,136,.10)}
    circle / connector lines / inline border) is untouched. Dark mode unchanged. */
 html[data-theme="light"] .stat{box-shadow:none;border:1px solid #1F2937}
 html[data-theme="light"] .lz-card-stats div{box-shadow:none;border:1px solid #1F2937}
-html[data-theme="light"] .person{box-shadow:none;border:1.5px solid #1F2937}
+html[data-theme="light"] .person{box-shadow:none;border:1.5px solid #1F2937;background:#fff}
+html[data-theme="light"] .person .nm{color:#1F2937}
+html[data-theme="light"] .person .dt{color:#475569}
+html[data-theme="dark"] .person .dt{color:#b3c6d4}
 html[data-theme="light"] .person.selected{border:2px solid var(--accent);box-shadow:0 0 0 3px var(--goldsoft)}
 html[data-theme="light"] #treesView{box-shadow:none;border:1px solid #1F2937}
 html[data-theme="light"] .tree-item{border:1px solid #1F2937;border-radius:14px;margin-bottom:8px}
 .person .init{width:46px;height:46px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;margin:0 auto 6px}
 .person.dead .init{background:var(--deadbg);color:var(--deadtext);border:1px solid var(--goldsoft)}
-.person .nm{font-weight:800;font-size:15px}
-.person .dt{font-size:13px;color:var(--muted)}
-.person .dead{font-size:12px;color:var(--gold)}
-.person .acts{display:flex;gap:6px;justify-content:center;margin-top:8px}
-.person .acts button{width:30px;height:30px;padding:0;font-size:14px;display:inline-flex;align-items:center;justify-content:center;line-height:1;background:var(--btnbg);color:var(--btntext);border:1px solid var(--border);box-shadow:var(--btnshadow)}
-.person .acts button:active{box-shadow:var(--btnpress)}
+.person .nm{font-weight:800;font-size:19px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.person .dt{font-size:14px;color:var(--muted)}
+.person .dead{font-size:13px;color:var(--gold)}
+/* v47 — card quick actions (+/ⓘ) REMOVED (see renderCanvas): the two
+   buttons had no click handler at all — tapping one only opened the
+   detail panel through the card tap handler — so they only ate the space
+   the name + dates need. Their rules are deleted with them. v47
+   SUPERSEDES the card quick-action affordance. */
 .icon-btn{width:38px;height:38px;padding:0 !important;font-size:18px;display:inline-flex;align-items:center;justify-content:center;line-height:1;flex:none}
 #themeBtnIcon{width:16px;height:16px;display:inline-flex;flex:none;color:var(--accent)}
 #themeBtnIcon svg{width:100%;height:100%;display:block}
@@ -288,7 +293,7 @@ html[data-theme="light"] .tree-item{border:1px solid #1F2937;border-radius:14px;
 html[data-theme="light"] .icon-btn{background:var(--btnbg);box-shadow:none;color:#1F2937;border:1px solid rgba(31,41,55,.14)}
 html[data-theme="light"] .avatar-btn{box-shadow:none;border:1px solid rgba(31,41,55,.14)}
 html[data-theme="light"] .searchbox svg{color:#1F2937}
-html[data-theme="light"] .person .acts button,html[data-theme="light"] .calhead button{background:var(--btnbg);box-shadow:none;color:#1F2937;border:1px solid rgba(31,41,55,.14)}
+html[data-theme="light"] .calhead button{background:var(--btnbg);box-shadow:none;color:#1F2937;border:1px solid rgba(31,41,55,.14)}
 .toolbar button{padding:8px 14px;font-size:14px}
 .toolbar #layoutBtn{white-space:nowrap}
 .toolbar #layoutBtn svg,.toolbar #undoBtn svg{width:18px;height:18px;vertical-align:-3px}
@@ -348,7 +353,7 @@ header button{padding:8px 14px;font-size:14px}
 .relrow .rrel{margin-inline-start:auto;color:var(--muted);font-size:12px}
 #modal,#shareModal,#suggModal,#guideModal,#waCardModal,#confirmModal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
 #modal.open,#shareModal.open,#suggModal.open,#guideModal.open,#waCardModal.open,#confirmModal.open{display:flex}
-#modal .box,#shareModal .box,#suggModal .box,#guideModal .box,#waCardModal .box,#confirmModal .box{background:var(--card);border:1px solid var(--border);border-radius:32px;box-shadow:var(--shadow);padding:22px;width:520px;max-width:96vw;max-height:92vh;overflow:auto}
+#modal .box,#shareModal .box,#suggModal .box,#guideModal .box,#waCardModal .box,#confirmModal .box{background:var(--card);border:1px solid var(--border);border-radius:32px;box-shadow:var(--shadow);padding:22px;width:520px;max-width:96vw;max-height:92vh;max-height:min(92vh,calc(100dvh - 32px));overflow:auto}
 /* v38 — the add/edit person form (#modal ONLY) is top-anchored and slides
    down from the top every time it opens (Ahmed 18:54 — on his phone it read
    as appearing from the bottom). The other modals (share/suggestions/guide/
@@ -367,6 +372,22 @@ header button{padding:8px 14px;font-size:14px}
 #modal .box input,#modal .box select,#modal .box textarea{font-size:15px}
 #modal .box .datefield{font-size:14px}
 #modal .box .alive-label{font-size:15px}
+/* v48 — the save/cancel row is a STICKY action bar (Ahmed 2026-12-10
+   10:08: in the new Chrome update a bottom bar appeared and the save
+   button was unreachable). ROOT CAUSE: the save row is the LAST element
+   of a long form inside a .box (max-height:92vh, top-anchored); vh tracks
+   the LARGE viewport, so the box bottom — and the save button with it —
+   sat under the browser's bottom bar, and scrolling the box to its end
+   only brought the button to the box's own bottom edge, still off-screen.
+   FIX: (a) the shared .box max-height now uses 100dvh (dynamic viewport,
+   which shrinks under the browser chrome) for ALL modals; (b) the person
+   form's save/cancel row sticks to the bottom of the visible box while
+   scrolling, with its own background + top border + safe-area padding, so
+   حفظ is always visible and tappable. v42 Part C (form opens at top,
+   scrollTop=0) is untouched — scrolling down to save still works, and the
+   bar is visible from the moment the form opens. v48 SUPERSEDES the
+   plain in-flow save row. */
+#modal .form-actions{position:sticky;bottom:0;display:flex;gap:8px;margin-top:14px;padding:12px 0 calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--border);z-index:2}
 .roleopt{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;cursor:pointer;margin-bottom:8px}
 #shareModal .roleopt input[type=radio]{-webkit-appearance:none;appearance:none;width:22px !important;height:22px !important;border-radius:50%;border:2px solid var(--muted);background:var(--card);flex:none;margin-top:2px;padding:0 !important;cursor:pointer;box-shadow:none}
 #shareModal .roleopt input[type=radio]:checked{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px var(--card)}
@@ -435,9 +456,9 @@ header button{padding:8px 14px;font-size:14px}
 #modal .box .datefield{font-size:13px}
 #modal .datefield svg{width:15px;height:15px}
 #modal .box .alive-label{font-size:13px}
-#modal .alive-toggle{width:44px !important;height:26px;min-width:44px}
-#modal .alive-toggle .alive-knob{width:20px;height:20px;top:3px}
-#modal .alive-toggle.on .alive-knob{transform:translateX(-18px)}
+#modal .alive-toggle{width:56px !important;height:32px;min-width:56px}
+#modal .alive-toggle .alive-knob{width:26px;height:26px;top:3px}
+#modal .alive-toggle.on .alive-knob{transform:translateX(-24px)}
 /* v42 (F) sets the final swatch size (19px) — see below. */
 #modal .swatch{width:19px;height:19px}
 #modal .swatch.none{font-size:12px}
@@ -449,25 +470,30 @@ header button{padding:8px 14px;font-size:14px}
    [على قيد الحياة + switch]. The toggle moves up from its own
    full-width row into the gender row; the row is compact — the alive box
    is content-sized with the label stacked above the switch, the two
-   gender pills share the rest. A literal quarter each is impossible
-   (the «على قيد الحياة» label alone is 76.7px at real Cairo 12px/700),
-   so the boxes are compact instead: at 320px the row is 271.2px inner,
-   the alive box ≈92.7px and each pill ≈81px (gaps 16px). The switch
-   shrinks 64×36 → 44×26 (knob 20px, travel 18px) to match. IDs and
-   wiring (fAliveToggle/fAlive/fDeathField) are untouched; the toggle
-   still sits above the death-date field in form order (gender row →
-   birth → death). v42 SUPERSEDES the v38 form order (birth → alive →
-   death). */
+   gender pills share the rest. v48 SUPERSEDES the v42 proportions
+   (Ahmed 2026-12-10 10:11: «متناسقين مثلا زر ذكر وانثى نصف الشاشه
+   والنصف الآخر على قيد الحياة»): the row is now exactly 50/50 — the two
+   pills share one half (.gender-pair, flex:1) and the alive control takes
+   the other half (.alive-row, flex:1), label stacked above the switch as
+   in v42. At 320px the row is 271.2px inner, so each half is
+   (271.2−8)/2 = 131.6px and each pill (131.6−8)/2 = 61.8px — «ذكر»/«أنثى»
+   and the «على قيد الحياة» label (≈83px at 13px/700) all fit. The switch
+   grows 44×26 → 56×32 (knob 26px, travel 24px) so it is clearly bigger
+   than the pills' text. IDs and wiring (fAliveToggle/fAlive/fDeathField)
+   are untouched; the toggle still sits above the death-date field in form
+   order (gender row → birth → death). */
 #modal .box .gender-row{display:flex;gap:8px;align-items:stretch;margin:4px 0}
-#modal .box .gender-row>button#gMale,#modal .box .gender-row>button#gFemale{flex:1 1 0;min-width:0;padding:9px 6px}
-#modal .box .gender-row .alive-row{flex:0 0 auto;margin:0;padding:6px 8px;gap:2px;flex-direction:column;justify-content:center;align-items:center}
-#modal .box .gender-row .alive-label{font-size:12px}
+#modal .box .gender-row .gender-pair{flex:1 1 0;min-width:0;display:flex;gap:8px}
+#modal .box .gender-row .gender-pair>button#gMale,#modal .box .gender-row .gender-pair>button#gFemale{flex:1 1 0;min-width:0;padding:9px 4px}
+#modal .box .gender-row .alive-row{flex:1 1 0;min-width:0;margin:0;padding:6px 8px;gap:2px;flex-direction:column;justify-content:center;align-items:center}
+#modal .box .gender-row .alive-label{font-size:13px}
 /* v42 (E) — phone field (Ahmed 22:03): the input box is compact — half
-   width, less padding — while the font stays 14px (Part A). An 11-digit
-   number is 85.6px at real Cairo 14px, so 85.6 + 24 padding = 109.6 ≤
-   135.6px (50% of the 271.2px inner width at 320px). The label was also
-   renamed to «رقم الهاتف» in the markup, form + panel. */
-#modal #fPhone{width:50%;padding:8px 12px}
+   width, less padding — while the font stays 14px (Part A).
+   v48 SUPERSEDES the half width (Ahmed 2026-12-10 10:11: «صندوق رقم الهاتف
+   بنفس حجم الكارت مش صغير في نصف الشاشه فقط»): the input is now 100% of
+   the form content width like the other fields (271.2px at 320px, was
+   135.6px). The label «رقم الهاتف» and the 14px font are unchanged. */
+#modal #fPhone{width:100%;padding:8px 12px}
 /* v42 (F) — branch colors in ONE row (Ahmed 22:03): label + all 9
    circles side by side, no wrap. Label is 53.0px at real Cairo 13px/700;
    9 circles at 19px + 8 gaps of 4px = 203px; 53 + 8 + 203 = 264.0 ≤
@@ -603,10 +629,10 @@ html[data-theme="dark"] .osl-pill-btn:hover{box-shadow:10px 10px 20px rgba(0,0,0
 /* big "alive" switch */
 .alive-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card2);border:1px solid var(--border);border-radius:50px;padding:10px 16px;margin:10px 0;box-shadow:var(--shadow)}
 .alive-label{font-weight:800;font-size:17px}
-.alive-toggle{width:44px !important;height:26px;min-width:44px;border-radius:999px !important;background:var(--alive-off);box-shadow:var(--inputshadow);padding:0 !important;position:relative;flex:none;transition:background .25s ease}
-.alive-toggle .alive-knob{position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .25s ease}
+.alive-toggle{width:56px !important;height:32px;min-width:56px;border-radius:999px !important;background:var(--alive-off);box-shadow:var(--inputshadow);padding:0 !important;position:relative;flex:none;transition:background .25s ease}
+.alive-toggle .alive-knob{position:absolute;top:3px;inset-inline-start:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .25s ease}
 .alive-toggle.on{background:var(--alive-on)}
-.alive-toggle.on .alive-knob{transform:translateX(-18px)}
+.alive-toggle.on .alive-knob{transform:translateX(-24px)}
 /* v24 — desktop top bar (Juzurna-style layout, Osoulna theme): replaces the
    sidebar on desktop (>=1024px). The mobile header + drawer are untouched.
    The sidebar element is gone; its slots are replaced by the topbar slots. */
@@ -1346,13 +1372,13 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
       <div><label>اسم العائلة</label><input id="fFamily"></div>
     </div>
     <label>الجنس</label>
-    <div class="gender-row"><button type="button" id="gMale" class="ghost">♂ ذكر</button><button type="button" id="gFemale" class="ghost">♀ أنثى</button><span class="alive-row"><span class="alive-label">على قيد الحياة</span><button type="button" id="fAliveToggle" class="alive-toggle on" role="switch" aria-checked="true" aria-label="على قيد الحياة"><span class="alive-knob"></span></button><input type="checkbox" id="fAlive" checked style="display:none"></span></div>
+    <div class="gender-row"><div class="gender-pair"><button type="button" id="gMale" class="ghost">♂ ذكر</button><button type="button" id="gFemale" class="ghost">♀ أنثى</button></div><span class="alive-row"><span class="alive-label">على قيد الحياة</span><button type="button" id="fAliveToggle" class="alive-toggle on" role="switch" aria-checked="true" aria-label="على قيد الحياة"><span class="alive-knob"></span></button><input type="checkbox" id="fAlive" checked style="display:none"></span></div>
     <div><label>تاريخ الميلاد</label><button type="button" class="datefield" id="fBirthField"><span id="fBirthLabel">اختر التاريخ</span><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span></button><input type="hidden" id="fBirthVal"></div>
     <div><label>تاريخ الوفاة</label><button type="button" class="datefield" id="fDeathField"><span id="fDeathLabel">اختر التاريخ</span><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span></button><input type="hidden" id="fDeathVal"></div>
     <div class="color-row"><label>لون الفرع</label><div id="branchColors" class="swatches"></div></div>
     <label>رقم الهاتف</label><input id="fPhone" type="tel" dir="ltr">
     <label>قصة الحياة</label><textarea id="fStory" placeholder="أضف قصة حياة أو ملاحظات هنا..."></textarea>
-    <div style="display:flex;gap:8px;margin-top:14px"><button type="submit" id="savePersonBtn">حفظ</button><button type="button" id="cancelForm" class="ghost">إلغاء</button></div>
+    <div class="form-actions"><button type="submit" id="savePersonBtn">حفظ</button><button type="button" id="cancelForm" class="ghost">إلغاء</button></div>
   </form>
 </div></div>
 
@@ -2477,7 +2503,7 @@ if(auth) onAuthStateChanged(auth, u=>{
         // and never reached the invite branch, so an editor link opened
         // right after sign-in was silently ignored.
         if(linkTreeId && (!currentTree || currentTree.id!==linkTreeId)){
-          openSharedTree(linkTreeId, linkRoleParam);
+          openSharedTree(linkTreeId, linkRoleParam, false, currentRoleParam());
         } else if(namedRoute.kind==="view" && namedRoute.treeId){
           // Signed-in + demo route: the demo is a showcase for visitors;
           // a signed-in user lands on their trees list instead (and the
@@ -2503,7 +2529,7 @@ if(auth) onAuthStateChanged(auth, u=>{
       }catch(e){}
       }
     }, err=>{ if(!user) return; if(err.code==="permission-denied") showError("تعذّر تحميل الأشجار: رفض Firestore الوصول. تأكد من نشر قواعد أصولنا في Firebase Console ومن تسجيل الدخول بحسابك."); else showError("تعذر قراءة الأشجار من Firestore: "+err.message); });
-    if(linkTreeId && (!currentTree || currentTree.id!==linkTreeId)) openSharedTree(linkTreeId, linkRoleParam);
+    if(linkTreeId && (!currentTree || currentTree.id!==linkTreeId)) openSharedTree(linkTreeId, linkRoleParam, false, currentRoleParam());
   } else {
     $("authArea").innerHTML = `<button id="loginBtn" class="nav-item">تسجيل الدخول بجوجل</button>`;
     if(demoMode) exitDemo(true);
@@ -2836,7 +2862,7 @@ function syncListUrl(replace){
 async function openNamedTree(treeId, role){
   if(treeId==="demo"){ openDemo(); return; }
   if(!user){ showError("سجّل دخولك بجوجل لفتح هذه الشجرة."); return; }
-  openSharedTree(treeId, role||linkRoleParam);
+  openSharedTree(treeId, role||linkRoleParam, undefined, currentRoleParam());
 }
 // Route the CURRENT location (load-time routing in the auth handler calls
 // this indirectly through its own restore block; this is the popstate
@@ -2847,7 +2873,7 @@ async function routeFromLocation(){
   const lp=new URLSearchParams(location.search);
   const tid=lp.get("tree");
   const role=["viewer","editor","contributor"].includes(lp.get("role"))?lp.get("role"):"viewer";
-  if(tid){ if(!currentTree||currentTree.id!==tid) openSharedTree(tid, role); return; }
+  if(tid){ if(!currentTree||currentTree.id!==tid) openSharedTree(tid, role, false, currentRoleParam()); return; }
   const r=parseRoute();
   if(r.kind==="list"){ if(currentTree) goHome(true); return; }
   if(r.treeId){
@@ -2885,7 +2911,7 @@ window.addEventListener("popstate", ()=>{ routeFromLocation(); });
 // UPGRADE it when the link role outranks the saved role (viewer <
 // contributor < editor); a lower-role link NEVER downgrades a higher saved
 // role; (3) only then load the tree + persons under the (possibly new) role.
-async function openSharedTree(id, requestedRole, silent){
+async function openSharedTree(id, requestedRole, silent, linkRole){
   requestedRole = requestedRole || "viewer";
   if(openingId===id || (currentTree && currentTree.id===id)) return;
   if(!user){ showError("سجّل دخولك بجوجل لفتح هذه الشجرة."); return; }
@@ -2951,7 +2977,22 @@ async function openSharedTree(id, requestedRole, silent){
       fail(hadInvite ? "هذه الشجرة خاصة — لديك دعوة، لكن يحتاج المالك إضافتك من قائمة الأعضاء في نافذة المشاركة." : "هذه الشجرة خاصة.");
       return;
     }
-    accessRole=role; currentTree=tree;
+    // v46 — SESSION ROLE CAP (Ahmed 2026-12-10: a contributor link let an
+  // editor-member add directly onto the tree): the link you open caps
+  // the session role. The member doc keeps its higher persistent role
+  // (v31 never downgrades the doc), but this session acts only with the
+  // link's role — a contributor link can never act as editor, a viewer
+  // link is always read-only. Restores pass no linkRole, so a direct /
+  // list open still uses the member role. v46 SUPERSEDES v31's "link role
+  // always wins over a saved member role" for the SESSION only: the doc
+  // still upgrades upward via invites, but a lower link now caps the
+  // session instead of being ignored. The rules cannot enforce the cap
+  // (the link role is in no doc — they only see the member doc), so the
+  // app is the enforcement point; a capped session can still never write
+  // persons directly, because the submit branch routes contributors to
+  // suggestions and the rules deny non-editor persons writes.
+  const sessionRole = (linkRole && ["viewer","editor","contributor"].includes(linkRole) && (ROLE_RANK[linkRole]||0) < (ROLE_RANK[role]||0)) ? linkRole : role;
+  accessRole=sessionRole; currentTree=tree;
     clearUndo();
     clearError(); // v38 — a successful open clears any stale banner
     try{ localStorage.setItem("osoulna_currentTree", id); localStorage.setItem("osoulna_currentRole", role); }catch(e){}
@@ -3025,6 +3066,7 @@ function renderSuggList(){
 }
 async function approveSuggestion(sg){
   if(!sg) return;
+  if(accessRole!=="owner") return; // v46 — owner only (rules enforce too; the suggestions modal is owner-only)
   try{
     pushUndo(); // v45 — approving a suggestion mutates persons (add/edit/delete); snapshot first so undo restores the prior state
     if(sg.type==="add"){
@@ -3044,6 +3086,7 @@ async function approveSuggestion(sg){
 }
 async function rejectSuggestion(sg){
   if(!sg) return;
+  if(accessRole!=="owner") return; // v46 — owner only (rules enforce too; the suggestions modal is owner-only)
   try{ await updateDoc(doc(db,"suggestions",sg.id), {status:"rejected"}); }
   catch(e){ showError("تعذّر رفض الاقتراح: "+e.message); }
 }
@@ -3134,11 +3177,11 @@ function cardGeom(p, pos){
   const el=$("cards")?.querySelector(`[data-id="${p.id}"]`);
   if(el){
     const x=parseFloat(el.style.left), y=parseFloat(el.style.top);
-    return {x:isNaN(x)?0:x, y:isNaN(y)?0:y, w:el.offsetWidth||168, h:el.offsetHeight||156};
+    return {x:isNaN(x)?0:x, y:isNaN(y)?0:y, w:el.offsetWidth||168, h:el.offsetHeight||124};
   }
   const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[p.id];
   if(!pp) return null;
-  return {x:pp.x, y:pp.y, w:168, h:156};
+  return {x:pp.x, y:pp.y, w:168, h:124};
 }
 function drawLines(){
   const svg=$("lines"); if(!svg || !currentTree || viewMode!=="tree") return;
@@ -3201,7 +3244,7 @@ function mmBounds(){
   let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
   persons.forEach(p=>{
     const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[p.id]; if(!pp) return;
-    const g=cardGeom(p,pos); const w=g?g.w:168, h=g?g.h:156;
+    const g=cardGeom(p,pos); const w=g?g.w:168, h=g?g.h:124;
     minX=Math.min(minX,pp.x); minY=Math.min(minY,pp.y);
     maxX=Math.max(maxX,pp.x+w); maxY=Math.max(maxY,pp.y+h);
   });
@@ -3219,7 +3262,7 @@ function updateMinimap(){
   const pos=layoutPositions();
   dots.innerHTML=persons.map(p=>{
     const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[p.id]; if(!pp) return "";
-    const g=cardGeom(p,pos); const w=g?g.w:168, h=g?g.h:156;
+    const g=cardGeom(p,pos); const w=g?g.w:168, h=g?g.h:124;
     const x=ox+pp.x*s, y=oy+pp.y*s, dw=Math.max(3,w*s), dh=Math.max(3,h*s);
     const fill=branchColorOf(p)||(document.documentElement.dataset.theme==="light"?"#4A5568":"#dbe7f3"); // v24 — default dot must read on the white light-mode minimap
     return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${dw.toFixed(1)}" height="${dh.toFixed(1)}" rx="1.5" fill="${esc(fill)}"/>`;
@@ -3271,7 +3314,7 @@ function fitView(){
     const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[p.id];
     if(!pp) return;
     const g=cardGeom(p,pos);
-    const w=g?g.w:168, h=g?g.h:156;
+    const w=g?g.w:168, h=g?g.h:124;
     minX=Math.min(minX,pp.x); minY=Math.min(minY,pp.y);
     maxX=Math.max(maxX,pp.x+w); maxY=Math.max(maxY,pp.y+h);
   });
@@ -3311,7 +3354,14 @@ function renderCanvas(gen){
     const init=(p.firstName||"?").trim().charAt(0);
     const bc=branchColorOf(p);
     if(bc){ d.style.borderColor=bc; d.style.borderTopWidth="4px"; d.style.borderTopColor=bc; }
-    d.innerHTML=`<div class="init"${bc?` style="background:${esc(bc)}"`:""}>${esc(init)}</div><div class="nm">${esc(fullName(p))}</div><div class="dt">${esc(years(p))}</div>${!p.alive?`<div class="dead">${p.gender==="أنثى"?"رحمها الله":"رحمه الله"}</div>`:""}<div class="acts"><button data-act="info">ⓘ</button><button data-act="add">+</button></div>`;
+    d.innerHTML=`<div class="init"${bc?` style="background:${esc(bc)}"`:""}>${esc(init)}</div><div class="nm">${esc(fullName(p))}</div><div class="dt">${esc(years(p))}</div>${!p.alive?`<div class="dead">${p.gender==="أنثى"?"رحمها الله":"رحمه الله"}</div>`:""}`;
+    // v47 — the + / ⓘ quick actions are GONE (v47 SUPERSEDES them): the
+    // two buttons had NO click handler at all — tapping one only opened
+    // the detail panel through the card tap handler (pointerup !moved ->
+    // selectPerson) — so they only ate the space the name + dates need.
+    // Nothing is lost: tap the card -> panel (with + إضافة ابن / + إضافة
+    // أب / تعديل / حذف); the branches (.brow) and generations (.gcard)
+    // templates never had these buttons, so nothing changes there.
     d.addEventListener("pointerdown", e=>startDrag(e,p,pp));
     cards.appendChild(d);
   });
