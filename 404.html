@@ -481,12 +481,42 @@ header button{padding:8px 14px;font-size:14px}
    grows 44×26 → 56×32 (knob 26px, travel 24px) so it is clearly bigger
    than the pills' text. IDs and wiring (fAliveToggle/fAlive/fDeathField)
    are untouched; the toggle still sits above the death-date field in form
-   order (gender row → birth → death). */
-#modal .box .gender-row{display:flex;gap:8px;align-items:stretch;margin:4px 0}
+   order (gender row → birth → death). v49 SUPERSEDES the pill geometry
+   (Ahmed 2026-12-10 11:15: «حجمه كبير وشكله دائري. خليه متناسق وحجمه
+   صغير بنفس حجم الصناديق.»): the row STRETCHED the pills to the alive
+   box's height (label + 56×32 switch ≈ 67.3px), so each pill was ≈67px
+   tall and only ≈61.8px wide at 320px — nearly square, and the 50px
+   radius made it a circle. FIX: the row now centers its children
+   (align-items:center) so the pills size to their own content, and the
+   pill padding is 10px vertical — the SAME as the name/phone inputs —
+   so pill height == input height (≈42.8px: 10+10 padding + 2 border +
+   14px Cairo line ≈ 20.8px), clearly wider than tall (61.8px at 320px),
+   the same stadium shape as the inputs. The alive box is slimmed as far
+   as it can go without touching the 56×32 switch or the label: padding
+   6→4px, label line-height 1.2 (≈59.6px total, was ≈67.3px). The 50/50
+   halves, the switch and the wiring are untouched. */
+#modal .box .gender-row{display:flex;gap:8px;align-items:center;margin:4px 0}
 #modal .box .gender-row .gender-pair{flex:1 1 0;min-width:0;display:flex;gap:8px}
-#modal .box .gender-row .gender-pair>button#gMale,#modal .box .gender-row .gender-pair>button#gFemale{flex:1 1 0;min-width:0;padding:9px 4px}
-#modal .box .gender-row .alive-row{flex:1 1 0;min-width:0;margin:0;padding:6px 8px;gap:2px;flex-direction:column;justify-content:center;align-items:center}
+#modal .box .gender-row .gender-pair>button#gMale,#modal .box .gender-row .gender-pair>button#gFemale{flex:1 1 0;min-width:0;padding:10px 4px}
+#modal .box .gender-row .alive-row{flex:1 1 0;min-width:0;margin:0;padding:4px 8px;gap:2px;flex-direction:column;justify-content:center;align-items:center}
 #modal .box .gender-row .alive-label{font-size:13px}
+/* v49 — person-form title + card compactness (Ahmed 2026-12-10 11:15:
+   «صغر حجم خط إضافة ابن واجعلها أعلى قليلا وقرب الصناديق منها. أو صغر
+   حجم البطاقه كلها واجعلها متناسقه بشكل أفضل»): title 19px → 16px, box
+   top padding 18 → 12px, h2 margins (browser default 0.67em ≈ 12.7px)
+   → 2px top / 4px bottom, first-row labels 10 → 6px top margin. Top gap
+   30.7 → 14px, title→fields gap 22.7 → 10px, card ≈34px shorter.
+   Horizontal padding stays 18px, so all v48 width arithmetic is
+   unchanged. Applies to every person-form title («إضافة ابن/ابنة/أب/
+   زوجة», «تعديل البيانات») — same #formTitle element, add and edit.
+   The alive label also gets line-height:1.2 (part of the v49 pill fix
+   above) as its own rule so the v48 pin on the font-size rule stays
+   intact. v42 Part C (form opens at top) and v48 (sticky save bar,
+   50/50 row, phone full width) are untouched. */
+#modal .box{padding-top:12px}
+#modal .box h2{font-size:16px;margin:2px 0 4px}
+#modal .box #personForm>.two label{margin-top:6px}
+#modal .box .gender-row .alive-label{line-height:1.2}
 /* v42 (E) — phone field (Ahmed 22:03): the input box is compact — half
    width, less padding — while the font stays 14px (Part A).
    v48 SUPERSEDES the half width (Ahmed 2026-12-10 10:11: «صندوق رقم الهاتف
@@ -499,10 +529,21 @@ header button{padding:8px 14px;font-size:14px}
    9 circles at 19px + 8 gaps of 4px = 203px; 53 + 8 + 203 = 264.0 ≤
    271.2px inner width at 320px (20px circles would be 273.0 — over).
    The selected ring and the × (no color) are unchanged; color
-   inheritance is untouched. */
-#modal .box .color-row{display:flex;align-items:center;gap:8px;margin:10px 0 4px}
+   inheritance is untouched. v49 SUPERSEDES the spacing and the selection
+   mark (Ahmed 2026-12-10 11:16: «المؤشر على اللون أجعله شكله أفضل وابعد
+   شوية عن كلمه اللون بحيث يكون منفصل عن الكتابه»): (a) the label↔circles
+   gap grows 8 → 16px so the circles are clearly separated from the
+   writing, paid for by the swatch↔swatch gap 4 → 3px — the row total is
+   unchanged at 53 + 16 + 171 + 24 = 264.0 ≤ 271.2px at 320px; (b) the
+   selection mark is restyled — the old 3px accent outline + scale(1.1)
+   made the chosen circle bulge into its neighbours. The new mark is an
+   INSET white ring (dark accent ring for the × no-color circle) plus a
+   white ✓ inside the chosen color circle: nothing bulges, nothing
+   overlaps a neighbour, and the selection is unmistakable at a glance.
+   Selection wiring (renderBranchSwatches / .sel class) is unchanged. */
+#modal .box .color-row{display:flex;align-items:center;gap:16px;margin:10px 0 4px}
 #modal .box .color-row>label{margin:0;flex:none}
-#modal .box .color-row .swatches{flex:1;min-width:0;flex-wrap:nowrap;gap:4px;margin:0}
+#modal .box .color-row .swatches{flex:1;min-width:0;flex-wrap:nowrap;gap:3px;margin:0}
 #newTreeName{box-shadow:var(--inputshadow)}
 #modal textarea{min-height:90px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -590,7 +631,14 @@ html[data-theme="light"] .tree-card .mini-tree{border-bottom-color:#1F2937}
 .swatches{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 6px}
 .swatch{width:32px;height:32px;border-radius:50%;border:2px solid rgba(255,255,255,.7);padding:0;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2);flex:none}
 .swatch.none{background:var(--card2);color:var(--muted);font-size:14px;border:2px dashed var(--border)}
-.swatch.sel{outline:3px solid var(--accent);outline-offset:2px;transform:scale(1.1)}
+/* v49 SUPERSEDES the v42 selection mark (see the v42 (F) comment): no
+   more outline + scale(1.1) — the chosen circle no longer bulges into
+   its neighbours. The mark is now an inset ring (white on a color
+   circle, dark accent on the × no-color circle) plus a white ✓ inside
+   the chosen color. The drop shadow from the base .swatch rule is kept. */
+.swatch.sel{position:relative;outline:none;box-shadow:0 2px 6px rgba(0,0,0,.2),inset 0 0 0 2px rgba(255,255,255,.95)}
+.swatch.none.sel{box-shadow:0 2px 6px rgba(0,0,0,.2),inset 0 0 0 2px var(--accent)}
+.swatch.sel:not(.none)::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:900;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.45)}
 .bswatch{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-inline-end:4px}
 /* theme menu + account menu (Juzurna-style dropdowns) */
 .theme-wrap,.acct-wrap{position:relative;flex:none}
