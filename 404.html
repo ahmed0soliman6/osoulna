@@ -256,14 +256,32 @@ html[data-theme="dark"] #viewport{background-image:radial-gradient(circle,rgba(0
    On phone the same flex layout gives the canvas the full width and
    all leftover height — strictly more canvas than before, no
    regression. v50 SUPERSEDES main's 1200px cap + the 62vh canvas
-   WHILE A TREE IS OPEN. */
+   WHILE A TREE IS OPEN.
+   v51 FIX (Ahmed 2026-12-11 10:53: «حجم الشاشه صفر عن الاول انا طلبت
+   تشتغل كامل الشاشه بالعرض والطول» — the canvas came out SMALLER, a
+   ~840 CSS px box centered with wide margins on his 125%-scaled
+   desktop): the v50 rule removed main's max-width but NOT its
+   `margin:0 auto` from the base rule. Once body became a flex column,
+   those cross-axis auto margins defeated align-items:stretch, so main
+   shrink-wrapped to its content (the toolbar's max-content width,
+   ~840px) and centered itself — narrower than even the old 1200px cap.
+   The fix pins every box on the body -> main -> #treeView -> #viewport
+   path to the full width explicitly (width:100%, margin:0,
+   align-self:stretch, min-width:0), so no auto margin or shrink-wrap
+   can survive while a tree is open. The hint line also leaves the
+   layout flow: it is now an overlay pill inside the canvas (it used
+   to steal ~48px of canvas height below the viewport). v51 SUPERSEDES
+   the v50 tree-open block's main/#treeView/#viewport/#treeHint rules. */
 body.tree-open{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
-body.tree-open main{max-width:none;padding:8px 10px;display:flex;flex-direction:column;flex:1;min-height:0}
-#treeView{display:flex;flex-direction:column;flex:1;min-height:0}
+body.tree-open main{max-width:none;width:100%;margin:0;align-self:stretch;padding:8px 10px;display:flex;flex-direction:column;flex:1;min-height:0;min-width:0}
+#treeView{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;width:100%}
 body.tree-open .stats{align-self:flex-start}
-body.tree-open #viewport{flex:1;height:auto;min-height:0}
+body.tree-open #viewport{flex:1;height:auto;min-height:0;width:100%;min-width:0}
 body.tree-open #branchesView,body.tree-open #generationsView{flex:1;min-height:0;overflow:auto;width:100%;max-width:1100px;margin-inline:auto}
-body.tree-open #treeHint{margin:8px 2px 0}
+body.tree-open #treeHint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);margin:0;z-index:5;pointer-events:none;background:var(--card);background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--border);border-radius:50px;padding:4px 14px;font-size:12px;line-height:1.5;text-align:center;white-space:nowrap;max-width:calc(100% - 380px);overflow:hidden;text-overflow:ellipsis}
+@media (max-width:600px){
+  body.tree-open #treeHint{bottom:auto;top:8px;max-width:calc(100% - 16px);white-space:normal;font-size:11px;padding:3px 10px}
+}
 #world{position:absolute;top:0;left:0;transform-origin:0 0;width:30000px;height:30000px}
 #world svg{position:absolute;top:0;left:0;width:30000px;height:30000px;pointer-events:none;overflow:visible}
 /* v23 — minimap (bottom-right) + view controls (bottom-left), dark in both themes, like the reference */
@@ -852,7 +870,7 @@ html[data-theme="dark"] .osl-pill-btn:hover{box-shadow:10px 10px 20px rgba(0,0,0
      the toolbar, and the toolbar fits at 1024px with both labels shown
      (see test-desktop-v32.mjs arithmetic). */
 }
-@media print{#viewport{height:auto;overflow:visible}header,.toolbar,#drawer,#drawerBackdrop,#panel,#branchesView,#generationsView,footer{display:none}body.tree-open{height:auto;overflow:visible}body.tree-open main{display:block}}
+@media print{#viewport{height:auto;overflow:visible}header,.toolbar,#drawer,#drawerBackdrop,#panel,#branchesView,#generationsView,#treeHint,footer{display:none}body.tree-open{height:auto;overflow:visible}body.tree-open main{display:block}}
 /* v40 — the landing is hidden until auth resolves, so a signed-in user
    never sees it flash on reload before the last tree restores (live test).
    JS shows it explicitly in the signed-out auth branch and in exitDemo;
@@ -1326,6 +1344,11 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
           <button id="mmToggle" type="button" title="إظهار/إخفاء الخريطة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="8" y="8" width="6" height="6" rx="1"/></svg></button>
           <svg id="mmSvg" viewBox="0 0 150 110" width="150" height="110" role="img" aria-label="خريطة الشجرة"><rect x="0" y="0" width="150" height="110" fill="none"/><g id="mmDots"></g><rect id="mmView" x="0" y="0" width="0" height="0" fill="rgba(0,213,255,.08)" stroke="#00d5ff" stroke-width="1.5" rx="2"/></svg>
         </div>
+        <!-- v51 — hint overlays the canvas (bottom-center pill; top on
+             phone) instead of sitting below it in the layout flow, where
+             it stole ~48px of canvas height. pointer-events:none in CSS,
+             so pan/zoom drags pass straight through it. -->
+        <p id="treeHint" style="color:var(--muted)">اسحب أي بطاقة لتحريكها — مكانها بيتحفظ. اسحب المساحة الفارغة للتحريك، وعجلة الفأرة أو زري + و − للتكبير.</p>
       </div>
     <div id="branchesView" style="display:none">
       <div class="bcontrols">
@@ -1337,7 +1360,6 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
       <div id="branchRows"></div>
     </div>
     <div id="generationsView" style="display:none"></div>
-    <p id="treeHint" style="color:var(--muted)">اسحب أي بطاقة لتحريكها — مكانها بيتحفظ. اسحب المساحة الفارغة للتحريك، وعجلة الفأرة أو زري + و − للتكبير.</p>
   </section>
 
 </main>
