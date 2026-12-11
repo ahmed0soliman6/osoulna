@@ -278,9 +278,30 @@ body.tree-open main{max-width:none;width:100%;margin:0;align-self:stretch;paddin
 body.tree-open .stats{align-self:flex-start}
 body.tree-open #viewport{flex:1;height:auto;min-height:0;width:100%;min-width:0}
 body.tree-open #branchesView,body.tree-open #generationsView{flex:1;min-height:0;overflow:auto;width:100%;max-width:1100px;margin-inline:auto}
-body.tree-open #treeHint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);margin:0;z-index:5;pointer-events:none;background:var(--card);background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--border);border-radius:50px;padding:4px 14px;font-size:12px;line-height:1.5;text-align:center;white-space:nowrap;max-width:calc(100% - 380px);overflow:hidden;text-overflow:ellipsis}
+/* v52 — HINT AS A TINY BOTTOM ICON (Ahmed 2026-12-11 11:19: «التلميح
+   في الهاتف يظهر في اعلي الشاشه أجعله في الأسفل ويكون عباره عن ايقونه
+   صغيره جدا عند فتحها تقرا التلميح. ونفذها على الهاتف والكمبيوتر»).
+   The always-visible v51 pill (top-center oval on phone) is replaced by
+   a 24px circular icon at the canvas BOTTOM-center on phone AND
+   desktop — clear of the minimap (bottom-right) and +/−/fit controls
+   (bottom-left) even at 320px. Default COLLAPSED: only the icon shows,
+   zero canvas space eaten. Tap it and the hint text opens as a small
+   popover just above the icon; tap the icon again or anywhere else on
+   the canvas to close. The wrapper + text are pointer-events:none, so
+   only the 24px icon itself intercepts touches — card dragging and
+   panning around it are untouched. v52 SUPERSEDES the v51 hint-pill
+   rules above (placement/reflow, stats bar, and the full-width /
+   full-height canvas rules are unchanged). */
+#treeHintWrap{display:none}
+body.tree-open #treeHintWrap{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:7;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+body.tree-open #treeHint{margin:0;pointer-events:none;background:var(--card);background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--border);border-radius:14px;padding:6px 12px;font-size:12px;line-height:1.5;text-align:center;white-space:normal;width:max-content;max-width:min(560px,calc(100vw - 420px));color:var(--muted)}
+body.tree-open #treeHint[hidden]{display:none}
+#treeHintBtn{pointer-events:auto;width:24px;height:24px;min-width:24px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--card);background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--text);border:1px solid var(--border);box-shadow:none;line-height:1;flex:none}
+#treeHintBtn svg{width:14px;height:14px;display:block}
+#treeHintBtn:hover,#treeHintBtn[aria-expanded="true"]{color:var(--accent);border-color:var(--accent)}
 @media (max-width:600px){
-  body.tree-open #treeHint{bottom:auto;top:8px;max-width:calc(100% - 16px);white-space:normal;font-size:11px;padding:3px 10px}
+  body.tree-open #treeHintWrap{bottom:8px}
+  body.tree-open #treeHint{max-width:calc(100vw - 176px);font-size:11px;padding:5px 10px}
 }
 #world{position:absolute;top:0;left:0;transform-origin:0 0;width:30000px;height:30000px}
 #world svg{position:absolute;top:0;left:0;width:30000px;height:30000px;pointer-events:none;overflow:visible}
@@ -870,7 +891,7 @@ html[data-theme="dark"] .osl-pill-btn:hover{box-shadow:10px 10px 20px rgba(0,0,0
      the toolbar, and the toolbar fits at 1024px with both labels shown
      (see test-desktop-v32.mjs arithmetic). */
 }
-@media print{#viewport{height:auto;overflow:visible}header,.toolbar,#drawer,#drawerBackdrop,#panel,#branchesView,#generationsView,#treeHint,footer{display:none}body.tree-open{height:auto;overflow:visible}body.tree-open main{display:block}}
+@media print{#viewport{height:auto;overflow:visible}header,.toolbar,#drawer,#drawerBackdrop,#panel,#branchesView,#generationsView,#treeHintWrap,footer{display:none}body.tree-open{height:auto;overflow:visible}body.tree-open main{display:block}}
 /* v40 — the landing is hidden until auth resolves, so a signed-in user
    never sees it flash on reload before the last tree restores (live test).
    JS shows it explicitly in the signed-out auth branch and in exitDemo;
@@ -1344,11 +1365,13 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
           <button id="mmToggle" type="button" title="إظهار/إخفاء الخريطة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="8" y="8" width="6" height="6" rx="1"/></svg></button>
           <svg id="mmSvg" viewBox="0 0 150 110" width="150" height="110" role="img" aria-label="خريطة الشجرة"><rect x="0" y="0" width="150" height="110" fill="none"/><g id="mmDots"></g><rect id="mmView" x="0" y="0" width="0" height="0" fill="rgba(0,213,255,.08)" stroke="#00d5ff" stroke-width="1.5" rx="2"/></svg>
         </div>
-        <!-- v51 — hint overlays the canvas (bottom-center pill; top on
-             phone) instead of sitting below it in the layout flow, where
-             it stole ~48px of canvas height. pointer-events:none in CSS,
-             so pan/zoom drags pass straight through it. -->
-        <p id="treeHint" style="color:var(--muted)">اسحب أي بطاقة لتحريكها — مكانها بيتحفظ. اسحب المساحة الفارغة للتحريك، وعجلة الفأرة أو زري + و − للتكبير.</p>
+        <!-- v52 — hint is a tiny 24px icon at the canvas bottom-center
+             (phone + desktop), collapsed by default; tapping it opens
+             the hint text as a small popover just above the icon. -->
+        <div id="treeHintWrap">
+          <p id="treeHint" hidden>اسحب أي بطاقة لتحريكها — مكانها بيتحفظ. اسحب المساحة الفارغة للتحريك، وعجلة الفأرة أو زري + و − للتكبير.</p>
+          <button id="treeHintBtn" type="button" title="تلميح" aria-label="تلميح" aria-expanded="false" aria-controls="treeHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button>
+        </div>
       </div>
     <div id="branchesView" style="display:none">
       <div class="bcontrols">
@@ -1820,6 +1843,7 @@ function syncTopbar(){
   // the body.tree-open CSS block); every open/close path funnels through
   // syncTopbar (openTree / openSharedTree / openDemo / exitDemo / goHome).
   document.body.classList.toggle("tree-open", inTree);
+  if(!inTree) setTreeHintOpen(false); // v52 — hint popover never survives leaving the tree
   tb.classList.toggle("tb-trees", !inTree);
   tb.classList.toggle("tb-tree", inTree);
   if(inTree) setTreeName(currentTree.name);
@@ -3216,7 +3240,8 @@ function setView(mode, opts){
   $("viewport").style.display = mode==="tree"?"block":"none";
   $("branchesView").style.display = mode==="branches"?"block":"none";
   $("generationsView").style.display = mode==="generations"?"block":"none";
-  $("treeHint").style.display = mode==="tree"?"block":"none";
+  $("treeHintWrap").style.display = mode==="tree"?"":"none"; // v52 — icon only with the tree canvas
+  if(mode!=="tree") setTreeHintOpen(false);
   if(mode==="branches") renderBranches();
   if(mode==="generations") renderGenerations();
   // v41 — switching views is navigation: the URL follows (pushState) so
@@ -3857,8 +3882,29 @@ function toggleZoomAt(p){
   }
   applyTransform();
 }
+// v52 — hint icon toggle: collapsed by default (only the 24px icon at
+// the canvas bottom-center); tap it to read the hint popover above it,
+// tap it again — or anywhere else on the canvas (see the viewport
+// pointerdown below) — to close. The icon's own pointerdown is stopped
+// so it never starts a pan or a double-tap zoom.
+function setTreeHintOpen(open){
+  const hint=$("treeHint"), btn=$("treeHintBtn");
+  if(!hint || !btn) return;
+  hint.hidden=!open;
+  btn.setAttribute("aria-expanded", open?"true":"false");
+}
+$("treeHintBtn").addEventListener("pointerdown", e=>e.stopPropagation());
+$("treeHintBtn").addEventListener("click", e=>{
+  e.stopPropagation();
+  setTreeHintOpen($("treeHint").hidden);
+});
+// Capture phase, so a tap on a card (whose drag handler stops
+// propagation) or on the minimap/controls also closes the popover.
 $("viewport").addEventListener("pointerdown", e=>{
-  if(e.target.closest(".person,#flowCtl,#minimap")) return;
+  if(!e.target.closest("#treeHintBtn")) setTreeHintOpen(false);
+}, true);
+$("viewport").addEventListener("pointerdown", e=>{
+  if(e.target.closest(".person,#flowCtl,#minimap,#treeHintBtn")) return;
   closePanel();
   $("world").classList.remove("smooth");
   const p=vpos(e);
