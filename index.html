@@ -219,17 +219,51 @@ main{max-width:1200px;margin:0 auto;padding:18px;position:relative;z-index:1}
 #suggest{position:absolute;top:58px;inset-inline-end:0;width:300px;max-width:80vw;z-index:30;background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);display:none;max-height:240px;overflow:auto}
 #suggest div{padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--border)}
 #suggest div:hover{background:var(--card2)}
-/* v32 — compact stat tiles (Ahmed 2026-12-09 15:25): smaller number/label,
-   tighter padding, less height. The component is shared with mobile, which
-   only gets tighter, never larger; the desktop row is capped below. */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:8px 6px;text-align:center}
-.stat b{display:block;font-size:20px;color:var(--statnum);line-height:1.2;font-weight:800}
-.stat span{color:var(--muted);font-size:12px}
+/* v50 — SLIM STATS BAR, Juzurna-style (Ahmed 2026-12-11 10:20:
+   «تصغير حجم صناديق "16 الأفراد 9 الأجيال 9 الأحياء 1 الأسر" كما فى
+   جزورنا على الهاتف والكمبيوتر»). The four big tiles (v32: ~60px tall +
+   12px margin) become ONE compact inline pill bar — number + label pairs
+   separated by dividers, like Juzurna's — on phone AND desktop, and the
+   freed vertical space goes to the canvas (full-width block below).
+   Same four stats, same computation, same .stat markup. v50 SUPERSEDES
+   the v32 stat tiles + the desktop 680px cap. */
+.stats{display:inline-flex;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:50px;box-shadow:var(--shadow);padding:5px 6px;margin-bottom:8px;max-width:100%}
+.stat{display:flex;align-items:baseline;gap:5px;padding:2px 12px;white-space:nowrap;min-width:0}
+.stat+.stat{border-inline-start:1px solid var(--border)}
+.stat b{font-size:16px;color:var(--statnum);line-height:1.2;font-weight:800}
+.stat span{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:600px){
+  .stats{padding:4px 4px}
+  .stat{padding:2px 8px;gap:4px}
+  .stat b{font-size:14px}
+  .stat span{font-size:11px}
+}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .viewtabs{display:flex;flex-direction:column;gap:8px}
 #viewport{position:relative;height:62vh;overflow:hidden;background:var(--bg2);background-image:radial-gradient(circle,rgba(31,41,55,.08) 1px,transparent 1px);background-size:24px 24px;border:1px solid var(--border);border-radius:32px;touch-action:none;box-shadow:var(--shadow)}
 html[data-theme="dark"] #viewport{background-image:radial-gradient(circle,rgba(0,255,255,.06) 1px,transparent 1px)}
+/* v50 — FULL-WIDTH / FULL-SCREEN TREE (Ahmed 2026-12-11 10:20:
+   «استغلال مساحه الكمبيوتر العريضه لعرض الشجره بكامل الشاشه»). While a
+   tree is open (body.tree-open, toggled by syncTopbar), the page becomes
+   a full-height flex column: header/topbar at natural height, main
+   flexes to fill the rest with NO max-width cap (was 1200px centered)
+   and slim 10px side padding, and the canvas flexes to every remaining
+   pixel below the stats bar + toolbar (was a fixed 62vh). The slim
+   stats bar's freed space goes to the canvas too. Branches/generations
+   keep a readable 1100px cap and scroll internally; the minimap and
+   +/−/fit controls stay inside the canvas (absolute, unchanged). The
+   trees list / landing keep the capped layout (no tree-open class).
+   On phone the same flex layout gives the canvas the full width and
+   all leftover height — strictly more canvas than before, no
+   regression. v50 SUPERSEDES main's 1200px cap + the 62vh canvas
+   WHILE A TREE IS OPEN. */
+body.tree-open{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+body.tree-open main{max-width:none;padding:8px 10px;display:flex;flex-direction:column;flex:1;min-height:0}
+#treeView{display:flex;flex-direction:column;flex:1;min-height:0}
+body.tree-open .stats{align-self:flex-start}
+body.tree-open #viewport{flex:1;height:auto;min-height:0}
+body.tree-open #branchesView,body.tree-open #generationsView{flex:1;min-height:0;overflow:auto;width:100%;max-width:1100px;margin-inline:auto}
+body.tree-open #treeHint{margin:8px 2px 0}
 #world{position:absolute;top:0;left:0;transform-origin:0 0;width:30000px;height:30000px}
 #world svg{position:absolute;top:0;left:0;width:30000px;height:30000px;pointer-events:none;overflow:visible}
 /* v23 — minimap (bottom-right) + view controls (bottom-left), dark in both themes, like the reference */
@@ -267,7 +301,7 @@ html[data-theme="light"] #mmView{stroke:#0D9488;fill:rgba(13,148,136,.10)}
 /* light mode: flat cards, no glow — thin black border like the header icon buttons.
    Selected card keeps a 2px accent border + the gold ring; branch colour (initial
    circle / connector lines / inline border) is untouched. Dark mode unchanged. */
-html[data-theme="light"] .stat{box-shadow:none;border:1px solid #1F2937}
+html[data-theme="light"] .stats{box-shadow:none;border:1px solid #1F2937}
 html[data-theme="light"] .lz-card-stats div{box-shadow:none;border:1px solid #1F2937}
 html[data-theme="light"] .person{box-shadow:none;border:1.5px solid #1F2937;background:#fff}
 html[data-theme="light"] .person .nm{color:#1F2937}
@@ -796,10 +830,9 @@ html[data-theme="dark"] .osl-pill-btn:hover{box-shadow:10px 10px 20px rgba(0,0,0
   .toolbar #treeName{display:none}
   .toolbar #viewTabsWrap{flex-direction:row;background:transparent;border:0;padding:0;gap:6px;box-shadow:none}
   .toolbar #viewTabsWrap .nav-item{width:auto;padding:8px 14px;font-size:13px}
-  /* v32 — desktop stat row capped + centered (Ahmed 15:25): at 1920px the
-     four tiles were ~460px wide each; capped at 680px they are ~164px each
-     and read as a small compact row instead of a full-width band. */
-  .stats{max-width:680px;margin:0 auto 12px}
+  /* v50 SUPERSEDES the v32 desktop stat cap (max-width:680px centered):
+     the stats are now a slim inline pill bar (see .stats above), shrink-
+     wrapped at the start edge like Juzurna's, on desktop and phone. */
   .tb-export-wrap{position:relative;flex:none}
 }
 /* v25 FIX 2 — narrow desktop (1024–1360px): tighten the top bar so it
@@ -819,7 +852,7 @@ html[data-theme="dark"] .osl-pill-btn:hover{box-shadow:10px 10px 20px rgba(0,0,0
      the toolbar, and the toolbar fits at 1024px with both labels shown
      (see test-desktop-v32.mjs arithmetic). */
 }
-@media print{#viewport{height:auto;overflow:visible}header,.toolbar,#drawer,#drawerBackdrop,#panel,#branchesView,#generationsView,footer{display:none}}
+@media print{#viewport{height:auto;overflow:visible}header,.toolbar,#drawer,#drawerBackdrop,#panel,#branchesView,#generationsView,footer{display:none}body.tree-open{height:auto;overflow:visible}body.tree-open main{display:block}}
 /* v40 — the landing is hidden until auth resolves, so a signed-in user
    never sees it flash on reload before the last tree restores (live test).
    JS shows it explicitly in the signed-out auth branch and in exitDemo;
@@ -1761,6 +1794,10 @@ function syncRenameAffordance(){
 function syncTopbar(){
   const tb=$("topbar"); if(!tb) return;
   const inTree=!!currentTree;
+  // v50 — full-width/full-screen tree layout while a tree is open (see
+  // the body.tree-open CSS block); every open/close path funnels through
+  // syncTopbar (openTree / openSharedTree / openDemo / exitDemo / goHome).
+  document.body.classList.toggle("tree-open", inTree);
   tb.classList.toggle("tb-trees", !inTree);
   tb.classList.toggle("tb-tree", inTree);
   if(inTree) setTreeName(currentTree.name);
@@ -2494,7 +2531,7 @@ function openDemo(){
   document.body.classList.remove("signed-out");
   $("landing").style.display="none";
   $("treesView").style.display="none";
-  $("treeView").style.display="block";
+  $("treeView").style.display="" /* v50: "" lets the #treeView flex-column CSS apply (full-screen tree) */;
   $("demoBanner").style.display="flex";
   $("treeName").textContent="القاضي — شجرة نموذجية";
   $("allTreesLabel").textContent="الصفحة الرئيسية";
@@ -2781,7 +2818,7 @@ function openTree(id, treeDoc, opts){
   }
   try{ localStorage.setItem("osoulna_currentTree", id); localStorage.setItem("osoulna_currentRole", "owner"); }catch(e){}
   setTreeName(currentTree.name);
-  $("treesView").style.display="none"; $("treeView").style.display="block"; $("landing").style.display="none";
+  $("treesView").style.display="none"; $("treeView").style.display="" /* v50: "" lets the #treeView flex-column CSS apply (full-screen tree) */; $("landing").style.display="none";
   if(unsubPersons) unsubPersons();
   unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap=>onPersonsSnapshot(snap), err=>{ if(!user) return; if(err.code==="permission-denied") showError("تعذّر قراءة الأشخاص: رفض Firestore الوصول (permission-denied)."); else showError("تعذر قراءة الأشخاص: "+err.message); });
   applyRoleUI();
@@ -3045,7 +3082,7 @@ async function openSharedTree(id, requestedRole, silent, linkRole){
     clearError(); // v38 — a successful open clears any stale banner
     try{ localStorage.setItem("osoulna_currentTree", id); localStorage.setItem("osoulna_currentRole", role); }catch(e){}
     setTreeName(tree.name);
-    $("treesView").style.display="none"; $("treeView").style.display="block"; $("landing").style.display="none";
+    $("treesView").style.display="none"; $("treeView").style.display="" /* v50: "" lets the #treeView flex-column CSS apply (full-screen tree) */; $("landing").style.display="none";
     if(unsubPersons) unsubPersons();
     // v38 — restorePending is true only until the first persons snapshot
     // arrives: a persons-listener denial during a silent restore falls
@@ -3118,10 +3155,16 @@ async function approveSuggestion(sg){
   try{
     pushUndo(); // v45 — approving a suggestion mutates persons (add/edit/delete); snapshot first so undo restores the prior state
     if(sg.type==="add"){
-      const base={...sg.data, treeId:sg.treeId, x:null, y:null, updatedAt:serverTimestamp()};
+      // v50 — an approved suggestion lands next to its related person too
+      // (placement at approval time, from the current tree; the
+      // contributor's suggestion itself never moves anything).
+      const sgTarget=sg.targetId?persons.find(p=>p.id===sg.targetId):null;
+      const plan=planPlacement(sg.relation==="root"?"add":sg.relation, sgTarget);
+      const base={...sg.data, treeId:sg.treeId, x:plan.x, y:plan.y, updatedAt:serverTimestamp()};
       const ref=await addDoc(collection(db,"persons"), base);
       if(sg.relation==="father" && sg.targetId){ await updateDoc(doc(db,"persons",sg.targetId), {fatherId:ref.id}); }
       if(sg.relation==="spouse" && sg.targetId){ await updateDoc(doc(db,"persons",sg.targetId), {spouseId:ref.id}); await retroLinkSpouseChildren(sg.targetId, ref.id, sg.data.gender); }
+      await applyPlacementWrites(plan.writes);
     } else if(sg.type==="edit" && sg.personId){
       const d={...sg.data}; delete d.fatherId; delete d.motherId; delete d.spouseId;
       await updateDoc(doc(db,"persons",sg.personId), {...d, updatedAt:serverTimestamp()});
@@ -3217,6 +3260,176 @@ function layoutPositions(){
     groups[g].forEach((p,i)=>{ pos[p.id]={x:40+i*200, y:30+Number(g)*180}; });
   });
   return pos;
+}
+// v50 — SMART NEW-PERSON PLACEMENT (Ahmed 2026-12-11 10:20: «عند كتابه
+// اسم جديد يظهر مباشره فى الاسفل بشكل بعيد جدا عن الاسم المرتبط به.
+// المطلوب عند اضافه اسم جديد يظهر بجوار الاب وعندما تكبر الشجره تنظم
+// تلقائيا بشكل سليم مثل موقع جذرونا»). ROOT CAUSE: a new person was
+// created with x:null,y:null, so renderCanvas fell back to
+// layoutPositions() — a generation grid (x=40+index*200 by birthDate
+// sort, y=30+gen*180) with NO relation to where the father actually sits
+// once positions are saved (dragged / auto-laid-out). The new card landed
+// wherever the grid put it — far below/away from its family, with a long
+// connector (his screenshots: «محمد» far below, one card far away).
+// FIX: the new card gets concrete x/y derived from the RELATED person at
+// creation time:
+//   child  -> below the parents, aligned with the existing siblings
+//             (same row, right after the last sibling — or the left end
+//             of the sibling row when the right end is taken by a
+//             neighbouring branch and the left end is free, so cousin
+//             rows never drift from their own father; the first child
+//             centered under the parents);
+//   spouse -> beside the person (same row, one column over);
+//   father -> above the child (beside the mother if she exists);
+//   root   -> right end of the top row, next to the existing tree
+//             (toolbar «+ إضافة شخص»; an empty tree starts at the grid
+//             origin 40,30).
+// If the target spot is occupied, a LOCAL reflow pushes the occupying
+// family group (person + spouse + descendants — the group-drag unit)
+// right, cascading to groups it then overlaps, so cards never overlap
+// and generations stay in rows as the tree grows. The anchor family
+// (the parents / the person / the child) is NEVER pushed; if reflow
+// cannot resolve without moving it, the new card takes the nearest free
+// slot in the same row instead. This is deliberately NOT the full
+// global auto-layout on every add: positions Ahmed dragged manually are
+// never overwritten, and only cards that actually move are persisted —
+// the manual «ترتيب تلقائي» button stays the full-tidy option.
+// One-time materialization: persons still at x/y null are frozen at
+// their current rendered (fallback-grid) spot as part of the add —
+// visually unchanged, written once — because the fallback grid shifts
+// whenever a generation group grows or depths change, which would
+// otherwise drift null-positioned cards into the new card. After the
+// first add under v50 everyone is concrete and only the new card +
+// reflow moves write. v50 SUPERSEDES x:null,y:null creation.
+const CARD_W=168, CARD_H=124, COL_STEP=200, ROW_STEP=180;
+function renderedPosMap(){
+  const pos=layoutPositions(); const map={};
+  persons.forEach(p=>{ map[p.id]=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:pos[p.id]; });
+  return map;
+}
+function cardsOverlap(ax,ay,bx,by){
+  return ax<bx+CARD_W+32 && bx<ax+CARD_W+32 && ay<by+CARD_H+24 && by<ay+CARD_H+24;
+}
+function resolvePlacement(desired, pos, anchorIds){
+  const cur={}; persons.forEach(p=>{ cur[p.id]={x:pos[p.id].x,y:pos[p.id].y}; });
+  const moved=new Map();       // id -> {id,x,y} final persisted spot
+  const groupRoot=new Map();   // id -> root of the group that first pushed it
+  let blocked=false;
+  const pushGroup=(rootId, dx)=>{
+    const group=familyGroup(rootId);
+    if(group.some(p=>anchorIds.has(p.id))) return false;
+    group.forEach(p=>{
+      cur[p.id].x+=dx;
+      if(!groupRoot.has(p.id)) groupRoot.set(p.id, rootId);
+      moved.set(p.id,{id:p.id,x:Math.round(cur[p.id].x),y:Math.round(cur[p.id].y)});
+    });
+    return true;
+  };
+  // Relaxation: while the new card or any pushed card overlaps another
+  // card, push the right-hand card's family group right until clear
+  // (the anchor family is never pushed). Pre-existing overlaps between
+  // unmoved cards are Ahmed's manual arrangement — never touched.
+  for(let iter=0; iter<200 && !blocked; iter++){
+    let acted=false;
+    const sources=[{id:null,x:desired.x,y:desired.y},...[...moved.keys()].map(id=>({id,x:cur[id].x,y:cur[id].y}))];
+    for(const a of sources){
+      const b=persons.find(p=>p.id!==a.id
+        && !(a.id && moved.has(p.id) && groupRoot.get(p.id)===groupRoot.get(a.id))
+        && cardsOverlap(a.x,a.y,cur[p.id].x,cur[p.id].y));
+      if(!b) continue;
+      // Push whichever of the pair sits to the right (the new card
+      // itself never moves — its neighbour always yields).
+      let rootId, dx;
+      if(a.id===null || cur[b.id].x>=a.x){ rootId=b.id; dx=(a.x+CARD_W+32)-cur[b.id].x; }
+      else { rootId=a.id; dx=(cur[b.id].x+CARD_W+32)-a.x; }
+      if(dx<=0 || !pushGroup(rootId,dx)){ blocked=true; break; }
+      acted=true;
+      break; // positions changed — rescan from the top
+    }
+    if(!acted) break;
+  }
+  // verify: the new card and every moved card must end clear of
+  // everything else before any move is trusted.
+  if(!blocked){
+    const spots=[{id:null,x:desired.x,y:desired.y},...[...moved.keys()].map(id=>({id,x:cur[id].x,y:cur[id].y}))];
+    outer: for(const s of spots){
+      for(const p of persons){
+        if(p.id===s.id) continue;
+        if(cardsOverlap(s.x,s.y,cur[p.id].x,cur[p.id].y)){ blocked=true; break outer; }
+      }
+    }
+  }
+  if(blocked){
+    // nearest free slot in the same row, alternating right/left
+    for(let i=0;i<=80;i++){
+      for(const dir of (i===0?[0]:[1,-1])){
+        const x=desired.x+dir*i*COL_STEP;
+        if(!persons.some(p=>cardsOverlap(x,desired.y,pos[p.id].x,pos[p.id].y)))
+          return {x,y:desired.y,moves:[]};
+      }
+    }
+    return {x:desired.x,y:desired.y,moves:[]};
+  }
+  return {x:desired.x,y:desired.y,moves:[...moved.values()]};
+}
+function planPlacement(mode, target){
+  const pos=renderedPosMap();
+  const byId={}; persons.forEach(p=>byId[p.id]=p);
+  const writes=new Map();
+  persons.forEach(p=>{ if(p.x==null||p.y==null) writes.set(p.id,{id:p.id,x:Math.round(pos[p.id].x),y:Math.round(pos[p.id].y)}); });
+  const anchorIds=new Set();
+  let desired=null;
+  const t=(target && byId[target.id]) ? byId[target.id] : null;
+  if(mode==="child" && t){
+    const parents=[t];
+    if(t.spouseId && byId[t.spouseId]) parents.push(byId[t.spouseId]);
+    parents.forEach(p=>anchorIds.add(p.id));
+    const sibs=persons.filter(p=>!anchorIds.has(p.id) && parents.some(par=>p.fatherId===par.id||p.motherId===par.id));
+    if(sibs.length){
+      const ys=sibs.map(p=>pos[p.id].y).sort((a,b)=>a-b);
+      const rowY=ys[Math.floor(ys.length/2)];
+      const rightEnd=Math.max(...sibs.map(p=>pos[p.id].x))+COL_STEP;
+      const leftEnd=Math.min(...sibs.map(p=>pos[p.id].x))-COL_STEP;
+      // Right after the last sibling is the natural spot (birth order);
+      // but if a neighbouring branch already sits there and the left end
+      // of the sibling row is free, take the left end instead of pushing
+      // the neighbours — cousin rows must not drift away from their own
+      // father every time this family grows. Only when BOTH ends are
+      // taken does the reflow push neighbours aside.
+      const spotTaken=x=>persons.some(p=>cardsOverlap(x,rowY,pos[p.id].x,pos[p.id].y));
+      desired={x:(spotTaken(rightEnd) && !spotTaken(leftEnd)) ? leftEnd : rightEnd, y:rowY};
+    } else {
+      desired={x:parents.reduce((s,p)=>s+pos[p.id].x,0)/parents.length,
+               y:Math.max(...parents.map(p=>pos[p.id].y))+ROW_STEP};
+    }
+  } else if(mode==="spouse" && t){
+    anchorIds.add(t.id);
+    desired={x:pos[t.id].x+COL_STEP, y:pos[t.id].y};
+  } else if(mode==="father" && t){
+    anchorIds.add(t.id);
+    const mother=t.motherId?byId[t.motherId]:null;
+    if(mother){ anchorIds.add(mother.id); desired={x:pos[mother.id].x+COL_STEP, y:pos[mother.id].y}; }
+    else desired={x:pos[t.id].x, y:pos[t.id].y-ROW_STEP};
+  } else {
+    // toolbar add / root: right end of the top row, next to the tree
+    if(!persons.length) desired={x:40,y:30};
+    else{
+      const minY=Math.min(...persons.map(p=>pos[p.id].y));
+      const topRow=persons.filter(p=>pos[p.id].y<minY+ROW_STEP/2);
+      desired={x:Math.max(...topRow.map(p=>pos[p.id].x))+COL_STEP, y:minY};
+    }
+  }
+  const res=resolvePlacement(desired, pos, anchorIds);
+  res.moves.forEach(mv=>writes.set(mv.id,mv));
+  return {x:Math.round(res.x), y:Math.round(res.y), writes:[...writes.values()]};
+}
+async function applyPlacementWrites(writes){
+  writes.forEach(w=>{ const p=persons.find(q=>q.id===w.id); if(p){ p.x=w.x; p.y=w.y; } });
+  if(demoMode) return;
+  for(const w of writes){
+    try{ await updateDoc(doc(db,"persons",w.id),{x:w.x,y:w.y,updatedAt:serverTimestamp()}); }
+    catch(e){ /* placement persistence is best-effort; the add itself already succeeded */ }
+  }
 }
 // connector lines: measured from the LIVE card elements (never hardcoded sizes).
 // Parent anchor = parent bottom-edge center; child anchor = child top-edge center;
@@ -3813,7 +4026,8 @@ $("personForm").onsubmit=async e=>{
     const {updatedAt, ...dd}=data;
     if(formMode==="edit" && formTarget){ Object.assign(formTarget, dd); }
     else{
-      const np={...dd, id:"d"+Date.now().toString(36), treeId:"demo", fatherId:null, motherId:null, spouseId:null, x:null, y:null};
+      const plan=planPlacement(formMode, formTarget); // v50 — next to the related person (see planPlacement)
+      const np={...dd, id:"d"+Date.now().toString(36), treeId:"demo", fatherId:null, motherId:null, spouseId:null, x:plan.x, y:plan.y};
       if(formMode==="child" && formTarget){
         if(formTarget.gender==="أنثى") np.motherId=formTarget.id; else np.fatherId=formTarget.id;
         if(formTarget.spouseId){ const sp=persons.find(x=>x.id===formTarget.spouseId); if(sp){ if(sp.gender==="أنثى") np.motherId=sp.id; else np.fatherId=sp.id; } }
@@ -3828,6 +4042,7 @@ $("personForm").onsubmit=async e=>{
         const female=np.gender==="أنثى";
         persons.forEach(q=>{ if(q.fatherId!==formTarget.id && q.motherId!==formTarget.id) return; if(female && !q.motherId) q.motherId=np.id; if(!female && !q.fatherId) q.fatherId=np.id; });
       }
+      await applyPlacementWrites(plan.writes); // v50 — demo: in-memory reflow/materialization only
     }
     $("modal").classList.remove("open"); closePanel(); renderTree();
     return;
@@ -3851,7 +4066,8 @@ $("personForm").onsubmit=async e=>{
   try{
     if(formMode==="edit" && formTarget){ await updateDoc(doc(db,"persons",formTarget.id), data); }
     else{
-      const base={...data, treeId:currentTree.id, fatherId:null, motherId:null, spouseId:null, x:null, y:null};
+      const plan=planPlacement(formMode, formTarget); // v50 — next to the related person (see planPlacement)
+      const base={...data, treeId:currentTree.id, fatherId:null, motherId:null, spouseId:null, x:plan.x, y:plan.y};
       if(formMode==="child" && formTarget){
         if(formTarget.gender==="أنثى") base.motherId=formTarget.id; else base.fatherId=formTarget.id;
         if(formTarget.spouseId){ const sp=persons.find(x=>x.id===formTarget.spouseId); if(sp){ if(sp.gender==="أنثى") base.motherId=sp.id; else base.fatherId=sp.id; } }
@@ -3860,6 +4076,7 @@ $("personForm").onsubmit=async e=>{
       const ref=await addDoc(collection(db,"persons"), base);
       if(formMode==="father" && formTarget){ await updateDoc(doc(db,"persons",formTarget.id), {fatherId:ref.id}); }
       if(formMode==="spouse" && formTarget){ await updateDoc(doc(db,"persons",formTarget.id), {spouseId:ref.id}); await retroLinkSpouseChildren(formTarget.id, ref.id, data.gender); }
+      await applyPlacementWrites(plan.writes); // v50 — persist reflow moves + one-time materialization (only what changed)
     }
     $("modal").classList.remove("open");
   }catch(err){ showError("تعذر الحفظ: "+err.message); }
