@@ -624,6 +624,25 @@ header button{padding:8px 14px;font-size:14px}
    footer{...} rule goes with it. The landing .lz-footer keeps its own
    rule; the print-media footer rule and the signed-out rule are untouched. */
 .tree-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--border)}
+/* v53 — suggestion cards show WHERE the person lands: the name plus its
+   ancestry chain (Ahmed 15:46: «إضافة: إسلام / ابن فتحي / ابن علي / ابن
+   محمد»), capped at FOUR generations total (15:47: «اظهر 4 أجيال فقط» —
+   name + father + grandfather + great-grandfather, never to the root).
+   The chain is a SMALL secondary muted line under the name (Ahmed 15:48:
+   «أجعلها تظهر بخط صغير وبشكل منسق عشان ما يأخذش مساحه كبيره») so the
+   card stays compact; قبول/رفض and the contributor email are unchanged.
+   The text column may shrink/wrap so the buttons stay on-screen at 320px. */
+#suggList .tree-item{align-items:flex-start}
+#suggList .sugg-main{flex:1;min-width:0}
+#suggList .sugg-title{line-height:1.45;overflow-wrap:break-word}
+#suggList .sugg-chain{display:block;color:var(--muted);font-size:12px;font-weight:600;line-height:1.5;margin-top:2px;overflow-wrap:break-word}
+#suggList .sugg-meta{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+#suggList .sugg-actions{display:flex;gap:6px;flex:none}
+/* v53 — قبول/رفض at half size (Ahmed 15:49: «وصغر ايقونه القبول والرفض
+   للنصف»): global button is 18px font + 12px/22px padding (~53px tall);
+   here 12px + 6px/12px (~31px tall), same colors/style, still tappable.
+   Suggestions modal only — no other buttons in the app change. */
+#suggList button{font-size:12px;padding:6px 12px;line-height:1.4}
 /* v36 — trees-list page, Juzurna-like LAYOUT in Osoulna's OWN theme
    (Ahmed 17:08; standing correction: layout/approach only, NEVER
    Juzurna's cream/beige colors — no #f7ead7 / #E8A33D / #14100d anywhere
@@ -1687,6 +1706,7 @@ const ERR_EN = {
   "تعذّر قراءة الأشخاص: رفض Firestore الوصول (permission-denied).":"Could not read the people: Firestore denied access (permission-denied).",
   "Firestore يمنع الوصول: قواعد Firestore لم تُنشر بعد.":"Firestore denied access: the Firestore rules are not allowing this read.",
   "ليس لديك صلاحية التعديل على هذه الشجرة.":"You do not have permission to edit this tree.",
+  "افتح شجرة أولاً لاستخدام هذه الأداة.":"Open a tree first to use this tool.",
   "ليس لديك صلاحية الحذف على هذه الشجرة.":"You do not have permission to delete from this tree.",
   "تعذر تهيئة Firebase":"Could not initialize Firebase",
   "تعذر تسجيل الدخول بجوجل":"Could not sign in with Google",
@@ -2091,8 +2111,14 @@ let viewMode="tree";           // tree | branches | generations
 let collapsedIds=new Set();    // branches view: collapsed nodes
 let branchDepth=0;             // 0 = show all generations
 let genderSel="ذكر";
+// v53 — selected أنثى is a DIFFERENT color from selected ذكر (Ahmed
+// 15:50: «اجعل المؤشر عند اختيار أنثى يظهر بلون مختلف عن الذكر»).
+// ذكر keeps the app teal #0d9488; أنثى is rose #db2777. Both solid fills
+// with white text read clearly in light AND dark mode; unselected pills
+// are unchanged. This is the only gender-pill surface (person form,
+// add + edit share it).
 function setGender(g){ genderSel=g;
-  [["gMale","ذكر"],["gFemale","أنثى"]].forEach(([id,v])=>{ const b=$(id); const on=g===v; b.style.background=on?"#0d9488":""; b.style.color=on?"#fff":""; b.style.outline=on?"2px solid #0d9488":""; });
+  [["gMale","ذكر","#0d9488"],["gFemale","أنثى","#db2777"]].forEach(([id,v,c])=>{ const b=$(id); const on=g===v; b.style.background=on?c:""; b.style.color=on?"#fff":""; b.style.outline=on?`2px solid ${c}`:""; });
 }
 $("gMale").onclick=()=>setGender("ذكر"); $("gFemale").onclick=()=>setGender("أنثى");
 const MONTHS=["—","يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
@@ -3183,14 +3209,78 @@ function subscribeSuggestions(){
   }, ()=>{});
 }
 function updateSuggCount(){ const c=$("suggCount"); if(c) c.textContent = suggestions.length ? `(${suggestions.length})` : ""; }
+// v53 — ancestry chain for a suggestion card (Ahmed 15:46–15:48): the
+// owner must see WHERE the suggested person lands before approving, e.g.
+// «إضافة: إسلام» with a small muted line under it: «ابن فتحي / ابن علي /
+// ابن محمد». FOUR generations only (15:47 «اظهر 4 أجيال فقط», «لا مش
+// الجذر»): the name + at most 3 ancestors (father / grandfather /
+// great-grandfather) — Ahmed's tree is 9 generations deep and the full
+// chain would swamp the card. ابن/ابنة follows the DESCENDANT's gender
+// at each link (مريم / ابنة فتحي / ابن علي ...). The walk prefers the
+// father, falls back to the mother when there is no (resolvable) father,
+// stops at a missing/deleted person or a cycle, and never prints
+// «undefined». Display only — approval logic is untouched.
+function suggFirstName(p){ return ((p&&p.firstName)||"").trim() || ((p&&p.familyName)||"").trim() || "بدون اسم"; }
+function suggParentOf(p, byId){
+  if(!p) return null;
+  if(p.fatherId && byId.has(p.fatherId)) return byId.get(p.fatherId);
+  if(p.motherId && byId.has(p.motherId)) return byId.get(p.motherId);
+  return null;
+}
+function suggChainSegments(start, byId, maxAncestors){
+  const segs=[]; const seen=new Set(start&&start.id?[start.id]:[]);
+  let descendant=start, parent=suggParentOf(start, byId);
+  while(parent && segs.length<maxAncestors && !seen.has(parent.id)){
+    segs.push((descendant&&descendant.gender==="أنثى"?"ابنة":"ابن")+" "+suggFirstName(parent));
+    seen.add(parent.id); descendant=parent; parent=suggParentOf(parent, byId);
+  }
+  return segs;
+}
 function renderSuggList(){
   const box=$("suggList"); if(!box) return;
   if(!suggestions.length){ box.innerHTML="<p style='color:var(--muted)'>لا توجد اقتراحات معلّقة.</p>"; return; }
   const typeLabel={add:"إضافة", edit:"تعديل", delete:"حذف"};
+  const byId=new Map(persons.map(p=>[p.id,p]));
   box.innerHTML=suggestions.map(sg=>{
     const d=sg.data||{};
-    const nm=((d.firstName||"")+" "+(d.familyName||"")).trim()||"بدون اسم";
-    return `<div class="tree-item"><div><b>${esc(typeLabel[sg.type]||sg.type)}: ${esc(nm)}</b><div style="color:var(--muted);font-size:13px">${esc(sg.byEmail||"")}${d.birthDate?` · ${esc(String(d.birthDate).slice(0,4))}`:""}</div></div><div style="display:flex;gap:6px"><button data-approve="${sg.id}">قبول</button><button data-reject="${sg.id}" class="ghost">رفض</button></div></div>`;
+    const existing=sg.personId?byId.get(sg.personId):null;
+    const target=sg.targetId?byId.get(sg.targetId):null;
+    // Name shown: the proposed name (edit/add), else the existing
+    // person's (delete suggestions carry no usable data name).
+    let nm=((d.firstName||"")+" "+(d.familyName||"")).trim();
+    if(!nm && existing) nm=((existing.firstName||"")+" "+(existing.familyName||"")).trim();
+    if(!nm) nm="بدون اسم";
+    let head=`${typeLabel[sg.type]||sg.type}: ${nm}`;
+    let segs=[]; const notes=[];
+    if(sg.type==="add" && sg.relation==="father"){
+      // Proposed father (one generation above the child): child + up to
+      // 2 of the child's ancestors = 4 generations on the card.
+      if(target){ head+=` — أب لـ ${suggFirstName(target)}`; segs=suggChainSegments(target, byId, 2); }
+    } else if(sg.type==="add" && sg.relation==="spouse"){
+      // Proposed spouse (same generation as the person): person + up to
+      // 3 ancestors = 4 generations on the card.
+      const who=target||(d.spouseId?byId.get(d.spouseId):null);
+      if(who){ head+=` — ${d.gender==="أنثى"?"زوجة":"زوج"} ${suggFirstName(who)}`; segs=suggChainSegments(who, byId, 3); }
+    } else if(sg.type==="edit" || sg.type==="delete"){
+      if(existing){
+        segs=suggChainSegments(existing, byId, 3);
+        const cur=((existing.firstName||"")+" "+(existing.familyName||"")).trim();
+        if(sg.type==="edit" && cur && cur!==nm) notes.push(`الاسم الحالي: ${cur}`);
+      }
+    } else if(sg.type==="add"){
+      // Add-child (or root): the proposed person's own chain. Older
+      // suggestions may lack data.fatherId/motherId — fall back to the
+      // target person the contributor added the child from.
+      const start={...d};
+      if(sg.relation==="child" && !start.fatherId && !start.motherId && sg.targetId) start.fatherId=sg.targetId;
+      segs=suggChainSegments(start, byId, 3);
+      const mother=d.motherId?byId.get(d.motherId):null;
+      const father=d.fatherId?byId.get(d.fatherId):null;
+      if(mother && father) notes.push(`الأم: ${suggFirstName(mother)}`);
+    }
+    const chain=segs.length?`<span class="sugg-chain">${esc(segs.join(" / "))}</span>`:"";
+    const meta=[sg.byEmail||"", d.birthDate?String(d.birthDate).slice(0,4):"", ...notes].filter(Boolean).join(" · ");
+    return `<div class="tree-item"><div class="sugg-main"><div class="sugg-title"><b>${esc(head)}</b>${chain}</div><div class="sugg-meta">${esc(meta)}</div></div><div class="sugg-actions"><button data-approve="${sg.id}">قبول</button><button data-reject="${sg.id}" class="ghost">رفض</button></div></div>`;
   }).join("");
   box.querySelectorAll("[data-approve]").forEach(b=>b.onclick=()=>approveSuggestion(suggestions.find(x=>x.id===b.dataset.approve)));
   box.querySelectorAll("[data-reject]").forEach(b=>b.onclick=()=>rejectSuggestion(suggestions.find(x=>x.id===b.dataset.reject)));
@@ -3228,7 +3318,15 @@ async function rejectSuggestion(sg){
   catch(e){ showError("تعذّر رفض الاقتراح: "+e.message); }
 }
 function goHome(fromRoute){ if(demoMode){ exitDemo(true); if(fromRoute!==true) syncListUrl(false); return; } const closedId=currentTree?currentTree.id:null; currentTree=null; persons=[]; accessRole=null; clearUndo(); pendingView=null; if(unsubPersons){unsubPersons();unsubPersons=null;} if(unsubSugg){unsubSugg();unsubSugg=null;} suggestions=[]; try{ localStorage.removeItem("osoulna_currentTree"); localStorage.removeItem("osoulna_currentRole"); }catch(e){} $("treeView").style.display="none"; $("treesView").style.display="block"; closePanel(); syncTopbar(); if(closedId) delete treePreviewCache[closedId]; renderTrees(); if(fromRoute!==true) syncListUrl(false); }
-$("allTreesBtn").onclick=()=>goHome();
+// v53 — «كل الأشجار» closes the drawer before navigating (Ahmed 15:51:
+// «عند الضغط على كل الأشجار تظل القائمة الجانبيه ظاهره المفترض تختفي
+// وتظهر الصفحة»), like the view pills already did. Same fix audited
+// across the drawer: every item that navigates or opens a modal
+// (مشاركة/المراجعة/بطاقة واتساب/دليل الاستخدام) and the export/print
+// actions close the drawer first; language/theme stay open (settings
+// toggles in the drawer head). closeDrawer() is harmless on desktop,
+// where these same buttons live in the top bar.
+$("allTreesBtn").onclick=()=>{ closeDrawer(); goHome(); };
 $("tbHomeBtn").onclick=()=>goHome();
 
 // view-mode tabs
@@ -4000,14 +4098,33 @@ $("layoutBtn").onclick=async()=>{
   if(pendingRender){ pendingRender=false; renderTree(); }
 };
 $("addRootBtn").onclick=()=>openForm("add", null);
+// v53 — drawer tools actually work from the drawer (Ahmed 15:52:
+// «وبالنسبه للتصدير جوسون والطباعه والواتس أب لا تعمل»). Proven causes:
+// the drawer stays open over the trees list (previous fix), where NO tree
+// is open — بطاقة واتساب returned silently (openWaCard's !currentTree
+// guard), تصدير JSON downloaded an empty {tree:null,persons:[]} behind
+// the open drawer via a detached anchor, and طباعة printed the list.
+// The handlers themselves were bound (same elements move between drawer
+// and top bar in layoutNav). Fix: every tool closes the drawer first,
+// tree tools with no tree open say so instead of failing silently, and
+// the export anchor is attached to the DOM before clicking (detached
+// anchor downloads are unreliable on mobile browsers).
 $("exportBtn").onclick=()=>{
+  closeDrawer();
+  if(!currentTree){ showError("افتح شجرة أولاً لاستخدام هذه الأداة."); return; }
   const blob=new Blob([JSON.stringify({tree:currentTree, persons}, null, 2)], {type:"application/json"});
-  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=(currentTree?.name||"tree")+".json"; a.click();
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=(currentTree.name||"tree")+".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 };
-$("printBtn").onclick=()=>window.print();
+$("printBtn").onclick=()=>{
+  closeDrawer();
+  if(!currentTree){ showError("افتح شجرة أولاً لاستخدام هذه الأداة."); return; }
+  window.print();
+};
 // v24 — export menu in the desktop top bar (JSON + print live in the menu)
 $("exportMenuBtn").onclick=e=>{ e.stopPropagation(); $("exportMenu").classList.toggle("open"); };
-$("guideBtn").onclick=()=>$("guideModal").classList.add("open");
+$("guideBtn").onclick=()=>{ closeDrawer(); $("guideModal").classList.add("open"); };
 $("guideDemoBtn").onclick=()=>{ $("guideModal").classList.remove("open"); openDemo(); }; // v24 — demo entry while signed in (in-memory only)
 $("closeGuideBtn").onclick=()=>$("guideModal").classList.remove("open");
 
@@ -4284,7 +4401,9 @@ async function ensureInvite(role){
   }catch(e){ showError("تعذّر إنشاء الدعوة: "+e.message); }
 }
 $("shareBtn").onclick=()=>{
-  if(!currentTree || accessRole!=="owner") return;
+  closeDrawer();
+  if(!currentTree){ showError("افتح شجرة أولاً لاستخدام هذه الأداة."); return; }
+  if(accessRole!=="owner") return;
   refreshShareLink();
   $("sharePublic").checked = !!currentTree.public;
   $("shareModal").classList.add("open");
@@ -4407,11 +4526,18 @@ async function drawWaCard(){
     c.fillStyle=MUTED; c.font="700 34px Cairo, sans-serif"; c.fillText(s2[1],x,1150);
   });
   c.fillStyle=GOLD; c.font="800 44px Cairo, sans-serif"; c.fillText("اصنع شجرة عائلتك مجاناً",W/2,1235);
-  c.fillStyle=MUTED; c.font="700 32px Cairo, sans-serif"; c.fillText("ahmed0soliman6.github.io/osoulna",W/2,1290);
+  c.fillStyle=MUTED; c.font="700 32px Cairo, sans-serif"; c.fillText(waFooterUrl(),W/2,1290);
   c.restore();
   return cv;
 }
 let waCardBlob=null;
+// v53 — card footer follows the CURRENT host (Ahmed 15:54: «في بطاقه
+// الواتس اب يظهر الموقع القديم» — it printed the GitHub Pages URL while
+// he uses osoulna.vercel.app). Same rule as share links since v34:
+// location.host + siteBase() => osoulna.vercel.app on Vercel,
+// ahmed0soliman6.github.io/osoulna on Pages. No other hardcoded
+// old-host string exists in the card/share surfaces (comments only).
+function waFooterUrl(){ return location.host+siteBase(); }
 async function openWaCard(){
   if(!currentTree) return;
   const img=$("waCardImg"); if(img) img.src="";
@@ -4422,7 +4548,11 @@ async function openWaCard(){
     waCardBlob=await new Promise(res=>cv.toBlob(res,"image/png"));
   }catch(e){ showError("تعذّر رسم البطاقة: "+e.message); }
 }
-$("waCardBtn").onclick=openWaCard;
+$("waCardBtn").onclick=()=>{
+  closeDrawer();
+  if(!currentTree){ showError("افتح شجرة أولاً لاستخدام هذه الأداة."); return; }
+  openWaCard();
+};
 $("waCardBtnShare").onclick=()=>{ $("shareModal").classList.remove("open"); openWaCard(); };
 $("waCardClose").onclick=()=>$("waCardModal").classList.remove("open");
 $("waCardDownload").onclick=()=>{
@@ -4430,7 +4560,7 @@ $("waCardDownload").onclick=()=>{
   const a=document.createElement("a");
   a.href=URL.createObjectURL(waCardBlob);
   a.download="osoulna-tree.png";
-  a.click();
+  document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 };
 $("waCardShare").onclick=async()=>{
@@ -4451,7 +4581,11 @@ $("waCardShare").onclick=async()=>{
   try{ await navigator.clipboard.writeText(link); const origShareBtn=btn.innerHTML; btn.textContent="تم نسخ الرابط ✓"; setTimeout(()=>{ btn.innerHTML=origShareBtn; },1500); }
   catch(e){ showError("انسخ الرابط يدوياً: "+link); }
 };
-$("suggBtn").onclick=()=>{ renderSuggList(); $("suggModal").classList.add("open"); };
+$("suggBtn").onclick=()=>{
+  closeDrawer();
+  if(!currentTree){ showError("افتح شجرة أولاً لاستخدام هذه الأداة."); return; }
+  renderSuggList(); $("suggModal").classList.add("open");
+};
 $("closeSuggBtn").onclick=()=>$("suggModal").classList.remove("open");
 // v28 — self-heal my member profile (Ahmed 13:01): member docs created
 // before name/email were stored — or added by the owner, who never sees my
