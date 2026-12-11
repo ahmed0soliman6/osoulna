@@ -569,9 +569,22 @@ header button{padding:8px 14px;font-size:14px}
    6→4px, label line-height 1.2 (≈59.6px total, was ≈67.3px). The 50/50
    halves, the switch and the wiring are untouched. */
 #modal .box .gender-row{display:flex;gap:8px;align-items:center;margin:4px 0}
-#modal .box .gender-row .gender-pair{flex:1 1 0;min-width:0;display:flex;gap:8px}
-#modal .box .gender-row .gender-pair>button#gMale,#modal .box .gender-row .gender-pair>button#gFemale{flex:1 1 0;min-width:0;padding:10px 4px}
-#modal .box .gender-row .alive-row{flex:1 1 0;min-width:0;margin:0;padding:4px 8px;gap:2px;flex-direction:column;justify-content:center;align-items:center}
+/* v54 — gender row harmony (Ahmed 2026-12-11 16:51: «ظبط علي قيد الحياه
+   والزر بجوارها على اليمين لتظهر بشكل متناسق»): the selected pill
+   LOOKED bigger/taller than the unselected one. Causes: selection added
+   a 2px OUTLINE outside the border (visual growth on every side), and
+   the pill height was content-sized (padding + the ♂/♀ glyph line box,
+   whose fallback-font metrics differ per glyph), so the two pills did
+   not reliably match each other or the alive box. FIX: both pills get
+   an explicit fixed height (43px ≈ the v49 input height 42.8px),
+   line-height:1, flex-centered content; selection changes COLOR ONLY
+   (background + border-color, no outline — see setGender). The alive
+   box is pinned to its slimmed 60px and the row centers everything, so
+   ذكر/أنثى are exactly equal in both states and sit harmoniously
+   against «على قيد الحياة». The v48 50/50 halves are untouched. */
+#modal .box .gender-row .gender-pair{flex:1 1 0;min-width:0;display:flex;gap:8px;align-items:center}
+#modal .box .gender-row .gender-pair>button#gMale,#modal .box .gender-row .gender-pair>button#gFemale{flex:1 1 0;min-width:0;height:43px;padding:0 4px;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+#modal .box .gender-row .alive-row{flex:1 1 0;min-width:0;height:60px;margin:0;padding:4px 8px;gap:2px;flex-direction:column;justify-content:center;align-items:center}
 #modal .box .gender-row .alive-label{font-size:13px}
 /* v49 — person-form title + card compactness (Ahmed 2026-12-10 11:15:
    «صغر حجم خط إضافة ابن واجعلها أعلى قليلا وقرب الصناديق منها. أو صغر
@@ -905,7 +918,7 @@ html[data-theme="dark"] .osl-pill-btn:hover{box-shadow:10px 10px 20px rgba(0,0,0
   #topbar .tb-btn{padding:8px 9px;font-size:12px}
   .tb-end{gap:4px}
   .tb-tree strong{max-width:120px}
-  #topbar #guideBtn .tb-lbl,#topbar #tbHomeBtn .tb-home-label{display:none}
+  #topbar #guideBtn .tb-lbl,#topbar #privacyBtn .tb-lbl,#topbar #tbHomeBtn .tb-home-label{display:none}
   /* v32 — the undo label-hide is gone with the button: undo now lives in
      the toolbar, and the toolbar fits at 1024px with both labels shown
      (see test-desktop-v32.mjs arithmetic). */
@@ -1004,6 +1017,25 @@ html[data-theme="dark"] #lzThemeBtn:hover,html[data-theme="dark"] #lzLangBtn:hov
 .lz-link{background:none;border:0;color:var(--text);font-weight:800;font-size:15px;box-shadow:none;padding:0;cursor:pointer}
 .lz-link-acc{color:var(--accent)}
 .lz-footer{border-top:1px solid var(--border);padding:28px;text-align:center;color:var(--muted);font-size:14px}
+.lz-footer a{color:var(--accent);font-weight:700;text-decoration:none}
+.lz-footer a:hover{text-decoration:underline}
+/* v54 — privacy policy page («سياسة الخصوصية», Ahmed 2026-12-11 16:50):
+   a routed in-app page at /privacy (History API + 404 fallback, both
+   hosts), reachable signed-out from the landing footer and signed-in
+   from the drawer/top bar near دليل الاستخدام. Overlay page view so it
+   works over landing, list, or an open tree without disturbing them;
+   back navigation returns to whatever was underneath. */
+#privacyView{position:fixed;inset:0;z-index:40;overflow:auto;background:var(--bg);color:var(--text);display:none}
+#privacyView.open{display:block}
+.privacy-inner{max-width:760px;margin:0 auto;padding:28px 20px 48px;line-height:1.9;font-size:16px}
+.privacy-inner h1{font-size:28px;margin:10px 0 4px;color:var(--text)}
+.privacy-inner h2{font-size:19px;margin:26px 0 6px;color:var(--text)}
+.privacy-inner p{margin:6px 0}
+.privacy-updated{color:var(--muted);font-size:14px}
+.privacy-back{margin-bottom:8px}
+.privacy-en{display:none}
+html[lang="en"] .privacy-en{display:block}
+html[lang="en"] .privacy-ar{display:none}
 @media (max-width:900px){
   .lz-hero{grid-template-columns:1fr;padding:40px 18px}
   .lz-nav{display:none}
@@ -1344,11 +1376,12 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
   <div class="drawer-sec" id="toolsLabel">الأدوات</div>
   <div class="navpill" id="toolsWrap">
     <button id="exportBtn" class="ghost nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> تصدير JSON</button>
-    <button id="printBtn" class="ghost nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> طباعة</button>
+    <button id="htmlExportBtn" class="ghost nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> تصدير HTML</button>
     <button id="shareBtn" class="ghost nav-item tb-btn tb-tree-only tb-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> مشاركة</button>
     <button id="waCardBtn" class="ghost nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> بطاقة واتساب</button>
     <button id="suggBtn" class="ghost nav-item tb-btn tb-tree-only" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg><span class="tb-lbl">المراجعة</span> <span id="suggCount"></span></button>
     <button id="guideBtn" class="ghost nav-item tb-btn" title="دليل الاستخدام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="tb-lbl">دليل الاستخدام</span></button>
+    <button id="privacyBtn" class="ghost nav-item tb-btn" title="سياسة الخصوصية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span class="tb-lbl">سياسة الخصوصية</span></button>
   </div>
   <div class="navpill" id="langWrap">
     <button class="ghost nav-item osl-pill-btn" id="langBtn">EN</button>
@@ -1502,9 +1535,50 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
 
   <footer class="lz-footer">
     <p data-i18n="footer">© 2026 أصولنا — منصة مفتوحة لشجرة العائلة</p>
+    <p><a href="privacy" id="privacyLinkLz" data-i18n="privacyLink">سياسة الخصوصية</a></p>
   </footer>
 </div>
 
+
+<div id="privacyView" role="main" aria-label="سياسة الخصوصية">
+  <div class="privacy-inner">
+    <button type="button" id="privacyBackBtn" class="ghost privacy-back">← رجوع</button>
+    <div class="privacy-ar" dir="rtl" lang="ar">
+      <h1>سياسة الخصوصية — أصولنا</h1>
+      <p class="privacy-updated">آخر تحديث: 11 ديسمبر 2026 · الموقع: osoulna.vercel.app</p>
+      <p>أصولنا منصة لصنع شجرة العائلة وتوثيقها. هذه الصفحة تشرح ببساطة ما الذي يُجمع، وأين يُحفظ، ومن يقدر يشوفه.</p>
+      <h2>ما الذي نجمعه</h2>
+      <p>تسجيل الدخول يكون بحساب جوجل عبر Firebase Authentication، ونحصل منه على الاسم والبريد الإلكتروني وصورة الملف الشخصي. وبيانات الشجرة التي تدخلها بنفسك — الأسماء والتواريخ وأرقام الهواتف وقصص الحياة والعلاقات بين الأشخاص — تُحفظ في Firebase Firestore على خوادم Google Cloud.</p>
+      <h2>من يقدر يشوف شجرتك</h2>
+      <p>الشجرة خاصة افتراضيًا ولا يراها غيرك. أنت وحدك من يتحكم في المشاركة: روابط الأدوار (مشاهد / مساهم / محرر) تمنح من يفتحها الصلاحية التي اخترتها، وخيار «شجرة عامة» يجعل أي مستخدم مسجّل دخوله ومعه الرابط قادرًا على المشاهدة فقط. يمكنك حذف رابط الدور أو إيقاف الخيار العام في أي وقت، وإزالة أي عضو من قائمة الأعضاء.</p>
+      <h2>لا بيع ولا إعلانات ولا تتبّع</h2>
+      <p>لا نبيع بياناتك، ولا نعرض إعلانات، ولا نستخدم أدوات تتبّع أو تحليلات من طرف ثالث، بخلاف تشغيل Firebase نفسه اللازم لعمل الموقع.</p>
+      <h2>بيانات على جهازك</h2>
+      <p>يحفظ الموقع على جهازك (localStorage) تفضيلات بسيطة: المظهر (فاتح/داكن)، اللغة، والشجرة الحالية حتى ترجع لها عند فتح الموقع. لا تُرسل هذه التفضيلات لأي جهة.</p>
+      <h2>تحكمك في بياناتك</h2>
+      <p>تقدر تعدّل أو تحذف أي شخص أضفته في أي وقت من داخل الموقع. ولحذف حسابك وبياناتك بالكامل، راسل صاحب الموقع على <span dir="ltr">ahmed0soliman6@gmail.com</span>. البيانات التي تدخلها عن أشخاص آخرين مسؤوليتك أنت، فاحرص على إدخالها بموافقتهم ومراعاة خصوصيتهم.</p>
+      <h2>الأمان</h2>
+      <p>الوصول إلى البيانات محكوم بقواعد أمان Firestore وبأدوار المشاركة، وتسجيل الدخول مطلوب لفتح أي شجرة — حتى العامة منها.</p>
+    </div>
+    <div class="privacy-en" dir="ltr" lang="en">
+      <h1>Privacy Policy — Osoulna</h1>
+      <p class="privacy-updated">Last updated: 11 December 2026 · Site: osoulna.vercel.app</p>
+      <p>Osoulna is a platform for building and documenting your family tree. This page explains, in plain terms, what is collected, where it is stored, and who can see it.</p>
+      <h2>What we collect</h2>
+      <p>You sign in with a Google account through Firebase Authentication, which gives us your name, email address, and profile photo. The family-tree data you enter yourself — names, dates, phone numbers, life stories, and relationships — is stored in Firebase Firestore on Google Cloud servers.</p>
+      <h2>Who can see your tree</h2>
+      <p>Trees are private by default; only you can see yours. You alone control sharing: role links (viewer / contributor / editor) grant whoever opens them the role you chose, and the “public tree” option lets any signed-in user who has the link view it (view only). You can delete a role link, turn the public option off, or remove any member at any time.</p>
+      <h2>No selling, no ads, no tracking</h2>
+      <p>We do not sell your data, show ads, or use third-party tracking or analytics, beyond Firebase's own operation needed to run the site.</p>
+      <h2>Data on your device</h2>
+      <p>The site stores simple preferences on your device (localStorage): theme (light/dark), language, and your current tree so you return to it when you reopen the site. These preferences are not sent anywhere.</p>
+      <h2>Your control</h2>
+      <p>You can edit or delete anyone you added at any time inside the site. To delete your account and its data entirely, contact the site owner at ahmed0soliman6@gmail.com. Data you enter about other people is your responsibility, so please enter it with their consent and respect for their privacy.</p>
+      <h2>Security</h2>
+      <p>Access to the data is governed by Firestore security rules and the sharing roles, and sign-in is required to open any tree — including public ones.</p>
+    </div>
+  </div>
+</div>
 
 <div id="panelBackdrop"></div>
 <aside id="panel"></aside>
@@ -1622,7 +1696,7 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
   • بدّل طريقة العرض بين الشجرة والفروع والأجيال من شريط الأدوات (أو القائمة على الهاتف).<br>
   • اختر لون فرع لأي شخص من نموذج الإضافة — كل أبنائه ياخدوا نفس اللون.<br>
   • شارك شجرتك من «مشاركة» واختار دور الرابط: مشاهد أو محرر أو مساهم.<br>
-  • صدّر نسخة احتياطية من شجرتك بصيغة JSON من «تصدير JSON».
+  • صدّر نسخة احتياطية من شجرتك بصيغة JSON، أو صفحة HTML تفتح الشجرة كاملة في المتصفح، من أدوات التصدير.
   </p>
   <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button type="button" id="guideDemoBtn" class="ghost">جرّب شجرة نموذجية</button><button type="button" id="closeGuideBtn" class="ghost">إغلاق</button></div>
 </div></div>
@@ -1670,7 +1744,7 @@ const I18N = {
     name1:"عبد الله",name2:"حليمة",name3:"فاطمة",name4:"محمود",name5:"يوسف",name6:"سعاد",name7:"أحمد",name8:"عمر",name9:"خالد",name10:"مريم",
     init1:"ع",init2:"ح",init3:"ف",init4:"م",init5:"ي",init6:"س",init7:"أ",init8:"ع",init9:"خ",init10:"م",
     demoBanner:"⚠️ شجرة نموذجية للتجربة: أضف وعدّل واحذف كما تشاء، فلا شيء يُحفظ.",demoStart:"ابدأ شجرتك",demoClose:"إغلاق التجربة",
-    footer:"© 2026 أصولنا — منصة مفتوحة لشجرة العائلة"},
+    footer:"© 2026 أصولنا — منصة مفتوحة لشجرة العائلة",privacyLink:"سياسة الخصوصية"},
   en:{title:"Osoulna",subtitle:"Open family tree platform",myTrees:"Your family trees",search:"Search for a person...",
     navHome:"Home",login:"Sign in",startFree:"Start free",
     themeLight:"Light",themeDark:"Dark",themeSystem:"System",
@@ -1687,7 +1761,7 @@ const I18N = {
     name1:"Abdullah",name2:"Halima",name3:"Fatima",name4:"Mahmoud",name5:"Youssef",name6:"Souad",name7:"Ahmed",name8:"Omar",name9:"Khaled",name10:"Mariam",
     init1:"A",init2:"H",init3:"F",init4:"M",init5:"Y",init6:"S",init7:"A",init8:"O",init9:"K",init10:"M",
     demoBanner:"⚠️ Sample tree for trying things out: add, edit and delete as you like — nothing is saved.",demoStart:"Start your tree",demoClose:"Close the demo",
-    footer:"© 2026 Osoulna — An open family tree platform"}
+    footer:"© 2026 Osoulna — An open family tree platform",privacyLink:"Privacy Policy"}
 };
 // English versions of the landing-visible error messages (used by showError
 // via trErr). Full-string match first; otherwise the "Prefix: detail" fallback.
@@ -1955,9 +2029,9 @@ function layoutNav(){
     // so acctWrap stays last (far left) with themeWrap then langWrap just
     // before it — visually avatar, theme, EN, then share/export/... The
     // mobile branch still restores them into the drawer head, unchanged.
-    $("tbEnd").append($("guideBtn"),$("suggBtn"),$("exportWrap"),$("shareBtn"),$("langWrap"),$("themeWrap"),$("acctWrap"));
+    $("tbEnd").append($("guideBtn"),$("privacyBtn"),$("suggBtn"),$("exportWrap"),$("shareBtn"),$("langWrap"),$("themeWrap"),$("acctWrap"));
     $("tbEnd").insertBefore($("searchWrap"),$("langWrap"));
-    $("exportMenu").append($("exportBtn"),$("printBtn"));
+    $("exportMenu").append($("exportBtn"),$("htmlExportBtn")); // v54 — طباعة replaced by تصدير HTML (Ahmed 2026-12-11 16:48/16:49)
     const tb=document.querySelector(".toolbar");
     tb.insertBefore($("viewTabsWrap"), tb.firstChild);
     tb.append($("undoBtn"),$("layoutBtn"));
@@ -1982,7 +2056,7 @@ function layoutNav(){
     $("drawerHead").append($("langWrap"),$("themeWrap"),$("drawerClose"));
     $("drawer").append($("drawerAuth"),$("allTreesSlot"),$("viewTabsLabel"),$("viewTabsWrap"),$("toolsLabel"),$("toolsWrap"));
     // v24 — restore the buttons the desktop top bar borrowed
-    $("toolsWrap").append($("exportBtn"),$("printBtn"),$("shareBtn"),$("waCardBtn"),$("suggBtn"),$("guideBtn"));
+    $("toolsWrap").append($("exportBtn"),$("htmlExportBtn"),$("shareBtn"),$("waCardBtn"),$("suggBtn"),$("guideBtn"),$("privacyBtn"));
     // v39 — undo stays in the toolbar on mobile too (Ahmed 2026-12-09
     // 19:03: «أضف زر تراجع بجوار إضافة شخص»): it is appended after
     // «+ إضافة شخص», next to it in the one-row toolbar, icon-only on
@@ -2118,7 +2192,7 @@ let genderSel="ذكر";
 // are unchanged. This is the only gender-pill surface (person form,
 // add + edit share it).
 function setGender(g){ genderSel=g;
-  [["gMale","ذكر","#0d9488"],["gFemale","أنثى","#db2777"]].forEach(([id,v,c])=>{ const b=$(id); const on=g===v; b.style.background=on?c:""; b.style.color=on?"#fff":""; b.style.outline=on?`2px solid ${c}`:""; });
+  [["gMale","ذكر","#0d9488"],["gFemale","أنثى","#db2777"]].forEach(([id,v,c])=>{ const b=$(id); const on=g===v; b.style.background=on?c:""; b.style.color=on?"#fff":""; b.style.borderColor=on?c:""; b.style.outline=""; });
 }
 $("gMale").onclick=()=>setGender("ذكر"); $("gFemale").onclick=()=>setGender("أنثى");
 const MONTHS=["—","يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
@@ -2653,7 +2727,10 @@ if(auth) onAuthStateChanged(auth, u=>{
       // saved-tree restore (v38 silent). A named view sets pendingView
       // BEFORE the restore opens the tree, so the view survives the open.
       if(!namedRouteHandled){ namedRouteHandled=true;
-      try{
+      // v54 — direct load on /privacy: keep the page and its URL; do not
+      // restore a saved tree over it (back returns to the list).
+      if(namedRoute.kind==="privacy"){ showPrivacy(); }
+      else try{
         const saved=localStorage.getItem("osoulna_currentTree"); const savedRole=localStorage.getItem("osoulna_currentRole")||"viewer";
         // v31 — a share link in the URL ALWAYS wins over the saved tree:
         // the old order opened the saved tree (with its saved role) first
@@ -2710,7 +2787,8 @@ if(auth) onAuthStateChanged(auth, u=>{
     // session) keeps the old behavior, so a share link still explains
     // itself. The demo branch also respects wasSignedIn: a sign-out never
     // reopens the demo.
-    if(namedRoute.kind==="view" && namedRoute.treeId==="demo" && !wasSignedIn) openDemo();
+    if(namedRoute.kind==="privacy" && !wasSignedIn) showPrivacy(); // v54 — signed-out /privacy
+    else if(namedRoute.kind==="view" && namedRoute.treeId==="demo" && !wasSignedIn) openDemo();
     else if(wasSignedIn) syncListUrl(true);
     else if(linkTreeId || namedRoute.kind==="view") showError("سجّل دخولك بجوجل لفتح هذه الشجرة.");
   }
@@ -2978,6 +3056,7 @@ function parseRoute(){
   if(base && p.startsWith(base)) p=p.slice(base.length)||"/";
   const seg=p.split("/").filter(Boolean);
   if(!seg.length) return {kind:"list"};
+  if(seg[0]==="privacy") return {kind:"privacy"}; // v54 — سياسة الخصوصية page
   // NOTE: the URL segment is "generation" (singular, Ahmed's example
   // https://osoulna.vercel.app/generation) but the app's internal view
   // mode is "generations" (plural — the viewtab data-view and setView).
@@ -3027,6 +3106,10 @@ async function openNamedTree(treeId, role){
 // pushes history: the URL is already where the user navigated to; opens
 // replaceState their canonical form once loaded.
 async function routeFromLocation(){
+  // v54 — /privacy is an overlay page: showing/hiding it never disturbs
+  // the tree/list/landing underneath, so back/forward just toggles it.
+  if(parseRoute().kind==="privacy"){ showPrivacy(); return; }
+  hidePrivacy();
   const lp=new URLSearchParams(location.search);
   const tid=lp.get("tree");
   const role=["viewer","editor","contributor"].includes(lp.get("role"))?lp.get("role"):"viewer";
@@ -3051,6 +3134,29 @@ async function routeFromLocation(){
   }catch(e){ pendingView=null; }
 }
 window.addEventListener("popstate", ()=>{ routeFromLocation(); });
+
+// v54 — privacy policy page (Ahmed 2026-12-11 16:50: «وضيف صفحة سياسه
+// الخصوصيه»). Routed at /privacy on both hosts (Vercel rewrite + Pages
+// 404 fallback serve this same file), linked from the landing footer
+// (signed-out) and the drawer/top bar next to دليل الاستخدام
+// (signed-in). Overlay view: whatever was open stays open underneath.
+let privacyPushed=false;
+function showPrivacy(){ const v=$("privacyView"); if(v){ v.classList.add("open"); v.scrollTop=0; } }
+function hidePrivacy(){ const v=$("privacyView"); if(v) v.classList.remove("open"); }
+function openPrivacy(){
+  closeDrawer();
+  showPrivacy();
+  try{ history.pushState(null,"",siteBase()+"/privacy"); privacyPushed=true; }catch(e){}
+}
+$("privacyBtn").onclick=openPrivacy;
+$("privacyLinkLz").onclick=e=>{ e.preventDefault(); openPrivacy(); };
+$("privacyBackBtn").onclick=()=>{
+  if(privacyPushed){ privacyPushed=false; history.back(); }
+  else { hidePrivacy(); syncListUrl(false); }
+};
+// Direct load on /privacy: show it before auth resolves (no landing
+// flash); the auth handler below leaves the URL and the page alone.
+if(namedRoute.kind==="privacy") showPrivacy();
 
 // Open a tree from a share link (?tree=<id>&role=<viewer|editor|contributor>, default viewer).
 // The role comes ONLY from the members record (or public=viewer); the link role is the
@@ -3178,14 +3284,14 @@ async function openSharedTree(id, requestedRole, silent, linkRole){
 }
 
 function applyRoleUI(){
-  $("exportBtn").style.display=""; $("printBtn").style.display="";
+  $("exportBtn").style.display=""; $("htmlExportBtn").style.display="";
   // v24 — undo follows the same edit rights as auto-layout (demo: shown,
   // in-memory undo works there); the export menu button hides in demo mode
   $("undoBtn").style.display = (demoMode || accessRole==="owner" || accessRole==="editor") ? "" : "none";
   $("exportWrap").style.display = demoMode ? "none" : "";
   if(demoMode){
     $("shareBtn").style.display="none"; $("suggBtn").style.display="none";
-    $("exportBtn").style.display="none"; $("printBtn").style.display="none";
+    $("exportBtn").style.display="none"; $("htmlExportBtn").style.display="none";
     $("addRootBtn").style.display=""; $("layoutBtn").style.display="";
     return;
   }
@@ -4117,12 +4223,190 @@ $("exportBtn").onclick=()=>{
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 };
-$("printBtn").onclick=()=>{
+// v54 — print button REMOVED and replaced by «تصدير HTML» (Ahmed
+// 2026-12-11 16:48: «هل زر الطباعه هنا ينفع في هذا الموقع... أم نحذفه؟»
+// then 16:49: «ضيف تصدير html أفضل» + «يفتح الصفحة ويب ونشوف الشجره
+// كامله»). Canvas print was tiny/cropped at 74 people / 9 generations;
+// instead the export is ONE self-contained .html file that opens as a
+// web page showing the WHOLE tree: cards at the saved x/y (generation
+// grid fallback), parent curves + dashed spouse links like the app,
+// fit-to-screen on open, drag pan, wheel/pinch/button zoom. Inline
+// CSS+JS only, zero external requests, opens offline (and prints
+// cleanly from there). Name/years/relationships only — no phone
+// numbers, no stories. Person data is embedded as JSON with < escaped
+// and rendered via textContent, so a name can never inject markup.
+// The @media print stylesheet in THIS app is KEPT so Ctrl+P still
+// prints cleanly — only the button went.
+function buildHtmlExport(){
+  const pos=layoutPositions();
+  const st=treeCardStats();
+  const living=persons.filter(p=>p.alive).length;
+  const data=persons.map(p=>{
+    const pp=(p.x!=null&&p.y!=null)?{x:p.x,y:p.y}:(pos[p.id]||{x:40,y:30});
+    const bc=branchColorOf(p);
+    return {id:p.id, name:fullName(p), init:(p.firstName||"?").trim().charAt(0)||"?",
+      years:years(p), dead:!p.alive, female:p.gender==="أنثى",
+      x:Math.round(pp.x), y:Math.round(pp.y),
+      color:(bc&&/^#[0-9a-fA-F]{3,8}$/.test(bc))?bc:null,
+      fatherId:p.fatherId||null, motherId:p.motherId||null, spouseId:p.spouseId||null};
+  });
+  const treeName=(currentTree&&currentTree.name)||"شجرة العائلة";
+  const statsLine=st.count+" الأفراد · "+st.gens+" الأجيال · "+living+" الأحياء · أقدم ميلاد "+(st.earliest||"—");
+  const json=JSON.stringify(data).replace(/</g,"\\u003c");
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(treeName)} — أصولنا</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f4f6f9;color:#1F2937}
+header{padding:18px 20px 10px;text-align:center}
+.brand{font-weight:900;font-size:20px;color:#0d9488}
+h1{margin:2px 0;font-size:28px}
+.stats{color:#475569;font-size:15px}
+#view{position:relative;height:calc(100dvh - 170px);min-height:440px;overflow:hidden;background:#E0E5EC;background-image:radial-gradient(circle,rgba(31,41,55,.08) 1px,transparent 1px);background-size:24px 24px;border-top:1px solid rgba(31,41,55,.14);border-bottom:1px solid rgba(31,41,55,.14);touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}
+#world{position:absolute;top:0;left:0;transform-origin:0 0}
+#lines{position:absolute;top:0;left:0;overflow:visible;pointer-events:none}
+.card{position:absolute;width:168px;height:124px;background:#fff;border:1.5px solid #1F2937;border-radius:18px;padding:12px 10px 10px;text-align:center;user-select:none}
+.init{width:46px;height:46px;border-radius:50%;background:#0d9488;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;margin:0 auto 6px}
+.card.dead .init{background:#fef3c7;color:#b45309;border:1px solid #e8a33d}
+.nm{font-weight:800;font-size:19px;color:#1F2937;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dt{font-size:14px;color:#475569}
+.dd{font-size:13px;color:#b45309}
+#ctl{position:absolute;bottom:12px;left:12px;display:flex;flex-direction:column;background:#fff;border:1px solid #1F2937;border-radius:14px;overflow:hidden;z-index:5}
+#ctl button{width:42px;height:42px;border:0;background:#fff;color:#1F2937;font-size:19px;cursor:pointer}
+#ctl button+button{border-top:1px solid rgba(31,41,55,.12)}
+#hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.9);border:1px solid rgba(31,41,55,.14);border-radius:999px;padding:4px 14px;font-size:12px;color:#475569;pointer-events:none;white-space:nowrap}
+footer{padding:14px;text-align:center;color:#64748b;font-size:14px}
+@media print{#ctl,#hint{display:none}#view{height:auto;min-height:0}}
+</style>
+</head>
+<body>
+<header><div class="brand">أصولنا</div><h1>${esc(treeName)}</h1><div class="stats">${esc(statsLine)}</div></header>
+<div id="view"><div id="world"><svg id="lines"></svg><div id="cards"></div></div>
+<div id="ctl"><button id="zin" title="تكبير">+</button><button id="zout" title="تصغير">−</button><button id="fit" title="عرض كامل">⛶</button></div>
+<div id="hint">اسحب للتحريك · عجلة الفأرة أو القرص للتكبير</div></div>
+<footer>اصنع شجرة عائلتك مجاناً — ${esc(waFooterUrl())}</footer>
+<script>
+var DATA=${json};
+var W=168,H=124,byId={},g={};
+DATA.forEach(function(p){byId[p.id]=p;g[p.id]={x:p.x,y:p.y,w:W,h:H};});
+var cards=document.getElementById("cards");
+DATA.forEach(function(p){
+  var d=document.createElement("div");
+  d.className="card"+(p.dead?" dead":"");
+  d.style.left=p.x+"px";d.style.top=p.y+"px";
+  if(p.color){d.style.borderColor=p.color;d.style.borderTopWidth="4px";d.style.borderTopColor=p.color;}
+  var init=document.createElement("div");init.className="init";init.textContent=p.init;
+  if(p.color)init.style.background=p.color;
+  var nm=document.createElement("div");nm.className="nm";nm.textContent=p.name;
+  var dt=document.createElement("div");dt.className="dt";dt.textContent=p.years;
+  d.appendChild(init);d.appendChild(nm);d.appendChild(dt);
+  if(p.dead){var dd=document.createElement("div");dd.className="dd";dd.textContent=p.female?"رحمها الله":"رحمه الله";d.appendChild(dd);}
+  cards.appendChild(d);
+});
+var minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+DATA.forEach(function(p){minX=Math.min(minX,p.x);minY=Math.min(minY,p.y);maxX=Math.max(maxX,p.x+W);maxY=Math.max(maxY,p.y+H);});
+if(!DATA.length){minX=0;minY=0;maxX=W;maxY=H;}
+var svg=document.getElementById("lines"),PAD=240;
+svg.setAttribute("viewBox",(minX-PAD)+" "+(minY-PAD)+" "+(maxX-minX+PAD*2)+" "+(maxY-minY+PAD*2));
+svg.setAttribute("preserveAspectRatio","none");
+svg.style.left=(minX-PAD)+"px";svg.style.top=(minY-PAD)+"px";
+svg.style.width=(maxX-minX+PAD*2)+"px";svg.style.height=(maxY-minY+PAD*2)+"px";
+var NS="http://www.w3.org/2000/svg";
+function path(d,stroke,dash){
+  var el=document.createElementNS(NS,"path");
+  el.setAttribute("d",d);el.setAttribute("stroke",stroke);
+  el.setAttribute("stroke-width","1.5");el.setAttribute("fill","none");
+  if(dash)el.setAttribute("stroke-dasharray","5 4");
+  svg.appendChild(el);
+}
+function parentLink(p,parId){
+  var par=byId[parId];if(!par)return;
+  var a=g[parId],b=g[p.id];
+  var x1=a.x+a.w/2,x2=b.x+b.w/2,y1=a.y+a.h-3,y2=b.y+3;
+  var col=par.color||"#94a3b8";
+  if(y2>y1+8){
+    var dy=Math.max(40,Math.abs(y2-y1)*0.5);
+    path("M "+x1+" "+y1+" C "+x1+" "+(y1+dy)+", "+x2+" "+(y2-dy)+", "+x2+" "+y2,col,false);
+  }else{
+    var midY=y1+60,r=14,s=Math.sign(x2-x1||1);
+    path("M "+x1+" "+y1+" L "+x1+" "+(midY-r)+" Q "+x1+" "+midY+" "+(x1+s*r)+" "+midY+" L "+(x2-s*r)+" "+midY+" Q "+x2+" "+midY+" "+x2+" "+(midY+r)+" L "+x2+" "+y2,col,false);
+  }
+}
+DATA.forEach(function(p){
+  if(p.fatherId)parentLink(p,p.fatherId);
+  if(p.motherId)parentLink(p,p.motherId);
+  if(p.spouseId&&byId[p.spouseId]){
+    var a=g[p.id],b=g[p.spouseId];
+    var y1=a.y+a.h/2,y2=b.y+b.h/2;
+    var x1=(b.x>=a.x)?a.x+a.w-3:a.x+3;
+    var x2=(b.x>=a.x)?b.x+3:b.x+b.w-3;
+    path("M "+x1+" "+y1+" L "+x2+" "+y2,"#0d9488",true);
+  }
+});
+var view=document.getElementById("view"),world=document.getElementById("world");
+var t={x:0,y:0,k:1};
+function apply(){world.style.transform="translate("+t.x+"px,"+t.y+"px) scale("+t.k+")";}
+function fit(){
+  var vw=view.clientWidth,vh=view.clientHeight;
+  var k=Math.max(0.01,Math.min(vw/(maxX-minX+48),vh/(maxY-minY+48),1.1));
+  t={x:(vw-(maxX-minX)*k)/2-minX*k,y:(vh-(maxY-minY)*k)/2-minY*k,k:k};
+  apply();
+}
+function zoomAt(cx,cy,f){
+  var k=Math.max(0.02,Math.min(3,t.k*f));
+  var s=k/t.k;
+  t.x=cx-(cx-t.x)*s;t.y=cy-(cy-t.y)*s;t.k=k;apply();
+}
+view.addEventListener("wheel",function(e){
+  e.preventDefault();
+  var r=view.getBoundingClientRect();
+  zoomAt(e.clientX-r.left,e.clientY-r.top,e.deltaY<0?1.12:1/1.12);
+},{passive:false});
+var pointers={},lastPinch=0;
+view.addEventListener("pointerdown",function(e){
+  view.setPointerCapture(e.pointerId);
+  pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+});
+view.addEventListener("pointermove",function(e){
+  var prev=pointers[e.pointerId];if(!prev)return;
+  var dx=e.clientX-prev.x,dy=e.clientY-prev.y;
+  pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  var ids=Object.keys(pointers);
+  if(ids.length===1){t.x+=dx;t.y+=dy;apply();}
+  else if(ids.length===2){
+    var a=pointers[ids[0]],b=pointers[ids[1]];
+    var dist=Math.hypot(a.x-b.x,a.y-b.y);
+    var r=view.getBoundingClientRect();
+    var cx=(a.x+b.x)/2-r.left,cy=(a.y+b.y)/2-r.top;
+    if(lastPinch)zoomAt(cx,cy,dist/lastPinch);
+    lastPinch=dist;
+  }
+});
+function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastPinch=0;}
+view.addEventListener("pointerup",endPointer);
+view.addEventListener("pointercancel",endPointer);
+document.getElementById("zin").onclick=function(){zoomAt(view.clientWidth/2,view.clientHeight/2,1.25);};
+document.getElementById("zout").onclick=function(){zoomAt(view.clientWidth/2,view.clientHeight/2,1/1.25);};
+document.getElementById("fit").onclick=fit;
+fit();
+<\/script>
+</body>
+</html>`;
+}
+$("htmlExportBtn").onclick=()=>{
   closeDrawer();
   if(!currentTree){ showError("افتح شجرة أولاً لاستخدام هذه الأداة."); return; }
-  window.print();
+  const blob=new Blob([buildHtmlExport()], {type:"text/html;charset=utf-8"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=(currentTree.name||"tree")+".html";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 };
-// v24 — export menu in the desktop top bar (JSON + print live in the menu)
+// v24 — export menu in the desktop top bar (JSON + HTML export live in the menu)
 $("exportMenuBtn").onclick=e=>{ e.stopPropagation(); $("exportMenu").classList.toggle("open"); };
 $("guideBtn").onclick=()=>{ closeDrawer(); $("guideModal").classList.add("open"); };
 $("guideDemoBtn").onclick=()=>{ $("guideModal").classList.remove("open"); openDemo(); }; // v24 — demo entry while signed in (in-memory only)
