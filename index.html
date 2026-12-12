@@ -1019,6 +1019,37 @@ html[data-theme="dark"] #lzThemeBtn:hover,html[data-theme="dark"] #lzLangBtn:hov
 .lz-footer{border-top:1px solid var(--border);padding:28px;text-align:center;color:var(--muted);font-size:14px}
 .lz-footer a{color:var(--accent);font-weight:700;text-decoration:none}
 .lz-footer a:hover{text-decoration:underline}
+/* v55 — interactive growing-tree demo on the landing (Ahmed 2026-12-12
+   «تمام اعملهم»): a static canvas figure between the hero and the footer.
+   Fictional data only (6 generations / 63 people), ZERO Firebase reads.
+   Colors ride the site theme vars; the canvas scene follows
+   html[data-theme] in JS, so the landing theme toggle controls it.
+   touch-action:pan-y — vertical touch drags scroll the PAGE (never
+   trapped); on touch the slider + play button drive the growth, while
+   mouse hover over the canvas does. */
+.lz-grow{max-width:1200px;margin:0 auto;padding:24px 28px 64px;scroll-margin-top:76px}
+.lz-grow-head{max-width:760px;margin:0 auto 18px;text-align:center}
+.lz-grow-head h2{font-size:clamp(26px,3.4vw,38px);font-weight:900;line-height:1.5;margin:0 0 8px;color:var(--text)}
+.lz-grow-head p{color:var(--muted);font-size:16px;line-height:1.9;margin:0}
+.lzg-card{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);padding:18px}
+.lzg-stage{position:relative;border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.lzg-stage canvas{display:block;width:100%;height:440px;touch-action:pan-y;cursor:ns-resize}
+.lzg-hint{position:absolute;top:10px;inset-inline-start:12px;font-size:12px;font-weight:700;color:#28503f;background:rgba(255,255,255,.75);border:1px solid rgba(40,90,70,.18);padding:5px 10px;border-radius:999px;pointer-events:none}
+html[data-theme="dark"] .lzg-hint{color:#d8f3e4;background:rgba(8,32,26,.62);border-color:rgba(180,240,210,.25)}
+.lzg-readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.lzg-stat{background:var(--input);border:1px solid var(--border);border-radius:14px;padding:9px 6px;text-align:center;box-shadow:var(--inputshadow)}
+.lzg-stat b{display:block;font-size:20px;line-height:1.25;color:var(--accent);font-weight:800}
+.lzg-stat span{font-size:12px;color:var(--muted)}
+.lzg-bar{height:8px;border-radius:999px;background:var(--input);border:1px solid var(--border);overflow:hidden;margin-top:10px}
+.lzg-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c99a2e,#159a6c);border-radius:999px}
+.lzg-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.lzg-play{background:var(--btnbg);color:var(--btntext);border:1px solid var(--border);border-radius:50px;padding:10px 20px;font-weight:800;font-size:15px;box-shadow:var(--btnshadow);cursor:pointer}
+.lzg-play:active{box-shadow:var(--btnpress)}
+.lzg-slider{flex:1 1 170px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--text)}
+.lzg-slider input{flex:1;min-width:0;direction:ltr;accent-color:#159a6c;height:44px}
+.lzg-foot{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8;text-align:center}
+@media (max-width:900px){.lz-grow{padding:16px 18px 48px}}
+@media (max-width:560px){.lzg-stage canvas{height:380px}.lzg-card{padding:12px}.lzg-stat b{font-size:17px}}
 /* v54 — privacy policy page («سياسة الخصوصية», Ahmed 2026-12-11 16:50):
    a routed in-app page at /privacy (History API + 404 fallback, both
    hosts), reachable signed-out from the landing footer and signed-in
@@ -1444,6 +1475,7 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
     <div class="lz-brand"><img src="logo.svg" alt="شعار أصولنا"><span data-i18n="title">أصولنا</span></div>
     <nav class="lz-nav">
       <a href="#lzHero" data-i18n="navHome">الرئيسية</a>
+      <a href="#lzGrow" data-i18n="navGrow">شوفها بتكبر</a>
     </nav>
     <div class="lz-actions">
       <button type="button" class="lz-mini osl-pill-btn" id="lzLangBtn">EN</button>
@@ -1530,6 +1562,38 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
         <button type="button" class="lz-link" data-demo data-i18n="cardOpen">افتحها وجرّبها ←</button>
         <button type="button" class="lz-link lz-link-acc" data-signin data-i18n="cardStart">ابدأ شجرتك مجاناً</button>
       </div>
+    </div>
+  </section>
+
+  <!-- v55 — interactive growing-tree demo (static, fictional data,
+       zero Firebase reads). Mouse hover / slider / play tour grow it
+       generation by generation; touch scrolling is never trapped. -->
+  <section class="lz-grow" id="lzGrow">
+    <div class="lz-grow-head">
+      <h2 data-i18n="growTitle">شوف شجرتك وهي بتكبر</h2>
+      <p data-i18n="growLead">من الجد الأكبر، كل جيل بيتفرّع ويزوّد الشجرة أشخاصًا جداد. حرّك المؤشر فوق الشجرة، أو شغّل الجولة وخليها تكبر قدامك.</p>
+    </div>
+    <div class="lzg-card">
+      <div class="lzg-stage">
+        <canvas id="lzgCanvas" role="img" aria-label="شجرة عائلة تفاعلية تكبر جيلًا بعد جيل" data-i18n-aria="growAria"></canvas>
+        <div class="lzg-hint" data-i18n="growHint">حرّك المؤشر لفوق عشان الشجرة تكبر</div>
+      </div>
+      <div class="lzg-readout">
+        <div class="lzg-stat"><b id="lzgGen">١</b><span id="lzgGenName">الجد الأكبر</span></div>
+        <div class="lzg-stat"><b id="lzgPeople">١</b><span data-i18n="growPeople">شخص ظاهر في الشجرة</span></div>
+        <div class="lzg-stat"><b id="lzgPct">٠٪</b><span data-i18n="growDone">اكتمال الشجرة</span></div>
+      </div>
+      <div class="lzg-bar"><i id="lzgBarFill"></i></div>
+      <div class="lzg-controls">
+        <button type="button" class="lzg-play" id="lzgPlay">تشغيل الجولة</button>
+        <label class="lzg-slider"><span data-i18n="growGrowth">النمو</span>
+          <input type="range" id="lzgGrowth" min="0" max="600" value="120" aria-label="نمو الشجرة" data-i18n-aria="growGrowthAria">
+        </label>
+        <label class="lzg-slider"><span data-i18n="growLeaves">كثافة الأوراق</span>
+          <input type="range" id="lzgLeaves" min="0" max="100" value="60" aria-label="كثافة الأوراق" data-i18n-aria="growLeavesAria">
+        </label>
+      </div>
+      <div class="lzg-foot" data-i18n="growFoot">مثال توضيحي ببيانات تجريبية — ٦ أجيال و٦٣ شخصًا عند اكتمال الشجرة.</div>
     </div>
   </section>
 
@@ -1744,7 +1808,13 @@ const I18N = {
     name1:"عبد الله",name2:"حليمة",name3:"فاطمة",name4:"محمود",name5:"يوسف",name6:"سعاد",name7:"أحمد",name8:"عمر",name9:"خالد",name10:"مريم",
     init1:"ع",init2:"ح",init3:"ف",init4:"م",init5:"ي",init6:"س",init7:"أ",init8:"ع",init9:"خ",init10:"م",
     demoBanner:"⚠️ شجرة نموذجية للتجربة: أضف وعدّل واحذف كما تشاء، فلا شيء يُحفظ.",demoStart:"ابدأ شجرتك",demoClose:"إغلاق التجربة",
-    footer:"© 2026 أصولنا — منصة مفتوحة لشجرة العائلة",privacyLink:"سياسة الخصوصية"},
+    footer:"© 2026 أصولنا — منصة مفتوحة لشجرة العائلة",privacyLink:"سياسة الخصوصية",
+    navGrow:"شوفها بتكبر",growTitle:"شوف شجرتك وهي بتكبر",
+    growLead:"من الجد الأكبر، كل جيل بيتفرّع ويزوّد الشجرة أشخاصًا جداد. حرّك المؤشر فوق الشجرة، أو شغّل الجولة وخليها تكبر قدامك.",
+    growHint:"حرّك المؤشر لفوق عشان الشجرة تكبر",growPeople:"شخص ظاهر في الشجرة",growDone:"اكتمال الشجرة",
+    growGrowth:"النمو",growLeaves:"كثافة الأوراق",growGrowthAria:"نمو الشجرة",growLeavesAria:"كثافة الأوراق",
+    growAria:"شجرة عائلة تفاعلية تكبر جيلًا بعد جيل",
+    growFoot:"مثال توضيحي ببيانات تجريبية — ٦ أجيال و٦٣ شخصًا عند اكتمال الشجرة."},
   en:{title:"Osoulna",subtitle:"Open family tree platform",myTrees:"Your family trees",search:"Search for a person...",
     navHome:"Home",login:"Sign in",startFree:"Start free",
     themeLight:"Light",themeDark:"Dark",themeSystem:"System",
@@ -1761,7 +1831,13 @@ const I18N = {
     name1:"Abdullah",name2:"Halima",name3:"Fatima",name4:"Mahmoud",name5:"Youssef",name6:"Souad",name7:"Ahmed",name8:"Omar",name9:"Khaled",name10:"Mariam",
     init1:"A",init2:"H",init3:"F",init4:"M",init5:"Y",init6:"S",init7:"A",init8:"O",init9:"K",init10:"M",
     demoBanner:"⚠️ Sample tree for trying things out: add, edit and delete as you like — nothing is saved.",demoStart:"Start your tree",demoClose:"Close the demo",
-    footer:"© 2026 Osoulna — An open family tree platform",privacyLink:"Privacy Policy"}
+    footer:"© 2026 Osoulna — An open family tree platform",privacyLink:"Privacy Policy",
+    navGrow:"Watch it grow",growTitle:"Watch your tree grow",
+    growLead:"From the great-grandfather, each generation branches out and adds new people to the tree. Move your pointer over the tree, or play the tour and watch it grow.",
+    growHint:"Move the pointer up to grow the tree",growPeople:"people in the tree",growDone:"tree complete",
+    growGrowth:"Growth",growLeaves:"Leaf density",growGrowthAria:"Tree growth",growLeavesAria:"Leaf density",
+    growAria:"An interactive family tree growing generation by generation",
+    growFoot:"An illustrative example with sample data — 6 generations and 63 people when the tree is complete."}
 };
 // English versions of the landing-visible error messages (used by showError
 // via trErr). Full-string match first; otherwise the "Prefix: detail" fallback.
@@ -1817,6 +1893,7 @@ function applyLang(){
   if(typeof syncLzThemeBtn==="function") syncLzThemeBtn();
   if(typeof applyTheme==="function") applyTheme();
   renderTrees(); renderTree();
+  if(typeof updateGrowLang==="function") updateGrowLang(); // v55 — landing tree demo labels
 }
 $("langBtn").onclick = ()=>{ setLang(lang==="ar"?"en":"ar"); };
 // theme: light | dark | system (default: auto-detect system, live-updates)
@@ -5022,6 +5099,171 @@ async function reinviteBlocked(uid, btn){
 // redraw lines once webfonts settle (card heights change) and on resize
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ if(viewMode==="tree") drawLines(); });
 window.addEventListener("resize", ()=>{ if(viewMode==="tree") drawLines(); });
+// v55 — interactive growing-tree demo on the landing (Ahmed 2026-12-12
+// «تمام اعملهم», after approving the standalone example «حلوه جدا»).
+// Static canvas figure between hero and footer: fictional data
+// (6 generations / 63 people), ZERO Firebase/Firestore reads, no
+// external requests. Mouse hover height grows it; touch never traps
+// page scrolling (CSS touch-action:pan-y + mouse-only pointer growth —
+// on touch the slider and play button drive it). Scene follows the
+// site theme (html[data-theme]) and language (global `lang`); the tour
+// auto-plays ONCE when the section first scrolls into view, unless the
+// visitor prefers reduced motion. Animation pauses off-screen.
+let lzgState=null;
+function updateGrowLang(){ if(lzgState) lzgState.syncLang(); }
+(function initLandingGrow(){
+  const canvas=$("lzgCanvas"); if(!canvas) return;
+  const ctx=canvas.getContext && canvas.getContext("2d"); if(!ctx) return;
+  const genEl=$("lzgGen"), genNameEl=$("lzgGenName"), peopleEl=$("lzgPeople"),
+        pctEl=$("lzgPct"), barEl=$("lzgBarFill"), playBtn=$("lzgPlay"),
+        growthInput=$("lzgGrowth"), leavesInput=$("lzgLeaves");
+  const LEVELS=6;
+  const GEN_NAMES={
+    ar:["الجد الأكبر","الأبناء","الأحفاد","أحفاد الأحفاد","الجيل الخامس","الجيل السادس"],
+    en:["The great-grandfather","Children","Grandchildren","Great-grandchildren","Fifth generation","Sixth generation"]};
+  const PLAY_LABELS={
+    ar:{play:"تشغيل الجولة",stop:"إيقاف الجولة",again:"إعادة الجولة"},
+    en:{play:"Play the tour",stop:"Stop the tour",again:"Replay the tour"}};
+  const LENGTHS=[0.27,0.205,0.165,0.13,0.105,0.085];
+  const WIDTHS=[15,10.5,7.5,5.2,3.6,2.6];
+  const RADII=[14,11.5,10,8.4,7,5.8];
+  const COLORS=["#c99a2e","#0e7a5f","#12936b","#1cab77","#35bd84","#5ccb96"];
+  const reducedMotion=!!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const ease=x=>1-Math.pow(1-x,3);
+  const rand=seed=>{ const x=Math.sin(seed*127.1+311.7)*43758.5453; return x-Math.floor(x); };
+  const num=n=>Number(n).toLocaleString(lang==="en"?"en-US":"ar-EG");
+  let target=reducedMotion?LEVELS:1.2, current=target, intensity=60;
+  let playing=false, visible=false, rafId=0, lastTs=0, autoPlayed=false, visiblePeople=0;
+  function syncLang(){
+    playBtn.textContent=playing?PLAY_LABELS[lang].stop
+      :(target>=LEVELS-0.01?PLAY_LABELS[lang].again:PLAY_LABELS[lang].play);
+    draw(lastTs||0);
+  }
+  lzgState={syncLang};
+  function resize(){
+    const r=canvas.getBoundingClientRect(); if(!r.width||!r.height) return;
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=Math.max(1,Math.round(r.width*dpr));
+    canvas.height=Math.max(1,Math.round(r.height*dpr));
+  }
+  function drawBranch(x,y,angle,level,seed,time,scale,dark){
+    const progress=clamp(current-level,0,1); if(progress<=0) return;
+    const sway=reducedMotion?0:Math.sin(time*0.0011+seed)*0.012*(0.4+intensity/100)*(level+1)*0.35;
+    const a=angle+sway;
+    const len=LENGTHS[level]*canvas.height*ease(progress);
+    const nx=x+Math.cos(a)*len, ny=y+Math.sin(a)*len;
+    ctx.strokeStyle=dark?"#8a6a4a":"#7a5a3d";
+    ctx.lineWidth=Math.max(1,WIDTHS[level]*scale); ctx.lineCap="round";
+    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(nx,ny); ctx.stroke();
+    if(level+1<LEVELS && progress>0.55){
+      const spread=0.52-level*0.035;
+      drawBranch(nx,ny,a-spread+(rand(seed*2+1)-0.5)*0.16,level+1,seed*2+1,time,scale,dark);
+      drawBranch(nx,ny,a+spread+(rand(seed*2+2)-0.5)*0.16,level+1,seed*2+2,time,scale,dark);
+    }
+    if(progress>0.8){
+      visiblePeople++;
+      const pop=ease(clamp((progress-0.8)/0.2,0,1));
+      const r=RADII[level]*scale*pop;
+      if(level>=3 && intensity>5){
+        const leafCount=Math.round(2+intensity/22);
+        for(let i=0;i<leafCount;i++){
+          const la=rand(seed*10+i)*Math.PI*2, ld=r*(1.25+rand(seed*20+i)*0.9);
+          ctx.save();
+          ctx.translate(nx+Math.cos(la)*ld,ny+Math.sin(la)*ld); ctx.rotate(la+0.7);
+          ctx.fillStyle=dark?"rgba(92,203,150,0.5)":"rgba(53,160,105,0.45)";
+          ctx.beginPath(); ctx.ellipse(0,0,r*0.62,r*0.3,0,0,Math.PI*2); ctx.fill();
+          ctx.restore();
+        }
+      }
+      ctx.beginPath(); ctx.arc(nx,ny,r,0,Math.PI*2);
+      ctx.fillStyle=COLORS[level]; ctx.fill();
+      ctx.lineWidth=Math.max(1.4,2.2*scale);
+      ctx.strokeStyle=dark?"#0b2e24":"#ffffff"; ctx.stroke();
+      ctx.beginPath(); ctx.arc(nx,ny,r*0.38,0,Math.PI*2);
+      ctx.fillStyle=dark?"#eafff3":"#ffffff"; ctx.fill();
+    }
+  }
+  function draw(time){
+    const w=canvas.width,h=canvas.height; if(!w||!h) return;
+    const dark=document.documentElement.dataset.theme==="dark";
+    const scale=w/680;
+    const sky=ctx.createLinearGradient(0,0,0,h);
+    if(dark){ sky.addColorStop(0,"#07231c"); sky.addColorStop(0.75,"#0b3529"); sky.addColorStop(1,"#0e4030"); }
+    else{ sky.addColorStop(0,"#fdf8ec"); sky.addColorStop(0.7,"#eef7ef"); sky.addColorStop(1,"#dff0e2"); }
+    ctx.fillStyle=sky; ctx.fillRect(0,0,w,h);
+    ctx.beginPath(); ctx.arc(w*0.86,h*0.14,26*scale,0,Math.PI*2);
+    ctx.fillStyle=dark?"#e8f6ee":"#f2c94c"; ctx.fill();
+    if(dark){ ctx.beginPath(); ctx.arc(w*0.86+13*scale,h*0.14-7*scale,21*scale,0,Math.PI*2); ctx.fillStyle="#07231c"; ctx.fill(); }
+    const groundY=h*0.94;
+    const rootP=ease(clamp(current/LEVELS,0,1));
+    ctx.strokeStyle=dark?"rgba(200,160,110,0.55)":"rgba(122,90,61,0.5)"; ctx.lineCap="round";
+    for(let i=-3;i<=3;i++){
+      if(i===0) continue;
+      ctx.lineWidth=Math.max(1,(4.5-Math.abs(i))*scale);
+      ctx.beginPath(); ctx.moveTo(w*0.5,groundY);
+      ctx.quadraticCurveTo(w*0.5+i*w*0.045*rootP,groundY+h*0.028,
+                           w*0.5+i*w*0.085*rootP,groundY+h*0.05*(1-Math.abs(i)*0.14));
+      ctx.stroke();
+    }
+    ctx.beginPath(); ctx.ellipse(w*0.5,h*1.02,w*0.62,h*0.13,0,Math.PI,Math.PI*2);
+    ctx.fillStyle=dark?"#0a2e22":"#cfe8d2"; ctx.fill();
+    visiblePeople=0;
+    drawBranch(w*0.5,groundY,-Math.PI/2,0,1,time,scale,dark);
+    const gen=clamp(Math.ceil(current),1,LEVELS);
+    genEl.textContent=num(gen);
+    genNameEl.textContent=GEN_NAMES[lang][gen-1];
+    peopleEl.textContent=num(visiblePeople);
+    const pct=Math.round(clamp(current/LEVELS,0,1)*100);
+    pctEl.textContent=num(pct)+(lang==="en"?"%":"٪");
+    barEl.style.width=pct+"%";
+  }
+  function frame(ts){
+    rafId=0; if(!visible) return;
+    const dt=lastTs?Math.min(50,ts-lastTs):16; lastTs=ts;
+    if(playing){
+      target=clamp(target+dt*0.0011,0,LEVELS);
+      growthInput.value=Math.round(target*100);
+      if(target>=LEVELS){ playing=false; syncLang(); }
+    }
+    current+=(target-current)*0.09;
+    if(Math.abs(target-current)<0.001) current=target;
+    draw(ts);
+    rafId=requestAnimationFrame(frame);
+  }
+  function startLoop(){ if(visible && !rafId){ lastTs=0; rafId=requestAnimationFrame(frame); } }
+  function setFromPointer(e){
+    const r=canvas.getBoundingClientRect(); if(!r.height) return;
+    target=clamp((1-(e.clientY-r.top)/r.height)*LEVELS,0,LEVELS);
+    playing=false; growthInput.value=Math.round(target*100); syncLang();
+  }
+  // Mouse only: touch drags must scroll the page, never grow the tree.
+  canvas.addEventListener("pointermove",e=>{ if(e.pointerType==="mouse") setFromPointer(e); });
+  canvas.addEventListener("pointerdown",e=>{ if(e.pointerType==="mouse") setFromPointer(e); });
+  growthInput.addEventListener("input",()=>{ target=+growthInput.value/100; playing=false; syncLang(); });
+  leavesInput.addEventListener("input",()=>{ intensity=+leavesInput.value; });
+  playBtn.addEventListener("click",()=>{
+    if(playing){ playing=false; syncLang(); return; }
+    if(target>=LEVELS-0.01){ target=0; current=0; }
+    playing=true; syncLang(); startLoop();
+  });
+  window.addEventListener("resize",()=>{ resize(); draw(lastTs||0); });
+  if(typeof ResizeObserver==="function") new ResizeObserver(()=>{ resize(); draw(lastTs||0); }).observe(canvas);
+  if(typeof IntersectionObserver==="function"){
+    new IntersectionObserver(entries=>{
+      visible=entries.some(en=>en.isIntersecting);
+      if(visible){
+        resize();
+        if(!autoPlayed && !reducedMotion){
+          autoPlayed=true; target=0; current=0; playing=true; syncLang();
+        }
+        startLoop();
+      }
+    },{threshold:0.35}).observe(canvas);
+  } else { visible=true; resize(); startLoop(); }
+  growthInput.value=Math.round(target*100);
+  syncLang();
+})();
 applyTransform();
 // Apply a persisted language choice (localStorage osoulna_lang) on load.
 if(lang==="en") applyLang();
