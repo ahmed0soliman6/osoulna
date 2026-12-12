@@ -341,7 +341,6 @@ html[data-theme="light"] #mmView{stroke:#0D9488;fill:rgba(13,148,136,.10)}
    Selected card keeps a 2px accent border + the gold ring; branch colour (initial
    circle / connector lines / inline border) is untouched. Dark mode unchanged. */
 html[data-theme="light"] .stats{box-shadow:none;border:1px solid #1F2937}
-html[data-theme="light"] .lz-card-stats div{box-shadow:none;border:1px solid #1F2937}
 html[data-theme="light"] .person{box-shadow:none;border:1.5px solid #1F2937;background:#fff}
 html[data-theme="light"] .person .nm{color:#1F2937}
 html[data-theme="light"] .person .dt{color:#475569}
@@ -998,55 +997,37 @@ html[data-theme="dark"] #lzThemeBtn:hover,html[data-theme="dark"] #lzLangBtn:hov
 .lz-card-head h3{margin:0;font-size:22px;font-weight:900;color:var(--text)}
 .lz-card-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
 .lz-badge{background:var(--card2);color:var(--accent);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;white-space:nowrap}
-.lz-card-desc{color:var(--muted);font-size:14px;line-height:1.8;margin:12px 0}
-.lz-card-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
-.lz-card-stats div{background:var(--input);border:1px solid var(--border);border-radius:14px;padding:10px 4px;text-align:center;box-shadow:var(--inputshadow)}
-.lz-card-stats b{display:block;font-size:20px;color:var(--accent);font-weight:800}
-.lz-card-stats span{font-size:12px;color:var(--muted)}
-.lz-mini-tree{width:100%;height:auto;display:block}
-.lz-lines{stroke:var(--muted)}
-.lz-node{fill:var(--input);stroke:var(--muted)}
-.lz-node-ic{fill:var(--accent)}
-.lz-node-tx{fill:var(--bg);font-size:13px;font-weight:800}
-.lz-node-name{fill:var(--text);font-size:12px;font-weight:700}
-.lz-node-years{fill:var(--muted);font-size:10px}
 .lz-card-foot{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;border-top:1px solid var(--border);padding-top:14px}
 .lz-link{background:none;border:0;color:var(--text);font-weight:800;font-size:15px;box-shadow:none;padding:0;cursor:pointer}
 .lz-link-acc{color:var(--accent)}
 .lz-footer{border-top:1px solid var(--border);padding:28px;text-align:center;color:var(--muted);font-size:14px}
 .lz-footer a{color:var(--accent);font-weight:700;text-decoration:none}
 .lz-footer a:hover{text-decoration:underline}
-/* v55 — interactive growing-tree demo on the landing (Ahmed 2026-12-12
-   «تمام اعملهم»): a static canvas figure between the hero and the footer.
-   Fictional data only (6 generations / 63 people), ZERO Firebase reads.
-   Colors ride the site theme vars; the canvas scene follows
-   html[data-theme] in JS, so the landing theme toggle controls it.
-   touch-action:pan-y — vertical touch drags scroll the PAGE (never
-   trapped); on touch the slider + play button drive the growth, while
-   mouse hover over the canvas does. */
-.lz-grow{max-width:1200px;margin:0 auto;padding:24px 28px 64px;scroll-margin-top:76px}
-.lz-grow-head{max-width:760px;margin:0 auto 18px;text-align:center}
-.lz-grow-head h2{font-size:clamp(26px,3.4vw,38px);font-weight:900;line-height:1.5;margin:0 0 8px;color:var(--text)}
-.lz-grow-head p{color:var(--muted);font-size:16px;line-height:1.9;margin:0}
-.lzg-card{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);padding:18px}
-.lzg-stage{position:relative;border:1px solid var(--border);border-radius:18px;overflow:hidden}
-.lzg-stage canvas{display:block;width:100%;height:440px;touch-action:pan-y;cursor:ns-resize}
+/* v55/v57 — interactive growing-tree demo INSIDE the hero card
+   (Ahmed 2026-12-12 «نفّذ الاستبدال»): replaces the static sample card;
+   the below-hero section and its nav link are gone. Static fictional
+   data (6 generations / 63 people), ZERO Firebase reads. Colors ride
+   the site theme vars; the canvas scene follows html[data-theme] in
+   JS. touch-action:pan-y — vertical touch drags scroll the PAGE
+   (never trapped); on touch the slider + play button drive growth,
+   mouse hover does. Demo/start actions stay under the figure. */
+.lzg-stage{position:relative;border:1px solid var(--border);border-radius:18px;overflow:hidden;margin-top:14px}
+.lzg-stage canvas{display:block;width:100%;height:400px;touch-action:pan-y;cursor:ns-resize}
 .lzg-hint{position:absolute;top:10px;inset-inline-start:12px;font-size:12px;font-weight:700;color:#28503f;background:rgba(255,255,255,.75);border:1px solid rgba(40,90,70,.18);padding:5px 10px;border-radius:999px;pointer-events:none}
 html[data-theme="dark"] .lzg-hint{color:#d8f3e4;background:rgba(8,32,26,.62);border-color:rgba(180,240,210,.25)}
 .lzg-readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.lzg-stat{background:var(--input);border:1px solid var(--border);border-radius:14px;padding:9px 6px;text-align:center;box-shadow:var(--inputshadow)}
-.lzg-stat b{display:block;font-size:20px;line-height:1.25;color:var(--accent);font-weight:800}
-.lzg-stat span{font-size:12px;color:var(--muted)}
+.lzg-stat{background:var(--input);border:1px solid var(--border);border-radius:14px;padding:8px 4px;text-align:center;box-shadow:var(--inputshadow)}
+.lzg-stat b{display:block;font-size:19px;line-height:1.25;color:var(--accent);font-weight:800}
+.lzg-stat span{font-size:11px;color:var(--muted)}
 .lzg-bar{height:8px;border-radius:999px;background:var(--input);border:1px solid var(--border);overflow:hidden;margin-top:10px}
 .lzg-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c99a2e,#159a6c);border-radius:999px}
-.lzg-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.lzg-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
 .lzg-play{background:var(--btnbg);color:var(--btntext);border:1px solid var(--border);border-radius:50px;padding:10px 20px;font-weight:800;font-size:15px;box-shadow:var(--btnshadow);cursor:pointer}
 .lzg-play:active{box-shadow:var(--btnpress)}
-.lzg-slider{flex:1 1 170px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--text)}
+.lzg-slider{flex:1 1 150px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--text)}
 .lzg-slider input{flex:1;min-width:0;direction:ltr;accent-color:#159a6c;height:44px}
-.lzg-foot{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.8;text-align:center}
-@media (max-width:900px){.lz-grow{padding:16px 18px 48px}}
-@media (max-width:560px){.lzg-stage canvas{height:380px}.lzg-card{padding:12px}.lzg-stat b{font-size:17px}}
+.lzg-foot{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.8;text-align:center}
+@media (max-width:560px){.lzg-stage canvas{height:340px}.lz-card{padding:16px}.lzg-stat b{font-size:16px}}
 /* v54 — privacy policy page («سياسة الخصوصية», Ahmed 2026-12-11 16:50):
    a routed in-app page at /privacy (History API + 404 fallback, both
    hosts), reachable signed-out from the landing footer and signed-in
@@ -1472,7 +1453,6 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
     <div class="lz-brand"><img src="logo.svg" alt="شعار أصولنا"><span data-i18n="title">أصولنا</span></div>
     <nav class="lz-nav">
       <a href="#lzHero" data-i18n="navHome">الرئيسية</a>
-      <a href="#lzGrow" data-i18n="navGrow">شوفها بتكبر</a>
     </nav>
     <div class="lz-actions">
       <button type="button" class="lz-mini osl-pill-btn" id="lzLangBtn">EN</button>
@@ -1502,70 +1482,9 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
     </div>
     <div class="lz-card">
       <div class="lz-card-head">
-        <div><h3 data-i18n="cardTitle">شجرة القاضي</h3><p data-i18n="cardMeta">مثال · 14 فرداً · 4 أجيال</p></div>
+        <div><h3 data-i18n="growTitle">شوف شجرتك وهي بتكبر</h3><p data-i18n="growSub">من الجد الأكبر لحد الجيل السادس — حرّك المؤشر أو شغّل الجولة.</p></div>
         <span class="lz-badge" data-i18n="cardBadge">شجرة نموذجية</span>
       </div>
-      <p class="lz-card-desc" data-i18n="cardDesc">شجرة عائلة القاضي — جرّبها بنفسك: اسحب البطاقات، أضف أفراداً، وعدّل كما تشاء، دون تسجيل دخول.</p>
-      <div class="lz-card-stats">
-        <div><b>14</b><span data-i18n="statPeople">فرداً</span></div>
-        <div><b>4</b><span data-i18n="statGen">أجيال</span></div>
-        <div><b>11</b><span data-i18n="statAlive">حياً</span></div>
-        <div><b>3</b><span data-i18n="statDead">متوفين</span></div>
-      </div>
-      <svg class="lz-mini-tree" viewBox="0 0 600 292" role="img" aria-label="شجرة القاضي النموذجية" data-i18n-aria="sampleTreeAria">
-        <g class="lz-lines" stroke-width="1.2" fill="none">
-          <path d="M272 34 H308"/>
-          <path d="M290 57 V87 M90 87 H500 M90 87 V117 M290 87 V117 M500 87 V117"/>
-          <path d="M290 163 V193 M68 193 H300 M68 193 V223 M184 193 V223 M300 193 V223"/>
-          <path d="M500 163 V193 M416 193 H532 M416 193 V223 M532 193 V223"/>
-        </g>
-        <g>
-          <rect x="168" y="11" width="104" height="46" rx="12" class="lz-node"/><circle cx="184" cy="34" r="12.5" class="lz-node-ic"/><text x="184" y="34" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init1">ع</text><text x="234" y="30" class="lz-node-name" text-anchor="middle" data-i18n="name1">عبد الله</text><text x="234" y="46" class="lz-node-years" text-anchor="middle">1908–1979</text>
-        </g>
-        <g>
-          <rect x="308" y="11" width="104" height="46" rx="12" class="lz-node"/><circle cx="324" cy="34" r="12.5" class="lz-node-ic"/><text x="324" y="34" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init2">ح</text><text x="374" y="30" class="lz-node-name" text-anchor="middle" data-i18n="name2">حليمة</text><text x="374" y="46" class="lz-node-years" text-anchor="middle">1914–1990</text>
-        </g>
-        <g>
-          <rect x="38" y="117" width="104" height="46" rx="12" class="lz-node"/><circle cx="54" cy="140" r="12.5" class="lz-node-ic"/><text x="54" y="140" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init3">ف</text><text x="104" y="136" class="lz-node-name" text-anchor="middle" data-i18n="name3">فاطمة</text><text x="104" y="152" class="lz-node-years" text-anchor="middle">1936</text>
-        </g>
-        <g>
-          <rect x="238" y="117" width="104" height="46" rx="12" class="lz-node"/><circle cx="254" cy="140" r="12.5" class="lz-node-ic"/><text x="254" y="140" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init4">م</text><text x="304" y="136" class="lz-node-name" text-anchor="middle" data-i18n="name4">محمود</text><text x="304" y="152" class="lz-node-years" text-anchor="middle">1939–2011</text>
-        </g>
-        <g>
-          <rect x="448" y="117" width="104" height="46" rx="12" class="lz-node"/><circle cx="464" cy="140" r="12.5" class="lz-node-ic"/><text x="464" y="140" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init5">ي</text><text x="514" y="136" class="lz-node-name" text-anchor="middle" data-i18n="name5">يوسف</text><text x="514" y="152" class="lz-node-years" text-anchor="middle">1945</text>
-        </g>
-        <g>
-          <rect x="16" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="32" cy="246" r="12.5" class="lz-node-ic"/><text x="32" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init6">س</text><text x="82" y="242" class="lz-node-name" text-anchor="middle" data-i18n="name6">سعاد</text><text x="82" y="258" class="lz-node-years" text-anchor="middle">1958</text>
-        </g>
-        <g>
-          <rect x="132" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="148" cy="246" r="12.5" class="lz-node-ic"/><text x="148" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init7">أ</text><text x="198" y="242" class="lz-node-name" text-anchor="middle" data-i18n="name7">أحمد</text><text x="198" y="258" class="lz-node-years" text-anchor="middle">1961</text>
-        </g>
-        <g>
-          <rect x="248" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="264" cy="246" r="12.5" class="lz-node-ic"/><text x="264" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init8">ع</text><text x="314" y="242" class="lz-node-name" text-anchor="middle" data-i18n="name8">عمر</text><text x="314" y="258" class="lz-node-years" text-anchor="middle">1966</text>
-        </g>
-        <g>
-          <rect x="364" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="380" cy="246" r="12.5" class="lz-node-ic"/><text x="380" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init9">خ</text><text x="430" y="242" class="lz-node-name" text-anchor="middle" data-i18n="name9">خالد</text><text x="430" y="258" class="lz-node-years" text-anchor="middle">1971</text>
-        </g>
-        <g>
-          <rect x="480" y="223" width="104" height="46" rx="12" class="lz-node"/><circle cx="496" cy="246" r="12.5" class="lz-node-ic"/><text x="496" y="246" class="lz-node-tx" text-anchor="middle" dy=".35em" data-i18n="init10">م</text><text x="546" y="242" class="lz-node-name" text-anchor="middle" data-i18n="name10">مريم</text><text x="546" y="258" class="lz-node-years" text-anchor="middle">1975</text>
-        </g>
-      </svg>
-      <div class="lz-card-foot">
-        <button type="button" class="lz-link" data-demo data-i18n="cardOpen">افتحها وجرّبها ←</button>
-        <button type="button" class="lz-link lz-link-acc" data-signin data-i18n="cardStart">ابدأ شجرتك مجاناً</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- v55 — interactive growing-tree demo (static, fictional data,
-       zero Firebase reads). Mouse hover / slider / play tour grow it
-       generation by generation; touch scrolling is never trapped. -->
-  <section class="lz-grow" id="lzGrow">
-    <div class="lz-grow-head">
-      <h2 data-i18n="growTitle">شوف شجرتك وهي بتكبر</h2>
-      <p data-i18n="growLead">من الجد الأكبر، كل جيل بيتفرّع ويزوّد الشجرة أشخاصًا جداد. حرّك المؤشر فوق الشجرة، أو شغّل الجولة وخليها تكبر قدامك.</p>
-    </div>
-    <div class="lzg-card">
       <div class="lzg-stage">
         <canvas id="lzgCanvas" role="img" aria-label="شجرة عائلة تفاعلية تكبر جيلًا بعد جيل" data-i18n-aria="growAria"></canvas>
         <div class="lzg-hint" data-i18n="growHint">حرّك المؤشر لفوق عشان الشجرة تكبر</div>
@@ -1581,11 +1500,12 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
         <label class="lzg-slider"><span data-i18n="growGrowth">النمو</span>
           <input type="range" id="lzgGrowth" min="0" max="600" value="120" aria-label="نمو الشجرة" data-i18n-aria="growGrowthAria">
         </label>
-        <label class="lzg-slider"><span data-i18n="growLeaves">كثافة الأوراق</span>
-          <input type="range" id="lzgLeaves" min="0" max="100" value="60" aria-label="كثافة الأوراق" data-i18n-aria="growLeavesAria">
-        </label>
       </div>
       <div class="lzg-foot" data-i18n="growFoot">مثال توضيحي ببيانات تجريبية — ٦ أجيال و٦٣ شخصًا عند اكتمال الشجرة.</div>
+      <div class="lz-card-foot">
+        <button type="button" class="lz-link" data-demo data-i18n="cardOpen">افتحها وجرّبها ←</button>
+        <button type="button" class="lz-link lz-link-acc" data-signin data-i18n="cardStart">ابدأ شجرتك مجاناً</button>
+      </div>
     </div>
   </section>
 
@@ -1791,19 +1711,14 @@ const I18N = {
     heroLead:"أنشئ شجرة عائلتك في دقائق: أضف الآباء والأبناء والأزواج، واربط العلاقات، ووثّق الأسماء والتواريخ والصور وقصص الحياة — مجاناً، وبدون إعلانات، وبدون حد لعدد الأفراد.",
     ctaStart:"ابدأ شجرتك مجاناً ←",ctaDemo:"جرّب شجرة نموذجية",
     heroNote:"لا حاجة لبطاقة ائتمانية · مجاناً بدون حد لعدد الأفراد",
-    cardTitle:"شجرة القاضي",cardMeta:"مثال · 14 فرداً · 4 أجيال",cardBadge:"شجرة نموذجية",
-    cardDesc:"شجرة عائلة القاضي — جرّبها بنفسك: اسحب البطاقات، أضف أفراداً، وعدّل كما تشاء، دون تسجيل دخول.",
-    statPeople:"فرداً",statGen:"أجيال",statAlive:"حياً",statDead:"متوفين",
+    cardBadge:"شجرة نموذجية",
     cardOpen:"افتحها وجرّبها ←",cardStart:"ابدأ شجرتك مجاناً",
-    sampleTreeAria:"شجرة القاضي النموذجية",
-    name1:"عبد الله",name2:"حليمة",name3:"فاطمة",name4:"محمود",name5:"يوسف",name6:"سعاد",name7:"أحمد",name8:"عمر",name9:"خالد",name10:"مريم",
-    init1:"ع",init2:"ح",init3:"ف",init4:"م",init5:"ي",init6:"س",init7:"أ",init8:"ع",init9:"خ",init10:"م",
     demoBanner:"⚠️ شجرة نموذجية للتجربة: أضف وعدّل واحذف كما تشاء، فلا شيء يُحفظ.",demoStart:"ابدأ شجرتك",demoClose:"إغلاق التجربة",
     footer:"© 2026 أصولنا — منصة مفتوحة لشجرة العائلة",privacyLink:"سياسة الخصوصية",
-    navGrow:"شوفها بتكبر",growTitle:"شوف شجرتك وهي بتكبر",
-    growLead:"من الجد الأكبر، كل جيل بيتفرّع ويزوّد الشجرة أشخاصًا جداد. حرّك المؤشر فوق الشجرة، أو شغّل الجولة وخليها تكبر قدامك.",
+    growTitle:"شوف شجرتك وهي بتكبر",
+    growSub:"من الجد الأكبر لحد الجيل السادس — حرّك المؤشر أو شغّل الجولة.",
     growHint:"حرّك المؤشر لفوق عشان الشجرة تكبر",growPeople:"شخص ظاهر في الشجرة",growDone:"اكتمال الشجرة",
-    growGrowth:"النمو",growLeaves:"كثافة الأوراق",growGrowthAria:"نمو الشجرة",growLeavesAria:"كثافة الأوراق",
+    growGrowth:"النمو",growGrowthAria:"نمو الشجرة",
     growAria:"شجرة عائلة تفاعلية تكبر جيلًا بعد جيل",
     growFoot:"مثال توضيحي ببيانات تجريبية — ٦ أجيال و٦٣ شخصًا عند اكتمال الشجرة."},
   en:{title:"Osoulna",subtitle:"Open family tree platform",myTrees:"Your family trees",search:"Search for a person...",
@@ -1813,19 +1728,14 @@ const I18N = {
     heroLead:"Create your family tree in minutes: add parents, children and spouses, link the relationships, and document names, dates, photos and life stories — free, with no ads, and no limit on the number of people.",
     ctaStart:"Start your tree for free →",ctaDemo:"Try a sample tree",
     heroNote:"No credit card needed · Free, with no limit on the number of people",
-    cardTitle:"Al-Qadi Tree",cardMeta:"Sample · 14 people · 4 generations",cardBadge:"Sample tree",
-    cardDesc:"The Al-Qadi family tree — try it yourself: drag the cards, add people, and edit as you like, without signing in.",
-    statPeople:"people",statGen:"generations",statAlive:"living",statDead:"deceased",
+    cardBadge:"Sample tree",
     cardOpen:"Open it and try it →",cardStart:"Start your tree for free",
-    sampleTreeAria:"Sample Al-Qadi tree",
-    name1:"Abdullah",name2:"Halima",name3:"Fatima",name4:"Mahmoud",name5:"Youssef",name6:"Souad",name7:"Ahmed",name8:"Omar",name9:"Khaled",name10:"Mariam",
-    init1:"A",init2:"H",init3:"F",init4:"M",init5:"Y",init6:"S",init7:"A",init8:"O",init9:"K",init10:"M",
     demoBanner:"⚠️ Sample tree for trying things out: add, edit and delete as you like — nothing is saved.",demoStart:"Start your tree",demoClose:"Close the demo",
     footer:"© 2026 Osoulna — An open family tree platform",privacyLink:"Privacy Policy",
-    navGrow:"Watch it grow",growTitle:"Watch your tree grow",
-    growLead:"From the great-grandfather, each generation branches out and adds new people to the tree. Move your pointer over the tree, or play the tour and watch it grow.",
+    growTitle:"Watch your tree grow",
+    growSub:"From the great-grandfather to the sixth generation — move your pointer or play the tour.",
     growHint:"Move the pointer up to grow the tree",growPeople:"people in the tree",growDone:"tree complete",
-    growGrowth:"Growth",growLeaves:"Leaf density",growGrowthAria:"Tree growth",growLeavesAria:"Leaf density",
+    growGrowth:"Growth",growGrowthAria:"Tree growth",
     growAria:"An interactive family tree growing generation by generation",
     growFoot:"An illustrative example with sample data — 6 generations and 63 people when the tree is complete."}
 };
@@ -5099,6 +5009,7 @@ window.addEventListener("resize", ()=>{ if(viewMode==="tree") drawLines(); });
 // site theme (html[data-theme]) and language (global `lang`); the tour
 // auto-plays ONCE when the section first scrolls into view, unless the
 // visitor prefers reduced motion. Animation pauses off-screen.
+// v57: the figure lives in the hero card (was a below-hero section).
 let lzgState=null;
 function updateGrowLang(){ if(lzgState) lzgState.syncLang(); }
 (function initLandingGrow(){
@@ -5106,7 +5017,7 @@ function updateGrowLang(){ if(lzgState) lzgState.syncLang(); }
   const ctx=canvas.getContext && canvas.getContext("2d"); if(!ctx) return;
   const genEl=$("lzgGen"), genNameEl=$("lzgGenName"), peopleEl=$("lzgPeople"),
         pctEl=$("lzgPct"), barEl=$("lzgBarFill"), playBtn=$("lzgPlay"),
-        growthInput=$("lzgGrowth"), leavesInput=$("lzgLeaves");
+        growthInput=$("lzgGrowth");
   const LEVELS=6;
   const GEN_NAMES={
     ar:["الجد الأكبر","الأبناء","الأحفاد","أحفاد الأحفاد","الجيل الخامس","الجيل السادس"],
@@ -5123,7 +5034,7 @@ function updateGrowLang(){ if(lzgState) lzgState.syncLang(); }
   const ease=x=>1-Math.pow(1-x,3);
   const rand=seed=>{ const x=Math.sin(seed*127.1+311.7)*43758.5453; return x-Math.floor(x); };
   const num=n=>Number(n).toLocaleString(lang==="en"?"en-US":"ar-EG");
-  let target=reducedMotion?LEVELS:1.2, current=target, intensity=60;
+  let target=reducedMotion?LEVELS:1.2, current=target; const intensity=60; let xFit=1;
   let playing=false, visible=false, rafId=0, lastTs=0, autoPlayed=false, visiblePeople=0;
   function syncLang(){
     playBtn.textContent=playing?PLAY_LABELS[lang].stop
@@ -5142,7 +5053,7 @@ function updateGrowLang(){ if(lzgState) lzgState.syncLang(); }
     const sway=reducedMotion?0:Math.sin(time*0.0011+seed)*0.012*(0.4+intensity/100)*(level+1)*0.35;
     const a=angle+sway;
     const len=LENGTHS[level]*canvas.height*ease(progress);
-    const nx=x+Math.cos(a)*len, ny=y+Math.sin(a)*len;
+    const nx=x+Math.cos(a)*len*xFit, ny=y+Math.sin(a)*len;
     ctx.strokeStyle=dark?"#8a6a4a":"#7a5a3d";
     ctx.lineWidth=Math.max(1,WIDTHS[level]*scale); ctx.lineCap="round";
     ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(nx,ny); ctx.stroke();
@@ -5178,6 +5089,7 @@ function updateGrowLang(){ if(lzgState) lzgState.syncLang(); }
     const w=canvas.width,h=canvas.height; if(!w||!h) return;
     const dark=document.documentElement.dataset.theme==="dark";
     const scale=w/680;
+    xFit=clamp((w/h)/1.55,0.68,1); // narrower hero card: squeeze canopy, keep height
     const sky=ctx.createLinearGradient(0,0,0,h);
     if(dark){ sky.addColorStop(0,"#07231c"); sky.addColorStop(0.75,"#0b3529"); sky.addColorStop(1,"#0e4030"); }
     else{ sky.addColorStop(0,"#fdf8ec"); sky.addColorStop(0.7,"#eef7ef"); sky.addColorStop(1,"#dff0e2"); }
@@ -5231,7 +5143,6 @@ function updateGrowLang(){ if(lzgState) lzgState.syncLang(); }
   canvas.addEventListener("pointermove",e=>{ if(e.pointerType==="mouse") setFromPointer(e); });
   canvas.addEventListener("pointerdown",e=>{ if(e.pointerType==="mouse") setFromPointer(e); });
   growthInput.addEventListener("input",()=>{ target=+growthInput.value/100; playing=false; syncLang(); });
-  leavesInput.addEventListener("input",()=>{ intensity=+leavesInput.value; });
   playBtn.addEventListener("click",()=>{
     if(playing){ playing=false; syncLang(); return; }
     if(target>=LEVELS-0.01){ target=0; current=0; }
