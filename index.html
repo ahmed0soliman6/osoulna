@@ -108,7 +108,7 @@ html[dir="ltr"] #menuBtn{order:-1}
    cyan text, see the #drawer rule below); the raised dark shadow lives
    there too. */
 .drawer-head .navpill .nav-item{height:32px;min-width:48px;padding:0 14px;font-size:12px;font-weight:800;border-radius:25px;text-align:center}
-.drawer-head #themeBtn{width:32px;height:32px;padding:0 !important;border-radius:25px}
+.drawer-head #themeBtn{min-width:48px;width:auto;height:32px;padding:0 14px !important;border-radius:25px}
 .drawer-head .popmenu{top:calc(100% + 8px)}
 .drawer-sec{color:var(--muted);font-size:13px;font-weight:700;margin:14px 2px 6px;border-top:1px solid var(--border);padding-top:12px}
 #drawerAuth{display:flex;flex-direction:column;gap:6px}
@@ -851,7 +851,7 @@ html[data-theme="dark"] .osl-pill-btn:hover{box-shadow:10px 10px 20px rgba(0,0,0
      restate it because they are more specific). SUPERSEDES the v32 20px
      icon + the v33 32px CIRCLE (radius 50%) treatment. The wrapper boxes
      are still neutralized (top-bar only; the drawer keeps its own). */
-  #topbar #themeBtn{width:32px;height:32px;padding:0;border-radius:25px;background:var(--btnbg);border:1px solid var(--border);box-shadow:var(--btnshadow)}
+  #topbar #themeBtn{min-width:48px;width:auto;height:32px;padding:0 14px;border-radius:25px;background:var(--btnbg);border:1px solid var(--border);box-shadow:var(--btnshadow)}
   #topbar #themeBtn:hover{box-shadow:10px 10px 20px #C8CCD1,-10px -10px 20px #EDF1F5;transform:translateY(-2px)}
   html[data-theme="dark"] #topbar #themeBtn:hover{box-shadow:10px 10px 20px rgba(0,0,0,.7),-10px -10px 20px rgba(255,255,255,.08);transform:translateY(-2px)}
   #topbar #themeBtn:active{box-shadow:var(--btnpress);transform:translateY(2px)}
@@ -966,12 +966,16 @@ html{scroll-padding-top:76px}
    so all placements match exactly. The theme dropdown menu (#lzThemeMenu)
    is untouched and keeps working. The «تسجيل الدخول» / «ابدأ مجاناً»
    48px pills are untouched. */
-#lzThemeBtn{width:32px;height:32px;padding:0;border-radius:25px;font-size:12px;font-weight:800;background:var(--btnbg);border:1px solid var(--border);box-shadow:var(--btnshadow);color:var(--btntext);justify-content:center}
-#lzLangBtn{height:32px;min-width:48px;padding:0 14px;border-radius:25px;font-size:12px;font-weight:800;background:var(--btnbg);border:1px solid var(--border);box-shadow:var(--btnshadow);color:var(--btntext)}
+/* v58 (Ahmed 2026-12-12 «اعد تصميم هذا الزر ليكون نفس زر اللغه»):
+   theme button = language button shape exactly. The old 32px width
+   + #landing button{min-height:44px} made it a tall narrow oval;
+   now both share one rule: 44px tall, min-width 48px, padding
+   0 14px, radius 25px. */
+#lzThemeBtn,#lzLangBtn{height:44px;min-height:44px;min-width:48px;width:auto;padding:0 14px;border-radius:25px;font-size:12px;font-weight:800;background:var(--btnbg);border:1px solid var(--border);box-shadow:var(--btnshadow);color:var(--btntext);justify-content:center}
 #lzThemeBtn:hover,#lzLangBtn:hover{box-shadow:10px 10px 20px #C8CCD1,-10px -10px 20px #EDF1F5;transform:translateY(-2px)}
 html[data-theme="dark"] #lzThemeBtn:hover,html[data-theme="dark"] #lzLangBtn:hover{box-shadow:10px 10px 20px rgba(0,0,0,.7),-10px -10px 20px rgba(255,255,255,.08);transform:translateY(-2px)}
 #lzThemeBtn:active,#lzLangBtn:active{box-shadow:var(--btnpress);transform:translateY(2px)}
-#lzThemeBtn .lz-theme-ic{width:16px;height:16px}
+#lzThemeBtn .lz-theme-ic{width:18px;height:18px}
 .lz-login{height:48px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;padding:0 18px;font-size:15px;font-weight:800;border-radius:50px;background:var(--btnbg);border:1px solid var(--border);color:var(--btntext);box-shadow:var(--btnshadow);cursor:pointer}
 .lz-login:active{box-shadow:var(--btnpress)}
 /* landing theme menu: same popmenu as the app theme menu (sun/moon/monitor options) */
@@ -1012,7 +1016,8 @@ html[data-theme="dark"] #lzThemeBtn:hover,html[data-theme="dark"] #lzLangBtn:hov
    (never trapped); on touch the slider + play button drive growth,
    mouse hover does. Demo/start actions stay under the figure. */
 .lzg-stage{position:relative;border:1px solid var(--border);border-radius:18px;overflow:hidden;margin-top:14px}
-.lzg-stage canvas{display:block;width:100%;height:400px;touch-action:pan-y;cursor:ns-resize}
+.lzg-stage canvas{display:block;width:100%;height:400px;touch-action:pan-y;cursor:grab}
+.lzg-stage canvas:active{cursor:grabbing}
 .lzg-hint{position:absolute;top:10px;inset-inline-start:12px;font-size:12px;font-weight:700;color:#28503f;background:rgba(255,255,255,.75);border:1px solid rgba(40,90,70,.18);padding:5px 10px;border-radius:999px;pointer-events:none}
 html[data-theme="dark"] .lzg-hint{color:#d8f3e4;background:rgba(8,32,26,.62);border-color:rgba(180,240,210,.25)}
 .lzg-readout{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
@@ -1190,7 +1195,7 @@ header#header #suggest{inset-inline-start:0;inset-inline-end:auto;width:min(300p
 .drawer-head .drawer-brand h1{font-size:15px;font-weight:800;color:#dbe7f3;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .drawer-head .drawer-brand .sub{display:none}
 #drawer .drawer-head #langBtn{width:auto;min-width:48px;height:32px;padding:0 14px;border-radius:25px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
-#drawer .drawer-head #themeBtn{width:32px;height:32px}
+#drawer .drawer-head #themeBtn{min-width:48px;width:auto;height:32px}
 /* v37 — the two rules above are the unified Sehtak pill values (Ahmed
    17:58–18:00): theme 32x32, EN 32px tall / radius 25px / 12px-800 /
    padding 0 14px. (Radius 999px and 25px render identically on a 32px
@@ -1343,7 +1348,7 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
     </div>
   </div>
   <div class="theme-wrap" id="themeWrap">
-    <button class="ghost nav-item osl-pill-btn osl-ic" id="themeBtn" type="button" title="المظهر"><span id="themeBtnIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
+    <button class="ghost nav-item osl-pill-btn" id="themeBtn" type="button" title="المظهر"><span id="themeBtnIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
     <div id="themeMenu" class="popmenu">
       <button type="button" data-theme-opt="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg> فاتح <span class="tcheck">✓</span></button>
       <button type="button" data-theme-opt="dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> داكن <span class="tcheck">✓</span></button>
@@ -1457,7 +1462,7 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
     <div class="lz-actions">
       <button type="button" class="lz-mini osl-pill-btn" id="lzLangBtn">EN</button>
       <span class="lz-theme-wrap">
-        <button type="button" class="lz-mini osl-pill-btn osl-ic" id="lzThemeBtn" title="المظهر"><span class="lz-theme-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
+        <button type="button" class="lz-mini osl-pill-btn" id="lzThemeBtn" title="المظهر"><span class="lz-theme-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span></button>
         <span id="lzThemeMenu" class="popmenu">
           <button type="button" data-theme-opt="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><span data-i18n="themeLight">فاتح</span> <span class="tcheck">✓</span></button>
           <button type="button" data-theme-opt="dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span data-i18n="themeDark">داكن</span> <span class="tcheck">✓</span></button>
@@ -1482,23 +1487,23 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
     </div>
     <div class="lz-card">
       <div class="lz-card-head">
-        <div><h3 data-i18n="growTitle">شوف شجرتك وهي بتكبر</h3><p data-i18n="growSub">من الجد الأكبر لحد الجيل السادس — حرّك المؤشر أو شغّل الجولة.</p></div>
+        <div><h3 data-i18n="growTitle">شوف شجرتك وهي بتكبر</h3><p data-i18n="growSub">من الجد الأكبر لحد الجيل السادس — اسحب على الرسم أو شغّل الجولة.</p></div>
         <span class="lz-badge" data-i18n="cardBadge">شجرة نموذجية</span>
       </div>
       <div class="lzg-stage">
         <canvas id="lzgCanvas" role="img" aria-label="شجرة عائلة تفاعلية تكبر جيلًا بعد جيل" data-i18n-aria="growAria"></canvas>
-        <div class="lzg-hint" data-i18n="growHint">حرّك المؤشر لفوق عشان الشجرة تكبر</div>
+        <div class="lzg-hint" data-i18n="growHint">اسحب لفوق عشان الشجرة تكبر</div>
       </div>
       <div class="lzg-readout">
         <div class="lzg-stat"><b id="lzgGen">١</b><span id="lzgGenName">الجد الأكبر</span></div>
         <div class="lzg-stat"><b id="lzgPeople">١</b><span data-i18n="growPeople">شخص ظاهر في الشجرة</span></div>
-        <div class="lzg-stat"><b id="lzgPct">٠٪</b><span data-i18n="growDone">اكتمال الشجرة</span></div>
+        <div class="lzg-stat"><b id="lzgPct">١٧٪</b><span data-i18n="growDone">اكتمال الشجرة</span></div>
       </div>
       <div class="lzg-bar"><i id="lzgBarFill"></i></div>
       <div class="lzg-controls">
         <button type="button" class="lzg-play" id="lzgPlay">تشغيل الجولة</button>
         <label class="lzg-slider"><span data-i18n="growGrowth">النمو</span>
-          <input type="range" id="lzgGrowth" min="0" max="600" value="120" aria-label="نمو الشجرة" data-i18n-aria="growGrowthAria">
+          <input type="range" id="lzgGrowth" min="100" max="600" value="100" aria-label="نمو الشجرة" data-i18n-aria="growGrowthAria">
         </label>
       </div>
       <div class="lzg-foot" data-i18n="growFoot">مثال توضيحي ببيانات تجريبية — ٦ أجيال و٦٣ شخصًا عند اكتمال الشجرة.</div>
@@ -1716,8 +1721,8 @@ const I18N = {
     demoBanner:"⚠️ شجرة نموذجية للتجربة: أضف وعدّل واحذف كما تشاء، فلا شيء يُحفظ.",demoStart:"ابدأ شجرتك",demoClose:"إغلاق التجربة",
     footer:"© 2026 أصولنا — منصة مفتوحة لشجرة العائلة",privacyLink:"سياسة الخصوصية",
     growTitle:"شوف شجرتك وهي بتكبر",
-    growSub:"من الجد الأكبر لحد الجيل السادس — حرّك المؤشر أو شغّل الجولة.",
-    growHint:"حرّك المؤشر لفوق عشان الشجرة تكبر",growPeople:"شخص ظاهر في الشجرة",growDone:"اكتمال الشجرة",
+    growSub:"من الجد الأكبر لحد الجيل السادس — اسحب على الرسم أو شغّل الجولة.",
+    growHint:"اسحب لفوق عشان الشجرة تكبر",growPeople:"شخص ظاهر في الشجرة",growDone:"اكتمال الشجرة",
     growGrowth:"النمو",growGrowthAria:"نمو الشجرة",
     growAria:"شجرة عائلة تفاعلية تكبر جيلًا بعد جيل",
     growFoot:"مثال توضيحي ببيانات تجريبية — ٦ أجيال و٦٣ شخصًا عند اكتمال الشجرة."},
@@ -1733,8 +1738,8 @@ const I18N = {
     demoBanner:"⚠️ Sample tree for trying things out: add, edit and delete as you like — nothing is saved.",demoStart:"Start your tree",demoClose:"Close the demo",
     footer:"© 2026 Osoulna — An open family tree platform",privacyLink:"Privacy Policy",
     growTitle:"Watch your tree grow",
-    growSub:"From the great-grandfather to the sixth generation — move your pointer or play the tour.",
-    growHint:"Move the pointer up to grow the tree",growPeople:"people in the tree",growDone:"tree complete",
+    growSub:"From the great-grandfather to the sixth generation — drag on the figure or play the tour.",
+    growHint:"Drag up to grow the tree",growPeople:"people in the tree",growDone:"tree complete",
     growGrowth:"Growth",growGrowthAria:"Tree growth",
     growAria:"An interactive family tree growing generation by generation",
     growFoot:"An illustrative example with sample data — 6 generations and 63 people when the tree is complete."}
@@ -5010,6 +5015,13 @@ window.addEventListener("resize", ()=>{ if(viewMode==="tree") drawLines(); });
 // auto-plays ONCE when the section first scrolls into view, unless the
 // visitor prefers reduced motion. Animation pauses off-screen.
 // v57: the figure lives in the hero card (was a below-hero section).
+// v58 (Ahmed screenshot 2026-12-12 22:11 — bare trunk, 0 people, 8%):
+// casual mouse HOVER set growth from pointer Y, so passing/scrolling
+// under the cursor collapsed the tree and cancelled autoplay. Now:
+// growth never drops below 1 (trunk + root node, people >= 1), only
+// a deliberate mouse DRAG on the canvas sets growth (touch still
+// scrolls; slider/play on touch), and autoplay-to-full does not rely
+// on a single IntersectionObserver threshold crossing.
 let lzgState=null;
 function updateGrowLang(){ if(lzgState) lzgState.syncLang(); }
 (function initLandingGrow(){
@@ -5034,8 +5046,10 @@ function updateGrowLang(){ if(lzgState) lzgState.syncLang(); }
   const ease=x=>1-Math.pow(1-x,3);
   const rand=seed=>{ const x=Math.sin(seed*127.1+311.7)*43758.5453; return x-Math.floor(x); };
   const num=n=>Number(n).toLocaleString(lang==="en"?"en-US":"ar-EG");
-  let target=reducedMotion?LEVELS:1.2, current=target; const intensity=60; let xFit=1;
+  const MIN_GROWTH=1; // trunk + root node always present
+  let target=reducedMotion?LEVELS:MIN_GROWTH, current=target; const intensity=60; let xFit=1;
   let playing=false, visible=false, rafId=0, lastTs=0, autoPlayed=false, visiblePeople=0;
+  let dragging=false, userInteracted=false;
   function syncLang(){
     playBtn.textContent=playing?PLAY_LABELS[lang].stop
       :(target>=LEVELS-0.01?PLAY_LABELS[lang].again:PLAY_LABELS[lang].play);
@@ -5136,32 +5150,55 @@ function updateGrowLang(){ if(lzgState) lzgState.syncLang(); }
   function startLoop(){ if(visible && !rafId){ lastTs=0; rafId=requestAnimationFrame(frame); } }
   function setFromPointer(e){
     const r=canvas.getBoundingClientRect(); if(!r.height) return;
-    target=clamp((1-(e.clientY-r.top)/r.height)*LEVELS,0,LEVELS);
+    target=clamp((1-(e.clientY-r.top)/r.height)*LEVELS,MIN_GROWTH,LEVELS);
     playing=false; growthInput.value=Math.round(target*100); syncLang();
   }
-  // Mouse only: touch drags must scroll the page, never grow the tree.
-  canvas.addEventListener("pointermove",e=>{ if(e.pointerType==="mouse") setFromPointer(e); });
-  canvas.addEventListener("pointerdown",e=>{ if(e.pointerType==="mouse") setFromPointer(e); });
-  growthInput.addEventListener("input",()=>{ target=+growthInput.value/100; playing=false; syncLang(); });
+  // Deliberate mouse DRAG only (v58): a casual hover pass or scrolling
+  // under the cursor must never collapse the tree. Touch drags scroll
+  // the page (touch-action:pan-y); on touch, slider/play drive growth.
+  canvas.addEventListener("pointerdown",e=>{
+    if(e.pointerType!=="mouse") return;
+    dragging=true; userInteracted=true;
+    try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
+    setFromPointer(e);
+  });
+  canvas.addEventListener("pointermove",e=>{
+    if(dragging && e.pointerType==="mouse" && e.buttons>0) setFromPointer(e);
+  });
+  const endDrag=()=>{ dragging=false; };
+  canvas.addEventListener("pointerup",endDrag);
+  canvas.addEventListener("pointercancel",endDrag);
+  growthInput.addEventListener("input",()=>{ userInteracted=true; target=clamp(+growthInput.value/100,MIN_GROWTH,LEVELS); playing=false; syncLang(); });
   playBtn.addEventListener("click",()=>{
     if(playing){ playing=false; syncLang(); return; }
-    if(target>=LEVELS-0.01){ target=0; current=0; }
+    userInteracted=true;
+    if(target>=LEVELS-0.01){ target=MIN_GROWTH; current=MIN_GROWTH; }
     playing=true; syncLang(); startLoop();
   });
   window.addEventListener("resize",()=>{ resize(); draw(lastTs||0); });
   if(typeof ResizeObserver==="function") new ResizeObserver(()=>{ resize(); draw(lastTs||0); }).observe(canvas);
+  // Autoplay to FULL once, reliably: IO with a low threshold plus
+  // direct in-view checks (init + short retries cover the landing
+  // being revealed after auth resolves / IO timing quirks). Never
+  // resets to a bare stick, and never hijacks a visitor who already
+  // dragged/slidered/played manually.
+  function maybeAutoplay(){
+    if(autoPlayed || reducedMotion || userInteracted) return;
+    const r=canvas.getBoundingClientRect();
+    const inView=r.width>0 && r.height>0 && r.bottom>0 && r.top<(window.innerHeight||0);
+    if(!inView && !visible) return;
+    autoPlayed=true; visible=true; resize();
+    if(target<LEVELS){ playing=true; syncLang(); }
+    startLoop();
+  }
   if(typeof IntersectionObserver==="function"){
     new IntersectionObserver(entries=>{
       visible=entries.some(en=>en.isIntersecting);
-      if(visible){
-        resize();
-        if(!autoPlayed && !reducedMotion){
-          autoPlayed=true; target=0; current=0; playing=true; syncLang();
-        }
-        startLoop();
-      }
-    },{threshold:0.35}).observe(canvas);
-  } else { visible=true; resize(); startLoop(); }
+      if(visible){ resize(); maybeAutoplay(); startLoop(); }
+    },{threshold:0.05}).observe(canvas);
+  } else { visible=true; resize(); }
+  maybeAutoplay();
+  [300,900,1800].forEach(ms=>setTimeout(maybeAutoplay,ms));
   growthInput.value=Math.round(target*100);
   syncLang();
 })();
