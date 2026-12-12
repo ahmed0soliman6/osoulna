@@ -987,9 +987,6 @@ html[data-theme="dark"] #lzThemeBtn:hover,html[data-theme="dark"] #lzLangBtn:hov
 .lz-hero h1::after{content:"";display:block;width:120px;height:4px;border-radius:4px;background:var(--accent);margin-top:14px}
 .lz-acc{color:var(--accent)}
 .lz-lead{font-size:18px;line-height:1.9;color:var(--muted);margin:0 0 20px}
-.lz-badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
-.lz-badges span{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;color:var(--text);box-shadow:var(--shadow)}
-.lz-badges span b{color:var(--accent)}
 .lz-ctas{display:flex;gap:12px;flex-wrap:wrap}
 .lz-ctas>button{flex:1 1 0;min-width:230px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
 .lz-btn-primary{background:var(--btnbg);color:var(--btntext);border:1px solid var(--border);border-radius:50px;padding:15px 24px;font-weight:800;font-size:17px;box-shadow:var(--btnshadow);cursor:pointer}
@@ -1497,11 +1494,6 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
     <div class="lz-hero-text">
       <h1 data-i18n-html="heroA">اصنع <span class="lz-acc">شجرة عائلتك</span><br>ووثّق <span class="lz-acc">نسبك</span></h1>
       <p class="lz-lead" data-i18n="heroLead">أنشئ شجرة عائلتك في دقائق: أضف الآباء والأبناء والأزواج، واربط العلاقات، ووثّق الأسماء والتواريخ والصور وقصص الحياة — مجاناً، وبدون إعلانات، وبدون حد لعدد الأفراد.</p>
-      <div class="lz-badges">
-        <span data-i18n-html="badge1"><b>✓</b> مجاناً بالكامل</span>
-        <span data-i18n-html="badge2"><b>✓</b> بدون إعلانات</span>
-        <span data-i18n-html="badge3"><b>✓</b> خصوصية تامة</span>
-      </div>
       <div class="lz-ctas">
         <button type="button" class="lz-btn-primary" data-signin data-i18n="ctaStart">ابدأ شجرتك مجاناً ←</button>
         <button type="button" class="lz-btn-ghost" data-demo data-i18n="ctaDemo">جرّب شجرة نموذجية</button>
@@ -1797,7 +1789,6 @@ const I18N = {
     themeLight:"فاتح",themeDark:"داكن",themeSystem:"النظام",
     heroA:'اصنع <span class="lz-acc">شجرة عائلتك</span><br>ووثّق <span class="lz-acc">نسبك</span>',
     heroLead:"أنشئ شجرة عائلتك في دقائق: أضف الآباء والأبناء والأزواج، واربط العلاقات، ووثّق الأسماء والتواريخ والصور وقصص الحياة — مجاناً، وبدون إعلانات، وبدون حد لعدد الأفراد.",
-    badge1:"<b>✓</b> مجاناً بالكامل",badge2:"<b>✓</b> بدون إعلانات",badge3:"<b>✓</b> خصوصية تامة",
     ctaStart:"ابدأ شجرتك مجاناً ←",ctaDemo:"جرّب شجرة نموذجية",
     heroNote:"لا حاجة لبطاقة ائتمانية · مجاناً بدون حد لعدد الأفراد",
     cardTitle:"شجرة القاضي",cardMeta:"مثال · 14 فرداً · 4 أجيال",cardBadge:"شجرة نموذجية",
@@ -1820,7 +1811,6 @@ const I18N = {
     themeLight:"Light",themeDark:"Dark",themeSystem:"System",
     heroA:'Build your <span class="lz-acc">family tree</span><br>and document your <span class="lz-acc">lineage</span>',
     heroLead:"Create your family tree in minutes: add parents, children and spouses, link the relationships, and document names, dates, photos and life stories — free, with no ads, and no limit on the number of people.",
-    badge1:"<b>✓</b> Completely free",badge2:"<b>✓</b> No ads",badge3:"<b>✓</b> Full privacy",
     ctaStart:"Start your tree for free →",ctaDemo:"Try a sample tree",
     heroNote:"No credit card needed · Free, with no limit on the number of people",
     cardTitle:"Al-Qadi Tree",cardMeta:"Sample · 14 people · 4 generations",cardBadge:"Sample tree",
