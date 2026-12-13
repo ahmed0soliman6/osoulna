@@ -938,7 +938,12 @@ body.signed-out footer:not(.lz-footer){display:none}
    visitor on a public tree URL gets the read-only tree (body.anon-tree
    un-hides the app chrome the signed-out gating above hides). Desktop:
    top bar; mobile: header + drawer. Landing stays hidden (JS). ---- */
-body.signed-out.anon-tree main{display:block}
+/* v61 — anon main must stay the tree-open FLEX column: display:block here
+   (specificity 0,2,2) beat body.tree-open main{display:flex} (0,1,2), so
+   #treeView/#viewport flex:1 got no height and the canvas collapsed to
+   nothing while banner/stats/tabs rendered (Ahmed live check 2026-12-13).
+   anon-tree only exists while a public tree is open, so flex is exact. */
+body.signed-out.anon-tree main{display:flex;flex-direction:column}
 @media (max-width:1023px){
   body.signed-out.anon-tree header#header{display:flex !important}
   body.signed-out.anon-tree #drawer{display:block !important}
@@ -1647,7 +1652,7 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
       <h2>بيانات على جهازك</h2>
       <p>يحفظ الموقع على جهازك (localStorage) تفضيلات بسيطة: المظهر (فاتح/داكن)، اللغة، والشجرة الحالية حتى ترجع لها عند فتح الموقع. لا تُرسل هذه التفضيلات لأي جهة.</p>
       <h2>تحكمك في بياناتك</h2>
-      <p>تقدر تعدّل أو تحذف أي شخص أضفته في أي وقت من داخل الموقع. وتقدر تحذف شجرة كاملة أو حسابك وبياناتك بالكامل من داخل الموقع (إدارة الحساب ← حذف الحساب)، أو راسل صاحب الموقع على <a href="mailto:ahmed0soliman6@gmail.com" dir="ltr">ahmed0soliman6@gmail.com</a>. البيانات التي تدخلها عن أشخاص آخرين مسؤوليتك أنت، فاحرص على إدخالها بموافقتهم ومراعاة خصوصيتهم.</p>
+      <p>تقدر تعدّل أو تحذف أي شخص أضفته في أي وقت من داخل الموقع. وتقدر تحذف شجرة كاملة أو حسابك وبياناتك بالكامل من داخل الموقع (إدارة الحساب ← حذف الحساب)، أو راسل صاحب الموقع على البريد الإلكتروني <a href="mailto:ahmed0soliman6@gmail.com" dir="ltr">ahmed0soliman6@gmail.com</a> أو عبر <a href="https://wa.me/Ahmed0soliman" target="_blank" rel="noopener">واتساب</a>. البيانات التي تدخلها عن أشخاص آخرين مسؤوليتك أنت، فاحرص على إدخالها بموافقتهم ومراعاة خصوصيتهم.</p>
       <h2>الأمان</h2>
       <p>الوصول إلى البيانات محكوم بقواعد أمان صارمة وبأدوار المشاركة، وتسجيل الدخول مطلوب لفتح أي شجرة خاصة؛ العامة وحدها تُفتح من رابطها من غير تسجيل، بوضع المشاهدة فقط.</p>
     </div>
@@ -1664,7 +1669,7 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
       <h2>Data on your device</h2>
       <p>The site stores simple preferences on your device (localStorage): theme (light/dark), language, and your current tree so you return to it when you reopen the site. These preferences are not sent anywhere.</p>
       <h2>Your control</h2>
-      <p>You can edit or delete anyone you added at any time inside the site. You can delete a whole tree, or your account and its data entirely, from inside the site (Manage account → Delete account), or contact the site owner at <a href="mailto:ahmed0soliman6@gmail.com">ahmed0soliman6@gmail.com</a>. Data you enter about other people is your responsibility, so please enter it with their consent and respect for their privacy.</p>
+      <p>You can edit or delete anyone you added at any time inside the site. You can delete a whole tree, or your account and its data entirely, from inside the site (Manage account → Delete account), or contact the site owner by email at <a href="mailto:ahmed0soliman6@gmail.com">ahmed0soliman6@gmail.com</a> or on <a href="https://wa.me/Ahmed0soliman" target="_blank" rel="noopener">WhatsApp</a>. Data you enter about other people is your responsibility, so please enter it with their consent and respect for their privacy.</p>
       <h2>Security</h2>
       <p>Access to the data is governed by strict security rules and the sharing roles, and sign-in is required to open any private tree; only public trees open from their link without sign-in, in view-only mode.</p>
     </div>
