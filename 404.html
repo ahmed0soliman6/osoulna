@@ -934,6 +934,31 @@ body.signed-out header{display:none !important}
 body.signed-out #drawer,body.signed-out #drawerBackdrop{display:none !important}
 body.signed-out main{display:none}
 body.signed-out footer:not(.lz-footer){display:none}
+/* ---- v60 — public tree WITHOUT sign-in (Ahmed 2026-12-13): a signed-out
+   visitor on a public tree URL gets the read-only tree (body.anon-tree
+   un-hides the app chrome the signed-out gating above hides). Desktop:
+   top bar; mobile: header + drawer. Landing stays hidden (JS). ---- */
+body.signed-out.anon-tree main{display:block}
+@media (max-width:1023px){
+  body.signed-out.anon-tree header#header{display:flex !important}
+  body.signed-out.anon-tree #drawer{display:block !important}
+  body.signed-out.anon-tree #drawerBackdrop.show{display:block !important}
+}
+@media (min-width:1024px){
+  body.signed-out.anon-tree #topbar{display:flex !important}
+}
+#anonBanner{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:#fef3c7;border:1px solid #e8a33d;color:#7c4a03;border-radius:16px;padding:10px 14px;margin-bottom:12px;font-weight:700}
+html[data-theme="dark"] #anonBanner{background:#2a2118;border-color:#e8a33d;color:#fcd34d}
+#anonBanner button{padding:8px 16px;font-size:14px}
+/* v60 — account + delete-tree modals share the modal look */
+#accountModal,#deleteTreeModal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
+#accountModal.open,#deleteTreeModal.open{display:flex}
+#accountModal .box,#deleteTreeModal .box{background:var(--card);border:1px solid var(--border);border-radius:32px;box-shadow:var(--shadow);padding:22px;width:520px;max-width:96vw;max-height:92vh;max-height:min(92vh,calc(100dvh - 32px));overflow:auto}
+#accountModal label,#deleteTreeModal label{display:block;margin:10px 0 4px;font-weight:700}
+#accountModal input,#deleteTreeModal input{width:100%;padding:10px 16px;border:1px solid var(--border);border-radius:50px;background:var(--input);color:var(--text);box-shadow:var(--inputshadow)}
+.popmenu button.danger-item{color:var(--danger)}
+.danger-zone{border:1px solid var(--danger);border-radius:20px;padding:14px;margin-top:18px}
+button:disabled{opacity:.45;cursor:not-allowed}
 /* ---- demo banner (in-memory demo tree) ---- */
 #demoBanner{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:#fef3c7;border:1px solid #e8a33d;color:#7c4a03;border-radius:16px;padding:10px 14px;margin-bottom:12px;font-weight:700}
 html[data-theme="dark"] #demoBanner{background:#2a2118;border-color:#e8a33d;color:#fcd34d}
@@ -1434,6 +1459,7 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
 
   <section id="treeView" style="display:none">
     <div id="demoBanner"><span data-i18n="demoBanner">⚠️ شجرة نموذجية للتجربة: أضف وعدّل واحذف كما تشاء، فلا شيء يُحفظ.</span><button type="button" data-signin data-i18n="demoStart">ابدأ شجرتك</button><button type="button" class="ghost" data-exit-demo data-i18n="demoClose">إغلاق التجربة</button></div>
+    <div id="anonBanner"><span>أنت تشاهد شجرة عامة بوضع العرض فقط — أرقام الهواتف والقصص مخفية.</span><button type="button" data-signin>سجّل دخولك لتصنع شجرتك</button></div>
     <div class="stats" id="stats"></div>
     <div class="toolbar">
       <button id="layoutBtn" class="ghost tb-btn tb-tree-only" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg> <span class="tb-lbl">ترتيب تلقائي</span></button>
@@ -1608,37 +1634,37 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
     <button type="button" id="privacyBackBtn" class="ghost privacy-back">← رجوع</button>
     <div class="privacy-ar" dir="rtl" lang="ar">
       <h1>سياسة الخصوصية — أصولنا</h1>
-      <p class="privacy-updated">آخر تحديث: 11 ديسمبر 2026 · الموقع: osoulna.vercel.app</p>
+      <p class="privacy-updated">آخر تحديث: 13 ديسمبر 2026 · الموقع: osoulna.vercel.app</p>
       <p>أصولنا منصة لصنع شجرة العائلة وتوثيقها. هذه الصفحة تشرح ببساطة ما الذي يُجمع، وأين يُحفظ، ومن يقدر يشوفه.</p>
       <h2>ما الذي نجمعه</h2>
       <p>تسجيل الدخول يكون بحساب جوجل عبر Firebase Authentication، ونحصل منه على الاسم والبريد الإلكتروني وصورة الملف الشخصي. وبيانات الشجرة التي تدخلها بنفسك — الأسماء والتواريخ وأرقام الهواتف وقصص الحياة والعلاقات بين الأشخاص — تُحفظ في Firebase Firestore على خوادم Google Cloud.</p>
       <h2>من يقدر يشوف شجرتك</h2>
-      <p>الشجرة خاصة افتراضيًا ولا يراها غيرك. أنت وحدك من يتحكم في المشاركة: روابط الأدوار (مشاهد / مساهم / محرر) تمنح من يفتحها الصلاحية التي اخترتها، وخيار «شجرة عامة» يجعل أي مستخدم مسجّل دخوله ومعه الرابط قادرًا على المشاهدة فقط. يمكنك حذف رابط الدور أو إيقاف الخيار العام في أي وقت، وإزالة أي عضو من قائمة الأعضاء.</p>
+      <p>الشجرة خاصة افتراضيًا ولا يراها غيرك. أنت وحدك من يتحكم في المشاركة: روابط الأدوار (مشاهد / مساهم / محرر) تمنح من يفتحها الصلاحية التي اخترتها، وخيار «شجرة عامة» يجعل أي شخص معه الرابط قادرًا على المشاهدة فقط من غير تسجيل دخول، مع إخفاء أرقام الهواتف وقصص الحياة عن الزوار غير المسجّلين. روابط الأدوار تحمل مفاتيح سرية عشوائية، فعاملها ككلمات سر. يمكنك حذف رابط الدور أو إيقاف الخيار العام في أي وقت، وإزالة أي عضو من قائمة الأعضاء.</p>
       <h2>لا بيع ولا إعلانات ولا تتبّع</h2>
       <p>لا نبيع بياناتك، ولا نعرض إعلانات، ولا نستخدم أدوات تتبّع أو تحليلات من طرف ثالث، بخلاف تشغيل Firebase نفسه اللازم لعمل الموقع.</p>
       <h2>بيانات على جهازك</h2>
       <p>يحفظ الموقع على جهازك (localStorage) تفضيلات بسيطة: المظهر (فاتح/داكن)، اللغة، والشجرة الحالية حتى ترجع لها عند فتح الموقع. لا تُرسل هذه التفضيلات لأي جهة.</p>
       <h2>تحكمك في بياناتك</h2>
-      <p>تقدر تعدّل أو تحذف أي شخص أضفته في أي وقت من داخل الموقع. ولحذف حسابك وبياناتك بالكامل، راسل صاحب الموقع على <span dir="ltr">ahmed0soliman6@gmail.com</span>. البيانات التي تدخلها عن أشخاص آخرين مسؤوليتك أنت، فاحرص على إدخالها بموافقتهم ومراعاة خصوصيتهم.</p>
+      <p>تقدر تعدّل أو تحذف أي شخص أضفته في أي وقت من داخل الموقع. وتقدر تحذف شجرة كاملة أو حسابك وبياناتك بالكامل من داخل الموقع (إدارة الحساب ← حذف الحساب)، أو راسل صاحب الموقع على <span dir="ltr">ahmed0soliman6@gmail.com</span>. البيانات التي تدخلها عن أشخاص آخرين مسؤوليتك أنت، فاحرص على إدخالها بموافقتهم ومراعاة خصوصيتهم.</p>
       <h2>الأمان</h2>
-      <p>الوصول إلى البيانات محكوم بقواعد أمان Firestore وبأدوار المشاركة، وتسجيل الدخول مطلوب لفتح أي شجرة — حتى العامة منها.</p>
+      <p>الوصول إلى البيانات محكوم بقواعد أمان Firestore وبأدوار المشاركة، وتسجيل الدخول مطلوب لفتح أي شجرة خاصة؛ العامة وحدها تُفتح من رابطها من غير تسجيل، بوضع المشاهدة فقط.</p>
     </div>
     <div class="privacy-en" dir="ltr" lang="en">
       <h1>Privacy Policy — Osoulna</h1>
-      <p class="privacy-updated">Last updated: 11 December 2026 · Site: osoulna.vercel.app</p>
+      <p class="privacy-updated">Last updated: 13 December 2026 · Site: osoulna.vercel.app</p>
       <p>Osoulna is a platform for building and documenting your family tree. This page explains, in plain terms, what is collected, where it is stored, and who can see it.</p>
       <h2>What we collect</h2>
       <p>You sign in with a Google account through Firebase Authentication, which gives us your name, email address, and profile photo. The family-tree data you enter yourself — names, dates, phone numbers, life stories, and relationships — is stored in Firebase Firestore on Google Cloud servers.</p>
       <h2>Who can see your tree</h2>
-      <p>Trees are private by default; only you can see yours. You alone control sharing: role links (viewer / contributor / editor) grant whoever opens them the role you chose, and the “public tree” option lets any signed-in user who has the link view it (view only). You can delete a role link, turn the public option off, or remove any member at any time.</p>
+      <p>Trees are private by default; only you can see yours. You alone control sharing: role links (viewer / contributor / editor) grant whoever opens them the role you chose, and the “public tree” option lets anyone who has the link view it (view only) without signing in, with phone numbers and life stories hidden from signed-out visitors. Role links carry random secret keys, so treat them like passwords. You can delete a role link, turn the public option off, or remove any member at any time.</p>
       <h2>No selling, no ads, no tracking</h2>
       <p>We do not sell your data, show ads, or use third-party tracking or analytics, beyond Firebase's own operation needed to run the site.</p>
       <h2>Data on your device</h2>
       <p>The site stores simple preferences on your device (localStorage): theme (light/dark), language, and your current tree so you return to it when you reopen the site. These preferences are not sent anywhere.</p>
       <h2>Your control</h2>
-      <p>You can edit or delete anyone you added at any time inside the site. To delete your account and its data entirely, contact the site owner at ahmed0soliman6@gmail.com. Data you enter about other people is your responsibility, so please enter it with their consent and respect for their privacy.</p>
+      <p>You can edit or delete anyone you added at any time inside the site. You can delete a whole tree, or your account and its data entirely, from inside the site (Manage account → Delete account), or contact the site owner at ahmed0soliman6@gmail.com. Data you enter about other people is your responsibility, so please enter it with their consent and respect for their privacy.</p>
       <h2>Security</h2>
-      <p>Access to the data is governed by Firestore security rules and the sharing roles, and sign-in is required to open any tree — including public ones.</p>
+      <p>Access to the data is governed by Firestore security rules and the sharing roles, and sign-in is required to open any private tree; only public trees open from their link without sign-in, in view-only mode.</p>
     </div>
   </div>
 </div>
@@ -1698,12 +1724,12 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
 
 <div id="shareModal"><div class="box">
   <h2>مشاركة الشجرة</h2>
-  <p style="color:var(--muted)">اختر دور الرابط — الافتراضي مشاهد فقط. الصلاحية تُمنح من سجل الأعضاء، والرابط وحده لا يكفي.</p>
+  <p style="color:var(--muted)">اختر دور الرابط — الافتراضي مشاهد فقط. كل رابط فيه مفتاح سري عشوائي: عامله ككلمة سر، ولا تنشره إلا لمن تريد دعوته. حذف الرابط يوقف المفتاح فوراً.</p>
   <label>دور الرابط</label>
   <div id="shareRoles">
     <label class="roleopt"><input type="radio" name="shareRole" value="viewer" checked> <span><b>مشاهد</b> — قراءة فقط</span></label>
     <label class="roleopt"><input type="radio" name="shareRole" value="editor"> <span><b>محرر</b> — يضيف ويعدّل ويحذف مباشرة</span></label>
-    <label class="roleopt"><input type="radio" name="shareRole" value="contributor"> <span><b>مساهم</b> — يقترح إضافات وتعديلات يوافق عليها المالك قبل أن تظهر</span></label>
+    <label class="roleopt"><input type="radio" name="shareRole" value="contributor"> <span><b>مساهم</b> — يقترح إضافات وتعديلات وحذفاً يوافق عليها المالك قبل أن تظهر</span></label>
   </div>
   <label>رابط المشاركة</label>
   <!-- v37 (E) — the share link is deletable per role (Ahmed 18:02):
@@ -1714,7 +1740,7 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
        link" path. Deleting stops NEW joins only — member docs and the
        public toggle are untouched. -->
   <div style="display:flex;gap:8px"><input id="shareLink" readonly dir="ltr" style="flex:1"><button type="button" id="copyLinkBtn">نسخ الرابط</button><button type="button" id="deleteLinkBtn" class="ghost" style="display:none">حذف الرابط</button></div>
-  <label class="inline" style="align-items:center;gap:8px;margin-top:14px"><input type="checkbox" id="sharePublic" style="width:auto"> شجرة عامة — أي مسجّل دخول يقدر يشوفها (مشاهد فقط)</label>
+  <label class="inline" style="align-items:center;gap:8px;margin-top:14px"><input type="checkbox" id="sharePublic" style="width:auto"> شجرة عامة — أي شخص معه الرابط يقدر يشوفها من غير تسجيل دخول (مشاهد فقط، وبدون أرقام الهواتف والقصص)</label>
   <h3 style="margin:16px 0 8px">الأعضاء</h3>
   <div id="membersList"></div>
   <!-- v37 (D) — the add-by-UID row is GONE (Ahmed 18:02 «احذف معرّف
@@ -1750,6 +1776,39 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
   <div style="display:flex;gap:8px;margin-top:14px"><button type="button" id="closeSuggBtn" class="ghost">إغلاق</button></div>
 </div></div>
 
+<!-- v60 — in-site account page (Ahmed 2026-12-13: «زر اداره الحساب بيفتح
+     حساب جوجل نفسه عاوز يفتح صفحه حساب داخل الموقع حيث يمكن تغير الاسم
+     وحذف الحساب»): photo, editable display name, read-only email, and a
+     red delete-account zone (type «حذف حسابي» + Google re-auth). -->
+<div id="accountModal"><div class="box">
+  <h2>إدارة الحساب</h2>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:10px">
+    <span class="acct-photo" id="acctModalPhoto" style="width:56px;height:56px;font-size:24px"></span>
+    <div><div id="acctModalName" style="font-weight:800;font-size:17px"></div><div id="acctModalEmail" dir="ltr" style="color:var(--muted);font-size:13px"></div></div>
+  </div>
+  <label>الاسم الظاهر</label>
+  <div style="display:flex;gap:8px"><input id="acctNameInput" style="flex:1" maxlength="80"><button type="button" id="acctSaveNameBtn">حفظ الاسم</button></div>
+  <p style="color:var(--muted);font-size:13px;margin:8px 0 0">يظهر هذا الاسم في قوائم الأعضاء عند أصحاب الأشجار التي أنت عضو فيها. البريد الإلكتروني لا يمكن تغييره من هنا.</p>
+  <div class="danger-zone">
+    <h3 style="margin:0 0 6px;color:var(--danger)">حذف الحساب</h3>
+    <p style="color:var(--muted);font-size:13px;margin:0">سيُحذف حسابك نهائياً مع كل أشجارك وكل أفرادها وأعضائها، وعضوياتك في أشجار الآخرين واقتراحاتك المعلّقة. لا يمكن التراجع عن هذا أبداً.</p>
+    <label>اكتب «حذف حسابي» للتأكيد</label>
+    <input id="acctDeleteInput" autocomplete="off">
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button type="button" id="acctDeleteBtn" class="danger" disabled>حذف حسابي نهائياً</button></div>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:14px"><button type="button" id="closeAccountBtn" class="ghost">إغلاق</button></div>
+</div></div>
+
+<!-- v60 — delete tree (HARD delete, Ahmed 2026-12-13 chose it over a
+     30-day trash): type the exact tree name to enable the button. -->
+<div id="deleteTreeModal"><div class="box">
+  <h2 style="color:var(--danger)">حذف الشجرة نهائياً</h2>
+  <p id="deleteTreeMsg" style="color:var(--text);margin:10px 0 0"></p>
+  <label>اكتب اسم الشجرة بالضبط للتأكيد</label>
+  <input id="deleteTreeInput" autocomplete="off">
+  <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button type="button" id="deleteTreeBtn" class="danger" disabled>حذف نهائي</button><button type="button" id="cancelDeleteTreeBtn" class="ghost">إلغاء</button></div>
+</div></div>
+
 <div id="guideModal"><div class="box">
   <h2>دليل الاستخدام</h2>
   <p style="color:var(--muted);line-height:1.9">
@@ -1768,8 +1827,8 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
      element is deleted, the landing .lz-footer above is untouched. -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, where, onSnapshot, serverTimestamp, arrayUnion, arrayRemove, deleteField } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged, updateProfile, reauthenticateWithPopup, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, where, onSnapshot, serverTimestamp, arrayUnion, arrayRemove, deleteField, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCCsVnguR-XNC1fM_jnRizAPFyQNPH7uU4",
@@ -1786,7 +1845,7 @@ catch(e){ showError("تعذر تهيئة Firebase: " + e.message); }
 
 const $ = id => document.getElementById(id);
 function showError(m){ m=trErr(m); const b=$("errorBox"); if(b){ b.style.display="block"; b.textContent=m; } const lz=$("lzError"); if(lz){ lz.style.display="block"; lz.textContent=m; } }
-function clearError(){ $("errorBox").style.display="none"; const lz=$("lzError"); if(lz) lz.style.display="none"; }
+function clearError(){ const b=$("errorBox"); b.style.display="none"; b.textContent=""; const lz=$("lzError"); if(lz){ lz.style.display="none"; lz.textContent=""; } }
 
 let lang = "ar";
 try{ const s=localStorage.getItem("osoulna_lang"); if(s==="en"||s==="ar") lang=s; }catch(e){}
@@ -1848,6 +1907,8 @@ const ERR_EN = {
   "لم يكتمل تسجيل الدخول: أكملت الدخول في جوجل لكن تأكيد الدخول لم يصل إلى الموقع. اضغط «ابدأ مجاناً» مرة أخرى لإعادة المحاولة.":"Sign-in did not complete: you finished signing in with Google, but the confirmation never reached the site. Tap “Start free” again to retry.",
   "تعذّر إكمال تسجيل الدخول. اضغط «ابدأ مجاناً» مرة أخرى لإعادة المحاولة.":"Could not complete the sign-in. Tap “Start free” again to retry.",
   "سجّل دخولك بجوجل لفتح هذه الشجرة.":"Sign in with Google to open this tree.",
+  "هذه الشجرة خاصة — سجّل دخولك بجوجل لفتحها إن كان لديك صلاحية.":"This tree is private — sign in with Google to open it if you have access.",
+  "رابط الدعوة غير صالح أو تم إيقافه — اطلب رابطاً جديداً من مالك الشجرة.":"This invite link is invalid or has been turned off — ask the tree owner for a new link.",
   "هذه الشجرة خاصة.":"This tree is private.",
   "الشجرة غير موجودة.":"This tree does not exist.",
   "هذه الشجرة خاصة — لديك دعوة، لكن يحتاج المالك إضافتك من قائمة الأعضاء في نافذة المشاركة.":"This tree is private — you have an invite, but the owner needs to add you from the members list in the share window.",
@@ -1938,7 +1999,7 @@ function renderAvatar(){
   $("acctPhoto").innerHTML = user.photoURL ? `<img src="${esc(user.photoURL)}" alt="">` : esc(init);
 }
 $("avatarBtn").onclick=e=>{ e.stopPropagation(); $("themeMenu").classList.remove("open"); $("acctMenu").classList.toggle("open"); };
-$("manageAcctBtn").onclick=()=>{ window.open("https://myaccount.google.com","_blank"); closeAcctMenu(); };
+$("manageAcctBtn").onclick=()=>{ closeAcctMenu(); openAccountModal(); };
 $("logoutBtn2").onclick=()=>{ closeAcctMenu(); signOut(auth); };
 document.addEventListener("click", e=>{
   if(!$("themeWrap").contains(e.target)) $("themeMenu").classList.remove("open");
@@ -1953,8 +2014,8 @@ document.addEventListener("click", e=>{
 document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ if($("confirmModal") && $("confirmModal").classList.contains("open")) closeConfirm(false); $("themeMenu").classList.remove("open"); const m=$("lzThemeMenu"); if(m) m.classList.remove("open"); closeAcctMenu(); $("exportMenu").classList.remove("open"); document.querySelectorAll("#treeList .popmenu.open").forEach(x=>x.classList.remove("open")); } });
 
 // drawer (menu)
-function openDrawer(){ $("drawer").classList.add("open"); $("drawerBackdrop").style.display="block"; }
-function closeDrawer(){ $("drawer").classList.remove("open"); $("drawerBackdrop").style.display="none"; }
+function openDrawer(){ $("drawer").classList.add("open"); const bd=$("drawerBackdrop"); bd.style.display="block"; bd.classList.add("show"); }
+function closeDrawer(){ $("drawer").classList.remove("open"); const bd=$("drawerBackdrop"); bd.style.display="none"; bd.classList.remove("show"); }
 $("menuBtn").onclick=openDrawer;
 $("drawerClose").onclick=closeDrawer;
 $("drawerBackdrop").onclick=closeDrawer;
@@ -2224,11 +2285,13 @@ document.addEventListener("pointerdown", (e)=>{
 let user=null, trees=[], persons=[], currentTree=null, selectedId=null;
 // sharing roles (server-enforced by Firestore rules; the link alone grants nothing)
 let accessRole=null; // 'owner' | 'editor' | 'contributor' | 'viewer'
+let anonMode=false; // v60 — signed-out visitor viewing a PUBLIC tree (read-only, phone/story hidden)
 let suggestions=[];
 let openingId=null;
 const linkParams=new URLSearchParams(location.search);
 const linkTreeId=linkParams.get("tree");
 const linkRoleParam=["viewer","editor","contributor"].includes(linkParams.get("role")) ? linkParams.get("role") : "viewer";
+const linkKeyParam=linkParams.get("k")||null; // v60 — secret invite key in the share link
 // v41 — named-URL route parsed at load (see the v41 routing block before
 // openSharedTree): /tree/<slug>-<fullId>, /branches/..., /generation/...,
 // bare /tree, /branches, /generation, /trees, / and unknown paths.
@@ -2745,6 +2808,7 @@ const DEMO_PERSONS=[
   {id:"d14",firstName:"سلمى",familyName:"القاضي",gender:"أنثى",birthDate:"2003-01-01",deathDate:null,alive:true,phone:"",story:"",fatherId:"d8",motherId:null,spouseId:null,x:null,y:null,branchColor:null}
 ];
 function openDemo(){
+  if(anonMode){ exitAnonState(); if(unsubPersons){unsubPersons();unsubPersons=null;} }
   demoMode=true;
   currentTree={id:"demo",name:"القاضي"};
   accessRole="owner";
@@ -2791,6 +2855,10 @@ if(auth) onAuthStateChanged(auth, u=>{
     // identity block empty when signed in.
     $("authArea").innerHTML = "";
     if(demoMode) exitDemo(false);
+    // v60 — an anon public-tree visitor who signs in (CTA banner) leaves
+    // anon mode; routing below reopens the tree under their real role.
+    if(anonMode){ exitAnonState(); if(unsubPersons){unsubPersons();unsubPersons=null;} currentTree=null; persons=[]; accessRole=null; }
+    openingId=null; // v60 — an in-flight anon attempt must not block signed-in routing (it bails on the user guard)
     renderAvatar(); $("landing").style.display="none"; document.body.classList.remove("signed-out"); $("treesView").style.display="block";
     syncTopbar();
     healMyMemberProfile();
@@ -2866,7 +2934,11 @@ if(auth) onAuthStateChanged(auth, u=>{
     if(namedRoute.kind==="privacy" && !wasSignedIn) showPrivacy(); // v54 — signed-out /privacy
     else if(namedRoute.kind==="view" && namedRoute.treeId==="demo" && !wasSignedIn) openDemo();
     else if(wasSignedIn) syncListUrl(true);
-    else if(linkTreeId || namedRoute.kind==="view") showError("سجّل دخولك بجوجل لفتح هذه الشجرة.");
+    // v60 — signed-out on a tree link: public trees open read-only with
+    // no sign-in; private ones land on the landing with a prompt.
+    else if(linkTreeId) openPublicTreeAnon(linkTreeId);
+    else if(namedRoute.kind==="view" && namedRoute.treeId){ pendingView=namedRoute.view; openPublicTreeAnon(namedRoute.treeId); }
+    else if(namedRoute.kind==="view") showError("سجّل دخولك بجوجل لفتح هذه الشجرة.");
   }
 });
 
@@ -2984,7 +3056,7 @@ function renderTrees(){
       </div>
       <div class="popmenu" data-popmenu="${t.id}">
         <button type="button" data-open="${t.id}">فتح الشجرة</button>
-        ${canRename?`<button type="button" data-rename="${t.id}">إعادة تسمية</button>`:""}
+        ${canRename?`<button type="button" data-rename="${t.id}">إعادة تسمية</button><button type="button" class="danger-item" data-deltree="${t.id}">حذف الشجرة</button>`:""}
       </div>
     </article>`;
   }).join("") + `</div>`;
@@ -3007,6 +3079,12 @@ function renderTrees(){
     el.querySelectorAll(".popmenu.open").forEach(m=>m.classList.remove("open"));
     const nameEl=el.querySelector(`[data-name="${t.id}"]`);
     if(nameEl) startTreeRename(nameEl, t);
+  }));
+  el.querySelectorAll("[data-deltree]").forEach(b=>b.addEventListener("click",ev=>{
+    ev.stopPropagation();
+    const t=trees.find(x=>x.id===b.dataset.deltree); if(!t) return;
+    el.querySelectorAll(".popmenu.open").forEach(m=>m.classList.remove("open"));
+    openDeleteTreeModal(t);
   }));
   el.querySelectorAll(".tc-name.can-rename").forEach(nameEl=>{
     nameEl.addEventListener("click",ev=>{
@@ -3122,9 +3200,13 @@ function currentRoleParam(){
   const r=new URLSearchParams(location.search).get("role");
   return ["viewer","editor","contributor"].includes(r) ? r : null;
 }
-function treeUrlFor(tree, view, role){
+function currentKeyParam(){
+  return new URLSearchParams(location.search).get("k") || null;
+}
+function treeUrlFor(tree, view, role, key){
   const u=`${location.origin}${treePathFor(tree, view||"tree")}`;
-  return role ? `${u}?role=${role}` : u;
+  if(!role) return u;
+  return key ? `${u}?role=${role}&k=${encodeURIComponent(key)}` : `${u}?role=${role}`;
 }
 function parseRoute(){
   const base=siteBase();
@@ -3155,6 +3237,9 @@ function applyPendingView(){
 function syncTreeUrl(view, replace){
   if(!currentTree || demoMode) return;
   const role=currentRoleParam();
+  // v60 — the invite key (k) is NEVER kept in the address bar after the
+  // tree opens: redemption already happened, and a secret key should not
+  // sit in history/screenshots. Role stays (v46 session-cap semantics).
   const url=treePathFor(currentTree, view||viewMode)+(role?`?role=${role}`:"");
   try{ if(replace) history.replaceState(null,"",url); else history.pushState(null,"",url); }catch(e){}
 }
@@ -3173,7 +3258,7 @@ function syncListUrl(replace){
 // private-tree error as a ?tree= link the user cannot open.
 async function openNamedTree(treeId, role){
   if(treeId==="demo"){ openDemo(); return; }
-  if(!user){ showError("سجّل دخولك بجوجل لفتح هذه الشجرة."); return; }
+  if(!user){ openPublicTreeAnon(treeId); return; } // v60 — public trees open signed-out
   openSharedTree(treeId, role||linkRoleParam, undefined, currentRoleParam());
 }
 // Route the CURRENT location (load-time routing in the auth handler calls
@@ -3189,7 +3274,11 @@ async function routeFromLocation(){
   const lp=new URLSearchParams(location.search);
   const tid=lp.get("tree");
   const role=["viewer","editor","contributor"].includes(lp.get("role"))?lp.get("role"):"viewer";
-  if(tid){ if(!currentTree||currentTree.id!==tid) openSharedTree(tid, role, false, currentRoleParam()); return; }
+  if(tid){
+    if(!user){ openPublicTreeAnon(tid); return; } // v60
+    if(!currentTree||currentTree.id!==tid) openSharedTree(tid, role, false, currentRoleParam());
+    return;
+  }
   const r=parseRoute();
   if(r.kind==="list"){ if(currentTree) goHome(true); return; }
   if(r.treeId){
@@ -3250,6 +3339,60 @@ if(namedRoute.kind==="privacy") showPrivacy();
 // UPGRADE it when the link role outranks the saved role (viewer <
 // contributor < editor); a lower-role link NEVER downgrades a higher saved
 // role; (3) only then load the tree + persons under the (possibly new) role.
+// v60 — PUBLIC tree without sign-in (Ahmed 2026-12-13): a signed-out
+// visitor on a public tree's named URL gets the read-only tree
+// (الشجرة/الفروع/الأجيال + search + detail panel) with phone/story
+// HIDDEN in the UI (Ahmed chose UI-hide now; full field-level hiding
+// comes with the Supabase migration — Firestore rules cannot redact
+// fields). No tools/export/share/edit affordances; a sign-in CTA
+// banner shows instead. Private/missing tree: landing + generic
+// prompt, no data and no existence leak. Rules allow unauthenticated
+// get of a public tree doc + persons of public trees only.
+function exitAnonState(){
+  if(!anonMode) return;
+  anonMode=false;
+  document.body.classList.remove("anon-tree");
+  const b=$("anonBanner"); if(b) b.style.display="none";
+  $("allTreesLabel").textContent="كل الأشجار";
+}
+async function openPublicTreeAnon(id){
+  if(user || demoMode || !id || id==="demo") return;
+  if(openingId===id || (anonMode && currentTree && currentTree.id===id)) return;
+  openingId=id;
+  try{
+    let snap=null;
+    try{ snap=await getDoc(doc(db,"trees",id)); }catch(e){ snap=null; }
+    if(user) return; // signed in meanwhile — signed-in routing owns it
+    if(!snap || !snap.exists() || snap.data().public!==true){
+      exitAnonState();
+      currentTree=null; persons=[]; accessRole=null;
+      if(unsubPersons){ unsubPersons(); unsubPersons=null; }
+      $("treeView").style.display="none"; $("treesView").style.display="none";
+      $("landing").style.display="block"; document.body.classList.add("signed-out");
+      syncTopbar();
+      showError("هذه الشجرة خاصة — سجّل دخولك بجوجل لفتحها إن كان لديك صلاحية.");
+      return;
+    }
+    const tree={id:snap.id, ...snap.data()};
+    anonMode=true; accessRole="viewer"; currentTree=tree;
+    clearUndo(); clearError();
+    document.body.classList.add("signed-out","anon-tree");
+    $("landing").style.display="none"; $("treesView").style.display="none"; $("treeView").style.display="";
+    $("anonBanner").style.display="flex";
+    $("demoBanner").style.display="none";
+    $("allTreesLabel").textContent="الصفحة الرئيسية";
+    setTreeName(tree.name);
+    if(unsubPersons) unsubPersons();
+    unsubPersons=onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap2=>onPersonsSnapshot(snap2), err=>{ if(anonMode) showError("تعذر قراءة الأشخاص: "+err.message); });
+    needFit=true;
+    applyRoleUI();
+    syncTopbar();
+    setView("tree",{fromRoute:true});
+    applyPendingView();
+    syncTreeUrl(viewMode,true);
+  } finally { openingId=null; }
+}
+
 async function openSharedTree(id, requestedRole, silent, linkRole){
   requestedRole = requestedRole || "viewer";
   if(openingId===id || (currentTree && currentTree.id===id)) return;
@@ -3273,47 +3416,44 @@ async function openSharedTree(id, requestedRole, silent, linkRole){
     // branch can run, and the "you have an invite" error text below
     // never shows for a blocked user either.
     const isBlocked = Array.isArray(tree.blockedUids) && tree.blockedUids.includes(user.uid);
-    let role=null, hadInvite=false, memberRole=null, invToken=null;
+    let role=null, memberRole=null;
     try{
       const m = await getDoc(doc(db,"members", id+"_"+user.uid));
       if(m.exists()){ memberRole=m.data().role; role=memberRole; }
     }catch(e){}
-    if(!isBlocked){
-      try{
-        const inv = await getDoc(doc(db,"invites", id+"_"+requestedRole));
-        if(inv.exists()){ hadInvite=true; invToken=inv.data().token||null; }
-      }catch(e){}
-    }
-    if(memberRole==null && hadInvite){
+    // v60 — SECRET-KEY redemption: the link's k is presented as the
+    // member doc token and the Firestore rules compare it server-side
+    // against invites/{treeId}_{role}.token. The invite doc is NEVER
+    // read here (owner-only now) — a wrong/missing/rotated key simply
+    // fails the member write in the rules. Old links without k admit
+    // nobody new; existing members keep their role untouched.
+    const inviteKey = currentKeyParam() || linkKeyParam;
+    let redemptionFailed=false;
+    if(!isBlocked && inviteKey && memberRole==null){
       // First-time invitee: create the member record (ownerId from the
-      // tree doc, which the v31 rules let an invitee read) and load as
-      // the invited role — no "private tree" dead-end. Needs the v31
-      // rules (tree read while an invite exists); with the old rules
-      // this still fails at the tree read above, as before.
+      // tree doc, which the rules let an invitee read while an invite
+      // exists) and load as the invited role.
       try{
-        // v28 — write the joining user's name/email too, so the members
-        // list can show them instead of a raw UID (Ahmed 13:01).
-        await setDoc(doc(db,"members", id+"_"+user.uid), {treeId:id, ownerId:tree.ownerId||null, userId:user.uid, role:requestedRole, name:user.displayName||null, email:user.email||null, token:invToken, createdAt:serverTimestamp()});
+        await setDoc(doc(db,"members", id+"_"+user.uid), {treeId:id, ownerId:tree.ownerId||null, userId:user.uid, role:requestedRole, name:user.displayName||null, email:user.email||null, token:inviteKey, createdAt:serverTimestamp()});
         role = requestedRole;
-      }catch(e){ /* invite redemption needs the owner to add the member (rules) */ }
-    } else if(memberRole!=null && hadInvite && (ROLE_RANK[requestedRole]||0) > (ROLE_RANK[memberRole]||0)){
+      }catch(e){ redemptionFailed=true; }
+    } else if(!isBlocked && inviteKey && memberRole!=null && (ROLE_RANK[requestedRole]||0) > (ROLE_RANK[memberRole]||0)){
       // Existing member with a LOWER role opens a HIGHER-role link:
-      // upgrade the member doc (role + token). The v31 rules allow a
-      // member to update only role/token on their own doc when the token
-      // matches the invite doc for the new role; until the rules are
-      // republished this update is denied and the old role is kept.
+      // upgrade the member doc (role + token=key). The rules allow a
+      // member to update only role/token on their own doc when the key
+      // matches the invite doc for the new role.
       try{
-        await updateDoc(doc(db,"members", id+"_"+user.uid), {role:requestedRole, token:invToken});
+        await updateDoc(doc(db,"members", id+"_"+user.uid), {role:requestedRole, token:inviteKey});
         role = requestedRole;
-      }catch(e){ /* upgrade denied — keep the old role */ }
+      }catch(e){ redemptionFailed=true; /* upgrade denied — keep the old role */ }
     }
     // NOTE: a lower-role link never downgrades (an editor opening a
-    // viewer link stays an editor), and a higher-role link with no invite
-    // doc for it (the owner never created one) simply keeps the existing
-    // role — the upgrade can only happen with a real invite token.
+    // viewer link stays an editor; v46 caps the SESSION instead), and a
+    // higher-role link without the matching key simply keeps the
+    // existing role — upgrade only ever happens with the real key.
     if(!role && tree.public===true) role="viewer";
     if(!role){
-      fail(hadInvite ? "هذه الشجرة خاصة — لديك دعوة، لكن يحتاج المالك إضافتك من قائمة الأعضاء في نافذة المشاركة." : "هذه الشجرة خاصة.");
+      fail(redemptionFailed ? "رابط الدعوة غير صالح أو تم إيقافه — اطلب رابطاً جديداً من مالك الشجرة." : "هذه الشجرة خاصة.");
       return;
     }
     // v46 — SESSION ROLE CAP (Ahmed 2026-12-10: a contributor link let an
@@ -3360,7 +3500,17 @@ async function openSharedTree(id, requestedRole, silent, linkRole){
 }
 
 function applyRoleUI(){
-  $("exportBtn").style.display=""; $("htmlExportBtn").style.display="";
+  $("exportBtn").style.display=""; $("htmlExportBtn").style.display=""; $("waCardBtn").style.display="";
+  // v60 — anon public visitor: read-only, NO tools/export/share/edit.
+  if(anonMode){
+    $("shareBtn").style.display="none"; $("suggBtn").style.display="none";
+    $("exportBtn").style.display="none"; $("htmlExportBtn").style.display="none";
+    $("exportWrap").style.display="none"; $("waCardBtn").style.display="none";
+    $("addRootBtn").style.display="none"; $("layoutBtn").style.display="none";
+    $("undoBtn").style.display="none";
+    if(unsubSugg){ unsubSugg(); unsubSugg=null; } suggestions=[]; updateSuggCount();
+    return;
+  }
   // v24 — undo follows the same edit rights as auto-layout (demo: shown,
   // in-memory undo works there); the export menu button hides in demo mode
   $("undoBtn").style.display = (demoMode || accessRole==="owner" || accessRole==="editor") ? "" : "none";
@@ -3499,7 +3649,18 @@ async function rejectSuggestion(sg){
   try{ await updateDoc(doc(db,"suggestions",sg.id), {status:"rejected"}); }
   catch(e){ showError("تعذّر رفض الاقتراح: "+e.message); }
 }
-function goHome(fromRoute){ if(demoMode){ exitDemo(true); if(fromRoute!==true) syncListUrl(false); return; } const closedId=currentTree?currentTree.id:null; currentTree=null; persons=[]; accessRole=null; clearUndo(); pendingView=null; if(unsubPersons){unsubPersons();unsubPersons=null;} if(unsubSugg){unsubSugg();unsubSugg=null;} suggestions=[]; try{ localStorage.removeItem("osoulna_currentTree"); localStorage.removeItem("osoulna_currentRole"); }catch(e){} $("treeView").style.display="none"; $("treesView").style.display="block"; closePanel(); syncTopbar(); if(closedId) delete treePreviewCache[closedId]; renderTrees(); if(fromRoute!==true) syncListUrl(false); }
+function goHome(fromRoute){
+  if(anonMode){ // v60 — anon visitor goes back to the landing
+    exitAnonState(); currentTree=null; persons=[]; accessRole=null; clearUndo(); pendingView=null;
+    if(unsubPersons){unsubPersons();unsubPersons=null;}
+    closePanel(); closeDrawer();
+    $("treeView").style.display="none"; $("treesView").style.display="none";
+    $("landing").style.display="block"; document.body.classList.add("signed-out");
+    syncTopbar();
+    if(fromRoute!==true) syncListUrl(false);
+    return;
+  }
+  if(demoMode){ exitDemo(true); if(fromRoute!==true) syncListUrl(false); return; } const closedId=currentTree?currentTree.id:null; currentTree=null; persons=[]; accessRole=null; clearUndo(); pendingView=null; if(unsubPersons){unsubPersons();unsubPersons=null;} if(unsubSugg){unsubSugg();unsubSugg=null;} suggestions=[]; try{ localStorage.removeItem("osoulna_currentTree"); localStorage.removeItem("osoulna_currentRole"); }catch(e){} $("treeView").style.display="none"; $("treesView").style.display="block"; closePanel(); syncTopbar(); if(closedId) delete treePreviewCache[closedId]; renderTrees(); if(fromRoute!==true) syncListUrl(false); }
 // v53 — «كل الأشجار» closes the drawer before navigating (Ahmed 15:51:
 // «عند الضغط على كل الأشجار تظل القائمة الجانبيه ظاهره المفترض تختفي
 // وتظهر الصفحة»), like the view pills already did. Same fix audited
@@ -4510,16 +4671,16 @@ function selectPerson(id){
       <div class="ptile"><div class="tl"><span>الميلاد</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span></div><div class="tv">${esc(p.birthDate||"—")}</div></div>
       <div class="ptile"><div class="tl"><span>الوفاة</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span></div><div class="tv">${esc(p.deathDate||"—")}</div></div>
     </div>
-    <div class="row"><b>رقم الهاتف:</b> ${esc(p.phone||"—")}</div>
+    ${anonMode?"":`<div class="row"><b>رقم الهاتف:</b> ${esc(p.phone||"—")}</div>`}
     ${bcPanel?`<div class="row"><b>لون الفرع:</b> <span class="bswatch" style="background:${esc(bcPanel)}"></span>${esc(branchColorName(bcPanel))}</div>`:""}
-    <h3>قصة الحياة</h3><p class="story">${esc(p.story||"لم تتم إضافة قصة حياة بعد")}</p>
+    ${anonMode?"":`<h3>قصة الحياة</h3><p class="story">${esc(p.story||"لم تتم إضافة قصة حياة بعد")}</p>`}
     <h3>الأقارب</h3>
     ${relRow(father,"الوالد")}${relRow(mother,"الوالدة")}${relRow(spouse,"الزوج/الزوجة")}${kids.map(k=>relRow(k,k.gender==="أنثى"?"ابنة":"ابن")).join("")||""}
     ${!father && !mother && !spouse && !kids.length ? `<p style="color:var(--muted)">لا يوجد أقارب مسجلون بعد.</p>` : ""}
     ${(canEditPersons() || accessRole==="contributor") ? `<div class="pbtns">
       <button data-f="child">+ إضافة ابن</button><button data-f="father" class="ghost">+ إضافة أب</button><button data-f="spouse" class="ghost">+ إضافة زوج/زوجة</button>
       <button data-f="edit" class="ghost">تعديل</button>
-      ${canEditPersons() ? `<button data-f="del" class="danger">حذف</button>` : ""}
+      ${canEditPersons() ? `<button data-f="del" class="danger">حذف</button>` : accessRole==="contributor" ? `<button data-f="del" class="danger">اقتراح حذف</button>` : ""}
     </div>` : `<p style="color:var(--muted);font-size:12px;margin-top:14px">وضع العرض فقط.</p>`}`;
   $("panel").classList.add("open"); $("panelBackdrop").style.display="block";
   $("panel").querySelectorAll("[data-sel]").forEach(el=>el.onclick=()=>selectPerson(el.dataset.sel));
@@ -4658,6 +4819,19 @@ async function retroLinkSpouseChildren(partnerId, spouseId, spouseGender){
   }
 }
 async function deletePerson(p){
+  // v60 — contributor proposes deletion (Ahmed 2026-12-13): no direct
+  // delete; a delete-type suggestion goes to the owner, who approves or
+  // rejects it in «المراجعة» (approveSuggestion already handles delete:
+  // person removed + spouse/parent links nulled, same as direct delete).
+  if(!demoMode && accessRole==="contributor"){
+    if(!(await askConfirm("سيُرسل اقتراح حذف «"+fullName(p)+"» إلى مالك الشجرة، ولن يُحذف إلا بعد موافقته. هل تريد إرسال الاقتراح؟"))) return;
+    try{
+      await addDoc(collection(db,"suggestions"), {treeId:currentTree.id, ownerId:currentTree.ownerId||null, type:"delete", personId:p.id, targetId:p.id, relation:null, data:{firstName:p.firstName||"", familyName:p.familyName||"", gender:p.gender||null}, status:"pending", byUserId:user.uid, byEmail:user.email||"", createdAt:serverTimestamp()});
+      closePanel();
+      alert("تم إرسال اقتراح الحذف إلى مالك الشجرة للموافقة عليه.");
+    }catch(err){ showError("تعذّر إرسال اقتراح الحذف: "+err.message); }
+    return;
+  }
   if(!canEditPersons()){ showError("ليس لديك صلاحية الحذف على هذه الشجرة."); return; }
   if(!(await askConfirm("هل أنت متأكد من حذف «"+fullName(p)+"»؟"))) return;
   pushUndo(); // v45 — snapshot BEFORE the delete (and the link-nulling below), so undo restores the deleted person with all its fields
@@ -4673,6 +4847,124 @@ async function deletePerson(p){
     closePanel();
   }catch(err){ showError("تعذر الحذف: "+err.message); }
 }
+
+// v60 — HARD delete of a whole tree (Ahmed 2026-12-13: «حذف نهائي بتأكيد
+// كتابة الاسم», chosen over a 30-day trash): cascade persons + members +
+// invites + suggestions, then the tree doc. Batched in chunks of 400
+// (Firestore batch cap is 500). Invite ids are deterministic
+// ({treeId}_{role}) so they are deleted by id — invites are never
+// listable. Members/suggestions are listed through the owner list rules
+// (ownerId==uid); a pre-ownerId legacy doc could be orphaned, never
+// readable by anyone else. Used by the tree-card menu AND account
+// deletion (every own tree).
+async function deleteTreeCascade(tree){
+  const id=tree.id;
+  const refs=[];
+  for(const coll of ["persons","members","suggestions"]){
+    const snap=await getDocs(query(collection(db,coll), where("treeId","==",id), ...(coll==="persons"?[]:[where("ownerId","==",user.uid)])));
+    snap.docs.forEach(d=>refs.push(doc(db,coll,d.id)));
+  }
+  for(const role of ["viewer","contributor","editor"]) refs.push(doc(db,"invites",id+"_"+role));
+  for(let i=0;i<refs.length;i+=400){
+    const batch=writeBatch(db);
+    refs.slice(i,i+400).forEach(r=>batch.delete(r));
+    await batch.commit();
+  }
+  await deleteDoc(doc(db,"trees",id));
+}
+let deleteTreeTarget=null;
+function openDeleteTreeModal(tree){
+  if(!canRenameTree(tree)) return; // owner only (rules enforce too)
+  deleteTreeTarget=tree;
+  $("deleteTreeMsg").textContent="سيُحذف «"+(tree.name||"شجرة")+"» نهائياً مع كل أفراده وأعضائه وروابط دعوته واقتراحاته. لا يمكن التراجع عن هذا أبداً.";
+  $("deleteTreeInput").value="";
+  $("deleteTreeBtn").disabled=true;
+  $("deleteTreeModal").classList.add("open");
+  setTimeout(()=>{ try{ $("deleteTreeInput").focus(); }catch(e){} },50);
+}
+$("deleteTreeInput").addEventListener("input",()=>{
+  $("deleteTreeBtn").disabled = !(deleteTreeTarget && $("deleteTreeInput").value===deleteTreeTarget.name);
+});
+$("cancelDeleteTreeBtn").onclick=()=>{ $("deleteTreeModal").classList.remove("open"); deleteTreeTarget=null; };
+$("deleteTreeModal").onclick=e=>{ if(e.target===$("deleteTreeModal")){ $("deleteTreeModal").classList.remove("open"); deleteTreeTarget=null; } };
+$("deleteTreeBtn").onclick=async()=>{
+  const tree=deleteTreeTarget;
+  if(!tree || $("deleteTreeInput").value!==tree.name) return;
+  const btn=$("deleteTreeBtn"); btn.disabled=true; btn.textContent="جارٍ الحذف...";
+  try{
+    await deleteTreeCascade(tree);
+    $("deleteTreeModal").classList.remove("open");
+    deleteTreeTarget=null;
+    delete treePreviewCache[tree.id];
+    trees=trees.filter(t=>t.id!==tree.id);
+    try{
+      if(localStorage.getItem("osoulna_currentTree")===tree.id){ localStorage.removeItem("osoulna_currentTree"); localStorage.removeItem("osoulna_currentRole"); }
+    }catch(e){}
+    if(currentTree && currentTree.id===tree.id) goHome();
+    else renderTrees();
+  }catch(err){ showError("تعذّر حذف الشجرة: "+err.message); }
+  btn.textContent="حذف نهائي";
+};
+
+// v60 — in-site account page (Ahmed 2026-12-13). Rename: Firebase Auth
+// displayName + the name field on every own member doc (so owners see
+// the new name in their members lists) + header immediately. Delete
+// account: type «حذف حسابي» + Google re-authentication FIRST, then
+// cascade every own tree, own member docs in others' trees, own
+// suggestions, then delete the Auth user (auth handler lands on home).
+function openAccountModal(){
+  if(!user) return;
+  const name=(user.displayName||user.email||"?").trim();
+  $("acctModalPhoto").innerHTML = user.photoURL ? `<img src="${esc(user.photoURL)}" alt="">` : esc(name.charAt(0));
+  $("acctModalName").textContent=user.displayName||"";
+  $("acctModalEmail").textContent=user.email||"";
+  $("acctNameInput").value=user.displayName||"";
+  $("acctDeleteInput").value="";
+  $("acctDeleteBtn").disabled=true;
+  $("accountModal").classList.add("open");
+}
+$("closeAccountBtn").onclick=()=>$("accountModal").classList.remove("open");
+$("accountModal").onclick=e=>{ if(e.target===$("accountModal")) $("accountModal").classList.remove("open"); };
+$("acctSaveNameBtn").onclick=async()=>{
+  if(!user) return;
+  const name=$("acctNameInput").value.trim();
+  if(!name){ showError("الاسم لا يمكن أن يكون فارغاً"); return; }
+  const btn=$("acctSaveNameBtn"); btn.disabled=true;
+  try{
+    await updateProfile(auth.currentUser, {displayName:name});
+    const snap=await getDocs(query(collection(db,"members"), where("userId","==",user.uid)));
+    for(const d of snap.docs) await updateDoc(doc(db,"members",d.id), {name});
+    renderAvatar();
+    $("acctModalName").textContent=name;
+    btn.textContent="تم الحفظ ✓"; setTimeout(()=>{ btn.textContent="حفظ الاسم"; },1500);
+  }catch(err){ showError("تعذّر حفظ الاسم: "+err.message); }
+  btn.disabled=false;
+};
+$("acctDeleteInput").addEventListener("input",()=>{
+  $("acctDeleteBtn").disabled = $("acctDeleteInput").value.trim()!=="حذف حسابي";
+});
+$("acctDeleteBtn").onclick=async()=>{
+  if(!user || $("acctDeleteInput").value.trim()!=="حذف حسابي") return;
+  const btn=$("acctDeleteBtn"); btn.disabled=true; btn.textContent="جارٍ الحذف...";
+  try{
+    // Re-authenticate first: proves the account owner is present before
+    // anything destructive, and satisfies Firebase's recent-login rule
+    // for deleteUser.
+    await reauthenticateWithPopup(auth.currentUser, new GoogleAuthProvider());
+    const myTrees=await getDocs(query(collection(db,"trees"), where("ownerId","==",user.uid)));
+    for(const d of myTrees.docs) await deleteTreeCascade({id:d.id, ...d.data()});
+    const myMembers=await getDocs(query(collection(db,"members"), where("userId","==",user.uid)));
+    for(const d of myMembers.docs) await deleteDoc(doc(db,"members",d.id));
+    const mySugg=await getDocs(query(collection(db,"suggestions"), where("byUserId","==",user.uid)));
+    for(const d of mySugg.docs) await deleteDoc(doc(db,"suggestions",d.id));
+    try{ localStorage.removeItem("osoulna_currentTree"); localStorage.removeItem("osoulna_currentRole"); }catch(e){}
+    $("accountModal").classList.remove("open");
+    await deleteUser(auth.currentUser); // fires auth null -> landing/home
+  }catch(err){
+    showError("تعذّر حذف الحساب: "+(err&&err.message||err));
+    btn.disabled=false; btn.textContent="حذف حسابي نهائياً";
+  }
+};
 
 // search
 $("search").addEventListener("input", ()=>{
@@ -4722,7 +5014,27 @@ function shareRoleSelected(){ return (document.querySelector('input[name="shareR
 // (the slug is fixed at creation, so the link stays stable across
 // renames; the role param still drives invite redemption exactly as the
 // old ?tree= links did).
-function shareLinkFor(role){ return treeUrlFor(currentTree, "tree", role); }
+function shareLinkFor(role, key){ return treeUrlFor(currentTree, "tree", role, key); }
+// v60 — invite-link security (Ahmed 2026-12-13): every share link carries
+// a random unguessable key (?role=editor&k=<32+ chars>). The key lives
+// ONLY in the link and the invite doc; the app never reads the invite
+// doc to fetch a token for redemption (that read was the old flaw — any
+// signed-in user could fetch invites/{treeId}_{role} and redeem any
+// role). Redemption presents k and the Firestore rules compare it
+// server-side. Invite docs are owner-readable only now. Legacy weak
+// tokens (pre-v60 Math.random) are rotated on first share-modal open,
+// which kills every old link; existing members keep access.
+function genInviteKey(){
+  try{
+    const buf=new Uint8Array(24);
+    (window.crypto||crypto).getRandomValues(buf);
+    return btoa(String.fromCharCode(...buf)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  }catch(e){
+    let out=""; const chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    for(let i=0;i<32;i++) out+=chars[Math.floor(Math.random()*chars.length)];
+    return out;
+  }
+}
 // v37 (E) — refreshShareLink is async now: the modal shows the link +
 // «حذف الرابط» only while an invite exists for the selected role; after
 // a delete it shows the no-link state (empty value + placeholder) and
@@ -4736,13 +5048,23 @@ async function refreshShareLink(){
   if(!currentTree) return;
   const gen = ++shareLinkGen;
   const role = shareRoleSelected();
-  let exists = false, readOk = false;
-  try{ exists = (await getDoc(doc(db,"invites", currentTree.id+"_"+role))).exists(); readOk = true; }
-  catch(e){ /* keep the link visible; hide delete (below) */ }
+  let exists = false, readOk = false, key = null;
+  try{
+    const inv = await getDoc(doc(db,"invites", currentTree.id+"_"+role));
+    exists = inv.exists(); readOk = true;
+    if(exists) key = inv.data().token || null;
+    // v60 — rotate a legacy weak token the moment the owner looks at the
+    // link, so the link shown/copied is always a strong-key link and
+    // every pre-v60 link stops admitting new members.
+    if(exists && (!key || key.length<32)){
+      key = genInviteKey();
+      await updateDoc(doc(db,"invites", currentTree.id+"_"+role), {token:key});
+    }
+  }catch(e){ /* keep the link visible; hide delete (below) */ }
   if(gen !== shareLinkGen) return;
   const input = $("shareLink"), del = $("deleteLinkBtn");
   if(exists){
-    input.value = shareLinkFor(role);
+    input.value = shareLinkFor(role, key);
     input.placeholder = "";
     del.style.display = "";
   } else {
@@ -4753,12 +5075,26 @@ async function refreshShareLink(){
   if(!readOk) del.style.display = "none";
 }
 async function ensureInvite(role){
-  const token = Math.random().toString(36).slice(2,10) + Date.now().toString(36);
+  // v60 — returns the invite KEY for the link. Creates the invite with a
+  // fresh strong key when missing; rotates a legacy weak token; an
+  // existing strong key is returned as-is (the link stays stable until
+  // the owner deletes it — delete + copy = rotate).
   try{
     const ref = doc(db,"invites", currentTree.id+"_"+role);
     const ex = await getDoc(ref);
-    if(!ex.exists()) await setDoc(ref, {treeId:currentTree.id, role, token, createdBy:user.uid, createdAt:serverTimestamp()});
-  }catch(e){ showError("تعذّر إنشاء الدعوة: "+e.message); }
+    if(!ex.exists()){
+      const key = genInviteKey();
+      await setDoc(ref, {treeId:currentTree.id, role, token:key, createdBy:user.uid, createdAt:serverTimestamp()});
+      return key;
+    }
+    const cur = ex.data().token || null;
+    if(!cur || cur.length<32){
+      const key = genInviteKey();
+      await updateDoc(ref, {token:key});
+      return key;
+    }
+    return cur;
+  }catch(e){ showError("تعذّر إنشاء الدعوة: "+e.message); return null; }
 }
 $("shareBtn").onclick=()=>{
   closeDrawer();
