@@ -1035,7 +1035,7 @@ html[data-theme="dark"] #lzThemeBtn:hover,html[data-theme="dark"] #lzLangBtn:hov
 /* v55/v57 — interactive growing-tree demo INSIDE the hero card
    (Ahmed 2026-12-12 «نفّذ الاستبدال»): replaces the static sample card;
    the below-hero section and its nav link are gone. Static fictional
-   data (6 generations / 63 people), ZERO Firebase reads. Colors ride
+   data (6 generations / 63 people), ZERO database reads. Colors ride
    the site theme vars; the canvas scene follows html[data-theme] in
    JS. touch-action:pan-y — vertical touch drags scroll the PAGE
    (never trapped); on touch the slider + play button drive growth,
@@ -1637,34 +1637,34 @@ html[data-theme="dark"] .member-role-sel{color:#2DD4BF;background:rgba(45,212,19
       <p class="privacy-updated">آخر تحديث: 13 ديسمبر 2026 · الموقع: osoulna.vercel.app</p>
       <p>أصولنا منصة لصنع شجرة العائلة وتوثيقها. هذه الصفحة تشرح ببساطة ما الذي يُجمع، وأين يُحفظ، ومن يقدر يشوفه.</p>
       <h2>ما الذي نجمعه</h2>
-      <p>تسجيل الدخول يكون بحساب جوجل عبر Firebase Authentication، ونحصل منه على الاسم والبريد الإلكتروني وصورة الملف الشخصي. وبيانات الشجرة التي تدخلها بنفسك — الأسماء والتواريخ وأرقام الهواتف وقصص الحياة والعلاقات بين الأشخاص — تُحفظ في Firebase Firestore على خوادم Google Cloud.</p>
+      <p>تسجيل الدخول يكون بحساب جوجل، ونحصل منه على الاسم والبريد الإلكتروني وصورة الملف الشخصي. وبيانات الشجرة التي تدخلها بنفسك — الأسماء والتواريخ وأرقام الهواتف وقصص الحياة والعلاقات بين الأشخاص — تُحفظ لدى مزود خدمة سحابية موثوق.</p>
       <h2>من يقدر يشوف شجرتك</h2>
       <p>الشجرة خاصة افتراضيًا ولا يراها غيرك. أنت وحدك من يتحكم في المشاركة: روابط الأدوار (مشاهد / مساهم / محرر) تمنح من يفتحها الصلاحية التي اخترتها، وخيار «شجرة عامة» يجعل أي شخص معه الرابط قادرًا على المشاهدة فقط من غير تسجيل دخول، مع إخفاء أرقام الهواتف وقصص الحياة عن الزوار غير المسجّلين. روابط الأدوار تحمل مفاتيح سرية عشوائية، فعاملها ككلمات سر. يمكنك حذف رابط الدور أو إيقاف الخيار العام في أي وقت، وإزالة أي عضو من قائمة الأعضاء.</p>
       <h2>لا بيع ولا إعلانات ولا تتبّع</h2>
-      <p>لا نبيع بياناتك، ولا نعرض إعلانات، ولا نستخدم أدوات تتبّع أو تحليلات من طرف ثالث، بخلاف تشغيل Firebase نفسه اللازم لعمل الموقع.</p>
+      <p>لا نبيع بياناتك، ولا نعرض إعلانات، ولا نستخدم أدوات تتبّع أو تحليلات من طرف ثالث، بخلاف ما يلزم لتشغيل الموقع نفسه.</p>
       <h2>بيانات على جهازك</h2>
       <p>يحفظ الموقع على جهازك (localStorage) تفضيلات بسيطة: المظهر (فاتح/داكن)، اللغة، والشجرة الحالية حتى ترجع لها عند فتح الموقع. لا تُرسل هذه التفضيلات لأي جهة.</p>
       <h2>تحكمك في بياناتك</h2>
       <p>تقدر تعدّل أو تحذف أي شخص أضفته في أي وقت من داخل الموقع. وتقدر تحذف شجرة كاملة أو حسابك وبياناتك بالكامل من داخل الموقع (إدارة الحساب ← حذف الحساب)، أو راسل صاحب الموقع على <span dir="ltr">ahmed0soliman6@gmail.com</span>. البيانات التي تدخلها عن أشخاص آخرين مسؤوليتك أنت، فاحرص على إدخالها بموافقتهم ومراعاة خصوصيتهم.</p>
       <h2>الأمان</h2>
-      <p>الوصول إلى البيانات محكوم بقواعد أمان Firestore وبأدوار المشاركة، وتسجيل الدخول مطلوب لفتح أي شجرة خاصة؛ العامة وحدها تُفتح من رابطها من غير تسجيل، بوضع المشاهدة فقط.</p>
+      <p>الوصول إلى البيانات محكوم بقواعد أمان صارمة وبأدوار المشاركة، وتسجيل الدخول مطلوب لفتح أي شجرة خاصة؛ العامة وحدها تُفتح من رابطها من غير تسجيل، بوضع المشاهدة فقط.</p>
     </div>
     <div class="privacy-en" dir="ltr" lang="en">
       <h1>Privacy Policy — Osoulna</h1>
       <p class="privacy-updated">Last updated: 13 December 2026 · Site: osoulna.vercel.app</p>
       <p>Osoulna is a platform for building and documenting your family tree. This page explains, in plain terms, what is collected, where it is stored, and who can see it.</p>
       <h2>What we collect</h2>
-      <p>You sign in with a Google account through Firebase Authentication, which gives us your name, email address, and profile photo. The family-tree data you enter yourself — names, dates, phone numbers, life stories, and relationships — is stored in Firebase Firestore on Google Cloud servers.</p>
+      <p>You sign in with a Google account, which gives us your name, email address, and profile photo. The family-tree data you enter yourself — names, dates, phone numbers, life stories, and relationships — is stored with a trusted cloud service provider.</p>
       <h2>Who can see your tree</h2>
       <p>Trees are private by default; only you can see yours. You alone control sharing: role links (viewer / contributor / editor) grant whoever opens them the role you chose, and the “public tree” option lets anyone who has the link view it (view only) without signing in, with phone numbers and life stories hidden from signed-out visitors. Role links carry random secret keys, so treat them like passwords. You can delete a role link, turn the public option off, or remove any member at any time.</p>
       <h2>No selling, no ads, no tracking</h2>
-      <p>We do not sell your data, show ads, or use third-party tracking or analytics, beyond Firebase's own operation needed to run the site.</p>
+      <p>We do not sell your data, show ads, or use third-party tracking or analytics, beyond what is needed to run the site itself.</p>
       <h2>Data on your device</h2>
       <p>The site stores simple preferences on your device (localStorage): theme (light/dark), language, and your current tree so you return to it when you reopen the site. These preferences are not sent anywhere.</p>
       <h2>Your control</h2>
       <p>You can edit or delete anyone you added at any time inside the site. You can delete a whole tree, or your account and its data entirely, from inside the site (Manage account → Delete account), or contact the site owner at ahmed0soliman6@gmail.com. Data you enter about other people is your responsibility, so please enter it with their consent and respect for their privacy.</p>
       <h2>Security</h2>
-      <p>Access to the data is governed by Firestore security rules and the sharing roles, and sign-in is required to open any private tree; only public trees open from their link without sign-in, in view-only mode.</p>
+      <p>Access to the data is governed by strict security rules and the sharing roles, and sign-in is required to open any private tree; only public trees open from their link without sign-in, in view-only mode.</p>
     </div>
   </div>
 </div>
@@ -1841,7 +1841,7 @@ const firebaseConfig = {
 };
 let app, auth, db, authOk = true;
 try { app = initializeApp(firebaseConfig); auth = getAuth(app); db = getFirestore(app); }
-catch(e){ showError("تعذر تهيئة Firebase: " + e.message); }
+catch(e){ showError("تعذر تهيئة الخدمة — حاول تحديث الصفحة."); }
 
 const $ = id => document.getElementById(id);
 function showError(m){ m=trErr(m); const b=$("errorBox"); if(b){ b.style.display="block"; b.textContent=m; } const lz=$("lzError"); if(lz){ lz.style.display="block"; lz.textContent=m; } }
@@ -1900,7 +1900,7 @@ const I18N = {
 // English versions of the landing-visible error messages (used by showError
 // via trErr). Full-string match first; otherwise the "Prefix: detail" fallback.
 const ERR_EN = {
-  "تسجيل جوجل غير مفعّل: فعّل Google في Firebase Authentication > Sign-in method، وأضف نطاق GitHub Pages في Authorized domains.":"Google sign-in is not enabled: enable Google in Firebase Authentication > Sign-in method, and add the GitHub Pages domain in Authorized domains.",
+  "تسجيل جوجل غير مفعّل حالياً — حاول لاحقاً أو تواصل معنا.":"Google sign-in is not enabled right now — please try again later or contact us.",
   "لم يكتمل تسجيل الدخول: يبدو أن صفحة جوجل فُتحت في تبويب آخر فلم يصل تأكيد الدخول. اضغط «ابدأ مجاناً» مرة أخرى وأكمل الدخول في نفس التبويب.":"Sign-in did not complete: it looks like the Google page opened in another tab, so the sign-in confirmation never arrived. Tap “Start free” again and complete the sign-in in the same tab.",
   "لم يكتمل تسجيل الدخول: عاد المتصفح من جوجل دون تأكيد الدخول. اضغط «ابدأ مجاناً» مرة أخرى وسيتم الدخول عبر نافذة منبثقة.":"Sign-in did not complete: the browser returned from Google without a sign-in confirmation. Tap “Start free” again and sign-in will use a popup window.",
   "أغلقت نافذة تسجيل الدخول قبل إكماله. اضغط «ابدأ مجاناً» مرة أخرى لإعادة المحاولة.":"You closed the sign-in window before finishing. Tap “Start free” again to retry.",
@@ -1912,16 +1912,16 @@ const ERR_EN = {
   "هذه الشجرة خاصة.":"This tree is private.",
   "الشجرة غير موجودة.":"This tree does not exist.",
   "هذه الشجرة خاصة — لديك دعوة، لكن يحتاج المالك إضافتك من قائمة الأعضاء في نافذة المشاركة.":"This tree is private — you have an invite, but the owner needs to add you from the members list in the share window.",
-  "تعذّر تحميل الأشجار: رفض Firestore الوصول. تأكد من نشر قواعد أصولنا في Firebase Console ومن تسجيل الدخول بحسابك.":"Could not load the trees: Firestore denied access. Make sure the Osoulna rules are published in the Firebase Console and that you are signed in with your account.",
-  "تعذّر قراءة الأشخاص: رفض Firestore الوصول (permission-denied).":"Could not read the people: Firestore denied access (permission-denied).",
-  "Firestore يمنع الوصول: قواعد Firestore لم تُنشر بعد.":"Firestore denied access: the Firestore rules are not allowing this read.",
+  "تعذّر تحميل الأشجار: تعذّر الوصول إلى البيانات. تأكد من تسجيل الدخول بحسابك.":"Could not load the trees: access to the data was denied. Make sure you are signed in with your account.",
+  "تعذّر قراءة الأشخاص: تعذّر الوصول إلى البيانات.":"Could not read the people: access to the data was denied.",
+  "تعذّر الوصول إلى البيانات حالياً.":"Access to the data is currently unavailable.",
   "ليس لديك صلاحية التعديل على هذه الشجرة.":"You do not have permission to edit this tree.",
   "افتح شجرة أولاً لاستخدام هذه الأداة.":"Open a tree first to use this tool.",
   "ليس لديك صلاحية الحذف على هذه الشجرة.":"You do not have permission to delete from this tree.",
-  "تعذر تهيئة Firebase":"Could not initialize Firebase",
+  "تعذر تهيئة الخدمة":"Could not initialize the service",
   "تعذر تسجيل الدخول بجوجل":"Could not sign in with Google",
   "تعذّر فتح الشجرة":"Could not open the tree",
-  "تعذر قراءة الأشجار من Firestore":"Could not read the trees from Firestore",
+  "تعذر قراءة الأشجار":"Could not read the trees",
   "تعذر قراءة الأشخاص":"Could not read the people",
   "تعذر إنشاء الشجرة":"Could not create the tree",
   "تعذّر قبول الاقتراح":"Could not approve the suggestion",
@@ -2121,7 +2121,7 @@ function startTreeRename(anchorEl, tree){
       setTreeName(newName);
       syncRenameAffordance();
       if($("treesView").style.display!=="none") renderTrees();
-    }).catch(e=>{ showError("تعذّرت إعادة التسمية: "+(e&&e.message||e)); });
+    }).catch(e=>{ showError("تعذّرت إعادة التسمية: "+"حاول مرة أخرى."); });
   };
   input.addEventListener("keydown",ev=>{
     if(ev.key==="Enter"){ ev.preventDefault(); finish(true); }
@@ -2283,7 +2283,7 @@ document.addEventListener("pointerdown", (e)=>{
 });
 
 let user=null, trees=[], persons=[], currentTree=null, selectedId=null;
-// sharing roles (server-enforced by Firestore rules; the link alone grants nothing)
+// sharing roles (server-enforced by server security rules; the link alone grants nothing)
 let accessRole=null; // 'owner' | 'editor' | 'contributor' | 'viewer'
 let anonMode=false; // v60 — signed-out visitor viewing a PUBLIC tree (read-only, phone/story hidden)
 let suggestions=[];
@@ -2450,7 +2450,7 @@ function branchColorName(c){ const f=BRANCH_COLORS.find(x=>x.value===c); return 
 function setSigninBusy(busy){
   document.querySelectorAll("[data-signin]").forEach(b=>{ b.disabled = busy; });
 }
-// Redirect sign-in state lives in sessionStorage (per-tab) inside the Firebase
+// Redirect sign-in state lives in sessionStorage (per-tab) inside the auth service
 // SDK: if the OAuth round-trip returns in a DIFFERENT tab (common on Android —
 // Google sign-in opens in a new tab / the Google app / a Custom Tab), the
 // pending redirect event is gone, getRedirectResult resolves null with NO
@@ -2497,13 +2497,13 @@ function startRedirectSignIn(prov){
   markSigninPending();
   signInWithRedirect(auth, prov).catch(err=>{
     setSigninBusy(false);
-    if(err.code==="auth/operation-not-allowed"||err.code==="auth/unauthorized-domain") showError("تسجيل جوجل غير مفعّل: فعّل Google في Firebase Authentication > Sign-in method، وأضف نطاق GitHub Pages في Authorized domains.");
-    else showError("تعذّر تسجيل الدخول بجوجل: " + err.message + " (" + err.code + ")");
+    if(err.code==="auth/operation-not-allowed"||err.code==="auth/unauthorized-domain") showError("تسجيل جوجل غير مفعّل حالياً — حاول لاحقاً أو تواصل معنا.");
+    else showError("تعذّر تسجيل الدخول بجوجل — حاول مرة أخرى.");
   });
 }
 // v45 — one counter for all sign-in attempts: a stale attempt's late
 // error/timer must never fight a newer attempt (a double-tap starts a
-// second popup and Firebase cancels the first with
+// second popup and the auth service cancels the first with
 // auth/cancelled-popup-request; without this guard the first attempt's
 // catch would redirect while the second popup is still in flight).
 let signinAttemptSeq=0;
@@ -2672,8 +2672,8 @@ function googleSignIn(){
 if(auth) getRedirectResult(auth).then(res=>{ if(res && res.user){ clearSigninPending(); clearSigninMethod(); clearSigninRecovered(); clearSigninReturned(); } }).catch(err=>{
   setSigninBusy(false);
   if(err && err.code && err.code!=="auth/no-auth-event"){
-    if(err.code==="auth/operation-not-allowed"||err.code==="auth/unauthorized-domain") showError("تسجيل جوجل غير مفعّل: فعّل Google في Firebase Authentication > Sign-in method، وأضف نطاق GitHub Pages في Authorized domains.");
-    else showError("تعذر تسجيل الدخول بجوجل: " + err.message + " (" + err.code + ")");
+    if(err.code==="auth/operation-not-allowed"||err.code==="auth/unauthorized-domain") showError("تسجيل جوجل غير مفعّل حالياً — حاول لاحقاً أو تواصل معنا.");
+    else showError("تعذر تسجيل الدخول بجوجل — حاول مرة أخرى.");
   }
 });
 // Watchdog for a LOST redirect (v43 SUPERSEDES the v15 message-only
@@ -2712,19 +2712,19 @@ const SIGNIN_REDIRECT_FAIL_MSG="لم يكتمل تسجيل الدخول: عاد 
 // the result never reaches the app — the old popup text blamed "another
 // tab" although Google opened fine, and the redirect text did not fit a
 // popup return either). CLOSED: the user closed the popup on purpose.
-// RETURN_LOST: Google was completed but no Firebase user arrived.
+// RETURN_LOST: Google was completed but no signed-in user arrived.
 // RETRY: any other popup failure — plain retry, no blame.
 // CONFIG: Google sign-in disabled / domain not authorized (same text the
 // redirect catch already showed).
 const SIGNIN_CLOSED_MSG="أغلقت نافذة تسجيل الدخول قبل إكماله. اضغط «ابدأ مجاناً» مرة أخرى لإعادة المحاولة.";
 const SIGNIN_RETURN_LOST_MSG="لم يكتمل تسجيل الدخول: أكملت الدخول في جوجل لكن تأكيد الدخول لم يصل إلى الموقع. اضغط «ابدأ مجاناً» مرة أخرى لإعادة المحاولة.";
 const SIGNIN_RETRY_MSG="تعذّر إكمال تسجيل الدخول. اضغط «ابدأ مجاناً» مرة أخرى لإعادة المحاولة.";
-const SIGNIN_CONFIG_MSG="تسجيل جوجل غير مفعّل: فعّل Google في Firebase Authentication > Sign-in method، وأضف نطاق GitHub Pages في Authorized domains.";
+const SIGNIN_CONFIG_MSG="تسجيل جوجل غير مفعّل حالياً — حاول لاحقاً أو تواصل معنا.";
 // v45 — whether the app tab became visible again while a popup sign-in
 // was pending (the return leg was observed). Stored against the attempt's
 // marker timestamp so the watchdog can name the cause: a fresh marker +
 // a popup method + a recorded return means Google was opened and the tab
-// came back, but no Firebase user exists.
+// came back, but no signed-in user exists.
 const SIGNIN_RETURNED_KEY="osoulna_signin_returned";
 function readSigninReturned(){ try{ return localStorage.getItem(SIGNIN_RETURNED_KEY)||""; }catch(e){ return ""; } }
 function clearSigninReturned(){ try{ localStorage.removeItem(SIGNIN_RETURNED_KEY); }catch(e){} }
@@ -2906,7 +2906,7 @@ if(auth) onAuthStateChanged(auth, u=>{
         }
       }catch(e){}
       }
-    }, err=>{ if(!user) return; if(err.code==="permission-denied") showError("تعذّر تحميل الأشجار: رفض Firestore الوصول. تأكد من نشر قواعد أصولنا في Firebase Console ومن تسجيل الدخول بحسابك."); else showError("تعذر قراءة الأشجار من Firestore: "+err.message); });
+    }, err=>{ if(!user) return; if(err.code==="permission-denied") showError("تعذّر تحميل الأشجار: تعذّر الوصول إلى البيانات. تأكد من تسجيل الدخول بحسابك."); else showError("تعذر قراءة الأشجار: "+"حاول مرة أخرى."); });
     if(linkTreeId && (!currentTree || currentTree.id!==linkTreeId)) openSharedTree(linkTreeId, linkRoleParam, false, currentRoleParam());
   } else {
     $("authArea").innerHTML = `<button id="loginBtn" class="nav-item">تسجيل الدخول بجوجل</button>`;
@@ -3098,7 +3098,7 @@ $("createTreeBtn").onclick=async()=>{
   const name=$("newTreeName").value.trim(); if(!name){ alert("اكتب اسم الشجرة أولاً"); return; }
   if(!user){ alert("سجّل دخولك أولاً"); return; }
   try{ await addDoc(collection(db,"trees"), {name, slug:slugifyName(name), ownerId:user.uid, ownerEmail:user.email||"", public:false, createdAt:serverTimestamp()}); $("newTreeName").value=""; }
-  catch(e){ showError("تعذر إنشاء الشجرة: "+e.message); }
+  catch(e){ showError("تعذر إنشاء الشجرة: "+"حاول مرة أخرى."); }
 };
 // v36 — the create input doubles as a live name filter (renders from the
 // preview cache only, so typing never refetches).
@@ -3124,7 +3124,7 @@ function openTree(id, treeDoc, opts){
   setTreeName(currentTree.name);
   $("treesView").style.display="none"; $("treeView").style.display="" /* v50: "" lets the #treeView flex-column CSS apply (full-screen tree) */; $("landing").style.display="none";
   if(unsubPersons) unsubPersons();
-  unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap=>onPersonsSnapshot(snap), err=>{ if(!user) return; if(err.code==="permission-denied") showError("تعذّر قراءة الأشخاص: رفض Firestore الوصول (permission-denied)."); else showError("تعذر قراءة الأشخاص: "+err.message); });
+  unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap=>onPersonsSnapshot(snap), err=>{ if(!user) return; if(err.code==="permission-denied") showError("تعذّر قراءة الأشخاص: تعذّر الوصول إلى البيانات."); else showError("تعذر قراءة الأشخاص: "+"حاول مرة أخرى."); });
   applyRoleUI();
   syncTopbar();
   healMyMemberProfile();
@@ -3157,7 +3157,7 @@ function silentRestoreFail(id){
 //   Canonical URLs: /tree/<slug>-<fullId>, /branches/<slug>-<fullId>,
 //   /generation/<slug>-<fullId> — <slug> is a URL-safe slug of the tree
 //   NAME (Arabic kept, percent-encoded in the address bar; never
-//   transliterated), <fullId> is the FULL Firestore tree doc id (20-char
+//   transliterated), <fullId> is the FULL tree doc id (20-char
 //   auto-id). The slug is human-readable only; resolution is by the full
 //   id carried in the URL. Bare /tree, /branches, /generation (no slug)
 //   open the current/saved tree's corresponding view. /trees and / are
@@ -3249,7 +3249,7 @@ function syncListUrl(replace){
 }
 // Open a tree from a named URL (/tree/<slug>-<fullId> etc.). The demo
 // marker "-demo" opens the in-memory demo tree (no sign-in needed). Any
-// other id is the FULL Firestore doc id, so openSharedTree resolves it
+// other id is the FULL stored doc id, so openSharedTree resolves it
 // through the existing getDoc path for every role — owner, member,
 // first-time invitee (the invite doc is read and the member doc created),
 // or public viewer — exactly like the legacy ?tree=<fullId> link. That
@@ -3343,7 +3343,7 @@ if(namedRoute.kind==="privacy") showPrivacy();
 // visitor on a public tree's named URL gets the read-only tree
 // (الشجرة/الفروع/الأجيال + search + detail panel) with phone/story
 // HIDDEN in the UI (Ahmed chose UI-hide now; full field-level hiding
-// comes with the Supabase migration — Firestore rules cannot redact
+// comes with a future migration — server security rules cannot redact
 // fields). No tools/export/share/edit affordances; a sign-in CTA
 // banner shows instead. Private/missing tree: landing + generic
 // prompt, no data and no existence leak. Rules allow unauthenticated
@@ -3383,7 +3383,7 @@ async function openPublicTreeAnon(id){
     $("allTreesLabel").textContent="الصفحة الرئيسية";
     setTreeName(tree.name);
     if(unsubPersons) unsubPersons();
-    unsubPersons=onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap2=>onPersonsSnapshot(snap2), err=>{ if(anonMode) showError("تعذر قراءة الأشخاص: "+err.message); });
+    unsubPersons=onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap2=>onPersonsSnapshot(snap2), err=>{ if(anonMode) showError("تعذر قراءة الأشخاص: "+"حاول مرة أخرى."); });
     needFit=true;
     applyRoleUI();
     syncTopbar();
@@ -3404,7 +3404,7 @@ async function openSharedTree(id, requestedRole, silent, linkRole){
   try{
     let snap;
     try{ snap = await getDoc(doc(db,"trees",id)); }
-    catch(e){ if(e.code==="permission-denied") fail("هذه الشجرة خاصة."); else fail("تعذّر فتح الشجرة: "+e.message); return; }
+    catch(e){ if(e.code==="permission-denied") fail("هذه الشجرة خاصة."); else fail("تعذّر فتح الشجرة — حاول مرة أخرى."); return; }
     if(!snap.exists()){ fail("الشجرة غير موجودة."); return; }
     const tree={id:snap.id, ...snap.data()};
     if(isOwnerOf(tree, user)){ openTree(id, tree, {viaLoad:true}); return; }
@@ -3422,7 +3422,7 @@ async function openSharedTree(id, requestedRole, silent, linkRole){
       if(m.exists()){ memberRole=m.data().role; role=memberRole; }
     }catch(e){}
     // v60 — SECRET-KEY redemption: the link's k is presented as the
-    // member doc token and the Firestore rules compare it server-side
+    // member doc token and the server security rules compare it server-side
     // against invites/{treeId}_{role}.token. The invite doc is NEVER
     // read here (owner-only now) — a wrong/missing/rotated key simply
     // fails the member write in the rules. Old links without k admit
@@ -3484,7 +3484,7 @@ async function openSharedTree(id, requestedRole, silent, linkRole){
     // Once the first snapshot lands, the restore has succeeded, so a later
     // listener error shows the normal error.
     let restorePending = !!silent;
-    unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap2=>{ restorePending=false; onPersonsSnapshot(snap2); }, err=>{ if(!user) return; if(restorePending){ restorePending=false; silentRestoreFail(id); return; } if(err.code==="permission-denied") showError("هذه الشجرة خاصة."); else showError("تعذر قراءة الأشخاص: "+err.message); });
+    unsubPersons = onSnapshot(query(collection(db,"persons"), where("treeId","==",id)), snap2=>{ restorePending=false; onPersonsSnapshot(snap2); }, err=>{ if(!user) return; if(restorePending){ restorePending=false; silentRestoreFail(id); return; } if(err.code==="permission-denied") showError("هذه الشجرة خاصة."); else showError("تعذر قراءة الأشخاص: "+"حاول مرة أخرى."); });
     needFit=true;
     applyRoleUI();
     syncTopbar();
@@ -3641,13 +3641,13 @@ async function approveSuggestion(sg){
       for(const q of persons){ const upd={}; if(q.fatherId===sg.personId) upd.fatherId=null; if(q.motherId===sg.personId) upd.motherId=null; if(q.spouseId===sg.personId) upd.spouseId=null; if(Object.keys(upd).length) await updateDoc(doc(db,"persons",q.id), upd); }
     }
     await updateDoc(doc(db,"suggestions",sg.id), {status:"approved"});
-  }catch(e){ showError("تعذّر قبول الاقتراح: "+e.message); }
+  }catch(e){ showError("تعذّر قبول الاقتراح: "+"حاول مرة أخرى."); }
 }
 async function rejectSuggestion(sg){
   if(!sg) return;
   if(accessRole!=="owner") return; // v46 — owner only (rules enforce too; the suggestions modal is owner-only)
   try{ await updateDoc(doc(db,"suggestions",sg.id), {status:"rejected"}); }
-  catch(e){ showError("تعذّر رفض الاقتراح: "+e.message); }
+  catch(e){ showError("تعذّر رفض الاقتراح: "+"حاول مرة أخرى."); }
 }
 function goHome(fromRoute){
   if(anonMode){ // v60 — anon visitor goes back to the landing
@@ -4174,7 +4174,7 @@ function renderGenerations(){
   }).join("");
   box.querySelectorAll(".gcard").forEach(c=>c.onclick=()=>selectPerson(c.dataset.id));
 }
-// Live-render guard: while a drag or layout glide is running, Firestore snapshots
+// Live-render guard: while a drag or layout glide is running, data snapshots
 // update the data but defer the full re-render until the motion ends — otherwise the
 // rebuild destroys the dragged element mid-drag and the motion stutters.
 let uiBusy=false, pendingRender=false;
@@ -4216,7 +4216,7 @@ function familyGroup(rootId){
 // undo could not restore a deleted person at all. Snapshots are now the
 // FULL persons array (one shallow copy per person — every person field
 // is a primitive), taken BEFORE the mutation; undo restores the whole
-// prior state and persists the diff to Firestore (setDoc for restored
+// prior state and persists the diff to the database (setDoc for restored
 // persons, updateDoc for changed ones, deleteDoc for persons added after
 // the snapshot), the same persist-then-render pattern as the v24
 // position restore. Add → undo removes the added person (correct undo
@@ -4225,7 +4225,7 @@ function familyGroup(rootId){
 // in-memory only, nothing is saved. Small stack, max 10 (unchanged).
 const undoStack=[];
 function snapshotPersons(){ return persons.map(p=>({...p})); }
-// Firestore doc data for one person: everything EXCEPT the local id
+// stored doc data for one person: everything EXCEPT the local id
 // (the doc id IS the id — writing it as a field would let it override
 // d.id on the next snapshot read), plus the write timestamp.
 function personDocData(p){ const {id, ...d}=p; return {...d, updatedAt:serverTimestamp()}; }
@@ -4256,7 +4256,7 @@ async function doUndo(){
       }
       for(const cp of prev){ if(!snapById[cp.id]) ops.push(deleteDoc(doc(db,"persons",cp.id))); }
       await Promise.all(ops);
-    }catch(e){ showError("تعذر التراجع: "+e.message); }
+    }catch(e){ showError("تعذر التراجع: "+"حاول مرة أخرى."); }
   }
   syncUndoBtn();
 }
@@ -4301,7 +4301,7 @@ function startDrag(e,p,pp){
       pushUndo(preDragSnap);
       if(!demoMode){
         Promise.all(members.map(({m})=>updateDoc(doc(db,"persons",m.id), {x:Math.round(m.x), y:Math.round(m.y), updatedAt:serverTimestamp()})))
-          .catch(err=>showError("تعذر حفظ مكان البطاقة: "+err.message));
+          .catch(err=>showError("تعذر حفظ مكان البطاقة: "+"حاول مرة أخرى."));
       }
     }
     dragCtx=null;
@@ -4436,7 +4436,7 @@ $("layoutBtn").onclick=async()=>{
   });
   persons.forEach(p=>{ if(pos[p.id]){ p.x=pos[p.id].x; p.y=pos[p.id].y; } });
   drawLines();
-  if(!demoMode){ for(const p of persons){ try{ await updateDoc(doc(db,"persons",p.id), {x:pos[p.id].x, y:pos[p.id].y, updatedAt:serverTimestamp()}); }catch(e){ showError("تعذر الترتيب التلقائي: "+e.message); break; } } }
+  if(!demoMode){ for(const p of persons){ try{ await updateDoc(doc(db,"persons",p.id), {x:pos[p.id].x, y:pos[p.id].y, updatedAt:serverTimestamp()}); }catch(e){ showError("تعذر الترتيب التلقائي: "+"حاول مرة أخرى."); break; } } }
   uiBusy=false;
   if(pendingRender){ pendingRender=false; renderTree(); }
 };
@@ -4764,7 +4764,7 @@ $("personForm").onsubmit=async e=>{
       await addDoc(collection(db,"suggestions"), sug);
       $("modal").classList.remove("open");
       alert("تم إرسال الاقتراح إلى مالك الشجرة للموافقة عليه.");
-    }catch(err){ showError("تعذّر إرسال الاقتراح: "+err.message); }
+    }catch(err){ showError("تعذّر إرسال الاقتراح: "+"حاول مرة أخرى."); }
     return;
   }
   if(!canEditPersons()){ showError("ليس لديك صلاحية التعديل على هذه الشجرة."); return; }
@@ -4785,7 +4785,7 @@ $("personForm").onsubmit=async e=>{
       await applyPlacementWrites(plan.writes); // v50 — persist reflow moves + one-time materialization (only what changed)
     }
     $("modal").classList.remove("open");
-  }catch(err){ showError("تعذر الحفظ: "+err.message); }
+  }catch(err){ showError("تعذر الحفظ: "+"حاول مرة أخرى."); }
 };
 // v40 — in-app confirm dialog (see the #confirmModal markup): returns a
 // promise that resolves true on «تأكيد الحذف», false on «إلغاء», backdrop
@@ -4829,7 +4829,7 @@ async function deletePerson(p){
       await addDoc(collection(db,"suggestions"), {treeId:currentTree.id, ownerId:currentTree.ownerId||null, type:"delete", personId:p.id, targetId:p.id, relation:null, data:{firstName:p.firstName||"", familyName:p.familyName||"", gender:p.gender||null}, status:"pending", byUserId:user.uid, byEmail:user.email||"", createdAt:serverTimestamp()});
       closePanel();
       alert("تم إرسال اقتراح الحذف إلى مالك الشجرة للموافقة عليه.");
-    }catch(err){ showError("تعذّر إرسال اقتراح الحذف: "+err.message); }
+    }catch(err){ showError("تعذّر إرسال اقتراح الحذف: "+"حاول مرة أخرى."); }
     return;
   }
   if(!canEditPersons()){ showError("ليس لديك صلاحية الحذف على هذه الشجرة."); return; }
@@ -4845,13 +4845,13 @@ async function deletePerson(p){
     await deleteDoc(doc(db,"persons",p.id));
     for(const q of persons){ const upd={}; if(q.fatherId===p.id) upd.fatherId=null; if(q.motherId===p.id) upd.motherId=null; if(q.spouseId===p.id) upd.spouseId=null; if(Object.keys(upd).length) await updateDoc(doc(db,"persons",q.id), upd); }
     closePanel();
-  }catch(err){ showError("تعذر الحذف: "+err.message); }
+  }catch(err){ showError("تعذر الحذف: "+"حاول مرة أخرى."); }
 }
 
 // v60 — HARD delete of a whole tree (Ahmed 2026-12-13: «حذف نهائي بتأكيد
 // كتابة الاسم», chosen over a 30-day trash): cascade persons + members +
 // invites + suggestions, then the tree doc. Batched in chunks of 400
-// (Firestore batch cap is 500). Invite ids are deterministic
+// (batch cap is 500). Invite ids are deterministic
 // ({treeId}_{role}) so they are deleted by id — invites are never
 // listable. Members/suggestions are listed through the owner list rules
 // (ownerId==uid); a pre-ownerId legacy doc could be orphaned, never
@@ -4902,11 +4902,11 @@ $("deleteTreeBtn").onclick=async()=>{
     }catch(e){}
     if(currentTree && currentTree.id===tree.id) goHome();
     else renderTrees();
-  }catch(err){ showError("تعذّر حذف الشجرة: "+err.message); }
+  }catch(err){ showError("تعذّر حذف الشجرة: "+"حاول مرة أخرى."); }
   btn.textContent="حذف نهائي";
 };
 
-// v60 — in-site account page (Ahmed 2026-12-13). Rename: Firebase Auth
+// v60 — in-site account page (Ahmed 2026-12-13). Rename: account auth
 // displayName + the name field on every own member doc (so owners see
 // the new name in their members lists) + header immediately. Delete
 // account: type «حذف حسابي» + Google re-authentication FIRST, then
@@ -4937,7 +4937,7 @@ $("acctSaveNameBtn").onclick=async()=>{
     renderAvatar();
     $("acctModalName").textContent=name;
     btn.textContent="تم الحفظ ✓"; setTimeout(()=>{ btn.textContent="حفظ الاسم"; },1500);
-  }catch(err){ showError("تعذّر حفظ الاسم: "+err.message); }
+  }catch(err){ showError("تعذّر حفظ الاسم: "+"حاول مرة أخرى."); }
   btn.disabled=false;
 };
 $("acctDeleteInput").addEventListener("input",()=>{
@@ -4948,7 +4948,7 @@ $("acctDeleteBtn").onclick=async()=>{
   const btn=$("acctDeleteBtn"); btn.disabled=true; btn.textContent="جارٍ الحذف...";
   try{
     // Re-authenticate first: proves the account owner is present before
-    // anything destructive, and satisfies Firebase's recent-login rule
+    // anything destructive, and satisfies the recent-login rule
     // for deleteUser.
     await reauthenticateWithPopup(auth.currentUser, new GoogleAuthProvider());
     const myTrees=await getDocs(query(collection(db,"trees"), where("ownerId","==",user.uid)));
@@ -4961,7 +4961,7 @@ $("acctDeleteBtn").onclick=async()=>{
     $("accountModal").classList.remove("open");
     await deleteUser(auth.currentUser); // fires auth null -> landing/home
   }catch(err){
-    showError("تعذّر حذف الحساب: "+(err&&err.message||err));
+    showError("تعذّر حذف الحساب — حاول مرة أخرى.");
     btn.disabled=false; btn.textContent="حذف حسابي نهائياً";
   }
 };
@@ -5020,7 +5020,7 @@ function shareLinkFor(role, key){ return treeUrlFor(currentTree, "tree", role, k
 // ONLY in the link and the invite doc; the app never reads the invite
 // doc to fetch a token for redemption (that read was the old flaw — any
 // signed-in user could fetch invites/{treeId}_{role} and redeem any
-// role). Redemption presents k and the Firestore rules compare it
+// role). Redemption presents k and the server security rules compare it
 // server-side. Invite docs are owner-readable only now. Legacy weak
 // tokens (pre-v60 Math.random) are rotated on first share-modal open,
 // which kills every old link; existing members keep access.
@@ -5094,7 +5094,7 @@ async function ensureInvite(role){
       return key;
     }
     return cur;
-  }catch(e){ showError("تعذّر إنشاء الدعوة: "+e.message); return null; }
+  }catch(e){ showError("تعذّر إنشاء الدعوة: "+"حاول مرة أخرى."); return null; }
 }
 $("shareBtn").onclick=()=>{
   closeDrawer();
@@ -5130,12 +5130,12 @@ $("deleteLinkBtn").onclick=async()=>{
   const role=shareRoleSelected();
   if(!window.confirm("سيتوقف هذا الرابط عن العمل ولن يستطيع أي شخص جديد الانضمام به. الأعضاء الحاليون لن يتأثروا، وإعداد «شجرة عامة» لن يتغير. هل تريد حذف الرابط؟")) return;
   try{ await deleteDoc(doc(db,"invites", currentTree.id+"_"+role)); }
-  catch(e){ showError("تعذّر حذف الرابط: "+e.message); return; }
+  catch(e){ showError("تعذّر حذف الرابط: "+"حاول مرة أخرى."); return; }
   await refreshShareLink();
 };
 $("sharePublic").onchange=async e=>{
   try{ await updateDoc(doc(db,"trees",currentTree.id), {public:e.target.checked}); currentTree.public=e.target.checked; }
-  catch(err){ showError("تعذّر تغيير الخصوصية: "+err.message); e.target.checked=!e.target.checked; }
+  catch(err){ showError("تعذّر تغيير الخصوصية: "+"حاول مرة أخرى."); e.target.checked=!e.target.checked; }
 };
 $("closeShareBtn").onclick=()=>$("shareModal").classList.remove("open");
 // ---- WhatsApp share card (1080x1350, no names, real tree stats) ----
@@ -5242,7 +5242,7 @@ async function openWaCard(){
     const cv=await drawWaCard();
     if(img) img.src=cv.toDataURL("image/png");
     waCardBlob=await new Promise(res=>cv.toBlob(res,"image/png"));
-  }catch(e){ showError("تعذّر رسم البطاقة: "+e.message); }
+  }catch(e){ showError("تعذّر رسم البطاقة: "+"حاول مرة أخرى."); }
 }
 $("waCardBtn").onclick=()=>{
   closeDrawer();
@@ -5345,7 +5345,7 @@ async function loadMembers(){
       const rec=rows.find(r=>r.userId===removedUid);
       const bName=rec?(rec.name||null):null, bEmail=rec?(rec.email||null):null;
       try{ await deleteDoc(doc(db,"members", currentTree.id+"_"+removedUid)); }
-      catch(e){ showError("تعذّر إزالة العضو: "+e.message); return; }
+      catch(e){ showError("تعذّر إزالة العضو: "+"حاول مرة أخرى."); return; }
       loadMembers();
       // v34 — blocklist (Ahmed's live test 16:42): deleting the member doc
       // alone did NOT revoke access — the editor invite is per-role, not
@@ -5356,13 +5356,13 @@ async function loadMembers(){
       // v35 — blockedInfo rides in the SAME updateDoc: {uid:{name,email}}
       // so the «محظورون» section can show the person by name/email.
       try{ await updateDoc(doc(db,"trees",currentTree.id), {blockedUids: arrayUnion(removedUid), ["blockedInfo."+removedUid]: {name:bName, email:bEmail}}); }
-      catch(e){ showError("تمت إزالة العضو، لكن تعذّر تسجيل الحظر — قد يتمكن من الدخول مجدداً عبر الرابط: "+e.message); }
+      catch(e){ showError("تمت إزالة العضو، لكن تعذّر تسجيل الحظر — قد يتمكن من الدخول مجدداً عبر الرابط: "+"حاول مرة أخرى."); }
       loadBlocked();
     });
     box.querySelectorAll("[data-role-for]").forEach(sel=>sel.onchange=async()=>{
       const newRole=sel.value;
       try{ await updateDoc(doc(db,"members", currentTree.id+"_"+sel.dataset.roleFor), {role:newRole}); loadMembers(); }
-      catch(e){ showError("تعذّر تغيير الدور: "+e.message); loadMembers(); }
+      catch(e){ showError("تعذّر تغيير الدور: "+"حاول مرة أخرى."); loadMembers(); }
     });
   }catch(e){ box.innerHTML="<p style='color:var(--muted)'>تعذّر تحميل الأعضاء.</p>"; }
 }
@@ -5402,7 +5402,7 @@ async function reinviteBlocked(uid, btn){
   // cannot work. The unblock and the info cleanup go in one update.
   try{
     await updateDoc(doc(db,"trees",currentTree.id), {blockedUids: arrayRemove(uid), ["blockedInfo."+uid]: deleteField()});
-  }catch(e){ showError("تعذّر إلغاء الحظر: "+e.message); return; }
+  }catch(e){ showError("تعذّر إلغاء الحظر: "+"حاول مرة أخرى."); return; }
   // (b) make sure the invite for the selected role exists (same as the
   // copy-link flow — ensureInvite creates it only if missing).
   await ensureInvite(role);
@@ -5418,7 +5418,7 @@ async function reinviteBlocked(uid, btn){
   try{ await navigator.clipboard.writeText(link); done(); }
   catch(e){
     try{ $("shareLink").select(); document.execCommand("copy"); done(); }
-    catch(e2){ showError("تعذّر نسخ الرابط: "+e2.message); }
+    catch(e2){ showError("تعذّر نسخ الرابط: "+"حاول مرة أخرى."); }
   }
   // (d) refresh both lists so the row disappears.
   loadMembers(); loadBlocked();
@@ -5437,7 +5437,7 @@ window.addEventListener("resize", ()=>{ if(viewMode==="tree") drawLines(); });
 // v55 — interactive growing-tree demo on the landing (Ahmed 2026-12-12
 // «تمام اعملهم», after approving the standalone example «حلوه جدا»).
 // Static canvas figure between hero and footer: fictional data
-// (6 generations / 63 people), ZERO Firebase/Firestore reads, no
+// (6 generations / 63 people), ZERO the backend reads, no
 // external requests. Mouse hover height grows it; touch never traps
 // page scrolling (CSS touch-action:pan-y + mouse-only pointer growth —
 // on touch the slider and play button drive it). Scene follows the
