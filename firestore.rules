@@ -13,35 +13,131 @@ service cloud.firestore {
       return isSignedIn() && (treeDoc(treeId).data.public == true || isOwner(treeId) || memberRole(treeId) in ['viewer', 'contributor', 'editor']);
     }
     function canEditTree(treeId) { return isOwner(treeId) || memberRole(treeId) == 'editor'; }
+    // v31 — an invite exists for this tree in any role. Used ONLY by the
+    // single-document tree get below, so an invitee can read the tree doc
+    // (and its ownerId) BEFORE redeeming and becoming a member.
+    function hasInvite(treeId) {
+      return isSignedIn() && (exists(/databases/$(database)/documents/invites/$(treeId + '_viewer')) || exists(/databases/$(database)/documents/invites/$(treeId + '_contributor')) || exists(/databases/$(database)/documents/invites/$(treeId + '_editor')));
+    }
+    // v60 — secret invite keys: redemption presents the link key as the
+    // member doc token; it must be a long string equal to the invite
+    // doc's token (compared here, server-side). Legacy weak tokens and
+    // key-less old links can never satisfy this.
+    function validInviteKey(treeId, role, token) {
+      return token is string && token.size() >= 32
+        && get(/databases/$(database)/documents/invites/$(treeId + '_' + role)).data.token == token;
+    }
 
-    // Trees: owner creates; anyone signed-in reads only public / own / invited trees; only owner updates/deletes (incl. public toggle)
+    // LIST vs GET: Firestore cannot use get()/exists() to authorize a LIST
+    // query ("rules are not filters" — a query is rejected as a whole unless
+    // its own filters prove every returned document is readable). Every
+    // `allow list` below therefore uses ONLY resource.data fields that the
+    // app's queries constrain (ownerId / userId / public). Single-document
+    // `allow get` keeps the full strict checks (public / owner / member role)
+    // because get() IS allowed for single-document reads.
+    // App queries that must match these list rules:
+    //   trees:       where("ownerId","==",uid)
+    //   members:     where("treeId","==",id), where("ownerId","==",uid)
+    //                where("userId","==",uid)
+    //   suggestions: where("treeId","==",id), where("status","==","pending"), where("ownerId","==",uid)
+    //                where("byUserId","==",uid)
+    // Persons lists intentionally keep the get()-based rule (see note below).
+
+    // Trees: owner creates; single reads for public / own / invited trees;
+    // lists only for own or public trees (the app lists only own trees).
+    // v60 — a PUBLIC tree doc is readable WITHOUT sign-in (anon public
+    // view). Lists stay signed-in only, so public trees cannot be
+    // enumerated by visitors. hasInvite(treeId) stays for redemption:
+    // a first-time invitee must read the tree doc (ownerId, blockedUids)
+    // before the member doc can be created. RESIDUAL EXPOSURE (accepted):
+    // any signed-in user who knows a tree ID can read the tree DOC (name,
+    // ownerId, ownerEmail, public flag, blockedUids/blockedInfo) while
+    // ANY invite is outstanding, and anyone with a public tree's link
+    // can read that doc signed-out. They still CANNOT read persons of a
+    // private tree, list members, or read invites/tokens (v60).
     match /trees/{treeId} {
       allow create: if isSignedIn() && request.resource.data.ownerId == uid();
-      allow read: if isSignedIn() && (resource.data.public == true || resource.data.ownerId == uid() || memberRole(treeId) in ['viewer', 'contributor', 'editor']);
+      allow get: if resource.data.public == true
+        || (isSignedIn() && (resource.data.ownerId == uid() || memberRole(treeId) in ['viewer', 'contributor', 'editor'] || hasInvite(treeId)));
+      allow list: if isSignedIn() && (resource.data.ownerId == uid() || resource.data.public == true);
       allow update, delete: if isSignedIn() && resource.data.ownerId == uid();
     }
-    // Persons: read only via a readable tree; write only owner or invited editor — viewer and contributor get NO direct writes
+    // Persons: read via a readable tree; v60 — persons of a PUBLIC tree
+    // are readable signed-out (anon view; the app hides phone/story in
+    // the UI — Firestore rules cannot redact fields, full field-level
+    // hiding comes with the Supabase migration). Writes stay owner or
+    // invited editor only — viewer/contributor/anon get NO writes.
+    // NOTE: persons lists keep the get()-based rule (see v34 note): the
+    // app always queries where("treeId","==",id), and every returned doc
+    // is checked against its own tree.
     match /persons/{personId} {
       allow create: if isSignedIn() && canEditTree(request.resource.data.treeId);
-      allow read: if isSignedIn() && canReadTree(resource.data.treeId);
+      allow read: if (isSignedIn() && canReadTree(resource.data.treeId))
+        || treeDoc(resource.data.treeId).data.public == true;
       allow update, delete: if isSignedIn() && canEditTree(resource.data.treeId);
     }
-    // Members: doc id is treeId_uid, fields {treeId, userId, role}. Only the owner manages members; a member may read only their own record.
+    // Members: doc id is treeId_uid, fields {treeId, ownerId, userId, role, token, name, email}.
+    // token is the secret invite key presented at redemption (owner adds
+    // have no token). Only the owner manages members; a member may read
+    // only their own record. ownerId is written by the app at creation
+    // so the owner's members list is provable.
     match /members/{memberId} {
-      allow read: if isSignedIn() && (resource.data.userId == uid() || isOwner(resource.data.treeId));
-      // Owner manages members; OR a signed-in user self-joins by presenting the invite token (link redemption). Token is checked against the owner-created invite doc invites/{treeId}_{role}.
-      allow create: if isSignedIn() && (isOwner(request.resource.data.treeId) || (request.resource.data.userId == uid() && request.resource.data.token != null && get(/databases/$(database)/documents/invites/$(request.resource.data.treeId + '_' + request.resource.data.role)).data.token == request.resource.data.token));
-      allow update, delete: if isSignedIn() && isOwner(request.resource.data.treeId);
+      allow get: if isSignedIn() && (resource.data.userId == uid() || isOwner(resource.data.treeId));
+      allow list: if isSignedIn() && (resource.data.userId == uid() || resource.data.ownerId == uid());
+      // Owner manages members; OR a signed-in user self-joins by
+      // presenting the secret invite key from the link (v60). The doc id
+      // must be treeId_uid and userId must be the caller, the role must
+      // be a real role, a blocked uid may NOT self-join (v34), and the
+      // key must match the owner-created invite doc server-side.
+      allow create: if isSignedIn() && (
+        (isOwner(request.resource.data.treeId)
+          && memberId == request.resource.data.treeId + '_' + request.resource.data.userId)
+        || (request.resource.data.userId == uid()
+          && memberId == request.resource.data.treeId + '_' + uid()
+          && request.resource.data.role in ['viewer', 'contributor', 'editor']
+          && request.resource.data.ownerId == treeDoc(request.resource.data.treeId).data.ownerId
+          && !(uid() in treeDoc(request.resource.data.treeId).data.get('blockedUids', []))
+          && validInviteKey(request.resource.data.treeId, request.resource.data.role, request.resource.data.token)));
+      // Owner updates/deletes any member. v60 — a member may delete
+      // ONLY their own member doc (account deletion cascade); they
+      // cannot delete or alter anyone else's record.
+      allow update: if isSignedIn() && isOwner(resource.data.treeId);
+      allow delete: if isSignedIn() && (isOwner(resource.data.treeId) || resource.data.userId == uid());
+      // v31+v60 — invite redemption upgrade: a member may update ONLY
+      // role (+ token) on their OWN doc when the secret key they present
+      // matches the invite doc for the NEW role. The app only upgrades;
+      // downgrading your own access is self-harm, not a privilege gain.
+      allow update: if isSignedIn() && resource.data.userId == uid()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'token'])
+        && request.resource.data.role in ['viewer', 'contributor', 'editor']
+        && validInviteKey(resource.data.treeId, request.resource.data.role, request.resource.data.token);
+      // v28 — self-heal / rename: a member may update ONLY their own
+      // name/email (members list display + v60 account-page rename).
+      allow update: if isSignedIn() && resource.data.userId == uid()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'email']);
     }
-    // Invites: only the owner creates/manages them; any signed-in user may read one to redeem it (role is enforced by the members record, never by the link alone)
+    // Invites: owner-only. v60 — the invite doc (and its secret key) is
+    // readable ONLY by the tree owner; redemption never reads it, the
+    // rules compare the presented key server-side. resource == null
+    // (no invite for that role) is allowed so the owner's share modal
+    // can tell "no link" from "link exists" — that reveals only that
+    // an invite id does not exist, never a key. No list, ever.
     match /invites/{inviteId} {
-      allow read: if isSignedIn();
-      allow create, update, delete: if isSignedIn() && isOwner(request.resource.data.treeId);
+      allow get: if isSignedIn() && (resource == null || isOwner(resource.data.treeId));
+      allow create: if isSignedIn() && isOwner(request.resource.data.treeId);
+      allow update, delete: if isSignedIn() && isOwner(resource.data.treeId);
     }
-    // Suggestions (contributor proposals): create only by owner/contributor/editor of that tree; only the owner reads/approves/deletes them
+    // Suggestions (contributor proposals incl. v60 delete proposals):
+    // create only by owner/contributor/editor of that tree; the owner
+    // reads/approves/rejects. v60 — the author may list and delete
+    // ONLY their own suggestions (account deletion cascade); they
+    // still cannot read anyone else's or approve their own.
     match /suggestions/{suggestionId} {
-      allow create: if isSignedIn() && (isOwner(request.resource.data.treeId) || memberRole(request.resource.data.treeId) in ['contributor', 'editor']);
-      allow read, update, delete: if isSignedIn() && isOwner(resource.data.treeId);
+      allow create: if isSignedIn() && request.resource.data.byUserId == uid() && (isOwner(request.resource.data.treeId) || memberRole(request.resource.data.treeId) in ['contributor', 'editor']);
+      allow get: if isSignedIn() && isOwner(resource.data.treeId);
+      allow list: if isSignedIn() && (resource.data.ownerId == uid() || resource.data.byUserId == uid());
+      allow update: if isSignedIn() && isOwner(resource.data.treeId);
+      allow delete: if isSignedIn() && (isOwner(resource.data.treeId) || resource.data.byUserId == uid());
     }
   }
 }
